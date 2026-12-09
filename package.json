@@ -1,0 +1,19 @@
+{
+  "name": "medicinelink",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Find medicines near you — a network of agentic websites for Kano, Nigeria",
+  "workspaces": [
+    "pharmacy-kit",
+    "agentlens"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "build:pharmacies": "npm run build --workspace=pharmacy-kit",
+    "agentlens:ci": "node agentlens/src/cli.js --ci patient-app checker"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0"
+}

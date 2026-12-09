@@ -1,0 +1,9 @@
+{
+  "networks": [
+    {
+      "name": "medicinelink",
+      "front_man": "coordinator",
+      "hocon": "medicinelink.network.json"
+    }
+  ]
+}

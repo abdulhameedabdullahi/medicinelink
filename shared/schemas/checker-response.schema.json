@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NAFDAC Checker response",
+  "type": "object",
+  "required": ["status", "snapshot_date", "note"],
+  "properties": {
+    "status": { "type": "string", "enum": ["registered", "not_found", "ambiguous", "expired"] },
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nafdac_number": { "type": "string" },
+          "product_name": { "type": "string" },
+          "holder": { "type": "string" }
+        }
+      }
+    },
+    "snapshot_date": { "type": "string", "format": "date" },
+    "note": { "type": "string" }
+  }
+}

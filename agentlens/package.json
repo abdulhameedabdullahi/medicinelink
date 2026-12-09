@@ -1,0 +1,16 @@
+{
+  "name": "agentlens",
+  "version": "0.1.0",
+  "description": "Trust and security inspector for agentic websites. Reads public files and reports risks.",
+  "type": "module",
+  "bin": {
+    "agentlens": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node src/cli.js --fixtures fixtures/clean fixtures/unsafe-credentials fixtures/injection",
+    "lint:self": "node src/cli.js --ci web"
+  },
+  "engines": { "node": ">=22" },
+  "license": "Apache-2.0",
+  "keywords": ["agentic-web", "security", "trust", "inspector"]
+}

@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "description": "Reports whether a product appears in a snapshot of the NAFDAC public register. Registration status only — does not confirm a physical pack is genuine."
+  },
+  "agents": [
+    {
+      "name": "checker_desk",
+      "function": {
+        "description": "Checks NAFDAC registration status for a medicine",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": { "type": "string", "description": "Medicine name, NAFDAC number, or free-text question" }
+          },
+          "required": ["query"]
+        }
+      },
+      "instructions": "You check NAFDAC registration status. Use register_lookup to look up the product. Return the result status and matches. Always append this disclaimer to every answer: 'Registration status only. This confirms the product is registered with NAFDAC, not that a particular pack is genuine. Check the batch number, expiry date and NAFDAC number on the box.' Never give dosage or medical advice.",
+      "tools": ["register_lookup"]
+    },
+    {
+      "name": "register_lookup",
+      "function": {
+        "description": "Looks up a product in the NAFDAC register snapshot",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "medicine": { "type": "string", "description": "Product or generic name" },
+            "strength": { "type": "string", "description": "Strength, e.g. '500 mg'" },
+            "form": { "type": "string", "description": "Dosage form, e.g. 'capsule'" },
+            "nafdac_number": { "type": "string", "description": "NAFDAC registration number if known" }
+          },
+          "required": []
+        }
+      },
+      "instructions": "Look up in register.json. If nafdac_number provided, match exactly first. Otherwise match by product_name (case-insensitive, partial), then optionally strength and form. Return: status ('registered'/'not_found'/'ambiguous'/'expired'), matches array, snapshot_date. Status is 'ambiguous' when more than one product matches. Status is 'expired' when status field is 'expired'. Never invent data. Always include the snapshot_date in the response.",
+      "site_action": true,
+      "tools": []
+    }
+  ]
+}

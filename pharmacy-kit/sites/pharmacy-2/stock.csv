@@ -1,0 +1,11 @@
+medicine_name,brand,strength,form,pack_size,price_ngn,quantity,nafdac_number,prescription_only,expiry_date
+Metformin,,850 mg,tablet,30 tablets,1200,90,A4-2345,yes,2027-10-31
+Amlodipine,,5 mg,tablet,30 tablets,1500,55,A4-6789,yes,2027-07-31
+Paracetamol,,500 mg,tablet,100 tablets,450,200,,no,2028-02-28
+Amoxicillin,,500 mg,capsule,21 capsules,2800,15,A4-1234,yes,2027-05-31
+Folic Acid,,5 mg,tablet,30 tablets,400,120,,no,2028-01-31
+Vitamin C,,500 mg,tablet,30 tablets,350,100,,no,2027-12-31
+Lisinopril,,5 mg,tablet,28 tablets,2200,35,A4-7890,yes,2027-09-30
+Metformin,Glucophage,500 mg,tablet,30 tablets,1800,25,A4-2345,yes,2027-10-31
+Ibuprofen,,400 mg,tablet,30 tablets,650,80,,no,2027-11-30
+Omeprazole,,20 mg,capsule,14 capsules,1100,45,A4-4567,yes,2028-03-31

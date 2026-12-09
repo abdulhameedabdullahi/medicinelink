@@ -1,0 +1,9 @@
+{
+  "networks": [
+    {
+      "name": "nafdac_checker",
+      "front_man": "checker_desk",
+      "hocon": "nafdac_checker.network.json"
+    }
+  ]
+}

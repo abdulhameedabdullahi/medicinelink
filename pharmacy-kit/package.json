@@ -1,0 +1,13 @@
+{
+  "name": "pharmacy-kit",
+  "version": "0.1.0",
+  "description": "Build script: turns a pharmacy profile + stock CSV into a complete agentic site",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "build:all": "node build.js --all",
+    "validate": "node validate.js"
+  },
+  "engines": { "node": ">=22" },
+  "license": "Apache-2.0"
+}

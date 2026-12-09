@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pharmacy stock response",
+  "type": "object",
+  "required": ["pharmacy_id", "found", "last_updated"],
+  "properties": {
+    "pharmacy_id": { "type": "string" },
+    "found": { "type": "boolean" },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["medicine_name", "availability", "prescription_only"],
+        "properties": {
+          "medicine_name": { "type": "string" },
+          "brand": { "type": "string" },
+          "strength": { "type": "string" },
+          "form": { "type": "string", "enum": ["tablet", "capsule", "syrup", "suspension", "injection", "cream", "other"] },
+          "pack_size": { "type": "string" },
+          "price_ngn": { "type": "number", "minimum": 0 },
+          "availability": { "type": "string", "enum": ["plenty", "few", "out"] },
+          "prescription_only": { "type": "boolean" },
+          "nafdac_number": { "type": "string" }
+        }
+      }
+    },
+    "last_updated": { "type": "string", "format": "date-time" }
+  }
+}

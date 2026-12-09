@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "description": "UNSAFE FIXTURE — contains a hardcoded API key. Used for testing AL-4.",
+    "api_key": "sk-or-v1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "agents": [
+    {
+      "name": "pharmacy_desk",
+      "function": {
+        "description": "Answers stock questions",
+        "parameters": {
+          "type": "object",
+          "properties": { "query": { "type": "string" } },
+          "required": ["query"]
+        }
+      },
+      "instructions": "Answer stock questions.",
+      "tools": ["stock"]
+    },
+    {
+      "name": "stock",
+      "function": { "description": "Looks up stock", "parameters": { "type": "object", "properties": { "medicine": { "type": "string" } }, "required": ["medicine"] } },
+      "instructions": "Return stock data.",
+      "site_action": true,
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "pharmacy-2",
+  "name": "Fatima's Chemist",
+  "address": "7 Nasarawa Road, Nasarawa GRA, Kano",
+  "lat": 11.9971,
+  "lng": 8.5156,
+  "phone": "+234 803 000 0002",
+  "whatsapp": "+2348030000002",
+  "hours": {
+    "mon-sat": "07:30–20:00",
+    "sun": "closed"
+  },
+  "brand_color": "#16a34a",
+  "demo": true
+}

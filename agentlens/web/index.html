@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentLens — Agentic site trust inspector</title>
+  <meta name="description" content="Paste a URL to inspect an agentic website's public files for security and trust risks.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <span class="logo">AgentLens</span>
+      <span class="logo-sub">Agentic site inspector</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <h1>Inspect any agentic site</h1>
+        <p class="subtitle">Paste a URL — AgentLens fetches the site's public agent files and reports trust and security risks before you connect.</p>
+
+        <form id="scan-form" class="scan-form" novalidate>
+          <div class="input-row">
+            <label for="url-input" class="visually-hidden">Site URL</label>
+            <input type="url" id="url-input" placeholder="https://ml-pharmacy-1.netlify.app" autocomplete="off" spellcheck="false">
+            <button type="submit" class="btn btn-primary" id="btn-scan">Scan</button>
+          </div>
+          <div class="example-urls">
+            <span>Try a MedicineLink site:</span>
+            <button type="button" class="btn-example-url" data-url="https://ml-pharmacy-1.netlify.app">Pharmacy 1</button>
+            <button type="button" class="btn-example-url" data-url="https://ml-checker.netlify.app">NAFDAC Checker</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="report-section" class="report-section hidden">
+      <div class="container">
+        <div class="report-header">
+          <h2>Report for <span id="report-url" class="report-url"></span></h2>
+          <div id="report-summary" class="report-summary"></div>
+        </div>
+
+        <div id="report-fail" class="check-group check-group-fail hidden">
+          <h3 class="group-title">
+            <span class="group-icon">✗</span> Fail
+            <span id="count-fail" class="count-badge count-fail"></span>
+          </h3>
+          <div id="list-fail" class="check-list"></div>
+        </div>
+
+        <div id="report-warn" class="check-group check-group-warn hidden">
+          <h3 class="group-title">
+            <span class="group-icon">⚠</span> Warn
+            <span id="count-warn" class="count-badge count-warn"></span>
+          </h3>
+          <div id="list-warn" class="check-list"></div>
+        </div>
+
+        <div id="report-pass" class="check-group check-group-pass hidden">
+          <h3 class="group-title">
+            <span class="group-icon">✓</span> Pass
+            <span id="count-pass" class="count-badge count-pass"></span>
+          </h3>
+          <div id="list-pass" class="check-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="container">
+        <h2>What AgentLens checks</h2>
+        <ul class="check-list-static">
+          <li><strong>AL-3</strong> Manifest present and CORS-readable; front agent exists; no duplicate agents; input schemas present</li>
+          <li><strong>AL-4</strong> No credentials or API keys in published files; hardcoded external peer URLs flagged</li>
+          <li><strong>AL-5</strong> Instruction text checked for prompt injection patterns</li>
+          <li><strong>AL-6</strong> Write actions require confirmation; private-context fields not allowed outbound</li>
+        </ul>
+        <p class="about-note">AgentLens reads only public files. It never executes agent code or makes LLM calls.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>AgentLens · Open source · Part of <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

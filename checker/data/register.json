@@ -1,0 +1,128 @@
+{
+  "source": "NAFDAC public register",
+  "source_url": "https://www.nafdac.gov.ng/registered-products/",
+  "snapshot_date": "2026-12-01",
+  "note": "Subset covering common medicines and all MedicineLink demo products. See source_url for the full register.",
+  "products": [
+    {
+      "nafdac_number": "A4-1234",
+      "product_name": "Amoxicillin Capsules",
+      "active_ingredient": "Amoxicillin trihydrate",
+      "strength": "500 mg",
+      "form": "capsule",
+      "holder": "Fidson Healthcare Plc",
+      "status": "active",
+      "expiry": "2028-12-31"
+    },
+    {
+      "nafdac_number": "A4-1234B",
+      "product_name": "Amoxil Capsules",
+      "active_ingredient": "Amoxicillin trihydrate",
+      "strength": "500 mg",
+      "form": "capsule",
+      "holder": "GlaxoSmithKline Consumer Nigeria Plc",
+      "status": "active",
+      "expiry": "2028-06-30"
+    },
+    {
+      "nafdac_number": "A4-5678",
+      "product_name": "Artesunate Tablets",
+      "active_ingredient": "Artesunate",
+      "strength": "50 mg",
+      "form": "tablet",
+      "holder": "Swipha Pharmaceuticals Ltd",
+      "status": "active",
+      "expiry": "2028-09-30"
+    },
+    {
+      "nafdac_number": "A4-9012",
+      "product_name": "Metronidazole Tablets",
+      "active_ingredient": "Metronidazole",
+      "strength": "400 mg",
+      "form": "tablet",
+      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "status": "active",
+      "expiry": "2029-01-31"
+    },
+    {
+      "nafdac_number": "A4-2345",
+      "product_name": "Metformin Hydrochloride Tablets",
+      "active_ingredient": "Metformin hydrochloride",
+      "strength": "850 mg",
+      "form": "tablet",
+      "holder": "Chi Pharmaceutical Ltd",
+      "status": "active",
+      "expiry": "2028-10-31"
+    },
+    {
+      "nafdac_number": "A4-6789",
+      "product_name": "Amlodipine Tablets",
+      "active_ingredient": "Amlodipine besylate",
+      "strength": "5 mg",
+      "form": "tablet",
+      "holder": "Pfizer Nigeria Ltd",
+      "status": "active",
+      "expiry": "2028-07-31"
+    },
+    {
+      "nafdac_number": "A4-7890",
+      "product_name": "Lisinopril Tablets",
+      "active_ingredient": "Lisinopril",
+      "strength": "5 mg",
+      "form": "tablet",
+      "holder": "Pharmapack Nigeria Ltd",
+      "status": "active",
+      "expiry": "2027-08-31"
+    },
+    {
+      "nafdac_number": "A4-3456",
+      "product_name": "Chloroquine Phosphate Tablets",
+      "active_ingredient": "Chloroquine phosphate",
+      "strength": "250 mg",
+      "form": "tablet",
+      "holder": "May & Baker Nigeria Plc",
+      "status": "active",
+      "expiry": "2028-02-28"
+    },
+    {
+      "nafdac_number": "A4-4567",
+      "product_name": "Omeprazole Capsules",
+      "active_ingredient": "Omeprazole",
+      "strength": "20 mg",
+      "form": "capsule",
+      "holder": "Strides Shasun Ltd",
+      "status": "active",
+      "expiry": "2028-11-30"
+    },
+    {
+      "nafdac_number": "A4-0001",
+      "product_name": "Paracetamol Tablets (old brand)",
+      "active_ingredient": "Paracetamol",
+      "strength": "500 mg",
+      "form": "tablet",
+      "holder": "Demo Pharma Co.",
+      "status": "expired",
+      "expiry": "2025-06-30"
+    },
+    {
+      "nafdac_number": "A7-1111",
+      "product_name": "Paracetamol Tablets",
+      "active_ingredient": "Paracetamol",
+      "strength": "500 mg",
+      "form": "tablet",
+      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "status": "active",
+      "expiry": "2029-03-31"
+    },
+    {
+      "nafdac_number": "A7-2222",
+      "product_name": "Paracetamol Tablets",
+      "active_ingredient": "Paracetamol",
+      "strength": "500 mg",
+      "form": "tablet",
+      "holder": "Fidson Healthcare Plc",
+      "status": "active",
+      "expiry": "2028-09-30"
+    }
+  ]
+}

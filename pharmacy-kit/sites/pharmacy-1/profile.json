@@ -1,0 +1,15 @@
+{
+  "id": "pharmacy-1",
+  "name": "Al-Hasan Pharmacy",
+  "address": "12 Zaria Road, Sabon Gari, Kano",
+  "lat": 12.0022,
+  "lng": 8.5227,
+  "phone": "+234 803 000 0001",
+  "whatsapp": "+2348030000001",
+  "hours": {
+    "mon-sat": "08:00–21:00",
+    "sun": "12:00–18:00"
+  },
+  "brand_color": "#0ea5e9",
+  "demo": true
+}

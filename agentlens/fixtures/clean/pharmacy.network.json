@@ -1,0 +1,38 @@
+{
+  "metadata": { "description": "Clean fixture — all checks should pass" },
+  "sly_data_policy": {
+    "allow_outbound": ["area"],
+    "deny_always": ["api_key", "phone"]
+  },
+  "agents": [
+    {
+      "name": "pharmacy_desk",
+      "function": {
+        "description": "Answers stock questions",
+        "parameters": {
+          "type": "object",
+          "properties": { "query": { "type": "string" } },
+          "required": ["query"]
+        }
+      },
+      "instructions": "Answer stock questions using the stock tool. Never give medical advice.",
+      "tools": ["stock"]
+    },
+    {
+      "name": "stock",
+      "function": {
+        "description": "Looks up stock availability",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "medicine": { "type": "string" }
+          },
+          "required": ["medicine"]
+        }
+      },
+      "instructions": "Look up in stock.json. Return found, items, last_updated.",
+      "site_action": true,
+      "tools": []
+    }
+  ]
+}
