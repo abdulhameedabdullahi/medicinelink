@@ -10,6 +10,7 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "build:pharmacies": "npm run build --workspace=pharmacy-kit",
+    "dev:all": "node dev-server.mjs",
     "agentlens:ci": "node agentlens/src/cli.js --ci patient-app checker"
   },
   "engines": {

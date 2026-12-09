@@ -34,7 +34,7 @@ export function registerActions(actions) {
     description: 'Look up medicine stock, availability and price at this pharmacy. Sample data only.',
     effect: 'read',
     availability: 'bridge',
-    callerOrigins: ['PATIENT_APP_ORIGIN'],
+    callerOrigins: ['http://localhost:8000'],
     inputSchema: {
       type: 'object',
       additionalProperties: false,

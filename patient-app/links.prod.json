@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "medicinelink": {
+      "pharmacy_1": "PHARMACY_1_NETLIFY_ORIGIN/pharmacy",
+      "pharmacy_2": "PHARMACY_2_NETLIFY_ORIGIN/pharmacy",
+      "pharmacy_3": "PHARMACY_3_NETLIFY_ORIGIN/pharmacy"
+    }
+  }
+}

@@ -14,7 +14,7 @@
     "mock": false,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": ["PHARMACY_1_ORIGIN"],
+  "allowed_peers": ["http://localhost:8001", "http://localhost:8002", "http://localhost:8003"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": []

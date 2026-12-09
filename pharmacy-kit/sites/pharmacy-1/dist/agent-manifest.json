@@ -14,7 +14,7 @@
     "mock": false,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": ["PATIENT_APP_ORIGIN"],
+  "allowed_peers": ["http://localhost:8000"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": []
