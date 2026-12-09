@@ -83,7 +83,8 @@ const LOCAL_ORIGINS = SITES.map(s => `http://localhost:${s.port}`).join(' ');
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
-  "style-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
   `connect-src 'self' https://openrouter.ai https://api.openai.com https://api.otari.ai https://eu.api.otari.ai ${LOCAL_ORIGINS}`,
   `frame-src 'self' ${LOCAL_ORIGINS}`,
 ].join('; ');

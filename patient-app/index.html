@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MedicineLink — Find medicines near you in Kano</title>
   <meta name="description" content="Search across independent pharmacies in Kano for medicine stock, prices and NAFDAC registration status.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="site.js"></script>
 </head>
@@ -12,7 +15,13 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <span class="logo">MedicineLink</span>
+      <a class="site-logo" href="/">
+        <svg class="logo-mark" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <path fill-rule="evenodd" d="M12 1Q17 1 17 6L17 18Q17 23 12 23Q7 23 7 18L7 6Q7 1 12 1ZM9.5 8H14.5V16H9.5Z"/>
+          <path fill-rule="evenodd" d="M6 7H18Q23 7 23 12Q23 17 18 17H6Q1 17 1 12Q1 7 6 7ZM8 9.5H16V14.5H8Z"/>
+        </svg>
+        <span class="logo-wordmark">Medicine<span class="logo-link">Link</span></span>
+      </a>
       <div class="header-actions">
         <span id="key-status" class="key-pill key-missing">No key set</span>
         <button class="btn-icon" id="btn-settings" aria-label="Open settings">
