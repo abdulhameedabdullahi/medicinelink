@@ -1,0 +1,9 @@
+{
+  "networks": [
+    {
+      "name": "pharmacy",
+      "front_man": "pharmacy_desk",
+      "hocon": "pharmacy.network.json"
+    }
+  ]
+}

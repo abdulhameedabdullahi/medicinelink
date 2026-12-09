@@ -1,0 +1,113 @@
+{
+  "pharmacy_id": "pharmacy-1",
+  "last_updated": "2026-12-09T23:02:09.113Z",
+  "items": [
+    {
+      "medicine_name": "Amoxicillin",
+      "strength": "500 mg",
+      "form": "capsule",
+      "pack_size": "21 capsules",
+      "price_ngn": 2500,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-1234",
+      "expiry_date": "2027-06-30"
+    },
+    {
+      "medicine_name": "Artesunate",
+      "strength": "50 mg",
+      "form": "tablet",
+      "pack_size": "12 tablets",
+      "price_ngn": 1800,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-5678",
+      "expiry_date": "2027-03-31"
+    },
+    {
+      "medicine_name": "Paracetamol",
+      "strength": "500 mg",
+      "form": "tablet",
+      "pack_size": "100 tablets",
+      "price_ngn": 500,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2028-01-31"
+    },
+    {
+      "medicine_name": "Oral Rehydration Salts",
+      "brand": "ORS",
+      "strength": "1 sachet",
+      "form": "other",
+      "pack_size": "10 sachets",
+      "price_ngn": 300,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2028-06-30"
+    },
+    {
+      "medicine_name": "Metronidazole",
+      "strength": "400 mg",
+      "form": "tablet",
+      "pack_size": "21 tablets",
+      "price_ngn": 800,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-9012",
+      "expiry_date": "2027-09-30"
+    },
+    {
+      "medicine_name": "Zinc Sulfate",
+      "strength": "20 mg",
+      "form": "tablet",
+      "pack_size": "20 tablets",
+      "price_ngn": 600,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2027-12-31"
+    },
+    {
+      "medicine_name": "Vitamin C",
+      "strength": "500 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 350,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2028-03-31"
+    },
+    {
+      "medicine_name": "Folic Acid",
+      "strength": "5 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 400,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2027-11-30"
+    },
+    {
+      "medicine_name": "Amoxicillin (Amoxil)",
+      "brand": "Amoxil",
+      "strength": "500 mg",
+      "form": "capsule",
+      "pack_size": "21 capsules",
+      "price_ngn": 2800,
+      "availability": "few",
+      "prescription_only": true,
+      "nafdac_number": "A4-1234B",
+      "expiry_date": "2027-06-30"
+    },
+    {
+      "medicine_name": "Chloroquine Phosphate",
+      "strength": "250 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 650,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-3456",
+      "expiry_date": "2027-08-31"
+    }
+  ]
+}

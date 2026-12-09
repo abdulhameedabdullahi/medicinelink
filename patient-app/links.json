@@ -1,6 +1,6 @@
 {
-  "pharmacy_1": "https://ml-pharmacy-1.netlify.app/pharmacy",
-  "pharmacy_2": "https://ml-pharmacy-2.netlify.app/pharmacy",
-  "pharmacy_3": "https://ml-pharmacy-3.netlify.app/pharmacy",
-  "nafdac_checker": "https://ml-checker.netlify.app/nafdac_checker"
+  "version": 1,
+  "networks": {
+    "medicinelink": {}
+  }
 }

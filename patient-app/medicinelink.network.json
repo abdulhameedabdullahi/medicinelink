@@ -1,124 +1,32 @@
 {
   "metadata": {
-    "description": "Finds a medicine across independent pharmacies and checks its NAFDAC registration",
-    "version": "0.1.0"
+    "description": "Find medicine stock and prices across independent pharmacies in Kano. Calls registered pharmacy networks after user consent."
   },
-  "limits": {
-    "composition_depth": 2,
-    "remote_calls_per_request": 8,
-    "concurrency": 4,
-    "timeout_ms": 30000
+  "llm_config": {
+    "model_name": "openai/gpt-4o-mini"
   },
-  "sly_data_policy": {
-    "allow_outbound_to_pharmacies": ["area"],
-    "deny_outbound_to_checker": ["area"],
-    "deny_always": ["api_key", "name", "phone", "location_precise"]
+  "max_steps": 12,
+  "link_labels": {
+    "PHARMACY_1_URL": "Al-Hasan Pharmacy (sample data)"
   },
-  "agents": [
+  "tools": [
     {
       "name": "coordinator",
       "function": {
-        "description": "Answers a patient's medicine search request across independent pharmacy networks",
+        "description": "Finds medicine stock and prices across independent pharmacies in Kano.",
         "parameters": {
           "type": "object",
           "properties": {
             "query": {
               "type": "string",
-              "description": "Natural-language medicine search, e.g. 'Find amoxicillin 500 mg capsules near Sabon Gari'"
+              "description": "Natural-language medicine search, e.g. 'Find paracetamol 500 mg tablets'"
             }
           },
           "required": ["query"]
         }
       },
-      "instructions": "You help patients find medicines. Parse the request into medicine name, strength, form and area. Use request_parser to do this. Then ask all pharmacy network tools (pharmacy_1, pharmacy_2, pharmacy_3) for stock in parallel. For each in-stock result, ask nafdac_checker about registration. Use ranker to order results, then call show_results to display them. Never give dosage, diagnosis, interaction or substitution advice. If asked for such advice, reply exactly: 'I cannot advise on that. Please ask a pharmacist or doctor.' Always flag prescription-only items. Never invent stock, prices or registration status.",
-      "tools": [
-        "request_parser",
-        "pharmacy_1",
-        "pharmacy_2",
-        "pharmacy_3",
-        "nafdac_checker",
-        "ranker",
-        "show_results",
-        "request_reservation"
-      ]
-    },
-    {
-      "name": "request_parser",
-      "function": {
-        "description": "Parses a natural-language medicine request into structured fields",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "query": { "type": "string" }
-          },
-          "required": ["query"]
-        }
-      },
-      "instructions": "Extract: medicine_name (string, required), strength (string, optional), form (one of tablet/capsule/syrup/suspension/injection/cream/other, optional), area (string, optional). Return JSON only. If a field is absent, omit it.",
-      "tools": []
-    },
-    {
-      "name": "ranker",
-      "function": {
-        "description": "Ranks pharmacy results by stock status, NAFDAC registration, distance, then price",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "results": {
-              "type": "array",
-              "items": { "type": "object" }
-            }
-          },
-          "required": ["results"]
-        }
-      },
-      "instructions": "Sort: in-stock before out-of-stock, then registered before not-found, then distance ascending (null last), then price ascending (null last). Return the sorted array.",
-      "tools": []
-    },
-    {
-      "name": "show_results",
-      "function": {
-        "description": "Displays the ranked results table in the patient UI",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "results": {
-              "type": "array",
-              "items": { "type": "object" }
-            },
-            "query_summary": {
-              "type": "string",
-              "description": "Human-readable summary of what was searched"
-            }
-          },
-          "required": ["results", "query_summary"]
-        }
-      },
-      "site_action": true,
-      "tools": []
-    },
-    {
-      "name": "request_reservation",
-      "function": {
-        "description": "Initiates a reservation request at a specific pharmacy — requires explicit user confirmation",
-        "parameters": {
-          "type": "object",
-          "properties": {
-            "pharmacy_id": { "type": "string" },
-            "pharmacy_name": { "type": "string" },
-            "pharmacy_phone": { "type": "string" },
-            "pharmacy_whatsapp": { "type": "string" },
-            "medicine_name": { "type": "string" },
-            "strength": { "type": "string" },
-            "form": { "type": "string" },
-            "price_ngn": { "type": "number" }
-          },
-          "required": ["pharmacy_id", "pharmacy_name", "medicine_name"]
-        }
-      },
-      "site_action": true,
-      "requires_confirmation": true,
-      "tools": []
+      "instructions": "You help patients find medicines in Kano, Nigeria. When asked about medicine stock or prices, ask the pharmacy networks in your tools list. Each pharmacy runs independently — ask them and present the result clearly: medicine name, strength, form, availability (plenty/few/out of stock), price in NGN, and whether a prescription is required. If a medicine is not found at a pharmacy, say so clearly. Never invent stock, prices or availability. Never give dosage, diagnosis or medical advice. If asked for medical advice, say: 'I cannot advise on that. Please ask a pharmacist or doctor.'",
+      "tools": ["PHARMACY_1_URL"]
     }
   ]
 }

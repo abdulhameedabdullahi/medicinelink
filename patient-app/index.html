@@ -6,6 +6,7 @@
   <title>MedicineLink — Find medicines near you in Kano</title>
   <meta name="description" content="Search across independent pharmacies in Kano for medicine stock, prices and NAFDAC registration status.">
   <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="site.js"></script>
 </head>
 <body>
 
@@ -25,6 +26,9 @@
   </header>
 
   <main>
+    <!-- nsdeploy runtime mounts here — handles chat, consent, and trace UI -->
+    <div id="agent-app"></div>
+
     <section class="search-section">
       <div class="container">
         <h1>Find medicines near you</h1>

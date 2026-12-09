@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fatima's Chemist</title>
+  <meta name="description" content="Fatima's Chemist — 7 Nasarawa Road, Nasarawa GRA, Kano">
+  <link rel="stylesheet" href="css/style.css">
+  <style>:root { --color-brand: #16a34a; }</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="pharmacy-brand">
+        <span class="pharmacy-name">Fatima's Chemist</span>
+        <!-- demo pharmacy -->
+      </div>
+      <nav class="header-nav">
+        <a href="#stock">Stock</a>
+        <a href="#contact">Contact</a>
+        <a href="#assistant">Ask our assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container">
+        <h1>Fatima's Chemist</h1>
+        <p class="hero-address">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
+          7 Nasarawa Road, Nasarawa GRA, Kano
+        </p>
+        <div class="hero-actions">
+          <a href="tel:+234 803 000 0002" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1h3l1.5 3.5-1.75 1.75A10.5 10.5 0 0 0 10.75 10L12.5 8.25 16 9.75V13c0 1.1-.9 2-2 2C6.5 15 1 9.5 1 3c0-1.1.9-2 2-2z" fill="currentColor"/></svg>
+            Call
+          </a>
+          <a href="https://wa.me/+2348030000002" class="btn btn-secondary" target="_blank" rel="noopener">
+            WhatsApp
+          </a>
+          <a id="map-link" href="#" class="btn btn-secondary" target="_blank" rel="noopener">
+            Map
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="stock" class="stock-section">
+      <div class="container">
+        <h2>What we stock</h2>
+        <p class="section-note">10 products · updated when this site was last deployed</p>
+        <div id="stock-grid" class="stock-grid">
+          <!-- filled by app.js from stock.json -->
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <h2>Contact &amp; hours</h2>
+        <dl class="contact-dl">
+          <dt>Address</dt>
+          <dd>7 Nasarawa Road, Nasarawa GRA, Kano</dd>
+          <dt>Phone</dt>
+          <dd><a href="tel:+234 803 000 0002">+234 803 000 0002</a></dd>
+          <dt>WhatsApp</dt>
+          <dd><a href="https://wa.me/+2348030000002" target="_blank" rel="noopener">+2348030000002</a></dd>
+          <dt>Mon–Sat</dt>
+          <dd>07:30–20:00</dd>
+          <dt>Sunday</dt>
+          <dd>closed</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant-section">
+      <div class="container">
+        <h2>Ask our assistant</h2>
+        <p class="section-note">Check if we have a specific medicine. This assistant only knows this pharmacy's stock.</p>
+        <div id="chat-container" class="chat-container">
+          <div id="chat-messages" class="chat-messages" role="log" aria-label="Chat messages" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form" novalidate>
+            <label for="chat-input" class="visually-hidden">Ask about a medicine</label>
+            <input type="text" id="chat-input" placeholder="Do you have amoxicillin 500 mg?" autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="btn-chat-send">Ask</button>
+          </form>
+          <div id="settings-row" class="chat-settings-row">
+            <span id="chat-key-status" class="key-pill-sm key-missing">No key set — <button class="btn-link-sm" id="btn-chat-settings">add one</button></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Fatima's Chemist · Published with <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink Pharmacy Kit</a></p>
+      <p class="footer-note">This pharmacy manages and publishes its own stock data. Availability shown was correct at the last site update.</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    const LAT = 11.9971;
+    const LNG = 8.5156;
+    const ID  = 'pharmacy-2';
+
+    if (LAT && LNG) {
+      document.getElementById('map-link').href =
+        `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`;
+    } else {
+      document.getElementById('map-link').remove();
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

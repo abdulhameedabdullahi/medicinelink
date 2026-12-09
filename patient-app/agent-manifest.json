@@ -1,9 +1,43 @@
 {
+  "brand": "MedicineLink — Find medicines near you",
   "networks": [
     {
       "name": "medicinelink",
       "front_man": "coordinator",
-      "hocon": "medicinelink.network.json"
+      "hocon": "./medicinelink.network.json",
+      "description": "Find medicine stock and prices across independent pharmacies in Kano.",
+      "tags": ["agentified-website", "sample-data"]
     }
-  ]
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": ["PHARMACY_1_ORIGIN"],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "medicinelink",
+    "front_man": "coordinator",
+    "available": false,
+    "reason": "Static bundle."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": []
+  }
 }

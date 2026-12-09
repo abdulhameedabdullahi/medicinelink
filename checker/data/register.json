@@ -3,6 +3,7 @@
   "source_url": "https://www.nafdac.gov.ng/registered-products/",
   "snapshot_date": "2026-12-01",
   "note": "Subset covering common medicines and all MedicineLink demo products. See source_url for the full register.",
+  "sample": true,
   "products": [
     {
       "nafdac_number": "A4-1234",

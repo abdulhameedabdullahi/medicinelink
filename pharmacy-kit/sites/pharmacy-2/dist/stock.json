@@ -1,0 +1,113 @@
+{
+  "pharmacy_id": "pharmacy-2",
+  "last_updated": "2026-12-09T23:00:54.224Z",
+  "items": [
+    {
+      "medicine_name": "Metformin",
+      "strength": "850 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 1200,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-2345",
+      "expiry_date": "2027-10-31"
+    },
+    {
+      "medicine_name": "Amlodipine",
+      "strength": "5 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 1500,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-6789",
+      "expiry_date": "2027-07-31"
+    },
+    {
+      "medicine_name": "Paracetamol",
+      "strength": "500 mg",
+      "form": "tablet",
+      "pack_size": "100 tablets",
+      "price_ngn": 450,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2028-02-28"
+    },
+    {
+      "medicine_name": "Amoxicillin",
+      "strength": "500 mg",
+      "form": "capsule",
+      "pack_size": "21 capsules",
+      "price_ngn": 2800,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-1234",
+      "expiry_date": "2027-05-31"
+    },
+    {
+      "medicine_name": "Folic Acid",
+      "strength": "5 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 400,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2028-01-31"
+    },
+    {
+      "medicine_name": "Vitamin C",
+      "strength": "500 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 350,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2027-12-31"
+    },
+    {
+      "medicine_name": "Lisinopril",
+      "strength": "5 mg",
+      "form": "tablet",
+      "pack_size": "28 tablets",
+      "price_ngn": 2200,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-7890",
+      "expiry_date": "2027-09-30"
+    },
+    {
+      "medicine_name": "Metformin",
+      "brand": "Glucophage",
+      "strength": "500 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 1800,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-2345",
+      "expiry_date": "2027-10-31"
+    },
+    {
+      "medicine_name": "Ibuprofen",
+      "strength": "400 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 650,
+      "availability": "plenty",
+      "prescription_only": false,
+      "expiry_date": "2027-11-30"
+    },
+    {
+      "medicine_name": "Omeprazole",
+      "strength": "20 mg",
+      "form": "capsule",
+      "pack_size": "14 capsules",
+      "price_ngn": 1100,
+      "availability": "plenty",
+      "prescription_only": true,
+      "nafdac_number": "A4-4567",
+      "expiry_date": "2028-03-31"
+    }
+  ]
+}
