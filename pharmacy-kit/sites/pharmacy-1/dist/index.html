@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Al-Hasan Pharmacy</title>
   <meta name="description" content="Al-Hasan Pharmacy — 12 Zaria Road, Sabon Gari, Kano">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0F6B55">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/components.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,8 +20,14 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="pharmacy-brand">
-        <span class="pharmacy-name">Al-Hasan Pharmacy</span>
-        <span class="ml-attribution">part of <a href="http://localhost:8000">MedicineLink</a></span>
+        <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="7" y="22" width="50" height="20" rx="10" stroke="#13232F" stroke-width="6"/>
+          <rect x="22" y="7" width="20" height="50" rx="10" stroke="#13232F" stroke-width="6"/>
+        </svg>
+        <div>
+          <span class="ml-site-name">Al-Hasan Pharmacy</span>
+          <span class="ml-site-by">Pharmacy Kit by MedicineLink</span>
+        </div>
       </div>
       <nav class="header-nav">
         <a href="#stock">Stock</a>
@@ -35,7 +46,7 @@
           12 Zaria Road, Sabon Gari, Kano
         </p>
         <div class="hero-actions">
-          <a href="tel:+234 803 000 0001" class="btn btn-primary">
+          <a href="tel:+234 803 000 0001" class="btn btn-primary ml-btn">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1h3l1.5 3.5-1.75 1.75A10.5 10.5 0 0 0 10.75 10L12.5 8.25 16 9.75V13c0 1.1-.9 2-2 2C6.5 15 1 9.5 1 3c0-1.1.9-2 2-2z" fill="currentColor"/></svg>
             Call
           </a>
@@ -52,7 +63,7 @@
     <section id="stock" class="stock-section">
       <div class="container">
         <h2>What we stock</h2>
-        <p class="section-note">10 products · updated when this site was last deployed</p>
+        <p class="section-note">10 products &middot; <span class="ml-sample-tag">Sample data</span></p>
         <div id="stock-grid" class="stock-grid">
           <!-- filled by app.js from stock.json -->
         </div>
@@ -88,7 +99,7 @@
           <form id="chat-form" class="chat-form" novalidate>
             <label for="chat-input" class="visually-hidden">Ask about a medicine</label>
             <input type="text" id="chat-input" placeholder="Do you have amoxicillin 500 mg?" autocomplete="off">
-            <button type="submit" class="btn btn-primary" id="btn-chat-send">Ask</button>
+            <button type="submit" class="btn btn-primary ml-btn" id="btn-chat-send">Ask</button>
           </form>
           <div id="settings-row" class="chat-settings-row">
             <span id="chat-key-status" class="key-pill-sm key-missing">No key set — <button class="btn-link-sm" id="btn-chat-settings">add one</button></span>
@@ -100,7 +111,10 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Al-Hasan Pharmacy · Published with <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink Pharmacy Kit</a></p>
+      <div class="footer-kit-line">
+        <svg width="14" height="14" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="7" y="22" width="50" height="20" rx="10" stroke="#13232F" stroke-width="6"/><rect x="22" y="7" width="20" height="50" rx="10" stroke="#13232F" stroke-width="6"/></svg>
+        <span>Pharmacy Kit by <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink</a></span>
+      </div>
       <p class="footer-note">This pharmacy manages and publishes its own stock data. Availability shown was correct at the last site update.</p>
     </div>
   </footer>

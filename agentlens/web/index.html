@@ -3,16 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AgentLens — Agentic site trust inspector</title>
+  <title>AgentLens — Agentic site trust scanner</title>
   <meta name="description" content="Paste a URL to inspect an agentic website's public files for security and trust risks.">
+  <meta name="theme-color" content="#0F6B55">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/components.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <span class="logo">AgentLens</span>
-      <span class="logo-sub">Agentic site inspector</span>
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="28" cy="28" r="18" stroke="#13232F" stroke-width="6"/>
+        <path d="M41 41L56 56" stroke="#13232F" stroke-width="6" stroke-linecap="round"/>
+        <path d="M28 19V37M19 28H37" stroke="#0F6B55" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="ml-site-name">AgentLens</span>
+        <span class="ml-site-by">Open-source trust scanner</span>
+      </div>
     </div>
   </header>
 
@@ -26,12 +41,12 @@
           <div class="input-row">
             <label for="url-input" class="visually-hidden">Site URL</label>
             <input type="url" id="url-input" placeholder="https://ml-pharmacy-1.netlify.app" autocomplete="off" spellcheck="false">
-            <button type="submit" class="btn btn-primary" id="btn-scan">Scan</button>
+            <button type="submit" class="ml-btn" id="btn-scan">Scan</button>
           </div>
           <div class="example-urls">
             <span>Try a MedicineLink site:</span>
             <button type="button" class="btn-example-url" data-url="https://ml-pharmacy-1.netlify.app">Pharmacy 1</button>
-            <button type="button" class="btn-example-url" data-url="https://ml-checker.netlify.app">NAFDAC Checker</button>
+            <button type="button" class="btn-example-url" data-url="https://ml-checker.netlify.app">Registration Checker</button>
           </div>
         </form>
       </div>
@@ -46,7 +61,7 @@
 
         <div id="report-fail" class="check-group check-group-fail hidden">
           <h3 class="group-title">
-            <span class="group-icon">✗</span> Fail
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Fail
             <span id="count-fail" class="count-badge count-fail"></span>
           </h3>
           <div id="list-fail" class="check-list"></div>
@@ -54,7 +69,7 @@
 
         <div id="report-warn" class="check-group check-group-warn hidden">
           <h3 class="group-title">
-            <span class="group-icon">⚠</span> Warn
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.5L13 12.5H1L7 1.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6v3M7 10.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Warn
             <span id="count-warn" class="count-badge count-warn"></span>
           </h3>
           <div id="list-warn" class="check-list"></div>
@@ -62,7 +77,7 @@
 
         <div id="report-pass" class="check-group check-group-pass hidden">
           <h3 class="group-title">
-            <span class="group-icon">✓</span> Pass
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1.5 7l3.5 3.5 7.5-7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Pass
             <span id="count-pass" class="count-badge count-pass"></span>
           </h3>
           <div id="list-pass" class="check-list"></div>

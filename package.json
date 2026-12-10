@@ -11,10 +11,16 @@
     "build": "npm run build --workspaces --if-present",
     "build:pharmacies": "npm run build --workspace=pharmacy-kit",
     "dev:all": "node dev-server.mjs",
-    "agentlens:ci": "node agentlens/src/cli.js --ci patient-app checker"
+    "agentlens:ci": "node agentlens/src/cli.js --ci patient-app checker",
+    "build:brand": "node scripts/copy-brand.mjs"
   },
   "engines": {
     "node": ">=22"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/public-sans": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2"
+  }
 }

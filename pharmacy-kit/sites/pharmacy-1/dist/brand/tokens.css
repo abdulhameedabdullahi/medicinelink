@@ -1,0 +1,44 @@
+:root {
+  /* Core palette */
+  --ml-green: #0F6B55;
+  --ml-green-hover: #0A4D3D;
+  --ml-ink: #13232F;
+  --ml-paper: #F6F4EF;
+
+  /* Neutrals */
+  --ml-white: #FFFFFF;
+  --ml-line: #DCD8CF;
+  --ml-line-soft: #ECE9E2;
+  --ml-text-2: #3D4C57;
+  --ml-text-3: #5A6872;
+  --ml-chip: #E9E7E1;
+
+  /* Accent (pharmacy override via inline style) */
+  --ml-accent: var(--ml-green);
+  --ml-accent-hover: var(--ml-green-hover);
+
+  /* Status — badges only */
+  --ml-ok-fg: #0F6B55;   --ml-ok-bg: #E3F0EB;
+  --ml-warn-fg: #7A4F00; --ml-warn-bg: #FBF0D9;
+  --ml-err-fg: #9B2F1F;  --ml-err-bg: #F8E4E0;
+  --ml-none-fg: #4A5863; --ml-none-bg: #E9E7E1;
+
+  /* Trace panel */
+  --ml-trace-bg: #13232F;
+  --ml-trace-text: #D5DEE4;
+  --ml-trace-muted: #A9B6BF;
+  --ml-trace-ok: #7FC8B2;
+  --ml-trace-err: #F2A89B;
+  --ml-trace-warn: #E8C170;
+  --ml-trace-load: #70B8E8;
+
+  /* Type */
+  --ml-font: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ml-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Shape */
+  --ml-radius-sm: 6px;
+  --ml-radius: 10px;
+  --ml-radius-lg: 12px;
+  --ml-space: 8px;
+}

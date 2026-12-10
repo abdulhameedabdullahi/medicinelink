@@ -3,17 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NAFDAC Checker — MedicineLink</title>
+  <title>Registration Checker — MedicineLink</title>
   <meta name="description" content="Check if a medicine is registered with NAFDAC. Registration status only — does not confirm a pack is genuine.">
+  <meta name="theme-color" content="#0F6B55">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/components.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <header class="site-header">
     <div class="container header-inner">
-      <div class="logo-group">
-        <span class="logo">NAFDAC Checker</span>
-        <span class="logo-by">by MedicineLink</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="7" y="22" width="50" height="20" rx="10" stroke="#13232F" stroke-width="6"/>
+          <rect x="22" y="7" width="20" height="50" rx="10" stroke="#13232F" stroke-width="6"/>
+          <path d="M24 32L30 38L41 26" fill="none" stroke="#0F6B55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <span class="ml-site-name">Registration Checker</span>
+          <span class="ml-site-by">by MedicineLink · checks the NAFDAC register</span>
+        </div>
       </div>
     </div>
   </header>
@@ -21,14 +36,14 @@
   <main>
     <section class="search-section">
       <div class="container">
-        <h1>Check NAFDAC registration</h1>
+        <h1>Check registration status</h1>
         <p class="subtitle">Look up a product by name or NAFDAC registration number in our register snapshot.</p>
 
         <form id="check-form" class="check-form" novalidate>
           <div class="input-row">
             <label for="check-input" class="visually-hidden">Medicine name or NAFDAC number</label>
             <input type="search" id="check-input" placeholder="e.g. Amoxicillin 500 mg or A4-1234" autocomplete="off">
-            <button type="submit" class="btn btn-primary">Check</button>
+            <button type="submit" class="ml-btn">Check</button>
           </div>
           <p class="form-hint">Enter a medicine name, strength, and/or NAFDAC registration number.</p>
         </form>
@@ -76,7 +91,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>NAFDAC Checker · Part of <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink</a></p>
+      <p>Registration Checker · Part of <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink</a></p>
       <p class="footer-note">
         Register data: NAFDAC public register, snapshot <span id="footer-snapshot-date">—</span>.
         This is a subset for demonstration purposes only.
