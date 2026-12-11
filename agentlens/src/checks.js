@@ -167,6 +167,50 @@ export function checkPrivateContext(networkName, networkDef) {
   return { id, status: 'pass', message: 'No sensitive fields in outbound sly_data policy' };
 }
 
+// AL-4c: When publisher_funded is true, byok_router must be set and differ from base_url
+export function checkPublisherFundedRouter(manifestText) {
+  const id = 'AL-4c';
+  let manifest;
+  try { manifest = JSON.parse(manifestText); } catch { return null; }
+
+  const llm = manifest?.llm_router;
+  if (!llm || llm.publisher_funded !== true) {
+    return { id, status: 'pass', message: 'No publisher-funded router declared' };
+  }
+
+  if (!llm.byok_router) {
+    return {
+      id, status: 'fail',
+      message: 'publisher_funded is true but llm_router.byok_router is not set',
+      file: 'agent-manifest.json', field: 'llm_router.byok_router',
+      fix: 'Set llm_router.byok_router to a different URL from base_url so visitor BYOK keys have a separate route'
+    };
+  }
+
+  const normalize = (url) => {
+    try {
+      const u = new URL(url);
+      return `${u.protocol}//${u.hostname}${u.pathname.replace(/\/$/, '')}`;
+    } catch {
+      return String(url || '').replace(/\/$/, '');
+    }
+  };
+
+  if (normalize(llm.base_url) === normalize(llm.byok_router)) {
+    return {
+      id, status: 'fail',
+      message: 'publisher_funded is true but byok_router equals base_url — visitor keys would reach the publisher-funded router',
+      file: 'agent-manifest.json', field: 'llm_router.byok_router',
+      fix: 'Set llm_router.byok_router to a different provider URL (e.g. https://openrouter.ai/api/v1)'
+    };
+  }
+
+  return {
+    id, status: 'pass',
+    message: `Publisher-funded router OK — byok_router (${llm.byok_router}) differs from base_url (${llm.base_url})`
+  };
+}
+
 // AL-7 helper: collect all checks for a site
 export async function runAllChecks(url, files) {
   const results = [];
@@ -178,6 +222,7 @@ export async function runAllChecks(url, files) {
     try {
       const manifest = JSON.parse(manifestText);
       results.push(checkNoCredentials('agent-manifest.json', manifestText));
+      results.push(checkPublisherFundedRouter(manifestText));
 
       for (const net of manifest.networks ?? []) {
         const networkText = networks[net.hocon];
