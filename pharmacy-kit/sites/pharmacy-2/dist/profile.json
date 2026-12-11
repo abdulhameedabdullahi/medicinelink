@@ -11,5 +11,10 @@
     "sun": "closed"
   },
   "brand_color": "#16a34a",
-  "demo": true
+  "demo": true,
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "range",
+    "listing": "full"
+  }
 }

@@ -60,7 +60,7 @@ function buildRow(r) {
       <span class="stock-badge stock-${esc(item.availability || 'unknown')}">${stockLabel(item.availability)}</span>
       ${item.prescription_only ? '<br><span class="tag-rx">Prescription needed</span>' : ''}
     </td>
-    <td class="col-price">${item.price_ngn != null ? '₦' + Number(item.price_ngn).toLocaleString() : '—'}</td>
+    <td class="col-price">${formatItemPrice(item)}</td>
     <td class="col-distance">${r.distance_km != null ? r.distance_km.toFixed(1) + ' km' : '—'}</td>
     <td class="col-updated">${formatAge(r.last_updated)}</td>
     <td class="col-nafdac">
@@ -76,7 +76,7 @@ function buildRow(r) {
         data-medicine="${esc(item.medicine_name)}"
         data-strength="${esc(item.strength || '')}"
         data-form="${esc(item.form || '')}"
-        data-price="${item.price_ngn ?? ''}">
+        data-price="${esc(item.price_policy === 'hidden' ? '' : (item.price_range || (item.price_ngn != null ? String(item.price_ngn) : '')))}">
         Reserve
       </button>
     </td>`;
@@ -151,6 +151,14 @@ export function renderParsedChips(parsed, container) {
       container.appendChild(chip);
     }
   }
+}
+
+function formatItemPrice(item) {
+  if (!item) return '—';
+  if (item.price_policy === 'hidden') return '<span class="price-on-request">Price on request</span>';
+  if (item.price_range) return esc(item.price_range);
+  if (item.price_ngn != null) return '₦' + Number(item.price_ngn).toLocaleString();
+  return '—';
 }
 
 function stockLabel(a) {

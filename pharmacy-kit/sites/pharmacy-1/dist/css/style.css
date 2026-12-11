@@ -106,3 +106,4 @@ button, input, select, textarea { font: inherit; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-note { font-size: 0.8125rem !important; }
 .footer-kit-line { display: flex; align-items: center; gap: 8px; }
+.price-on-request { font-size: 0.8125rem; color: var(--ml-text-3); font-style: italic; }

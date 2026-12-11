@@ -1,6 +1,11 @@
 {
   "pharmacy_id": "pharmacy-1",
   "last_updated": "2026-12-09T23:02:09.113Z",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "full"
+  },
   "items": [
     {
       "medicine_name": "Amoxicillin",

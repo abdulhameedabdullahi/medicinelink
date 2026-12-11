@@ -138,7 +138,7 @@ function initReservation() {
       <dl>
         <dt>Pharmacy</dt><dd>${esc(pharmacyName)}</dd>
         <dt>Medicine</dt><dd>${esc(medicine)}${strength ? ' ' + esc(strength) : ''}${form ? ' ' + esc(form) : ''}</dd>
-        ${price ? `<dt>Price</dt><dd>₦${Number(price).toLocaleString()}</dd>` : ''}
+        ${price ? `<dt>Price</dt><dd>${esc(price.includes('₦') || isNaN(Number(price)) ? price : '₦' + Number(price).toLocaleString())}</dd>` : ''}
       </dl>`;
 
     overlay.classList.remove('hidden');

@@ -76,3 +76,4 @@ body { font-family: system-ui, sans-serif; background: var(--color-bg); color: v
 .site-footer p { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 4px; }
 .site-footer a { color: var(--color-brand); text-decoration: none; }
 .footer-note { font-size: 0.8125rem !important; }
+.price-on-request { font-size: 0.8125rem; color: var(--color-text-muted); font-style: italic; }

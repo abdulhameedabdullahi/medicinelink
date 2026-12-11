@@ -11,5 +11,10 @@
     "sun": "12:00–18:00"
   },
   "brand_color": "#0ea5e9",
-  "demo": true
+  "demo": true,
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "full"
+  }
 }
