@@ -94,17 +94,7 @@
       <div class="container">
         <h2>Ask our assistant</h2>
         <p class="section-note">Check if we have a specific medicine. This assistant only knows this pharmacy's stock.</p>
-        <div id="chat-container" class="chat-container">
-          <div id="chat-messages" class="chat-messages" role="log" aria-label="Chat messages" aria-live="polite"></div>
-          <form id="chat-form" class="chat-form" novalidate>
-            <label for="chat-input" class="visually-hidden">Ask about a medicine</label>
-            <input type="text" id="chat-input" placeholder="Do you have amoxicillin 500 mg?" autocomplete="off">
-            <button type="submit" class="btn btn-primary ml-btn" id="btn-chat-send">Ask</button>
-          </form>
-          <div id="settings-row" class="chat-settings-row">
-            <span id="chat-key-status" class="key-pill-sm key-missing">No key set — <button class="btn-link-sm" id="btn-chat-settings">add one</button></span>
-          </div>
-        </div>
+        <div id="agent-app"></div>
       </div>
     </section>
   </main>

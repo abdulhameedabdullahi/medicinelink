@@ -98,6 +98,7 @@ button, input, select, textarea { font: inherit; }
 .btn-link-sm { background: none; border: none; color: var(--ml-green); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
 
 #agent-app { margin-bottom: 16px; }
+.ns-settings { display: none !important; }
 
 /* ── Footer ──────────────────────────────────────────────────────────────── */
 .site-footer { background: var(--ml-white); border-top: 1px solid var(--ml-line); padding: 24px 0; margin-top: 40px; }

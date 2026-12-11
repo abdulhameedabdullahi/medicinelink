@@ -161,6 +161,12 @@ function buildSite(siteDir) {
   // Write manifest with the pharmacy's network name
   const manifest = {
     networks: [{ name: 'pharmacy', front_man: 'pharmacy_desk', hocon: 'pharmacy.network.json' }],
+    llm_router: {
+      base_url: 'https://ml-router.medicinelink.workers.dev/api/v1',
+      mock: false,
+      publisher_funded: true,
+      byok_router: 'https://openrouter.ai/api/v1',
+    },
   };
   writeFileSync(join(distDir, 'agent-manifest.json'), JSON.stringify(manifest, null, 2), 'utf-8');
 

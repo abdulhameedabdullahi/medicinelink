@@ -10,8 +10,9 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://openrouter.ai/api/v1",
+    "base_url": "https://ml-router.medicinelink.workers.dev/api/v1",
     "mock": false,
+    "publisher_funded": true,
     "byok_router": "https://openrouter.ai/api/v1"
   },
   "allowed_peers": ["http://localhost:8000"],
