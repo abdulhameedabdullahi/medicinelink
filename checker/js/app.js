@@ -5,6 +5,8 @@
  * when called from the patient app via the agentic runtime (Phase 1).
  */
 
+import { lookupProduct } from './lookup.js';
+
 let registerData = null;
 
 async function loadRegister() {
@@ -13,70 +15,6 @@ async function loadRegister() {
   if (!r.ok) throw new Error(`register.json returned ${r.status}`);
   registerData = await r.json();
   return registerData;
-}
-
-function lookup({ nafdac_number, medicine, strength, form }) {
-  if (!registerData) return { status: 'error', message: 'Register not loaded' };
-
-  const products = registerData.products;
-
-  // Exact NAFDAC number match
-  if (nafdac_number) {
-    const exact = products.filter(p => p.nafdac_number?.toLowerCase() === nafdac_number.toLowerCase());
-    if (exact.length === 1) {
-      return buildResult(exact[0].status === 'expired' ? 'expired' : 'registered', exact);
-    }
-    if (exact.length > 1) return buildResult('ambiguous', exact);
-  }
-
-  // Name match
-  if (medicine) {
-    const q = medicine.toLowerCase();
-    let matches = products.filter(p =>
-      p.product_name.toLowerCase().includes(q) ||
-      p.active_ingredient?.toLowerCase().includes(q)
-    );
-
-    if (strength) {
-      const sq = strength.toLowerCase().replace(/\s/g, '');
-      const withStrength = matches.filter(p => p.strength?.toLowerCase().replace(/\s/g, '').includes(sq));
-      if (withStrength.length) matches = withStrength;
-    }
-
-    if (form) {
-      const fq = form.toLowerCase();
-      const withForm = matches.filter(p => p.form?.toLowerCase() === fq);
-      if (withForm.length) matches = withForm;
-    }
-
-    if (!matches.length) return buildResult('not_found', []);
-    if (matches.length === 1) return buildResult(matches[0].status === 'expired' ? 'expired' : 'registered', matches);
-
-    // All active → ambiguous; all expired → expired
-    const active = matches.filter(m => m.status !== 'expired');
-    if (!active.length) return buildResult('expired', matches);
-    return buildResult('ambiguous', matches);
-  }
-
-  return buildResult('not_found', []);
-}
-
-function buildResult(status, matches) {
-  return {
-    status,
-    matches: matches.map(m => ({
-      nafdac_number: m.nafdac_number,
-      product_name: m.product_name,
-      active_ingredient: m.active_ingredient,
-      strength: m.strength,
-      form: m.form,
-      holder: m.holder,
-      status: m.status,
-      expiry: m.expiry,
-    })),
-    snapshot_date: registerData?.snapshot_date,
-    note: 'Registration status only. This confirms the product is registered with NAFDAC, not that a particular pack is genuine.',
-  };
 }
 
 function renderResult(result, query) {
@@ -138,7 +76,7 @@ async function handleCheck(event) {
       ? { nafdac_number: input.trim() }
       : { medicine: input.trim() };
 
-    const result = lookup(args);
+    const result = lookupProduct(registerData, args);
     renderResult(result, input);
 
   } catch (e) {
