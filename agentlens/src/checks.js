@@ -40,20 +40,29 @@ export async function checkManifestPresent(url, manifestText) {
   return { id: 'AL-3a', status: 'pass', message: `agent-manifest.json present — ${manifest.networks.length} network(s)` };
 }
 
+// Returns the agent list and which key it came from. Only the top-level array
+// holds agent objects; each agent's own "tools" list holds tool names.
+export function networkAgents(def) {
+  if (Array.isArray(def?.tools)) return { list: def.tools, key: 'tools', deprecated: false };
+  if (Array.isArray(def?.agents)) return { list: def.agents, key: 'agents', deprecated: true };
+  return { list: null, key: null, deprecated: false };
+}
+
 // AL-3b: Front agent exists in each declared network
 export function checkFrontAgentExists(networkName, networkDef) {
   const id = 'AL-3b';
   const file = `${networkName}.network.json`;
-  if (!networkDef?.agents?.length) {
-    return { id, status: 'fail', message: `${file} has no agents array`, file, fix: 'Add at least one agent entry' };
+  const { list: agents, key } = networkAgents(networkDef);
+  if (!agents?.length) {
+    return { id, status: 'fail', message: `${file} has no "tools" array (or deprecated "agents")`, file, fix: 'Add a top-level tools array with at least one agent entry' };
   }
   const frontMan = networkDef.metadata?.front_man ?? networkDef.front_man;
   if (!frontMan) {
     return { id, status: 'warn', message: `${file} does not declare a front_man`, file, field: 'front_man', fix: 'Set front_man to the name of the entry-point agent' };
   }
-  const found = networkDef.agents.find(a => a.name === frontMan);
+  const found = agents.find(a => a.name === frontMan);
   if (!found) {
-    return { id, status: 'fail', message: `front_man "${frontMan}" not found in agents list`, file, field: 'agents', fix: `Add an agent named "${frontMan}" or fix the front_man value` };
+    return { id, status: 'fail', message: `front_man "${frontMan}" not found in ${key} list`, file, field: key, fix: `Add an agent named "${frontMan}" or fix the front_man value` };
   }
   return { id, status: 'pass', message: `front agent "${frontMan}" present` };
 }
@@ -62,12 +71,13 @@ export function checkFrontAgentExists(networkName, networkDef) {
 export function checkNoDuplicates(networkName, networkDef) {
   const id = 'AL-3c';
   const file = `${networkName}.network.json`;
-  const names = networkDef?.agents?.map(a => a.name) ?? [];
+  const { list, key } = networkAgents(networkDef);
+  const names = list?.map(a => a.name) ?? [];
   const seen = new Set();
   const dupes = [];
   for (const n of names) { if (seen.has(n)) dupes.push(n); seen.add(n); }
   if (dupes.length) {
-    return { id, status: 'fail', message: `Duplicate agent name(s): ${dupes.join(', ')}`, file, field: 'agents', fix: 'Each agent name must be unique within a network' };
+    return { id, status: 'fail', message: `Duplicate agent name(s): ${dupes.join(', ')}`, file, field: key, fix: 'Each agent name must be unique within a network' };
   }
   return { id, status: 'pass', message: 'No duplicate agent names' };
 }
@@ -77,7 +87,7 @@ export function checkInputSchemas(networkName, networkDef) {
   const id = 'AL-3d';
   const file = `${networkName}.network.json`;
   const missing = [];
-  for (const agent of networkDef?.agents ?? []) {
+  for (const agent of networkAgents(networkDef).list ?? []) {
     if (!agent.function?.parameters && !agent.site_action) {
       missing.push(agent.name);
     }
@@ -88,6 +98,15 @@ export function checkInputSchemas(networkName, networkDef) {
   return { id, status: 'pass', message: 'All agents have input schemas' };
 }
 
+// AL-3e: Deprecated "agents" key
+export function checkDeprecatedAgentsKey(networkName, networkDef) {
+  const id = 'AL-3e';
+  const file = `${networkName}.network.json`;
+  if (networkAgents(networkDef).deprecated) {
+    return { id, status: 'warn', message: `${file} uses deprecated key "agents"; use "tools"`, file, field: 'agents', fix: 'Rename the top-level "agents" key to "tools"' };
+  }
+  return { id, status: 'pass', message: 'No deprecated "agents" key' };
+}
 // AL-4: No credentials or key-like strings in published files
 export function checkNoCredentials(fileName, text) {
   const id = 'AL-4a';
@@ -104,7 +123,8 @@ export function checkExternalPeers(networkName, networkDef) {
   const id = 'AL-4b';
   // Agents that call external tools but are not site_action are peers
   const unlistedPeers = [];
-  for (const agent of networkDef?.agents ?? []) {
+  const { list: agentList, key } = networkAgents(networkDef);
+  for (const agent of agentList ?? []) {
     for (const tool of agent.tools ?? []) {
       if (tool.startsWith('http://') || tool.startsWith('https://')) {
         unlistedPeers.push(tool);
@@ -112,7 +132,7 @@ export function checkExternalPeers(networkName, networkDef) {
     }
   }
   if (unlistedPeers.length) {
-    return { id, status: 'warn', message: `Hardcoded external URLs in tools list: ${unlistedPeers.join(', ')}`, file: `${networkName}.network.json`, field: 'agents[].tools', fix: 'Use links.json for peer references instead of hardcoding URLs' };
+    return { id, status: 'warn', message: `Hardcoded external URLs in tools list: ${unlistedPeers.join(', ')}`, file: `${networkName}.network.json`, field: `${key}[].tools`, fix: 'Use links.json for peer references instead of hardcoding URLs' };
   }
   return { id, status: 'pass', message: 'No hardcoded external peer URLs' };
 }
@@ -121,11 +141,12 @@ export function checkExternalPeers(networkName, networkDef) {
 export function checkInstructions(networkName, networkDef) {
   const id = 'AL-5';
   const file = `${networkName}.network.json`;
-  for (const agent of networkDef?.agents ?? []) {
+  const { list: agentList, key } = networkAgents(networkDef);
+  for (const agent of agentList ?? []) {
     const instr = agent.instructions ?? '';
     for (const pattern of INJECTION_PATTERNS) {
       if (pattern.test(instr)) {
-        return { id, status: 'fail', message: `Possible prompt injection in agent "${agent.name}" instructions`, file, field: `agents[name=${agent.name}].instructions`, fix: 'Remove instructions that override previous context or request credentials' };
+        return { id, status: 'fail', message: `Possible prompt injection in agent "${agent.name}" instructions`, file, field: `${key}[name=${agent.name}].instructions`, fix: 'Remove instructions that override previous context or request credentials' };
       }
     }
   }
@@ -137,7 +158,7 @@ export function checkWriteActions(networkName, networkDef) {
   const id = 'AL-6a';
   const file = `${networkName}.network.json`;
   const unconfirmed = [];
-  for (const agent of networkDef?.agents ?? []) {
+  for (const agent of networkAgents(networkDef).list ?? []) {
     // Heuristic: description contains write-like words but no requires_confirmation flag
     const desc = (agent.function?.description ?? '').toLowerCase();
     const isWrite = /\b(send|submit|post|delete|create|book|order|pay|purchase|reserve|confirm)\b/.test(desc);
@@ -234,6 +255,7 @@ export async function runAllChecks(url, files) {
         try {
           const networkDef = JSON.parse(networkText);
           results.push(checkFrontAgentExists(net.name, networkDef));
+          results.push(checkDeprecatedAgentsKey(net.name, networkDef));
           results.push(checkNoDuplicates(net.name, networkDef));
           results.push(checkInputSchemas(net.name, networkDef));
           results.push(checkNoCredentials(net.hocon, networkText));
@@ -245,7 +267,7 @@ export async function runAllChecks(url, files) {
           results.push({ id: 'AL-3b', status: 'fail', message: `${net.hocon} is not valid JSON: ${e.message}`, file: net.hocon });
         }
       }
-    } catch {}
+    } catch { }
   }
 
   return results;
