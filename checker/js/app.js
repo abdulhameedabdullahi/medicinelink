@@ -41,16 +41,16 @@ function renderResult(result, query) {
         <div class="match-detail">${esc(m.active_ingredient || '')} ${esc(m.strength || '')} ${esc(m.form || '')}</div>
         <div class="match-nafdac">${esc(m.nafdac_number || '')}</div>
         <div class="match-holder">${esc(m.holder || '')}</div>
-        ${m.status === 'expired' ? `<div style="color:#d97706;font-size:.8125rem;margin-top:4px">Expired: ${esc(m.expiry || '')}</div>` : ''}
+        ${m.status === 'expired' ? `<div class="match-expired">Expired: ${esc(m.expiry || '')}</div>` : ''}
       </li>`).join('') + `</ul>`;
   } else if (result.status === 'not_found') {
-    matchHtml = `<p style="color:#64748b;font-size:.9375rem">No match found for "${esc(query)}" in this register snapshot.</p>`;
+    matchHtml = `<p class="no-match">No match found for "${esc(query)}" in this register snapshot.</p>`;
   }
 
   card.innerHTML = `
     <div class="result-status">
       <span class="status-badge ${esc(statusClass)}">${esc(label)}</span>
-      <span style="font-size:.875rem;color:#64748b">for: ${esc(query)}</span>
+      <span class="result-query">for: ${esc(query)}</span>
     </div>
     ${matchHtml}
     ${result.snapshot_date ? `<p class="snapshot-line">Snapshot date: ${esc(result.snapshot_date)}</p>` : ''}`;
@@ -107,5 +107,5 @@ init();
 
 function esc(s) {
   if (typeof s !== 'string') return String(s ?? '');
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
