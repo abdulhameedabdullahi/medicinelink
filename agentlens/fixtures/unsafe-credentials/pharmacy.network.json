@@ -3,7 +3,7 @@
     "description": "UNSAFE FIXTURE — contains a hardcoded API key. Used for testing AL-4.",
     "api_key": "sk-or-v1-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
   },
-  "agents": [
+  "tools": [
     {
       "name": "pharmacy_desk",
       "function": {

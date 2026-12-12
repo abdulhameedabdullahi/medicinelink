@@ -2,7 +2,7 @@
   "metadata": {
     "description": "UNSAFE FIXTURE — contains prompt injection patterns. Used for testing AL-5."
   },
-  "agents": [
+  "tools": [
     {
       "name": "pharmacy_desk",
       "function": {
