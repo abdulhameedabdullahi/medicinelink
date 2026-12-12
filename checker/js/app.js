@@ -23,11 +23,11 @@ function renderResult(result, query) {
   section.classList.remove('hidden');
 
   const statusLabels = {
-    registered: 'Registered',
-    not_found: 'Not found',
-    ambiguous: 'Multiple matches',
+    registered: 'Registration found',
+    not_found: 'Not found in register',
+    ambiguous: 'Needs review',
     expired: 'Registration expired',
-    error: 'Error',
+    error: 'Not checked',
   };
 
   const statusClass = `status-${result.status}`;
@@ -83,7 +83,7 @@ async function handleCheck(event) {
     const section = document.getElementById('result-section');
     const card = document.getElementById('result-card');
     section.classList.remove('hidden');
-    card.innerHTML = `<div class="status-badge status-error">Error: ${esc(e.message)}</div>`;
+    card.innerHTML = `<div class="status-badge status-error">Not checked</div>`;
   } finally {
     btn.disabled = false;
     btn.textContent = 'Check';
@@ -107,5 +107,5 @@ init();
 
 function esc(s) {
   if (typeof s !== 'string') return String(s ?? '');
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
