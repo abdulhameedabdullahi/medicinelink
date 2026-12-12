@@ -39,6 +39,9 @@ document.addEventListener('ml-show-results', (e) => {
     nafdac_number: r.nafdac_number,
     pharmacy_phone: r.pharmacy_phone,
     pharmacy_whatsapp: r.pharmacy_whatsapp,
+    ...(r.pharmacy_address && { address: r.pharmacy_address }),
+    ...(r.last_updated && { last_updated: r.last_updated }),
+    ...(r.nafdac_status && { nafdac_status: r.nafdac_status }),
   }));
 
   renderParsedChips({ medicine_name: query }, parsedChipsEl);
@@ -94,11 +97,11 @@ function initReservation() {
 
   document.getElementById('btn-confirm-reservation').addEventListener('click', () => {
     const wa = overlay.dataset.whatsapp || overlay.dataset.phone;
-    if (!wa) { return; }
+    const phone = (wa || '').replace(/\D/g, '');
+    if (!phone) { return; }
     const medicine = overlay.dataset.medicine;
     const pharmacy = overlay.dataset.pharmacy;
     const msg = encodeURIComponent(`Hello, I would like to reserve ${medicine} at ${pharmacy}. Is it available?`);
-    const phone = wa.replace(/\D/g, '');
     window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
     overlay.classList.add('hidden');
   });

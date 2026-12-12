@@ -180,11 +180,11 @@ body {
 /* Card list grid. Applied to the results container in Step 3. */
 .results-list {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
 }
 @media (min-width: 720px) {
-  .results-list { grid-template-columns: repeat(2, 1fr); }
+  .results-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Disabled filter button (results section hidden) */
@@ -196,6 +196,7 @@ body {
 
 /* ── Result card ────────────────────────────────────── */
 .result-card {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -224,6 +225,9 @@ body {
 .card-address {
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .card-divider {
   border: 0;
