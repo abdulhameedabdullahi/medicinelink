@@ -12,6 +12,7 @@
     "build:pharmacies": "npm run build --workspace=pharmacy-kit",
     "dev:all": "node dev-server.mjs",
     "agentlens:ci": "node agentlens/src/cli.js --ci patient-app checker",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "build:brand": "node scripts/copy-brand.mjs"
   },
   "engines": {
