@@ -15,7 +15,7 @@
     "publisher_funded": true,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": ["http://localhost:8001", "http://localhost:8002", "http://localhost:8003"],
+  "allowed_peers": ["http://localhost:8001", "http://localhost:8002", "http://localhost:8003", "http://localhost:8004"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": []

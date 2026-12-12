@@ -4,7 +4,8 @@
     "medicinelink": {
       "pharmacy_1": "http://localhost:8001/pharmacy",
       "pharmacy_2": "http://localhost:8002/pharmacy",
-      "pharmacy_3": "http://localhost:8003/pharmacy"
+      "pharmacy_3": "http://localhost:8003/pharmacy",
+      "nafdac_checker": "http://localhost:8004/nafdac_checker"
     }
   }
 }
