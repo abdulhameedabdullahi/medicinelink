@@ -113,6 +113,22 @@ function buildCard(r) {
   const hasDistance = typeof r.distance_km === 'number' && isFinite(r.distance_km);
   const age = formatAge(r.last_updated);
 
+  const stock = STOCK[item && STOCK[item.availability] ? item.availability : 'unknown'];
+  const nafdac = NAFDAC[NAFDAC[r.nafdac_status] ? r.nafdac_status : 'unchecked'];
+  const price = item ? priceText(item) : null;
+
+  // Stock and price sit on the card's top panel and the other pills follow in the body,
+  // so the pill order in the card stays: stock, price, NAFDAC, prescription, sample.
+  const offer = [
+    pill(stock.label, stock.tone),
+    price ? pill(price, 'neutral', '', 'pill--price') : '',
+  ].join('');
+  const pills = [
+    pill(nafdac.label, nafdac.tone, SHIELD_ICON),
+    item && item.prescription_only ? pill('Prescription needed', 'neutral') : '',
+    r.demo ? pill('Sample data', 'neutral') : '',
+  ].join('');
+
   const head = `
     <div class="card-head">
       <div class="card-row">
@@ -120,19 +136,8 @@ function buildCard(r) {
         ${hasDistance ? `<span class="card-distance">${escapeHtml(r.distance_km.toFixed(1))} km</span>` : ''}
       </div>
       ${r.address ? `<p class="card-address">${escapeHtml(r.address)}</p>` : ''}
+      <div class="card-offer">${offer}</div>
     </div>`;
-
-  const stock = STOCK[item && STOCK[item.availability] ? item.availability : 'unknown'];
-  const nafdac = NAFDAC[NAFDAC[r.nafdac_status] ? r.nafdac_status : 'unchecked'];
-  const price = item ? priceText(item) : null;
-
-  const pills = [
-    pill(stock.label, stock.tone),
-    price ? pill(price, 'neutral', '', 'pill--price') : '',
-    pill(nafdac.label, nafdac.tone, SHIELD_ICON),
-    item && item.prescription_only ? pill('Prescription needed', 'neutral') : '',
-    r.demo ? pill('Sample data', 'neutral') : '',
-  ].join('');
 
   const product = item ? productLabel(item) : '';
   const isOut = !!item && item.availability === 'out';
