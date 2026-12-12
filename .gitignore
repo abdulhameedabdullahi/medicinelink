@@ -5,3 +5,4 @@ Thumbs.db
 *.local
 .netlify/
 .vercel/
+.claude/settings.local.json
