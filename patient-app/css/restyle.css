@@ -1,42 +1,120 @@
-/* Restyle layer. Loaded after style.css. Uses only tokens.css variables. */
+/* Restyle layer. Loaded after style.css. Uses only tokens.css variables.
+   Look: sage page, white pills, lime accent and glass sheets, after the pharmacy app mockup.
+   Decorations are drawn in CSS, so result cards contain no images or extra SVG. */
 
 /* ── Page ───────────────────────────────────────────── */
 body {
   font-family: var(--font-sans);
-  background: var(--color-bg);
   color: var(--color-ink);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(56rem 28rem at 0% 0%, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 70%);
+  background-repeat: no-repeat;
 }
 .container {
   max-width: 960px;
   padding-left: var(--space-4);
   padding-right: var(--space-4);
 }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
-/* ── Header block ───────────────────────────────────── */
-.search-section { padding: var(--space-5) 0 var(--space-4); }
-.search-section h1 {
-  font-size: var(--text-xl);
-  font-weight: var(--weight-bold);
-  color: var(--color-ink);
-  letter-spacing: normal;
-  line-height: 1.2;
-  margin-bottom: var(--space-2);
+/* ── Header: brand badge, place line, round settings button ── */
+.site-header {
+  position: static;
+  background: transparent;
+  border-bottom: 0;
 }
+.header-inner {
+  height: auto;
+  min-height: 80px;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  padding-bottom: var(--space-2);
+}
+.ml-lockup { gap: var(--space-3); min-width: 0; color: var(--color-ink); }
+.brand-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: var(--shadow-card);
+}
+.brand-badge svg rect { stroke: var(--color-on-accent); }
+.brand-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ml-wordmark {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  letter-spacing: normal;
+  color: var(--color-ink);
+}
+.ml-wordmark span { color: var(--color-ok-ink); }
+.brand-place {
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+.brand-place svg { flex-shrink: 0; }
+.header-actions .ml-btn--icon {
+  width: 48px; height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+}
+.header-actions .ml-btn--icon:hover { background: var(--color-surface); color: var(--color-ok-ink); }
+
+/* ── Heading: two italic lines, the first one softer ── */
+.search-section { padding: var(--space-3) 0 var(--space-4); }
+.search-section h1 {
+  font-size: calc(var(--text-xl) * 1.2);
+  font-style: italic;
+  font-weight: var(--weight-bold);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  margin-bottom: var(--space-3);
+}
+.hero-line { display: block; }
+.hero-line--soft { font-weight: var(--weight-medium); color: var(--color-ink-muted); }
 .subtitle {
+  max-width: 520px;
   font-size: var(--text-sm);
   color: var(--color-ink-muted);
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+@media (min-width: 720px) {
+  .search-section { padding-top: var(--space-5); }
+  .search-section h1 { font-size: calc(var(--text-xl) * 1.6); }
+  .subtitle { font-size: var(--text-md); }
+}
+/* Decorative capsule beside the heading on wide screens */
+@media (min-width: 1100px) {
+  .search-section .container { position: relative; }
+  .search-section .container::after {
+    content: "";
+    position: absolute;
+    top: 0; right: var(--space-6);
+    width: 112px; height: 248px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(180deg, var(--color-surface) 50%, var(--color-accent) 50%);
+    box-shadow: var(--shadow-card);
+    transform: rotate(28deg);
+    pointer-events: none;
+  }
 }
 
-/* ── Search bar ─────────────────────────────────────── */
-.search-form { margin-bottom: var(--space-3); }
+/* ── Search pill ────────────────────────────────────── */
+.search-form { max-width: 720px; margin-bottom: var(--space-2); }
 .search-row {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: var(--space-2);
   height: 52px;
-  padding: 0 var(--space-2) 0 var(--space-4);
+  padding: 0 var(--space-1) 0 var(--space-4);
   background: var(--color-surface);
   border-radius: var(--radius-pill);
   box-shadow: var(--shadow-card);
@@ -54,84 +132,128 @@ body {
   color: var(--color-ink);
   font-size: var(--text-md);
 }
+.search-row input[type="search"]::placeholder { color: var(--color-ink-muted); }
 .search-row input[type="search"]:focus { outline: none; }
 .search-row:focus-within { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+/* Where :has() works, ring the pill only while the input has focus; the buttons ring themselves. */
+@supports selector(:has(*)) {
+  .search-row:focus-within { outline: none; }
+  .search-row:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+}
 .search-row .ml-btn {
+  flex-shrink: 0;
   min-height: 44px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+}
+/* "Searching…" keeps the lime pill and shows a pulsing dot */
+.search-row .ml-btn:disabled {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-on-accent);
-  font-weight: var(--weight-bold);
+  cursor: progress;
 }
-.search-row .ml-btn:hover:not(:disabled) {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
+.search-row .ml-btn:disabled::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: search-pulse 1s ease-in-out infinite;
+}
+@keyframes search-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.7); }
 }
 .filter-btn {
   position: relative;
   flex-shrink: 0;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 36px; height: 36px;
+  width: 44px; height: 44px;
   border: 0;
   border-radius: 50%;
   background: var(--color-ink);
   color: var(--color-surface);
   cursor: pointer;
 }
-/* 44px touch target around the 36px circle */
-.filter-btn::after { content: ""; position: absolute; inset: -4px; }
-.filter-btn:focus-visible,
-.sort-chip:focus-visible,
-.map-btn:focus-visible,
-.btn-example:focus-visible,
-.search-row .ml-btn:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+.filter-btn:disabled {
+  background: var(--color-neutral-bg);
+  color: var(--color-neutral-ink);
+  cursor: not-allowed;
 }
 
-.examples { gap: var(--space-2); }
-.examples-label { color: var(--color-ink-muted); }
-.btn-example {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  color: var(--color-ink);
-  border-radius: var(--radius-pill);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-}
-.btn-example:hover { border-color: var(--color-ink); color: var(--color-ink); }
-
-/* ── Sort / filter chips ────────────────────────────── */
-.sort-toolbar {
+/* ── Example chips: one scrolling row on phones ─────── */
+.examples {
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   gap: var(--space-2);
+  margin: 0 calc(-1 * var(--space-4));
+  padding: var(--space-2) var(--space-4);
   overflow-x: auto;
-  padding: var(--space-1) 0 var(--space-2);
-  margin-bottom: var(--space-3);
-  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
-.sort-group { display: flex; flex-wrap: nowrap; gap: var(--space-2); }
-.sort-chip {
+.examples::-webkit-scrollbar { display: none; }
+.examples-label {
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-muted);
+}
+.btn-example {
   flex: 0 0 auto;
   min-height: 44px;
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-surface);
-  color: var(--color-ink);
+  color: var(--color-ink-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
   white-space: nowrap;
   cursor: pointer;
 }
+.btn-example:hover { color: var(--color-ink); }
+@media (min-width: 720px) {
+  .examples { flex-wrap: wrap; margin: 0; padding: var(--space-2) 0; overflow: visible; }
+}
+
+/* ── Sort / filter chips ────────────────────────────── */
+.results-section { padding: var(--space-2) 0 var(--space-6); }
+.sort-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 calc(-1 * var(--space-4)) var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.sort-toolbar::-webkit-scrollbar { display: none; }
+.sort-group { display: flex; flex-wrap: nowrap; gap: var(--space-2); }
+.sort-chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sort-chip:hover { color: var(--color-ink); }
 .sort-chip[aria-pressed="true"] {
   background: var(--color-accent);
-  border-color: var(--color-accent);
   color: var(--color-on-accent);
   font-weight: var(--weight-bold);
+}
+@media (min-width: 720px) {
+  .sort-toolbar { flex-wrap: wrap; margin: 0 0 var(--space-2); padding: var(--space-2) 0; overflow: visible; }
 }
 
 /* Original select/checkbox stay in the DOM and reachable by keyboard.
@@ -144,15 +266,15 @@ body {
 
 /* ── Map button ─────────────────────────────────────── */
 .map-btn {
-  display: flex; align-items: center; justify-content: center;
-  width: 100%;
-  min-height: 48px;
-  margin-bottom: var(--space-4);
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  margin-bottom: var(--space-3);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: var(--color-ink);
   color: var(--color-surface);
-  font-size: var(--text-md);
+  font-size: var(--text-sm);
   font-weight: var(--weight-bold);
   cursor: pointer;
 }
@@ -163,21 +285,24 @@ body {
 }
 
 /* ── Results container ──────────────────────────────── */
-.results-section { padding: 0 0 var(--space-6); }
 .results-header { margin-bottom: var(--space-3); }
 .parsed-chips .chip {
-  background: var(--color-neutral-bg);
-  color: var(--color-neutral-ink);
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-card);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
 }
-/* The wrapper keeps its class and role, but cards provide the surface now. */
+.parsed-chips .chip-label { opacity: 1; color: var(--color-ink-muted); font-weight: var(--weight-regular); }
+/* The wrapper keeps its class and role, but cards provide the surface. */
 .table-wrapper {
   overflow: visible;
   border: 0;
   background: transparent;
 }
-
-/* Card list grid. Applied to the results container in Step 3. */
 .results-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -187,40 +312,89 @@ body {
   .results-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Disabled filter button (results section hidden) */
-.filter-btn:disabled {
-  background: var(--color-neutral-bg);
-  color: var(--color-neutral-ink);
-  cursor: not-allowed;
-}
-
 /* ── Result card ────────────────────────────────────── */
 .result-card {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
+  gap: var(--space-3);
+  padding: var(--space-2);
   background: var(--color-surface);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   color: var(--color-ink);
 }
+/* Tinted top panel with a CSS capsule, in place of the mockup's product photo */
+.card-head {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 124px;
+  padding: var(--space-4) var(--space-4) calc(var(--space-6) + var(--space-4));
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-ok-bg), var(--color-bg) 80%);
+}
+.card-head > * { position: relative; z-index: 1; }
+/* Capsule and tablet sit in the bottom strip, below the text */
+.card-head::before,
+.card-head::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-3);
+  box-shadow: var(--shadow-card);
+}
+.card-head::after {
+  right: var(--space-4);
+  width: 76px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--color-accent) 50%, var(--color-surface) 50%);
+  transform: rotate(-14deg);
+}
+.card-head::before {
+  right: 108px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+.result-card--out .card-head { background: linear-gradient(135deg, var(--color-neutral-bg), var(--color-bg) 80%); }
+.result-card--out .card-head::after {
+  background: linear-gradient(90deg, var(--color-neutral-ink) 50%, var(--color-surface) 50%);
+  opacity: 0.35;
+}
+.result-card--skipped .card-head {
+  min-height: 0;
+  padding-bottom: var(--space-4);
+  background: var(--color-neutral-bg);
+}
+.result-card--skipped .card-head::before,
+.result-card--skipped .card-head::after { display: none; }
+.result-card--skipped .card-address { white-space: normal; }
+
 .card-row {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-3);
 }
 .card-name {
-  font-size: var(--text-md);
+  font-size: var(--text-lg);
   font-weight: var(--weight-bold);
+  line-height: 1.25;
   overflow-wrap: anywhere;
 }
 .card-distance {
   flex-shrink: 0;
-  font-size: var(--text-sm);
-  color: var(--color-ink-muted);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-glass);
+  color: var(--color-ink);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  line-height: 1.4;
 }
 .card-address {
   font-size: var(--text-sm);
@@ -229,14 +403,16 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.card-divider {
-  border: 0;
-  border-top: 1px solid var(--color-border);
-  margin: var(--space-1) 0;
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 0 var(--space-2) var(--space-2);
 }
 .card-product {
   font-size: var(--text-md);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-bold);
   overflow-wrap: anywhere;
 }
 .card-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -250,23 +426,29 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  line-height: 1.3;
+  line-height: 1.4;
 }
 .pill-icon { flex-shrink: 0; }
 .pill--ok      { background: var(--color-ok-bg);      color: var(--color-ok-ink); }
 .pill--warn    { background: var(--color-warn-bg);    color: var(--color-warn-ink); }
 .pill--bad     { background: var(--color-bad-bg);     color: var(--color-bad-ink); }
 .pill--neutral { background: var(--color-neutral-bg); color: var(--color-neutral-ink); }
+.pill--price {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: var(--weight-bold);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
 
 /* ── Reserve button ─────────────────────────────────── */
 .btn-reserve {
   width: 100%;
   height: 48px;
-  margin-top: var(--space-2);
+  margin-top: auto;
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--color-accent);
@@ -281,23 +463,18 @@ body {
   color: var(--color-neutral-ink);
   cursor: not-allowed;
 }
-.btn-reserve:focus-visible,
-.sort-chip:focus-visible,
-.map-btn:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
 
 /* ── States ─────────────────────────────────────────── */
 .state-block {
   grid-column: 1 / -1;
   padding: var(--space-4);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-size: var(--text-md);
 }
 .state-block--empty {
   text-align: center;
   padding: var(--space-6) var(--space-4);
+  background: var(--color-surface-glass);
   color: var(--color-ink-muted);
 }
 .state-block--error {
@@ -311,15 +488,167 @@ body {
   border-radius: var(--radius-sm);
   animation: skeleton-pulse 1.4s ease-in-out infinite;
 }
-.skeleton--title  { height: var(--space-5); width: 60%; }
-.skeleton--line   { height: var(--space-4); width: 90%; }
+.skeleton--title  { height: 124px; width: 100%; border-radius: var(--radius-md); }
+.skeleton--line   { height: var(--space-4); width: 70%; margin: 0 var(--space-2); }
 .skeleton--short  { width: 45%; }
-.skeleton--pills  { height: var(--space-5); width: 80%; border-radius: var(--radius-pill); }
-.skeleton--button { height: 48px; width: 100%; border-radius: var(--radius-pill); margin-top: var(--space-2); }
+.skeleton--pills  { height: var(--space-5); width: 80%; margin: 0 var(--space-2); border-radius: var(--radius-pill); }
+.skeleton--button { height: 48px; margin: var(--space-1) var(--space-2) var(--space-2); border-radius: var(--radius-pill); }
 @keyframes skeleton-pulse {
   0%, 100% { opacity: 1; }
   50%      { opacity: 0.5; }
 }
+
+/* ── Buttons used in the sheets ─────────────────────── */
+.ml-btn {
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+}
+.ml-btn:hover:not(:disabled) { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.ml-btn:disabled {
+  opacity: 1;
+  background: var(--color-neutral-bg);
+  border-color: var(--color-neutral-bg);
+  color: var(--color-neutral-ink);
+}
+.ml-btn:focus-visible,
+.ml-btn--icon:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.ml-btn--secondary { background: var(--color-surface); border-color: var(--color-border); color: var(--color-ink); }
+.ml-btn--secondary:hover:not(:disabled) { background: var(--color-surface); border-color: var(--color-ink); }
+.ml-btn--ghost { background: transparent; border-color: transparent; color: var(--color-ink); }
+.ml-btn--ghost:hover:not(:disabled) { background: var(--color-surface-glass); border-color: transparent; }
+.ml-btn--danger { color: var(--color-bad-ink); }
+.ml-btn--icon { border-radius: 50%; color: var(--color-ink); }
+.ml-btn--icon:hover { background: var(--color-surface-glass); }
+
+/* ── Sheets: reservation and settings ───────────────── */
+.ml-overlay {
+  align-items: flex-end;
+  padding: 0;
+  background: color-mix(in srgb, var(--color-ink) 40%, transparent);
+}
+.ml-overlay .ml-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: var(--space-5) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  border: 1px solid var(--color-surface);
+  border-bottom: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--color-surface-glass);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: var(--shadow-sheet);
+  color: var(--color-ink);
+}
+@media (min-width: 720px) {
+  .ml-overlay { align-items: center; padding: var(--space-4); }
+  .ml-overlay .ml-modal {
+    border-bottom: 1px solid var(--color-surface);
+    border-radius: var(--radius-lg);
+    padding-bottom: var(--space-5);
+  }
+}
+.ml-modal-title {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-bottom: var(--space-3);
+}
+.reservation-details {
+  margin: 0 0 var(--space-4);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.reservation-details dl { gap: var(--space-2) var(--space-4); }
+.reservation-details dt {
+  align-self: center;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-muted);
+}
+.reservation-details dd {
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.reservation-note {
+  font-size: var(--text-sm);
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-4);
+}
+.modal-actions { display: flex; flex-direction: column; gap: var(--space-2); }
+.modal-actions .ml-btn { flex: none; width: 100%; }
+@media (min-width: 480px) {
+  .modal-actions { flex-direction: row; }
+  .modal-actions .ml-btn { width: auto; }
+  .modal-actions .ml-btn:first-child { flex: 1 1 auto; }
+}
+
+/* Settings sheet */
+.modal-header { margin-bottom: var(--space-3); }
+.modal-header .ml-modal-title { margin-bottom: 0; }
+.modal-header .ml-btn--icon { background: var(--color-surface); box-shadow: var(--shadow-card); }
+.settings-note {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: var(--text-sm);
+}
+.form-group label {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-muted);
+}
+.form-group input,
+.form-group select {
+  min-height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+}
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--color-border);
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.key-test-result.ok   { color: var(--color-ok-ink); }
+.key-test-result.fail { color: var(--color-bad-ink); }
+.settings-actions { gap: var(--space-2); }
+
+/* ── Trace panel keeps its dark brand colours, with the new shape ── */
+.ml-trace {
+  margin: 0 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .skeleton { animation: none; }
+  .skeleton,
+  .search-row .ml-btn:disabled::before { animation: none; }
 }

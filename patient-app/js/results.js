@@ -91,8 +91,9 @@ function errorBlock() {
   return '<div class="state-block state-block--error" role="listitem">Some pharmacies did not respond.</div>';
 }
 
-function pill(text, tone, icon = '') {
-  return `<span class="pill pill--${tone}">${icon}${escapeHtml(text)}</span>`;
+// `extra` is a fixed class name from this file, never pharmacy text.
+function pill(text, tone, icon = '', extra = '') {
+  return `<span class="pill pill--${tone}${extra ? ' ' + extra : ''}">${icon}${escapeHtml(text)}</span>`;
 }
 
 function buildCard(r) {
@@ -100,9 +101,11 @@ function buildCard(r) {
 
   if (r.skipped) {
     return `
-      <div class="result-card" role="listitem">
-        <div class="card-row"><span class="card-name">${escapeHtml(name)}</span></div>
-        <p class="card-address">Skipped \u2014 you declined access to this pharmacy</p>
+      <div class="result-card result-card--skipped" role="listitem">
+        <div class="card-head">
+          <div class="card-row"><span class="card-name">${escapeHtml(name)}</span></div>
+          <p class="card-address">Skipped \u2014 you declined access to this pharmacy</p>
+        </div>
       </div>`;
   }
 
@@ -111,11 +114,13 @@ function buildCard(r) {
   const age = formatAge(r.last_updated);
 
   const head = `
-    <div class="card-row">
-      <span class="card-name">${escapeHtml(name)}</span>
-      ${hasDistance ? `<span class="card-distance">${escapeHtml(r.distance_km.toFixed(1))} km</span>` : ''}
-    </div>
-    ${r.address ? `<p class="card-address">${escapeHtml(r.address)}</p>` : ''}`;
+    <div class="card-head">
+      <div class="card-row">
+        <span class="card-name">${escapeHtml(name)}</span>
+        ${hasDistance ? `<span class="card-distance">${escapeHtml(r.distance_km.toFixed(1))} km</span>` : ''}
+      </div>
+      ${r.address ? `<p class="card-address">${escapeHtml(r.address)}</p>` : ''}
+    </div>`;
 
   const stock = STOCK[item && STOCK[item.availability] ? item.availability : 'unknown'];
   const nafdac = NAFDAC[NAFDAC[r.nafdac_status] ? r.nafdac_status : 'unchecked'];
@@ -123,7 +128,7 @@ function buildCard(r) {
 
   const pills = [
     pill(stock.label, stock.tone),
-    price ? pill(price, 'neutral') : '',
+    price ? pill(price, 'neutral', '', 'pill--price') : '',
     pill(nafdac.label, nafdac.tone, SHIELD_ICON),
     item && item.prescription_only ? pill('Prescription needed', 'neutral') : '',
     r.demo ? pill('Sample data', 'neutral') : '',
@@ -150,13 +155,14 @@ function buildCard(r) {
     </button>` : '';
 
   return `
-    <div class="result-card" role="listitem">
+    <div class="result-card${isOut ? ' result-card--out' : ''}" role="listitem">
       ${head}
-      <hr class="card-divider">
-      ${product ? `<p class="card-product">${escapeHtml(product)}</p>` : ''}
-      <div class="card-pills">${pills}</div>
-      ${age ? `<p class="card-updated">Updated ${escapeHtml(age)}</p>` : ''}
-      ${reserve}
+      <div class="card-body">
+        ${product ? `<p class="card-product">${escapeHtml(product)}</p>` : ''}
+        <div class="card-pills">${pills}</div>
+        ${age ? `<p class="card-updated">Updated ${escapeHtml(age)}</p>` : ''}
+        ${reserve}
+      </div>
     </div>`;
 }
 

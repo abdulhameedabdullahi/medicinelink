@@ -7,7 +7,7 @@
   <title>MedicineLink — Find medicines near you in Kano</title>
   <meta name="description"
     content="Search across independent pharmacies in Kano for medicine stock, prices and NAFDAC registration status.">
-  <meta name="theme-color" content="#0F6B55">
+  <meta name="theme-color" content="#EEF2EC">
   <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
   <link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
@@ -26,11 +26,23 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="ml-lockup" href="/">
-        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <rect x="7" y="22" width="50" height="20" rx="10" stroke="#0F6B55" stroke-width="6" />
-          <rect x="22" y="7" width="20" height="50" rx="10" stroke="#0F6B55" stroke-width="6" />
-        </svg>
-        <span class="ml-wordmark">Medicine<span>Link</span></span>
+        <span class="brand-badge">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="7" y="22" width="50" height="20" rx="10" stroke="#0F6B55" stroke-width="6" />
+            <rect x="22" y="7" width="20" height="50" rx="10" stroke="#0F6B55" stroke-width="6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="ml-wordmark">Medicine<span>Link</span></span>
+          <span class="brand-place">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"
+                fill="currentColor" />
+            </svg>
+            Kano, Nigeria
+          </span>
+        </span>
       </a>
       <div class="header-actions">
         <button class="ml-btn--icon" id="btn-settings" aria-label="Open developer settings">
@@ -51,7 +63,7 @@
 
     <section class="search-section">
       <div class="container">
-        <h1>Find medicines near you</h1>
+        <h1><span class="hero-line hero-line--soft">Find medicines</span> <span class="hero-line">near you</span></h1>
         <p class="subtitle">Each pharmacy runs its own agent on its own website. Your agent asks them all at once.</p>
 
         <form id="search-form" class="search-form" novalidate>
