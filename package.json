@@ -13,6 +13,7 @@
     "dev:all": "node dev-server.mjs",
     "agentlens:ci": "node agentlens/src/cli.js --ci patient-app checker",
     "test": "node --test \"tests/**/*.test.mjs\"",
+    "test:browser": "node tests/browser/cards.mjs",
     "build:brand": "node scripts/copy-brand.mjs"
   },
   "engines": {
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@fontsource/public-sans": "^5.3.1",
-    "@resvg/resvg-js": "^2.6.2"
+    "@resvg/resvg-js": "^2.6.2",
+    "playwright-core": "^1.66.0"
   }
 }
