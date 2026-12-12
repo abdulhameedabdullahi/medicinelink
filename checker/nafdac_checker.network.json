@@ -2,7 +2,7 @@
   "metadata": {
     "description": "Reports whether a product appears in a snapshot of the NAFDAC public register. Registration status only — does not confirm a physical pack is genuine."
   },
-  "agents": [
+  "tools": [
     {
       "name": "checker_desk",
       "function": {
