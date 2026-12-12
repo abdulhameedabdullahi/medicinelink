@@ -66,7 +66,7 @@ function buildResult(register, status, matches) {
       expiry: m.expiry,
     })),
     snapshot_date: register?.snapshot_date,
-    note: 'Registration status only. This confirms the product is registered with NAFDAC, not that a particular pack is genuine.',
+    note: 'Registration status only. A registration in the register does not show where a particular pack came from.',
   };
 }
 

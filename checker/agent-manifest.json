@@ -1,9 +1,51 @@
 {
+  "brand": "Registration Checker — MedicineLink",
   "networks": [
     {
       "name": "nafdac_checker",
       "front_man": "checker_desk",
-      "hocon": "nafdac_checker.network.json"
+      "hocon": "./nafdac_checker.network.json",
+      "description": "Check NAFDAC registration status against a snapshot of the register.",
+      "tags": [
+        "agentified-website",
+        "sample-data"
+      ]
     }
-  ]
+  ],
+  "llm_router": {
+    "base_url": "https://ml-router.medicinelink.workers.dev/api/v1",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8000"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "nafdac_checker",
+    "front_man": "checker_desk",
+    "available": false,
+    "reason": "Static bundle."
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_registrations"
+    ]
+  }
 }
