@@ -1,6 +1,6 @@
 import { initSettings, openSettings } from './settings.js';
 import { addTrace, clearTrace, initTrace } from './trace.js';
-import { renderResults, applySort, applyFilter, renderParsedChips } from './results.js';
+import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, applyFilter, renderParsedChips } from './results.js';
 
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
@@ -119,7 +119,7 @@ async function handleSearch(event) {
   currentResults = [];
   clearTrace();
   resultsSection.classList.remove('hidden');
-  resultsBody.innerHTML = '<tr><td colspan="7" class="loading">Contacting pharmacies…</td></tr>';
+  renderLoading(resultsBody);
   parsedChipsEl.innerHTML = '';
 
   addTrace({ type: 'search-start', query });
@@ -127,17 +127,18 @@ async function handleSearch(event) {
   try {
     const engine = window.__nsweb?.engine;
     if (!engine) {
-      resultsBody.innerHTML = '<tr><td colspan="7" class="loading">Agent runtime is loading — please try again in a moment.</td></tr>';
+      renderNotice(resultsBody, 'Agent runtime is loading — please try again in a moment.');
       return;
     }
     const result = await engine.runTurn(query);
     addTrace({ type: 'search-end', answerLength: result?.text?.length ?? 0 });
     if (!currentResults.length) {
-      resultsBody.innerHTML = `<tr><td colspan="7" class="result-text">${esc(result?.text || 'No results found.')}</td></tr>`;
+      renderEmpty(resultsBody);
     }
   } catch (err) {
     addTrace({ type: 'search-error', error: err.message });
-    resultsBody.innerHTML = `<tr><td colspan="7" class="error-state">Search failed: ${esc(err.message)}</td></tr>`;
+    if (currentResults.length) renderResults(applySort(currentResults, sortSelect.value), resultsBody, { partialError: true });
+    else renderError(resultsBody);
   } finally {
     btnSearch.disabled = false;
     btnSearch.textContent = 'Search';
@@ -171,5 +172,5 @@ document.getElementById('btn-settings').addEventListener('click', openSettings);
 
 function esc(s) {
   if (typeof s !== 'string') return String(s ?? '');
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
