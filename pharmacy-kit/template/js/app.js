@@ -1,23 +1,47 @@
+const STOCK = {
+  out: { label: 'Out of stock', tone: 'bad' },
+  few: { label: 'Few left', tone: 'warn' },
+  plenty: { label: 'In stock', tone: 'ok' },
+  unknown: { label: 'Not reported', tone: 'neutral' },
+};
+
+let allItems = [];
+
 async function loadAndRenderStock() {
   const grid = document.getElementById('stock-grid');
   if (!grid) return;
+  const searchWrap = document.getElementById('stock-search-wrap');
+  const search = document.getElementById('stock-search');
   try {
     const r = await fetch('./stock.json');
     if (!r.ok) throw new Error(`stock.json returned ${r.status}`);
     const data = await r.json();
-    grid.innerHTML = '';
+    allItems = Array.isArray(data.items) ? data.items : [];
     const privacy = data.privacy || {};
     if (privacy.listing === 'categories') {
-      renderCategoryView(data.items, grid);
+      if (searchWrap) searchWrap.hidden = true;
+      renderCategoryView(allItems, grid);
     } else {
-      for (const item of data.items) {
-        grid.appendChild(buildStockCard(item));
-      }
-      if (!data.items.length) grid.innerHTML = '<p class="text-muted">No stock data available yet.</p>';
+      renderItems(grid, search ? search.value : '');
+      if (search) search.addEventListener('input', () => renderItems(grid, search.value));
     }
   } catch (e) {
-    grid.innerHTML = `<p style="color:#dc2626">Could not load stock: ${e.message}</p>`;
+    grid.innerHTML = `<p class="stock-error">Could not load stock: ${esc(e && e.message)}</p>`;
   }
+}
+
+function renderItems(grid, query) {
+  const q = String(query || '').trim().toLowerCase();
+  const shown = q ? allItems.filter(item => searchText(item).includes(q)) : allItems;
+  grid.innerHTML = '';
+  for (const item of shown) grid.appendChild(buildStockCard(item));
+  if (!allItems.length) grid.innerHTML = '<p class="stock-empty">No stock data available yet.</p>';
+  else if (!shown.length) grid.innerHTML = '<p class="stock-empty">No matching medicines. Try a different spelling.</p>';
+}
+
+function searchText(item) {
+  return [item.medicine_name, item.brand, item.strength, item.form]
+    .map(v => String(v ?? '')).join(' ').toLowerCase();
 }
 
 function renderCategoryView(items, grid) {
@@ -30,19 +54,21 @@ function renderCategoryView(items, grid) {
   }
   const cats = Object.values(byForm);
   if (!cats.length) {
-    grid.innerHTML = '<p class="text-muted">No stock data available yet.</p>';
+    grid.innerHTML = '<p class="stock-empty">No stock data available yet.</p>';
     return;
   }
+  grid.innerHTML = '';
   for (const cat of cats) {
     const card = document.createElement('div');
     card.className = 'stock-card';
     const label = cat.form === 'other'
       ? 'Other forms'
-      : cat.form.charAt(0).toUpperCase() + cat.form.slice(1) + 's';
+      : String(cat.form).charAt(0).toUpperCase() + String(cat.form).slice(1) + 's';
+    const tone = cat.available > 0 ? 'ok' : 'bad';
     card.innerHTML = `
       <div class="stock-card-name">${esc(label)}</div>
-      <div class="stock-card-row">
-        <span class="stock-pill stock-${cat.available > 0 ? 'plenty' : 'out'}">${cat.available > 0 ? cat.available + ' available' : 'None in stock'}</span>
+      <div class="stock-card-pills">
+        <span class="pill pill--${tone} stock-pill stock-${cat.available > 0 ? 'plenty' : 'out'}">${cat.available > 0 ? cat.available + ' available' : 'None in stock'}</span>
       </div>
       <div class="stock-card-strength">${cat.total} product${cat.total !== 1 ? 's' : ''} · ask the assistant for specific medicines</div>`;
     grid.appendChild(card);
@@ -52,31 +78,34 @@ function renderCategoryView(items, grid) {
 function buildStockCard(item) {
   const card = document.createElement('div');
   card.className = 'stock-card';
-  const avail = item.availability || 'unknown';
+  const stock = STOCK[item.availability] || STOCK.unknown;
+  const key = STOCK[item.availability] ? item.availability : 'unknown';
+  const strengthForm = [item.strength, item.form].filter(Boolean).map(esc).join(' ');
   card.innerHTML = `
     <div class="stock-card-name">${esc(item.medicine_name)}${item.brand ? ` <small>(${esc(item.brand)})</small>` : ''}</div>
-    <div class="stock-card-strength">${esc(item.strength || '')} ${esc(item.form || '')}</div>
-    <div class="stock-card-row">
-      <span class="stock-pill stock-${esc(avail)}">${stockLabel(avail)}</span>
-      ${priceDisplay(item)}
+    ${strengthForm ? `<div class="stock-card-strength">${strengthForm}</div>` : ''}
+    <div class="stock-card-pills">
+      <span class="pill pill--${stock.tone} stock-pill stock-${key}">${esc(stock.label)}</span>
+      <span class="pill pill--neutral">${esc(priceText(item))}</span>
+      ${item.prescription_only ? '<span class="pill pill--neutral rx-tag">Prescription needed</span>' : ''}
     </div>
-    ${item.prescription_only ? '<div style="margin-top:6px"><span class="rx-tag">Rx required</span></div>' : ''}`;
+    ${item.nafdac_number ? `<div class="stock-card-nafdac">NAFDAC no. ${esc(item.nafdac_number)}</div>` : ''}`;
   return card;
 }
 
-function priceDisplay(item) {
-  if (item.price_policy === 'hidden') return '<span class="price-on-request">Price on request</span>';
-  if (item.price_range) return `<span>${esc(item.price_range)}</span>`;
-  if (item.price_ngn) return `<span>₦${Number(item.price_ngn).toLocaleString()}</span>`;
-  return '';
+// Plain text for the price pill. The caller escapes it.
+function priceText(item) {
+  if (item.price_policy === 'hidden') return 'Ask pharmacy';
+  if (item.price_range) return String(item.price_range);
+  const n = Number(item.price_ngn);
+  if (item.price_ngn != null && item.price_ngn !== '' && isFinite(n) && n > 0) return `₦${n.toLocaleString('en-NG')}`;
+  return 'Ask pharmacy';
 }
 
 loadAndRenderStock();
 
-function stockLabel(a) {
-  return { plenty: 'In stock', few: 'Few left', out: 'Out of stock' }[a] ?? 'Unknown';
-}
 function esc(s) {
-  if (typeof s !== 'string') return String(s ?? '');
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }

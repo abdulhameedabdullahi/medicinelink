@@ -13,7 +13,9 @@
   <link rel="stylesheet" href="brand/fonts/fonts.css">
   <link rel="stylesheet" href="brand/tokens.css">
   <link rel="stylesheet" href="brand/components.css">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="css/style.css">
+  <style>:root { --color-accent: #16A34A; --color-accent-hover: color-mix(in srgb, var(--color-accent) 85%, var(--color-ink)); --color-on-accent: var(--color-ink); }</style>
 </head>
 <body>
 
@@ -41,19 +43,20 @@
     <section class="hero-section">
       <div class="container">
         <h1>Fatima's Chemist</h1>
-        <p class="hero-address">
+        <p class="hero-address text-muted">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
           7 Nasarawa Road, Nasarawa GRA, Kano
         </p>
+        <p class="hero-hours">Mon–Sat 07:30–20:00 &middot; Sun closed</p>
         <div class="hero-actions">
-          <a href="tel:+234 803 000 0002" class="btn btn-primary ml-btn">
+          <a href="tel:+234 803 000 0002" class="btn btn-primary ml-btn pill-btn">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1h3l1.5 3.5-1.75 1.75A10.5 10.5 0 0 0 10.75 10L12.5 8.25 16 9.75V13c0 1.1-.9 2-2 2C6.5 15 1 9.5 1 3c0-1.1.9-2 2-2z" fill="currentColor"/></svg>
             Call
           </a>
-          <a href="https://wa.me/+2348030000002" class="btn btn-secondary" target="_blank" rel="noopener">
+          <a href="https://wa.me/+2348030000002" class="btn btn-primary pill-btn" target="_blank" rel="noopener">
             WhatsApp
           </a>
-          <a id="map-link" href="#" class="btn btn-secondary" target="_blank" rel="noopener">
+          <a id="map-link" href="#" class="btn btn-secondary pill-btn" target="_blank" rel="noopener">
             Map
           </a>
         </div>
@@ -64,6 +67,11 @@
       <div class="container">
         <h2>What we stock</h2>
         <p class="section-note">10 products &middot; <span class="ml-sample-tag">Sample data</span></p>
+        <div class="stock-search" id="stock-search-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label for="stock-search" class="visually-hidden">Search this pharmacy's stock</label>
+          <input type="search" id="stock-search" placeholder="Search medicines" autocomplete="off">
+        </div>
         <div id="stock-grid" class="stock-grid">
           <!-- filled by app.js from stock.json -->
         </div>
@@ -103,6 +111,7 @@
         <svg width="14" height="14" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="7" y="22" width="50" height="20" rx="10" stroke="#13232F" stroke-width="6"/><rect x="22" y="7" width="20" height="50" rx="10" stroke="#13232F" stroke-width="6"/></svg>
         <span>Pharmacy Kit by <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink</a></span>
       </div>
+      <p class="footer-note footer-sample">Sample data for demonstration</p>
       <p class="footer-note">This pharmacy manages and publishes its own stock data. Availability shown was correct at the last site update.</p>
       <p class="footer-note">You decide what you publish. Your data stays on your own site.</p>
     </div>

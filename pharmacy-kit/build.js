@@ -135,8 +135,41 @@ function accentOverride(profile) {
   return `<!-- ${name} accent override -->\n  <style>:root { --ml-accent: ${accent}; --ml-accent-hover: ${hover}; }</style>`;
 }
 
+const HEX6 = /^#[0-9a-f]{6}$/i;
+
+function relativeLuminance(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/**
+ * Brand colour block for the restyled template. Sets --color-accent from profile.brand_color,
+ * the hover from brand_color_hover, and picks --color-on-accent (white or the token ink)
+ * by whichever has the higher contrast ratio. Without a valid brand_color the line is removed
+ * and the token defaults apply.
+ */
+function brandOverride(profile) {
+  const hex = String(profile.brand_color || '');
+  if (!HEX6.test(hex)) return null;
+  const lum = relativeLuminance(hex);
+  const inkLum = relativeLuminance('#1E2A1E'); // --color-ink in tokens.css
+  const whiteContrast = 1.05 / (lum + 0.05);
+  const inkContrast = (lum + 0.05) / (inkLum + 0.05);
+  const onAccent = whiteContrast >= inkContrast ? 'var(--color-surface)' : 'var(--color-ink)';
+  const hover = HEX6.test(String(profile.brand_color_hover || ''))
+    ? profile.brand_color_hover.toUpperCase()
+    : 'color-mix(in srgb, var(--color-accent) 85%, var(--color-ink))';
+  return `<style>:root { --color-accent: ${hex.toUpperCase()}; --color-accent-hover: ${hover}; --color-on-accent: ${onAccent}; }</style>`;
+}
+
 function injectProfile(htmlPath, profile, stockSummary) {
   let html = readFileSync(htmlPath, 'utf-8');
+  const brand = brandOverride(profile);
+  html = html.replace(/^([ \t]*)\{\{BRAND_OVERRIDE\}\}[ \t]*(\r?\n|$)/m,
+    (_m, indent, nl) => (brand === null ? '' : indent + brand + nl));
   const override = accentOverride(profile);
   html = html.replace(/^([ \t]*)\{\{ACCENT_OVERRIDE\}\}[ \t]*(\r?\n|$)/m,
     (_m, indent, nl) => (override === null ? '' : indent + override + nl));
