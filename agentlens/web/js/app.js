@@ -69,6 +69,7 @@ function renderReport(results) {
     count.textContent = groups[status].length;
     list.innerHTML = groups[status].map(r => `
       <div class="check-item">
+        <span class="sev-pill sev-${status}">${status}</span>
         <span class="check-item-id">[${esc(r.id)}]</span>
         <span class="check-item-msg">${esc(r.message)}</span>
         ${r.file ? `<div class="check-item-meta">${esc(r.file)}${r.field ? ' → ' + esc(r.field) : ''}</div>` : ''}
