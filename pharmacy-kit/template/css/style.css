@@ -1,79 +1,110 @@
-:root {
-  --color-brand: #0ea5e9;
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-muted: #64748b;
-  --color-border: #e2e8f0;
-  --color-success: #16a34a;
-  --color-success-bg: #dcfce7;
-  --color-warning: #d97706;
-  --color-warning-bg: #fef3c7;
-  --color-neutral-bg: #f1f5f9;
-  --radius: 8px;
-  --max-w: 860px;
-}
+/* tokens, components, and fonts loaded via brand/ CSS links in HTML head */
 
+/* ── Base ────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, sans-serif; background: var(--color-bg); color: var(--color-text); line-height: 1.6; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.container { max-width: var(--max-w); margin: 0 auto; padding: 0 16px; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body { font-family: var(--ml-font); background: var(--ml-paper); color: var(--ml-ink); line-height: 1.55; }
+img, svg { display: block; }
+button, input, select, textarea { font: inherit; }
 
-.site-header { background: var(--color-surface); border-bottom: 1px solid var(--color-border); position: sticky; top: 0; z-index: 10; }
+.container { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.site-header { background: var(--ml-white); border-bottom: 1px solid var(--ml-line-soft); position: sticky; top: 0; z-index: 10; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-.pharmacy-name { font-size: 1rem; font-weight: 700; color: var(--color-brand); }
+.pharmacy-brand { display: flex; align-items: center; gap: 10px; }
 .header-nav { display: flex; gap: 20px; }
-.header-nav a { font-size: 0.875rem; color: var(--color-text-muted); text-decoration: none; }
-.header-nav a:hover { color: var(--color-brand); }
+.header-nav a { font: 500 0.875rem/1 var(--ml-font); color: var(--ml-text-3); text-decoration: none; }
+.header-nav a:hover { color: var(--ml-accent); }
 
-.hero-section { padding: 40px 0 32px; background: linear-gradient(135deg, var(--color-brand) 0%, color-mix(in srgb, var(--color-brand) 70%, #fff) 100%); color: #fff; }
-.hero-section h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; margin-bottom: 8px; }
-.hero-address { display: flex; align-items: center; gap: 6px; font-size: 0.9375rem; opacity: .9; margin-bottom: 20px; }
+/* ── Hero: flat accent, no gradient ─────────────────────────────────────── */
+.hero-section { padding: 40px 0 32px; background: var(--ml-accent); color: var(--ml-white); }
+.hero-section h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+.hero-address { display: flex; align-items: center; gap: 6px; font-size: 1rem; opacity: 0.85; margin-bottom: 20px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; font-size: 0.9375rem; font-weight: 500; border: none; border-radius: var(--radius); cursor: pointer; min-height: 44px; white-space: nowrap; text-decoration: none; transition: opacity .15s; }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
-.btn-primary { background: rgba(255,255,255,.95); color: var(--color-brand); }
-.btn-primary:hover { opacity: .9; }
-.btn-secondary { background: rgba(255,255,255,.2); color: #fff; border: 1px solid rgba(255,255,255,.4); }
-.btn-secondary:hover { background: rgba(255,255,255,.3); }
 
+/* Buttons on accent hero background */
+.hero-section .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 18px; font: 600 0.9375rem/1 var(--ml-font);
+  border-radius: var(--ml-radius); cursor: pointer;
+  min-height: 44px; white-space: nowrap; text-decoration: none;
+  transition: background 0.1s, border-color 0.1s;
+}
+.hero-section .btn-primary   { background: var(--ml-white); color: var(--ml-accent); border: 1px solid var(--ml-white); }
+.hero-section .btn-primary:hover { background: var(--ml-paper); border-color: var(--ml-paper); }
+.hero-section .btn-secondary { background: transparent; color: var(--ml-white); border: 1px solid rgba(255,255,255,0.5); }
+.hero-section .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+/* General buttons (chat, non-hero) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 18px; font: 600 0.9375rem/1 var(--ml-font);
+  border: 1px solid transparent; border-radius: var(--ml-radius); cursor: pointer;
+  min-height: 44px; white-space: nowrap; text-decoration: none;
+  transition: background 0.1s, border-color 0.1s;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-primary   { background: var(--ml-green); color: var(--ml-white); border-color: var(--ml-green); }
+.btn-primary:hover:not(:disabled) { background: var(--ml-green-hover); border-color: var(--ml-green-hover); }
+.btn-secondary { background: var(--ml-white); color: var(--ml-ink); border-color: var(--ml-line); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--ml-ink); }
+
+/* ── Sections ────────────────────────────────────────────────────────────── */
 .stock-section, .contact-section, .assistant-section { padding: 40px 0; }
-.stock-section h2, .contact-section h2, .assistant-section h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
-.section-note { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 20px; }
+.stock-section h2, .contact-section h2, .assistant-section h2 {
+  font-size: 1.5rem; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.015em;
+}
+.section-note { font-size: 0.875rem; color: var(--ml-text-3); margin-bottom: 20px; }
 
+/* ── Stock grid — class names set by app.js innerHTML ────────────────────── */
 .stock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
-.stock-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: 14px; }
-.stock-card-name { font-weight: 600; font-size: 0.9375rem; margin-bottom: 4px; }
-.stock-card-strength { font-size: 0.8125rem; color: var(--color-text-muted); margin-bottom: 8px; }
+.stock-card { background: var(--ml-white); border: 1px solid var(--ml-line); border-radius: var(--ml-radius); padding: 14px; }
+.stock-card-name { font-weight: 600; font-size: 1rem; margin-bottom: 4px; color: var(--ml-ink); }
+.stock-card-strength { font-family: var(--ml-mono); font-size: 0.8125rem; color: var(--ml-text-3); margin-bottom: 8px; }
 .stock-card-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.stock-pill { font-size: 0.75rem; font-weight: 500; padding: 2px 8px; border-radius: 999px; }
-.stock-plenty { background: var(--color-success-bg); color: var(--color-success); }
-.stock-few { background: var(--color-warning-bg); color: var(--color-warning); }
-.stock-out { background: var(--color-neutral-bg); color: var(--color-text-muted); }
-.rx-tag { font-size: 0.75rem; color: #dc2626; background: #fee2e2; padding: 2px 8px; border-radius: 999px; }
+.stock-card-price { font-family: var(--ml-mono); font-size: 0.875rem; color: var(--ml-ink); }
 
+.stock-pill { font: 600 0.6875rem/1 var(--ml-font); padding: 2px 6px; border-radius: var(--ml-radius-sm); text-transform: uppercase; letter-spacing: 0.04em; }
+.stock-plenty { background: var(--ml-ok-bg);   color: var(--ml-ok-fg); }
+.stock-few    { background: var(--ml-warn-bg);  color: var(--ml-warn-fg); }
+.stock-out    { background: var(--ml-none-bg);  color: var(--ml-none-fg); }
+.rx-tag { font: 600 0.6875rem/1 var(--ml-font); color: var(--ml-err-fg); background: var(--ml-err-bg); padding: 2px 6px; border-radius: var(--ml-radius-sm); text-transform: uppercase; letter-spacing: 0.04em; }
+.text-muted { color: var(--ml-text-3); }
+
+/* ── Contact ─────────────────────────────────────────────────────────────── */
 .contact-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; max-width: 400px; }
-.contact-dl dt { font-size: 0.875rem; color: var(--color-text-muted); font-weight: 600; }
-.contact-dl dd { font-size: 0.9375rem; }
-.contact-dl a { color: var(--color-brand); text-decoration: none; }
+.contact-dl dt { font: 600 0.8125rem/1 var(--ml-font); color: var(--ml-text-3); text-transform: uppercase; letter-spacing: 0.03em; }
+.contact-dl dd { font-size: 1rem; }
+.contact-dl a { color: var(--ml-accent); text-decoration: none; }
 .contact-dl a:hover { text-decoration: underline; }
 
-.chat-container { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; max-width: 540px; }
+/* ── Chat — class names set by app.js ────────────────────────────────────── */
+.chat-container { background: var(--ml-white); border: 1px solid var(--ml-line); border-radius: var(--ml-radius); overflow: hidden; max-width: 540px; }
 .chat-messages { min-height: 160px; max-height: 320px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-.chat-msg { max-width: 80%; padding: 10px 14px; border-radius: var(--radius); font-size: 0.9375rem; line-height: 1.5; }
-.chat-msg-user { background: var(--color-brand); color: #fff; align-self: flex-end; }
-.chat-msg-agent { background: var(--color-neutral-bg); color: var(--color-text); align-self: flex-start; }
-.chat-msg-error { background: #fee2e2; color: #dc2626; align-self: flex-start; }
-.chat-form { display: flex; border-top: 1px solid var(--color-border); }
-.chat-form input { flex: 1; padding: 12px 16px; border: none; outline: none; font-size: 0.9375rem; background: var(--color-surface); }
-.chat-form .btn { border-radius: 0; }
-.chat-settings-row { padding: 8px 16px; border-top: 1px solid var(--color-border); font-size: 0.8125rem; }
-.key-pill-sm { color: var(--color-text-muted); }
-.key-pill-sm.key-ok { color: var(--color-success); }
-.btn-link-sm { background: none; border: none; color: var(--color-brand); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+.chat-msg { max-width: 80%; padding: 10px 14px; border-radius: var(--ml-radius); font-size: 1rem; line-height: 1.5; }
+.chat-msg-user  { background: var(--ml-accent); color: var(--ml-white); align-self: flex-end; }
+.chat-msg-agent { background: var(--ml-paper); color: var(--ml-ink); align-self: flex-start; border: 1px solid var(--ml-line); }
+.chat-msg-error { background: var(--ml-err-bg); color: var(--ml-err-fg); align-self: flex-start; }
+.chat-form { display: flex; border-top: 1px solid var(--ml-line); }
+.chat-form input { flex: 1; padding: 12px 16px; border: none; outline: none; font-size: 1rem; background: var(--ml-white); color: var(--ml-ink); }
+.chat-form .btn { border-radius: 0; min-height: 48px; }
+.chat-settings-row { padding: 8px 16px; border-top: 1px solid var(--ml-line); font-size: 0.875rem; color: var(--ml-text-3); }
 
-.site-footer { background: var(--color-surface); border-top: 1px solid var(--color-border); padding: 24px 0; margin-top: 40px; }
-.site-footer p { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 4px; }
-.site-footer a { color: var(--color-brand); text-decoration: none; }
+/* key-pill-sm, key-ok, key-missing — className set by app.js */
+.key-pill-sm { color: var(--ml-text-3); }
+.key-pill-sm.key-ok { color: var(--ml-ok-fg); }
+.key-pill-sm.key-missing { color: var(--ml-err-fg); }
+.btn-link-sm { background: none; border: none; color: var(--ml-green); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
+
+#agent-app { margin-bottom: 16px; }
+.ns-settings { display: none !important; }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+.site-footer { background: var(--ml-white); border-top: 1px solid var(--ml-line); padding: 24px 0; margin-top: 40px; }
+.site-footer p { font-size: 0.875rem; color: var(--ml-text-3); margin-bottom: 4px; }
+.site-footer a { color: var(--ml-green); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
 .footer-note { font-size: 0.8125rem !important; }
-.price-on-request { font-size: 0.8125rem; color: var(--color-text-muted); font-style: italic; }
+.footer-kit-line { display: flex; align-items: center; gap: 8px; }
+.price-on-request { font-size: 0.8125rem; color: var(--ml-text-3); font-style: italic; }
