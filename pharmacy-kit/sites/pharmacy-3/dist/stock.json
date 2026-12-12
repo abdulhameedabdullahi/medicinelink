@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-3",
-  "last_updated": "2026-12-09T23:00:54.255Z",
+  "last_updated": "2026-12-12T06:09:30.379Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "hidden",
@@ -12,103 +12,103 @@
       "strength": "500 mg",
       "form": "tablet",
       "pack_size": "100 tablets",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": false,
-      "expiry_date": "2028-04-30"
+      "expiry_date": "2028-04-30",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Ibuprofen",
       "strength": "400 mg",
       "form": "tablet",
       "pack_size": "30 tablets",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": false,
-      "expiry_date": "2027-10-31"
+      "expiry_date": "2027-10-31",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Amoxicillin",
       "strength": "500 mg",
       "form": "capsule",
       "pack_size": "21 capsules",
-      "price_policy": "hidden",
       "availability": "few",
       "prescription_only": true,
       "nafdac_number": "A4-1234",
-      "expiry_date": "2027-04-30"
+      "expiry_date": "2027-04-30",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Artesunate",
       "strength": "50 mg",
       "form": "tablet",
       "pack_size": "12 tablets",
-      "price_policy": "hidden",
       "availability": "out",
       "prescription_only": true,
       "nafdac_number": "A4-5678",
-      "expiry_date": "2026-12-31"
+      "expiry_date": "2026-12-31",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Loperamide",
       "strength": "2 mg",
       "form": "capsule",
       "pack_size": "10 capsules",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": false,
-      "expiry_date": "2028-01-31"
+      "expiry_date": "2028-01-31",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Cetirizine",
       "strength": "10 mg",
       "form": "tablet",
       "pack_size": "10 tablets",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": false,
-      "expiry_date": "2027-08-31"
+      "expiry_date": "2027-08-31",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Metronidazole",
       "strength": "400 mg",
       "form": "tablet",
       "pack_size": "21 tablets",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": true,
       "nafdac_number": "A4-9012",
-      "expiry_date": "2028-02-28"
+      "expiry_date": "2028-02-28",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Oral Rehydration Salts",
       "strength": "1 sachet",
       "form": "other",
       "pack_size": "10 sachets",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": false,
-      "expiry_date": "2028-05-31"
+      "expiry_date": "2028-05-31",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Vitamin B Complex",
       "strength": "tablet",
       "form": "tablet",
       "pack_size": "30 tablets",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": false,
-      "expiry_date": "2027-12-31"
+      "expiry_date": "2027-12-31",
+      "price_policy": "hidden"
     },
     {
       "medicine_name": "Clotrimazole",
       "strength": "1%",
       "form": "cream",
       "pack_size": "15 g",
-      "price_policy": "hidden",
       "availability": "plenty",
       "prescription_only": false,
-      "expiry_date": "2027-09-30"
+      "expiry_date": "2027-09-30",
+      "price_policy": "hidden"
     }
   ]
 }

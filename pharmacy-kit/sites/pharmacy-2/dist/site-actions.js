@@ -1,3 +1,6 @@
+// Registers pharmacy stock and store info actions with the runtime.
+// get_stock reads stock.json (sample data). Never invents data.
+
 let stockCache = null;
 let profileCache = null;
 

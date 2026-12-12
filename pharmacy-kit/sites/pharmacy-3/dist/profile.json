@@ -11,6 +11,7 @@
     "sun": "09:00–17:00"
   },
   "brand_color": "#7c3aed",
+  "brand_color_hover": "#6D28D9",
   "demo": true,
   "privacy": {
     "show_quantity": false,

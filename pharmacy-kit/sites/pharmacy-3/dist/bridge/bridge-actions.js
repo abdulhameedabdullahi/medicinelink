@@ -1,3 +1,6 @@
+// Shares pharmacy stock reads with the MedicineLink patient app via the action bridge.
+// Runs in a hidden iframe on this site's origin when a partner site calls this network.
+
 let stockCache = null;
 
 async function loadStock() {

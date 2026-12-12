@@ -1,1 +1,11 @@
-{"networks": [{"name": "pharmacy"}], "actions": {"version": 1, "module": "./bridge-actions.js"}}
+{
+  "networks": [
+    {
+      "name": "pharmacy"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
