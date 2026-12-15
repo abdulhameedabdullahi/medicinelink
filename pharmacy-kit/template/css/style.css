@@ -210,3 +210,6 @@ button, input, select, textarea { font: inherit; }
 .footer-note { font-size: 0.75rem !important; }
 .footer-sample { font-weight: 700; }
 .footer-kit-line { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.footer-owner-nav { display: flex; gap: 16px; margin-bottom: 12px; }
+.footer-owner-link { font: 600 0.8125rem/1 var(--ml-font); color: var(--ph-accent, var(--ml-green-700)); text-decoration: none; }
+.footer-owner-link:hover { text-decoration: underline; }

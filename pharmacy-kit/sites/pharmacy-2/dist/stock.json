@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-2",
-  "last_updated": "2026-12-15T15:56:08.899Z",
+  "last_updated": "2026-12-15T16:43:24.381Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "range",
@@ -108,6 +108,7 @@
       "pack_size": "30 tablets",
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-8891",
       "expiry_date": "2027-11-30",
       "price_range": "Under ₦1,000",
       "price_policy": "range"

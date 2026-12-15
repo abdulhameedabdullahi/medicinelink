@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-1",
-  "last_updated": "2026-12-15T15:56:08.630Z",
+  "last_updated": "2026-12-15T16:43:24.212Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "exact",
@@ -48,6 +48,7 @@
       "price_ngn": 300,
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-5556",
       "expiry_date": "2028-06-30"
     },
     {
@@ -69,6 +70,7 @@
       "price_ngn": 600,
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-5555",
       "expiry_date": "2027-12-31"
     },
     {

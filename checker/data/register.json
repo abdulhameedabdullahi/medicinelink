@@ -124,6 +124,96 @@
       "holder": "Fidson Healthcare Plc",
       "status": "active",
       "expiry": "2028-09-30"
+    },
+    {
+      "nafdac_number": "A4-8891",
+      "product_name": "Ibuprofen Tablets",
+      "active_ingredient": "Ibuprofen",
+      "strength": "400 mg",
+      "form": "tablet",
+      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "status": "active",
+      "expiry": "2029-02-28"
+    },
+    {
+      "nafdac_number": "A4-8892",
+      "product_name": "Loperamide Capsules",
+      "active_ingredient": "Loperamide hydrochloride",
+      "strength": "2 mg",
+      "form": "capsule",
+      "holder": "May & Baker Nigeria Plc",
+      "status": "active",
+      "expiry": "2028-11-30"
+    },
+    {
+      "nafdac_number": "A4-8893",
+      "product_name": "Cetirizine Tablets",
+      "active_ingredient": "Cetirizine hydrochloride",
+      "strength": "10 mg",
+      "form": "tablet",
+      "holder": "Fidson Healthcare Plc",
+      "status": "active",
+      "expiry": "2028-08-31"
+    },
+    {
+      "nafdac_number": "A4-8894",
+      "product_name": "Clotrimazole Cream",
+      "active_ingredient": "Clotrimazole",
+      "strength": "1%",
+      "form": "cream",
+      "holder": "GlaxoSmithKline Consumer Nigeria Plc",
+      "status": "active",
+      "expiry": "2028-06-30"
+    },
+    {
+      "nafdac_number": "A4-8895",
+      "product_name": "Ciprofloxacin Tablets",
+      "active_ingredient": "Ciprofloxacin hydrochloride",
+      "strength": "500 mg",
+      "form": "tablet",
+      "holder": "Pharmapack Nigeria Ltd",
+      "status": "active",
+      "expiry": "2028-10-31"
+    },
+    {
+      "nafdac_number": "A4-8896",
+      "product_name": "Cotrimoxazole Tablets",
+      "active_ingredient": "Sulfamethoxazole + Trimethoprim",
+      "strength": "480 mg",
+      "form": "tablet",
+      "holder": "Chi Pharmaceutical Ltd",
+      "status": "active",
+      "expiry": "2028-07-31"
+    },
+    {
+      "nafdac_number": "A4-8897",
+      "product_name": "Diazepam Tablets",
+      "active_ingredient": "Diazepam",
+      "strength": "5 mg",
+      "form": "tablet",
+      "holder": "Swipha Pharmaceuticals Ltd",
+      "status": "active",
+      "expiry": "2027-12-31"
+    },
+    {
+      "nafdac_number": "A4-5555",
+      "product_name": "Zinc Sulfate Tablets",
+      "active_ingredient": "Zinc sulfate monohydrate",
+      "strength": "20 mg",
+      "form": "tablet",
+      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "status": "active",
+      "expiry": "2029-01-31"
+    },
+    {
+      "nafdac_number": "A4-5556",
+      "product_name": "Oral Rehydration Salts",
+      "active_ingredient": "Glucose + Sodium chloride + Potassium chloride",
+      "strength": "per sachet",
+      "form": "sachet",
+      "holder": "May & Baker Nigeria Plc",
+      "status": "active",
+      "expiry": "2029-06-30"
     }
   ]
 }

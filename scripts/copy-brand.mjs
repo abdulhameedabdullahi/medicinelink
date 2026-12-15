@@ -14,6 +14,7 @@ const SOURCE = path.join(root, 'shared', 'brand');
 
 const TARGETS = [
   path.join(root, 'patient-app', 'brand'),
+  path.join(root, 'pharmacy-kit', 'brand'),
   path.join(root, 'pharmacy-kit', 'sites', 'pharmacy-1', 'dist', 'brand'),
   path.join(root, 'pharmacy-kit', 'sites', 'pharmacy-2', 'dist', 'brand'),
   path.join(root, 'pharmacy-kit', 'sites', 'pharmacy-3', 'dist', 'brand'),

@@ -2,6 +2,7 @@
   "name": "medicinelink",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
   "description": "Find medicines near you — a network of agentic websites for Kano, Nigeria",
   "workspaces": [
     "pharmacy-kit",

@@ -178,22 +178,27 @@ function buildCard(r) {
     r.demo ? pill('Sample data', 'neutral') : '',
   ].filter(Boolean).join('');
 
+  const detailUrl = `detail.html?pharmacy=${encodeURIComponent(r.pharmacy_id || '')}&medicine=${encodeURIComponent(item ? item.medicine_name : '')}`;
+
   const reserve = item ? `
-    <button
-      type="button"
-      class="btn-reserve"
-      ${isOut ? 'disabled' : ''}
-      aria-label="Reserve ${escapeHtml(product || item.medicine_name || '')} at ${escapeHtml(name)}"
-      data-pharmacy-id="${escapeHtml(r.pharmacy_id)}"
-      data-pharmacy-name="${escapeHtml(name)}"
-      data-pharmacy-phone="${escapeHtml(r.pharmacy_phone || r.phone || '')}"
-      data-pharmacy-whatsapp="${escapeHtml(r.pharmacy_whatsapp || r.whatsapp || '')}"
-      data-medicine="${escapeHtml(item.medicine_name)}"
-      data-strength="${escapeHtml(item.strength || '')}"
-      data-form="${escapeHtml(item.form || '')}"
-      data-price="${escapeHtml(item.price_policy === 'hidden' ? '' : (item.price_range || (item.price_ngn != null ? String(item.price_ngn) : '')))}">
-      Reserve
-    </button>` : '';
+    <div class="card-actions">
+      <button
+        type="button"
+        class="btn-reserve"
+        ${isOut ? 'disabled' : ''}
+        aria-label="Reserve ${escapeHtml(product || item.medicine_name || '')} at ${escapeHtml(name)}"
+        data-pharmacy-id="${escapeHtml(r.pharmacy_id)}"
+        data-pharmacy-name="${escapeHtml(name)}"
+        data-pharmacy-phone="${escapeHtml(r.pharmacy_phone || r.phone || '')}"
+        data-pharmacy-whatsapp="${escapeHtml(r.pharmacy_whatsapp || r.whatsapp || '')}"
+        data-medicine="${escapeHtml(item.medicine_name)}"
+        data-strength="${escapeHtml(item.strength || '')}"
+        data-form="${escapeHtml(item.form || '')}"
+        data-price="${escapeHtml(item.price_policy === 'hidden' ? '' : (item.price_range || (item.price_ngn != null ? String(item.price_ngn) : '')))}">
+        Reserve
+      </button>
+      <a href="${escapeHtml(detailUrl)}" class="btn-detail" aria-label="Details for ${escapeHtml(name)}">Details</a>
+    </div>` : '';
 
   return `
     <div class="result-card${isOut ? ' result-card--out' : ''}" role="listitem">

@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-3",
-  "last_updated": "2026-12-15T15:56:09.145Z",
+  "last_updated": "2026-12-15T16:43:24.533Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "hidden",
@@ -24,6 +24,7 @@
       "pack_size": "30 tablets",
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-8891",
       "expiry_date": "2027-10-31",
       "price_policy": "hidden"
     },
@@ -56,6 +57,7 @@
       "pack_size": "10 capsules",
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-8892",
       "expiry_date": "2028-01-31",
       "price_policy": "hidden"
     },
@@ -66,6 +68,7 @@
       "pack_size": "10 tablets",
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-8893",
       "expiry_date": "2027-08-31",
       "price_policy": "hidden"
     },
@@ -87,6 +90,7 @@
       "pack_size": "10 sachets",
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-5556",
       "expiry_date": "2028-05-31",
       "price_policy": "hidden"
     },
@@ -107,6 +111,7 @@
       "pack_size": "15 g",
       "availability": "plenty",
       "prescription_only": false,
+      "nafdac_number": "A4-8894",
       "expiry_date": "2027-09-30",
       "price_policy": "hidden"
     }
