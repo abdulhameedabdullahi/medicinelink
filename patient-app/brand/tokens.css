@@ -1,44 +1,75 @@
 :root {
-  /* Core palette */
-  --ml-green: #0F6B55;
-  --ml-green-hover: #0A4D3D;
-  --ml-ink: #13232F;
-  --ml-paper: #F6F4EF;
+  /* ── Brand greens ─────────────────────────────────────────────────────── */
+  --ml-green-700: #177A3E;
+  --ml-green-800: #11602F;
+  --ml-green-500: #1E9B4B;
+  --ml-lime-100:  #DDF5C2;
+  --ml-green-50:  #E4F5E9;
 
-  /* Neutrals */
-  --ml-white: #FFFFFF;
-  --ml-line: #DCD8CF;
-  --ml-line-soft: #ECE9E2;
-  --ml-text-2: #3D4C57;
-  --ml-text-3: #5A6872;
-  --ml-chip: #E9E7E1;
+  /* ── Brand blues ──────────────────────────────────────────────────────── */
+  --ml-blue-600:  #1F5FBF;
+  --ml-blue-50:   #E3EDFB;
 
-  /* Accent (pharmacy override via inline style) */
-  --ml-accent: var(--ml-green);
-  --ml-accent-hover: var(--ml-green-hover);
+  /* ── Neutrals ─────────────────────────────────────────────────────────── */
+  --ml-ink:      #0F1E2E;
+  --ml-text-2:   #4A5A66;
+  --ml-bg:       #F5F8F6;
+  --ml-surface:  #FFFFFF;
+  --ml-line:     #E3EAE5;
+  --ml-line-2:   #EEF1EF;
 
-  /* Status — badges only */
-  --ml-ok-fg: #0F6B55;   --ml-ok-bg: #E3F0EB;
-  --ml-warn-fg: #7A4F00; --ml-warn-bg: #FBF0D9;
-  --ml-err-fg: #9B2F1F;  --ml-err-bg: #F8E4E0;
-  --ml-none-fg: #4A5863; --ml-none-bg: #E9E7E1;
+  /* ── Status ───────────────────────────────────────────────────────────── */
+  --ml-ok-fg:   #177A3E; --ml-ok-bg:   #E4F5E9;
+  --ml-warn-fg: #7A4F00; --ml-warn-bg: #FFF3D6;
+  --ml-err-fg:  #A12D1C; --ml-err-bg:  #FBE6E2;
+  --ml-none-fg: #4A5A66; --ml-none-bg: #EEF1EF;
 
-  /* Trace panel */
-  --ml-trace-bg: #13232F;
-  --ml-trace-text: #D5DEE4;
-  --ml-trace-muted: #A9B6BF;
-  --ml-trace-ok: #7FC8B2;
-  --ml-trace-err: #F2A89B;
-  --ml-trace-warn: #E8C170;
-  --ml-trace-load: #70B8E8;
+  /* ── Dark surfaces (trace drawer, About network section) ──────────────── */
+  --ml-dark:        #0F1E2E;
+  --ml-dark-2:      #13283A;
+  --ml-dark-line:   #22384B;
+  --ml-dark-text:   #D5DEE4;
+  --ml-dark-muted:  #A9B8C2;
+  --ml-dark-ok:     #8EDB9F;
+  --ml-dark-warn:   #F5C76B;
+  --ml-dark-info:   #7FB2FF;
 
-  /* Type */
-  --ml-font: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* ── Type ─────────────────────────────────────────────────────────────── */
+  --ml-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ml-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 
-  /* Shape */
-  --ml-radius-sm: 6px;
-  --ml-radius: 10px;
-  --ml-radius-lg: 12px;
-  --ml-space: 8px;
+  /* ── Shape ────────────────────────────────────────────────────────────── */
+  --ml-r-sm:   8px;
+  --ml-r-md:   14px;
+  --ml-r-lg:   20px;
+  --ml-r-xl:   28px;
+  --ml-r-pill: 999px;
+
+  /* ── Elevation / focus ────────────────────────────────────────────────── */
+  --ml-shadow-hairline: 0 1px 0 #E3EAE5;
+  --ml-focus: 0 0 0 3px #FFFFFF, 0 0 0 5px #1F5FBF;
+
+  /* ── Pharmacy accent (overridden per-pharmacy) ────────────────────────── */
+  --ph-accent: var(--ml-green-700);
+
+  /* ── Legacy aliases (kept during site-by-site migration) ─────────────── */
+  --ml-green:       var(--ml-green-700);
+  --ml-green-hover: var(--ml-green-800);
+  --ml-white:       var(--ml-surface);
+  --ml-paper:       var(--ml-bg);
+  --ml-line-soft:   var(--ml-line-2);
+  --ml-text-3:      var(--ml-text-2);
+  --ml-chip:        var(--ml-line-2);
+  --ml-accent:      var(--ml-green-700);
+  --ml-accent-hover: var(--ml-green-800);
+  --ml-radius-sm:   var(--ml-r-sm);
+  --ml-radius:      var(--ml-r-md);
+  --ml-radius-lg:   var(--ml-r-lg);
+  --ml-trace-bg:    var(--ml-dark);
+  --ml-trace-text:  var(--ml-dark-text);
+  --ml-trace-muted: var(--ml-dark-muted);
+  --ml-trace-ok:    var(--ml-dark-ok);
+  --ml-trace-err:   #F2A89B;
+  --ml-trace-warn:  var(--ml-dark-warn);
+  --ml-trace-load:  var(--ml-dark-info);
 }
