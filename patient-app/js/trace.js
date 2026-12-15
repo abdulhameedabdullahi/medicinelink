@@ -56,17 +56,21 @@ function updateEmpty() {
 }
 
 function updateNetworkDiagram(entry) {
-  if (entry.type !== 'call-start' && entry.type !== 'network-loaded') return;
+  if (entry.type !== 'call-start') return;
   const linesEl = document.getElementById('tnd-lines');
   const agentsEl = document.getElementById('tnd-agents');
-  if (!linesEl || !agentsEl) return;
+  if (!linesEl || !agentsEl || !entry.agent) return;
 
-  if (entry.type === 'call-start' && entry.agent) {
-    const nodes = agentsEl.querySelectorAll('.tnd-node');
-    nodes.forEach(n => { if (n.textContent.toLowerCase() === entry.agent?.slice(0,3).toLowerCase()) n.classList.add('tnd-node--active'); });
-    const lines = linesEl.querySelectorAll('.tnd-line');
-    if (lines[0]) lines[0].classList.add('tnd-line--active');
-  }
+  const agentLower = String(entry.agent).toLowerCase();
+  const nodes = agentsEl.querySelectorAll('.tnd-node[data-agent]');
+  nodes.forEach((n, i) => {
+    const slot = n.dataset.agent.toLowerCase();
+    if (agentLower === slot || agentLower.includes(slot) || slot.includes(agentLower)) {
+      n.classList.add('tnd-node--active');
+      const lines = linesEl.querySelectorAll('.tnd-line');
+      if (lines[i]) lines[i].classList.add('tnd-line--active');
+    }
+  });
 }
 
 function renderEntry(entry) {
