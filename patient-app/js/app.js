@@ -1,5 +1,5 @@
 import { initSettings, openSettings } from './settings.js';
-import { addTrace, clearTrace, initTrace } from './trace.js';
+import { addTrace, clearTrace, initTrace, openTrace, setLive } from './trace.js';
 import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, applyFilter, renderParsedChips, renderResultsHeading } from './results.js';
 import { initConsent } from './consent.js';
 
@@ -188,20 +188,14 @@ function updateTraceTeaser() {
       <button type="button" class="trace-teaser-link" id="btn-open-trace">Trace</button>
     </div>`;
 
-  document.getElementById('btn-open-trace')?.addEventListener('click', () => {
-    const panel = document.getElementById('trace-panel');
-    panel?.setAttribute('open', '');
-    panel?.scrollIntoView({ behavior: 'smooth' });
-  });
+  document.getElementById('btn-open-trace')?.addEventListener('click', () => openTrace());
 }
 
 // ── Trace links in failure cards ──────────────────────────────────────────────
 
 document.addEventListener('click', e => {
   if (!e.target.closest('.btn-trace-link')) return;
-  const panel = document.getElementById('trace-panel');
-  panel?.setAttribute('open', '');
-  panel?.scrollIntoView({ behavior: 'smooth' });
+  openTrace();
 });
 
 // ── Main search ───────────────────────────────────────────────────────────────
@@ -216,6 +210,7 @@ async function handleSearch(event) {
   searchStartTime = Date.now();
   currentResults = [];
   clearTrace();
+  setLive(true);
   resultsSection.classList.remove('hidden');
   renderLoading(resultsBody);
   parsedChipsEl.innerHTML = '';
@@ -246,6 +241,7 @@ async function handleSearch(event) {
   } finally {
     btnSearch.disabled = false;
     btnSearch.textContent = 'Search';
+    setLive(false);
     if (currentResults.length) updateTraceTeaser();
   }
 }

@@ -1,10 +1,28 @@
 let entries = [];
-let logEl, countEl;
+let logEl, countEl, liveTagEl, emptyMsgEl, drawerEl;
 let searchStart = null;
 
 export function initTrace() {
-  logEl = document.getElementById('trace-log');
-  countEl = document.getElementById('trace-count');
+  drawerEl   = document.getElementById('trace-drawer');
+  logEl      = document.getElementById('trace-log');
+  countEl    = document.getElementById('trace-count');
+  liveTagEl  = document.getElementById('trace-live-tag');
+  emptyMsgEl = document.getElementById('trace-empty-msg');
+
+  document.getElementById('btn-close-trace')?.addEventListener('click', closeTrace);
+  drawerEl?.addEventListener('click', e => { if (e.target === drawerEl) closeTrace(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawerEl && !drawerEl.classList.contains('hidden')) closeTrace();
+  });
+}
+
+export function openTrace() {
+  drawerEl?.classList.remove('hidden');
+  document.getElementById('btn-close-trace')?.focus();
+}
+
+export function closeTrace() {
+  drawerEl?.classList.add('hidden');
 }
 
 export function clearTrace() {
@@ -12,6 +30,12 @@ export function clearTrace() {
   searchStart = null;
   if (logEl) logEl.innerHTML = '';
   if (countEl) countEl.textContent = '';
+  setLive(false);
+  updateEmpty();
+}
+
+export function setLive(live) {
+  liveTagEl?.classList.toggle('hidden', !live);
 }
 
 export function addTrace(entry) {
@@ -21,7 +45,28 @@ export function addTrace(entry) {
   const enriched = { ...entry, ts, offset: ts - searchStart };
   entries.push(enriched);
   renderEntry(enriched);
-  if (countEl) countEl.textContent = `${entries.length} event${entries.length !== 1 ? 's' : ''}`;
+  if (countEl) countEl.textContent = `${entries.length}`;
+  updateEmpty();
+  updateNetworkDiagram(enriched);
+}
+
+function updateEmpty() {
+  if (!emptyMsgEl) return;
+  emptyMsgEl.classList.toggle('hidden', entries.length > 0);
+}
+
+function updateNetworkDiagram(entry) {
+  if (entry.type !== 'call-start' && entry.type !== 'network-loaded') return;
+  const linesEl = document.getElementById('tnd-lines');
+  const agentsEl = document.getElementById('tnd-agents');
+  if (!linesEl || !agentsEl) return;
+
+  if (entry.type === 'call-start' && entry.agent) {
+    const nodes = agentsEl.querySelectorAll('.tnd-node');
+    nodes.forEach(n => { if (n.textContent.toLowerCase() === entry.agent?.slice(0,3).toLowerCase()) n.classList.add('tnd-node--active'); });
+    const lines = linesEl.querySelectorAll('.tnd-line');
+    if (lines[0]) lines[0].classList.add('tnd-line--active');
+  }
 }
 
 function renderEntry(entry) {
@@ -32,55 +77,43 @@ function renderEntry(entry) {
 
   const timeStr = `+${(entry.offset / 1000).toFixed(2)}s`;
   const typeClass = typeToClass(entry.type);
-
-  let body = '';
-  switch (entry.type) {
-    case 'search-start':
-      body = `query: "${esc(entry.query)}"`;
-      break;
-    case 'consent-prompt':
-      body = `${esc(entry.origin)} — ${esc(entry.purpose)}`;
-      break;
-    case 'consent-granted':
-      body = `${esc(entry.origin)} (${entry.scope})`;
-      break;
-    case 'consent-denied':
-      body = `${esc(entry.origin)}`;
-      break;
-    case 'load-network':
-      body = `${esc(entry.origin)} / ${esc(entry.name)}`;
-      break;
-    case 'network-loaded':
-      body = `${esc(entry.origin)} / ${esc(entry.name)} — ${entry.agentCount ?? '?'} agents`;
-      break;
-    case 'network-error':
-      body = `${esc(entry.origin)} / ${esc(entry.name)}: ${esc(entry.error)}`;
-      break;
-    case 'call-start':
-      body = `${esc(entry.origin)} → ${esc(entry.agent)}(${JSON.stringify(entry.args ?? {})})`;
-      break;
-    case 'call-end':
-      body = `${esc(entry.origin)} ← ${esc(entry.agent)} ${entry.duration != null ? `(${entry.duration}ms)` : ''}`;
-      break;
-    case 'call-error':
-      body = `${esc(entry.origin)} / ${esc(entry.agent)}: ${esc(entry.error)}`;
-      break;
-    case 'search-end':
-      body = `done`;
-      break;
-    default:
-      body = esc(JSON.stringify(entry));
-  }
+  const body = buildBody(entry);
+  const expandData = entry.type === 'call-start' || entry.type === 'call-end'
+    ? JSON.stringify({ ...entry, ts: undefined, offset: undefined }, null, 2)
+    : null;
 
   row.innerHTML = `
     <span class="trace-time">${esc(timeStr)}</span>
     <span class="trace-type ${typeClass}">${esc(entry.type)}</span>
     <span class="trace-body">${body}</span>
-    ${entry.duration != null ? `<span class="trace-duration">${entry.duration}ms</span>` : ''}
+    ${entry.duration != null ? `<span class="trace-duration">${entry.duration}ms</span>` : '<span></span>'}
+    ${expandData ? `<pre class="trace-entry-expanded">${esc(expandData)}</pre>` : ''}
   `;
+
+  if (expandData) {
+    row.addEventListener('click', () => row.classList.toggle('expanded'));
+    row.setAttribute('title', 'Click to expand');
+  }
 
   logEl.appendChild(row);
   logEl.scrollTop = logEl.scrollHeight;
+}
+
+function buildBody(entry) {
+  switch (entry.type) {
+    case 'search-start':  return `query: "${esc(entry.query)}"`;
+    case 'consent-prompt': return `${esc(entry.origin)} — ${esc(entry.purpose)}`;
+    case 'consent-granted': return `${esc(entry.origin)} (${entry.scope})`;
+    case 'consent-denied': return `${esc(entry.origin)}`;
+    case 'load-network':  return `${esc(entry.origin)} / ${esc(entry.name)}`;
+    case 'network-loaded': return `${esc(entry.origin)} / ${esc(entry.name)} — ${entry.agentCount ?? '?'} agents`;
+    case 'network-error': return `${esc(entry.origin)} / ${esc(entry.name)}: ${esc(entry.error)}`;
+    case 'call-start':    return `${esc(entry.origin)} → ${esc(entry.agent)}`;
+    case 'call-end':      return `${esc(entry.origin)} ← ${esc(entry.agent)} ${entry.duration != null ? `(${entry.duration}ms)` : ''}`;
+    case 'call-error':    return `${esc(entry.origin)} / ${esc(entry.agent)}: ${esc(entry.error)}`;
+    case 'search-end':    return `done`;
+    default:              return esc(JSON.stringify(entry));
+  }
 }
 
 function typeToClass(type) {
