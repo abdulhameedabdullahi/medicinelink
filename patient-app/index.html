@@ -29,7 +29,19 @@
         <img src="brand/logo/mark-small.svg" width="26" height="30" alt="" aria-hidden="true">
         <span class="ml-wordmark"><span class="ml-wordmark__a">Medicine</span><span class="ml-wordmark__b">Link</span></span>
       </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="/" aria-current="page">Home</a>
+        <a href="map.html">Map</a>
+        <a href="../checker/">Checker</a>
+        <a href="about.html">About</a>
+      </nav>
       <div class="header-actions">
+        <button class="location-chip" id="btn-location" aria-label="Change area: Sabon Gari, Kano">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/>
+          </svg>
+          <span id="location-label">Sabon Gari, Kano</span>
+        </button>
         <button class="ml-btn--icon" id="btn-settings" aria-label="Open developer settings">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.5" />
@@ -48,8 +60,8 @@
 
     <section class="search-section">
       <div class="container">
-        <h1><span class="hero-line hero-line--soft">Find medicines</span> <span class="hero-line">near you</span></h1>
-        <p class="subtitle">Each pharmacy runs its own agent on its own website. Your agent asks them all at once.</p>
+        <h1>Find your medicine<br>without the walking.</h1>
+        <p class="subtitle">Ask once. We check nearby pharmacies and the NAFDAC register for you.</p>
 
         <form id="search-form" class="search-form" novalidate>
           <div class="search-row">
@@ -58,45 +70,116 @@
               <path d="M14 14l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
             </svg>
             <label for="search-input" class="visually-hidden">Search for a medicine</label>
-            <input type="search" id="search-input" name="query" placeholder="Search medicines" autocomplete="off"
+            <input type="search" id="search-input" name="query" placeholder="e.g. Amoxicillin 500 mg" autocomplete="off"
               spellcheck="false">
             <button type="submit" class="ml-btn" id="btn-search">Search</button>
             <button type="button" class="filter-btn" id="btn-filter" disabled
               aria-label="Go to sort and filter options">
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <path d="M2 4.5h14M5 9h8M7.5 13.5h3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                <path d="M2 4.5h14M5 9h8M7.5 13.5h3" stroke="currentColor" stroke-width="1.75"
+                  stroke-linecap="round" />
               </svg>
             </button>
           </div>
         </form>
 
-        <div class="examples" aria-label="Example searches">
+        <div class="examples" aria-label="Quick searches">
           <span class="examples-label">Try:</span>
-          <button class="btn-example" type="button">Amoxicillin 500 mg capsules near Sabon Gari</button>
-          <button class="btn-example" type="button">Paracetamol 500 mg tablets</button>
-          <button class="btn-example" type="button">Metformin 850 mg tablets</button>
+          <button class="btn-example btn-example--lime" type="button">Amoxicillin 500 mg</button>
+          <button class="btn-example" type="button">Paracetamol 500 mg</button>
+          <button class="btn-example" type="button">Metformin 850 mg</button>
         </div>
+
+        <div class="feature-tiles" aria-label="Explore features">
+          <a href="../checker/" class="ml-tile ml-tile--lime">
+            <div class="tile-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
+                <path d="M9 11.5l1.5 1.5 3-3"/>
+              </svg>
+            </div>
+            <div class="tile-content">
+              <p class="tile-title">Check a pack</p>
+              <p class="tile-sub">NAFDAC register</p>
+            </div>
+          </a>
+          <a href="map.html" class="ml-tile ml-tile--blue">
+            <div class="tile-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="tile-content">
+              <p class="tile-title">Pharmacies</p>
+              <p class="tile-sub">3 near you</p>
+            </div>
+          </a>
+          <a href="../pharmacy-kit/" class="ml-tile">
+            <div class="tile-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div class="tile-content">
+              <p class="tile-title">For pharmacies</p>
+              <p class="tile-sub">Get listed free</p>
+            </div>
+          </a>
+          <a href="about.html" class="ml-tile">
+            <div class="tile-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 16v-4M12 8h.01"/>
+              </svg>
+            </div>
+            <div class="tile-content">
+              <p class="tile-title">How it works</p>
+              <p class="tile-sub">About this app</p>
+            </div>
+          </a>
+        </div>
+
+        <section class="recent-section" id="recent-section" hidden>
+          <h2 class="recent-heading">Recent</h2>
+          <div id="recent-list" class="recent-list" role="list"></div>
+        </section>
       </div>
     </section>
 
     <section id="results-section" class="results-section hidden" aria-label="Search results">
       <div class="container">
+        <div class="results-top-row">
+          <div class="results-title-block">
+            <h2 id="results-heading" class="results-heading"></h2>
+            <p id="results-subline" class="results-subline">Sorted by best match</p>
+          </div>
+          <button type="button" class="map-btn" id="btn-map">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Map
+          </button>
+        </div>
+
         <div class="sort-toolbar" aria-label="Sort and filter results">
           <div class="sort-group" role="group" aria-label="Sort by">
-            <button type="button" class="sort-chip" data-sort="default" aria-pressed="true">Recommended</button>
+            <button type="button" class="sort-chip" data-sort="default" aria-pressed="true">Best match</button>
             <button type="button" class="sort-chip" data-sort="distance" aria-pressed="false">Nearest</button>
-            <button type="button" class="sort-chip" data-sort="price" aria-pressed="false">Lowest price</button>
+            <button type="button" class="sort-chip" data-sort="price" aria-pressed="false">Cheapest</button>
             <button type="button" class="sort-chip" data-sort="freshness" aria-pressed="false">Freshest</button>
           </div>
           <button type="button" class="sort-chip" id="chip-instock" aria-pressed="false">In stock only</button>
         </div>
-        <button type="button" class="map-btn" id="btn-map" disabled>Map (coming soon)</button>
+
         <div class="results-header">
           <div id="parsed-chips" class="parsed-chips" aria-label="Parsed search terms"></div>
           <div class="results-controls visually-hidden">
             <label for="sort-select" class="visually-hidden">Sort results</label>
             <select id="sort-select">
-              <option value="default">Sort: Recommended</option>
+              <option value="default">Sort: Best match</option>
               <option value="price">Price: low to high</option>
               <option value="distance">Distance: nearest first</option>
               <option value="freshness">Updated: most recent</option>
@@ -108,12 +191,14 @@
         </div>
 
         <div class="table-wrapper" role="region" aria-label="Pharmacy results">
-          <div id="results-table">
-            <div id="results-body" class="results-list" role="list">
-              <!-- cards inserted by results.js -->
-            </div>
+          <div id="results-body" class="results-list" role="list">
+            <!-- cards inserted by results.js -->
           </div>
         </div>
+
+        <div id="trace-teaser" class="trace-teaser hidden" role="complementary" aria-label="Agent trace summary"></div>
+
+        <p id="results-disclaimer" class="results-disclaimer hidden"></p>
       </div>
     </section>
 
@@ -128,12 +213,93 @@
     </div>
   </main>
 
-  <!-- Reservation confirm modal -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="/" class="bnav-item bnav-item--active" aria-current="page">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Home</span>
+    </a>
+    <a href="map.html" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Map</span>
+    </a>
+    <a href="../checker/" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Checker</span>
+    </a>
+    <a href="about.html" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+      </span>
+      <span class="bnav-label">About</span>
+    </a>
+  </nav>
+
+  <!-- Consent overlay (shown by runtime before cross-origin agent calls) -->
+  <div id="consent-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+    <div class="ml-modal">
+      <div class="consent-header">
+        <div class="card-avatar" id="consent-avatar" aria-hidden="true">PH</div>
+        <div>
+          <p id="consent-title" class="consent-pharmacy-name">Connecting to pharmacy</p>
+          <p id="consent-origin" class="consent-origin"></p>
+        </div>
+      </div>
+      <p id="consent-purpose" class="consent-purpose"></p>
+      <label class="consent-all-label">
+        <input type="checkbox" id="consent-all">
+        Allow all MedicineLink pharmacies this session
+      </label>
+      <div class="modal-actions modal-actions--col">
+        <button class="ml-btn" id="btn-allow-session">Allow for this search session</button>
+        <button class="ml-btn ml-btn--secondary" id="btn-allow-once">Allow once</button>
+        <button class="ml-btn ml-btn--ghost" id="btn-deny">Don't allow</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reservation confirm -->
   <div id="reservation-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true"
     aria-labelledby="reservation-title">
     <div class="ml-modal">
       <h2 id="reservation-title" class="ml-modal-title">Request reservation?</h2>
       <div id="reservation-details" class="reservation-details"></div>
+
+      <div class="form-group" style="margin-top:16px">
+        <label class="form-label">Quantity</label>
+        <div class="qty-stepper" role="group" aria-label="Quantity">
+          <button type="button" class="qty-btn" id="btn-qty-down" aria-label="Decrease quantity">−</button>
+          <span id="qty-display" class="qty-value" aria-live="polite">1</span>
+          <button type="button" class="qty-btn" id="btn-qty-up" aria-label="Increase quantity">+</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="reservation-name">Your name <span style="font-weight:400;color:var(--ml-text-2)">(optional)</span></label>
+        <input type="text" id="reservation-name" class="form-input" placeholder="So the pharmacy knows who to expect" autocomplete="name" maxlength="80">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Message preview</label>
+        <div id="reservation-preview" class="msg-preview" aria-live="polite"></div>
+      </div>
+
       <p class="reservation-note">
         MedicineLink will not hold this item. The pharmacy must confirm directly by phone or WhatsApp.
         Nothing is sent without tapping Confirm.
@@ -145,7 +311,7 @@
     </div>
   </div>
 
-  <!-- Settings modal -->
+  <!-- Developer settings -->
   <div id="settings-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="ml-modal settings-card">
       <div class="modal-header">
@@ -184,6 +350,28 @@
             key</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Area picker -->
+  <div id="area-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="area-title">
+    <div class="ml-modal">
+      <div class="modal-header">
+        <h2 id="area-title" class="ml-modal-title">Choose your area</h2>
+        <button class="ml-btn--icon" id="btn-close-area" aria-label="Close area picker">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="area-list">
+        <button class="area-item" data-area="Sabon Gari, Kano" type="button">Sabon Gari</button>
+        <button class="area-item" data-area="Nasarawa GRA, Kano" type="button">Nasarawa GRA</button>
+        <button class="area-item" data-area="Kofar Nassarawa, Kano" type="button">Kofar Nassarawa</button>
+        <button class="area-item" data-area="Fagge, Kano" type="button">Fagge</button>
+        <button class="area-item" data-area="Dala, Kano" type="button">Dala</button>
+        <button class="area-item" data-area="Gwale, Kano" type="button">Gwale</button>
+      </div>
     </div>
   </div>
 

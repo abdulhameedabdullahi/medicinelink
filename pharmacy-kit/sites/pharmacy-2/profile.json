@@ -10,6 +10,8 @@
     "mon-sat": "07:30–20:00",
     "sun": "closed"
   },
+  "accent": "#177A3E",
+  "assistant": false,
   "brand_color": "#16a34a",
   "demo": true,
   "privacy": {

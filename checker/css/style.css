@@ -72,8 +72,9 @@ h1 {
 .result-query { font: 500 0.875rem/1 var(--ml-font); color: var(--ml-text-2); overflow-wrap: anywhere; }
 .status-badge {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 6px 16px; border-radius: var(--ml-r-pill);
-  font: 700 1rem/1.2 var(--ml-font);
+  padding: 10px 20px; border-radius: var(--ml-r-pill);
+  font: 800 1.125rem/1.2 var(--ml-font);
+  letter-spacing: -0.01em;
 }
 .status-registered { background: var(--ml-ok-bg);   color: var(--ml-ok-fg); }
 .status-not_found  { background: var(--ml-line-2);  color: var(--ml-text-2); }
@@ -81,11 +82,22 @@ h1 {
 .status-expired    { background: var(--ml-err-bg);  color: var(--ml-err-fg); }
 .status-error      { background: var(--ml-line-2);  color: var(--ml-text-2); }
 .match-list { list-style: none; display: flex; flex-direction: column; margin-top: 8px; }
-.match-item { padding: 12px 0; border-top: 1px solid var(--ml-line); }
-.match-name { font: 700 1rem/1.3 var(--ml-font); overflow-wrap: anywhere; }
-.match-detail { font: 500 0.875rem/1 var(--ml-font); color: var(--ml-text-2); }
-.match-nafdac { font: 500 0.875rem/1 var(--ml-mono); overflow-wrap: anywhere; }
-.match-holder { margin-top: 4px; font: 500 0.875rem/1 var(--ml-font); color: var(--ml-text-2); }
+.match-item { padding: 14px 0; border-top: 1px solid var(--ml-line); }
+.match-name { font: 800 1.0625rem/1.3 var(--ml-font); overflow-wrap: anywhere; margin-bottom: 10px; }
+.kv-grid {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+}
+.kv-grid dt {
+  font: 700 0.6875rem/1 var(--ml-font);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--ml-text-2);
+  align-self: center;
+  white-space: nowrap;
+}
+.kv-grid dd { font: 500 0.9375rem/1.4 var(--ml-font); color: var(--ml-ink); overflow-wrap: anywhere; }
+.kv-grid dd.mono { font-family: var(--ml-mono); font-size: 0.875rem; }
+.kv-grid dd.text-err { color: var(--ml-err-fg); }
 .match-expired { margin-top: 4px; font: 700 0.75rem/1 var(--ml-font); color: var(--ml-err-fg); }
 .no-match { font: 500 0.875rem/1.5 var(--ml-font); color: var(--ml-text-2); overflow-wrap: anywhere; }
 .snapshot-line { font: 500 0.75rem/1 var(--ml-font); color: var(--ml-text-2); margin-top: 12px; }

@@ -146,23 +146,20 @@ function relativeLuminance(hex) {
 }
 
 /**
- * Brand colour block for the restyled template. Sets --color-accent from profile.brand_color,
- * the hover from brand_color_hover, and picks --color-on-accent (white or the token ink)
- * by whichever has the higher contrast ratio. Without a valid brand_color the line is removed
- * and the token defaults apply.
+ * Brand colour block for the restyled template. Sets --ph-accent and --color-accent from
+ * profile.accent (preferred) or profile.brand_color. Checks contrast with white at ≥4.5:1
+ * and falls back to --ml-green-700 (#177A3E) with a warning if the colour fails.
  */
 function brandOverride(profile) {
-  const hex = String(profile.brand_color || '');
+  let hex = String(profile.accent || profile.brand_color || '');
   if (!HEX6.test(hex)) return null;
   const lum = relativeLuminance(hex);
-  const inkLum = relativeLuminance('#1E2A1E'); // --color-ink in tokens.css
-  const whiteContrast = 1.05 / (lum + 0.05);
-  const inkContrast = (lum + 0.05) / (inkLum + 0.05);
-  const onAccent = whiteContrast >= inkContrast ? 'var(--color-surface)' : 'var(--color-ink)';
-  const hover = HEX6.test(String(profile.brand_color_hover || ''))
-    ? profile.brand_color_hover.toUpperCase()
-    : 'color-mix(in srgb, var(--color-accent) 85%, var(--color-ink))';
-  return `<style>:root { --color-accent: ${hex.toUpperCase()}; --color-accent-hover: ${hover}; --color-on-accent: ${onAccent}; }</style>`;
+  const contrastWithWhite = 1.05 / (lum + 0.05);
+  if (contrastWithWhite < 4.5) {
+    console.warn(`[build] ${profile.name}: accent ${hex} contrast ${contrastWithWhite.toFixed(2)}:1 < 4.5 — falling back to #177A3E`);
+    hex = '#177A3E';
+  }
+  return `<style>:root { --ph-accent: ${hex.toUpperCase()}; --color-accent: ${hex.toUpperCase()}; }</style>`;
 }
 
 function injectProfile(htmlPath, profile, stockSummary) {

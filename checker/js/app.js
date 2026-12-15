@@ -35,14 +35,20 @@ function renderResult(result, query) {
 
   let matchHtml = '';
   if (result.matches?.length) {
-    matchHtml = `<ul class="match-list">` + result.matches.map(m => `
-      <li class="match-item">
-        <div class="match-name">${esc(m.product_name)}</div>
-        <div class="match-detail">${esc(m.active_ingredient || '')} ${esc(m.strength || '')} ${esc(m.form || '')}</div>
-        <div class="match-nafdac">${esc(m.nafdac_number || '')}</div>
-        <div class="match-holder">${esc(m.holder || '')}</div>
-        ${m.status === 'expired' ? `<div class="match-expired">Expired: ${esc(m.expiry || '')}</div>` : ''}
-      </li>`).join('') + `</ul>`;
+    matchHtml = `<ul class="match-list">` + result.matches.map(m => {
+      const rows = [
+        m.nafdac_number ? `<dt>NAFDAC no.</dt><dd class="mono">${esc(m.nafdac_number)}</dd>` : '',
+        (m.active_ingredient || m.strength || m.form)
+          ? `<dt>Formulation</dt><dd>${[m.active_ingredient, m.strength, m.form].filter(Boolean).map(esc).join(' ')}</dd>`
+          : '',
+        m.holder ? `<dt>Holder</dt><dd>${esc(m.holder)}</dd>` : '',
+        m.status === 'expired' && m.expiry ? `<dt>Expired</dt><dd class="text-err">${esc(m.expiry)}</dd>` : '',
+      ].filter(Boolean).join('');
+      return `<li class="match-item">
+        <p class="match-name">${esc(m.product_name)}</p>
+        ${rows ? `<dl class="kv-grid">${rows}</dl>` : ''}
+      </li>`;
+    }).join('') + `</ul>`;
   } else if (result.status === 'not_found') {
     matchHtml = `<p class="no-match">No match found for "${esc(query)}" in this register snapshot.</p>`;
   }

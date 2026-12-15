@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — MedicineLink</title>
+  <meta name="description" content="How MedicineLink works: each pharmacy runs its own agent on its own site.">
+  <meta name="theme-color" content="#177A3E">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/components.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/restyle.css">
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="ml-lockup" href="/">
+        <img src="brand/logo/mark-small.svg" width="26" height="30" alt="" aria-hidden="true">
+        <span class="ml-wordmark"><span class="ml-wordmark__a">Medicine</span><span class="ml-wordmark__b">Link</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="map.html">Map</a>
+        <a href="../checker/">Checker</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ml-btn--icon" id="btn-back" aria-label="Go back" onclick="history.back()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="container">
+        <div class="about-lockup">
+          <img src="brand/logo/mark.svg" width="72" height="84" alt="MedicineLink logo" class="about-mark">
+          <div>
+            <h1 class="about-brand-name">MedicineLink</h1>
+            <p class="about-tagline">CONNECTING PHARMACIES. LINKING PATIENTS.</p>
+          </div>
+        </div>
+        <p class="about-lead">An open network where pharmacies publish their own stock data, and patients search all of them at once.</p>
+        <p class="about-sub">No central database. No middleman. Each pharmacy runs its own agent on its own website.</p>
+      </div>
+    </section>
+
+    <section class="network-section">
+      <div class="container">
+        <h2 class="network-heading">How your search works</h2>
+
+        <div class="network-diagram" aria-label="Network diagram showing patient at centre, pharmacies and checker as nodes">
+          <svg viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <!-- Connection lines -->
+            <line x1="160" y1="130" x2="60"  y2="50"  stroke="#2F5A45" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="160" y1="130" x2="260" y2="50"  stroke="#2F5A45" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="160" y1="130" x2="40"  y2="190" stroke="#2F5A45" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="160" y1="130" x2="280" y2="190" stroke="#2F5A45" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="160" y1="130" x2="160" y2="230" stroke="#2F5A45" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- You node -->
+            <circle cx="160" cy="130" r="30" fill="#177A3E"/>
+            <text x="160" y="134" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="800" fill="#fff" text-anchor="middle">YOU</text>
+            <!-- Pharmacy nodes -->
+            <circle cx="60"  cy="50"  r="22" fill="#13283A" stroke="#22384B" stroke-width="1.5"/>
+            <text x="60"  y="54"  font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#8EDB9F" text-anchor="middle">AH</text>
+            <circle cx="260" cy="50"  r="22" fill="#13283A" stroke="#22384B" stroke-width="1.5"/>
+            <text x="260" y="54"  font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#8EDB9F" text-anchor="middle">FC</text>
+            <circle cx="40"  cy="190" r="22" fill="#13283A" stroke="#22384B" stroke-width="1.5"/>
+            <text x="40"  y="194" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#F5C76B" text-anchor="middle">UP</text>
+            <circle cx="280" cy="190" r="22" fill="#13283A" stroke="#22384B" stroke-width="1.5"/>
+            <text x="280" y="194" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#A9B8C2" text-anchor="middle">+3</text>
+            <!-- Checker node -->
+            <circle cx="160" cy="230" r="22" fill="#13283A" stroke="#22384B" stroke-width="1.5"/>
+            <text x="160" y="234" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" font-weight="600" fill="#7FB2FF" text-anchor="middle">CHK</text>
+            <!-- Labels -->
+            <text x="60"  y="82"  font-family="system-ui, sans-serif" font-size="9" fill="#A9B8C2" text-anchor="middle">Al-Hasan</text>
+            <text x="260" y="82"  font-family="system-ui, sans-serif" font-size="9" fill="#A9B8C2" text-anchor="middle">Fatima's</text>
+            <text x="40"  y="222" font-family="system-ui, sans-serif" font-size="9" fill="#F5C76B" text-anchor="middle">Unity</text>
+            <text x="280" y="222" font-family="system-ui, sans-serif" font-size="9" fill="#A9B8C2" text-anchor="middle">More soon</text>
+            <text x="160" y="262" font-family="system-ui, sans-serif" font-size="9" fill="#7FB2FF" text-anchor="middle">NAFDAC Checker</text>
+          </svg>
+        </div>
+
+        <ul class="network-points">
+          <li>
+            <span class="np-dot np-dot--green"></span>
+            <div>
+              <strong>Each pharmacy runs its own agent on its own site</strong>
+              <p>No central stock database. Each pharmacy publishes to their own URL.</p>
+            </div>
+          </li>
+          <li>
+            <span class="np-dot np-dot--amber"></span>
+            <div>
+              <strong>You approve every site before it is contacted</strong>
+              <p>A consent prompt appears for each new pharmacy you haven't approved yet.</p>
+            </div>
+          </li>
+          <li>
+            <span class="np-dot np-dot--blue"></span>
+            <div>
+              <strong>Your searches stay in your browser</strong>
+              <p>Queries are sent directly from your device. MedicineLink never stores your searches.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about-links-section">
+      <div class="container">
+        <h2>Explore the network</h2>
+        <div class="about-link-cards">
+          <a href="../pharmacy-kit/" class="about-link-card">
+            <div class="alc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div>
+              <p class="alc-title">Pharmacy Kit</p>
+              <p class="alc-sub">Publish your stock free, as an independent site</p>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="../checker/" class="about-link-card">
+            <div class="alc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
+                <path d="M9 11.5l1.5 1.5 3-3"/>
+              </svg>
+            </div>
+            <div>
+              <p class="alc-title">Registration Checker</p>
+              <p class="alc-sub">Verify a medicine against the NAFDAC register</p>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="../agentlens/" class="about-link-card">
+            <div class="alc-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>
+                <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+              </svg>
+            </div>
+            <div>
+              <p class="alc-title">AgentLens</p>
+              <p class="alc-sub">Open-source scanner for agentic site trust and security</p>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="dev-link-row">
+          <p class="dev-link-label">Advanced</p>
+          <button type="button" class="btn-dev-settings" id="btn-open-settings">
+            Developer settings
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 1v2M10 17v2M1 10h2M17 10h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <p class="dev-link-desc">Use your own AI key (BYOK) for unlimited searches.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="/" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Home</span>
+    </a>
+    <a href="map.html" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Map</span>
+    </a>
+    <a href="../checker/" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Checker</span>
+    </a>
+    <a href="about.html" class="bnav-item bnav-item--active" aria-current="page">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+      </span>
+      <span class="bnav-label">About</span>
+    </a>
+  </nav>
+
+  <!-- Developer settings (opened from About page) -->
+  <div id="settings-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="ml-modal settings-card">
+      <div class="modal-header">
+        <h2 id="settings-title" class="ml-modal-title">Developer settings</h2>
+        <button class="ml-btn--icon" id="btn-close-settings" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <p class="settings-note">MedicineLink uses a hosted AI router — no key is needed to search. Use these settings only if you want to supply your own key (BYOK) for higher limits.</p>
+      <form id="settings-form" novalidate>
+        <div class="form-group">
+          <label for="provider-select">Provider</label>
+          <select id="provider-select">
+            <option value="openrouter">OpenRouter</option>
+            <option value="openai">OpenAI</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="model-input">Model</label>
+          <input type="text" id="model-input" placeholder="e.g. openai/gpt-4o-mini" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="key-input">API key</label>
+          <input type="password" id="key-input" placeholder="Paste your API key" autocomplete="off">
+        </div>
+        <p id="key-test-result" class="key-test-result" aria-live="polite"></p>
+        <div class="settings-actions">
+          <button type="button" class="ml-btn ml-btn--secondary" id="btn-test-key">Test connection</button>
+          <button type="button" class="ml-btn" id="btn-save-key">Save</button>
+          <button type="button" class="ml-btn ml-btn--ghost ml-btn--danger" id="btn-delete-key">Delete saved key</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initSettings, openSettings } from './js/settings.js';
+    initSettings();
+    document.getElementById('btn-open-settings')?.addEventListener('click', openSettings);
+  </script>
+</body>
+</html>

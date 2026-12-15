@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacy — MedicineLink</title>
+  <meta name="theme-color" content="#177A3E">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/components.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/restyle.css">
+  <style>
+    /* ── Detail-specific styles ─────────────────────────────────────── */
+    .detail-hero {
+      background: var(--ph-accent, var(--ml-green-700));
+      color: #fff;
+      padding: 20px 0 44px;
+      position: relative;
+    }
+    .detail-hero-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .hero-back {
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.16);
+      border: none; cursor: pointer; color: #fff;
+    }
+    .hero-demo-pill {
+      display: inline-flex; align-items: center;
+      padding: 4px 12px; border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      font: 700 0.75rem/1 var(--ml-font);
+      color: #fff;
+    }
+    .hero-pharmacy-row {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-avatar {
+      width: 56px; height: 56px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.22);
+      font: 800 1.125rem/1 var(--ml-font);
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .hero-name {
+      font: 800 1.375rem/1.2 var(--ml-font);
+      letter-spacing: -0.02em;
+    }
+    .hero-meta {
+      font: 500 0.875rem/1.3 var(--ml-font);
+      color: rgba(255,255,255,0.8);
+      margin-top: 4px;
+    }
+    .hero-actions {
+      display: flex; gap: 10px; margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-actions .btn-hero-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 0 20px;
+      border-radius: var(--ml-r-pill);
+      background: #fff; color: var(--ph-accent, var(--ml-green-700));
+      font: 700 0.9375rem/1 var(--ml-font);
+      border: none; cursor: pointer; text-decoration: none;
+    }
+    .btn-hero-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 0 20px;
+      border-radius: var(--ml-r-pill);
+      background: rgba(255,255,255,0.16); color: #fff;
+      font: 700 0.9375rem/1 var(--ml-font);
+      border: none; cursor: pointer; text-decoration: none;
+    }
+
+    .detail-content {
+      background: var(--ml-bg);
+      border-radius: var(--ml-r-xl) var(--ml-r-xl) 0 0;
+      margin-top: -16px;
+      position: relative;
+      padding-top: 8px;
+      min-height: 60vh;
+    }
+
+    .detail-card {
+      background: var(--ml-surface);
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-lg);
+      padding: 18px 16px;
+      margin: 16px 0;
+    }
+    .detail-card-title {
+      font: 700 0.75rem/1 var(--ml-font);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ml-text-2);
+      margin-bottom: 14px;
+    }
+    .product-name-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 10px;
+    }
+    .product-name {
+      font: 800 1.0625rem/1.25 var(--ml-font);
+      color: var(--ml-ink);
+    }
+    .product-price {
+      font: 500 1.25rem/1 var(--ml-mono);
+      color: var(--ml-ink);
+      flex-shrink: 0;
+    }
+    .product-form {
+      font: 500 0.8125rem/1 var(--ml-font);
+      color: var(--ml-text-2);
+      margin-bottom: 10px;
+    }
+    .detail-updated {
+      font: 500 0.75rem/1 var(--ml-font);
+      color: var(--ml-text-2);
+      margin-top: 10px;
+    }
+
+    .reg-status-row {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    }
+    .reg-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--ml-r-md);
+      background: var(--ml-green-50);
+      color: var(--ml-green-700);
+    }
+    .reg-label { font: 700 0.9375rem/1.25 var(--ml-font); color: var(--ml-ink); }
+    .reg-grid {
+      display: grid; grid-template-columns: auto 1fr;
+      gap: 8px 16px;
+    }
+    .reg-grid dt {
+      font: 700 0.75rem/1 var(--ml-font);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ml-text-2);
+      align-self: center;
+    }
+    .reg-grid dd {
+      font: 500 0.9375rem/1.4 var(--ml-font);
+      color: var(--ml-ink);
+      overflow-wrap: anywhere;
+    }
+    .reg-grid .mono { font-family: var(--ml-mono); font-size: 0.875rem; }
+    .reg-disclaimer {
+      margin-top: 14px; padding: 12px 14px;
+      border-radius: var(--ml-r-md);
+      background: var(--ml-blue-50);
+      font: 500 0.8125rem/1.5 var(--ml-font);
+      color: var(--ml-text-2);
+    }
+
+    .address-card {
+      background: var(--ml-blue-50);
+      border-radius: var(--ml-r-lg);
+      padding: 16px;
+      display: flex; align-items: flex-start; gap: 12px;
+      margin: 16px 0;
+    }
+    .address-card svg { flex-shrink: 0; color: var(--ml-blue-600); margin-top: 2px; }
+    .address-text { font: 500 0.9375rem/1.5 var(--ml-font); color: var(--ml-ink); }
+    .address-hours { font: 500 0.8125rem/1.4 var(--ml-font); color: var(--ml-text-2); margin-top: 4px; }
+
+    .sticky-cta {
+      position: fixed; bottom: 72px; left: 0; right: 0;
+      z-index: 100; padding: 12px 16px;
+      background: var(--ml-surface);
+      border-top: 1px solid var(--ml-line);
+    }
+    .sticky-cta .ml-btn {
+      width: 100%; min-height: 54px; border-radius: 16px;
+    }
+    @media (min-width: 720px) {
+      .sticky-cta { bottom: 0; max-width: 480px; left: 50%; transform: translateX(-50%); border: 1px solid var(--ml-line); border-top: none; }
+      body { padding-bottom: 100px; }
+      .bottom-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="detail-root">
+    <!-- filled by JS -->
+    <div style="padding:48px 24px;text-align:center;color:var(--ml-text-2);font:500 1rem/1.5 var(--ml-font)">Loading…</div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="/" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Home</span>
+    </a>
+    <a href="map.html" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Map</span>
+    </a>
+    <a href="../checker/" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
+        </svg>
+      </span>
+      <span class="bnav-label">Checker</span>
+    </a>
+    <a href="about.html" class="bnav-item">
+      <span class="bnav-pill">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 16v-4M12 8h.01"/>
+        </svg>
+      </span>
+      <span class="bnav-label">About</span>
+    </a>
+  </nav>
+
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const pharmacyId = params.get('pharmacy') || 'pharmacy-1';
+    const medicineName = (params.get('medicine') || '').toLowerCase();
+    const root = document.getElementById('detail-root');
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function getInitials(name) {
+      return String(name).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+    }
+    function naira(n) {
+      return '₦' + Number(n).toLocaleString('en-NG');
+    }
+    function formatAge(iso) {
+      if (!iso) return null;
+      const ms = Date.now() - new Date(iso).getTime();
+      if (ms < 0) return 'just now';
+      const h = Math.floor(ms / 3600000);
+      if (h < 1) return 'less than 1 hour ago';
+      if (h < 24) return `${h} hour${h!==1?'s':''} ago`;
+      return `${Math.floor(h/24)} day${Math.floor(h/24)!==1?'s':''} ago`;
+    }
+
+    async function load() {
+      try {
+        const base = `../pharmacy-kit/sites/${encodeURIComponent(pharmacyId)}/dist/`;
+        const [profileRes, stockRes] = await Promise.all([
+          fetch(base + 'profile.json'),
+          fetch(base + 'stock.json'),
+        ]);
+        const profile = await profileRes.json();
+        const stock = await stockRes.json();
+        render(profile, stock);
+      } catch {
+        root.innerHTML = `<div style="padding:64px 24px;text-align:center">
+          <p style="font:500 1rem/1.5 var(--ml-font);color:var(--ml-text-2)">Could not load pharmacy details.</p>
+          <a href="/" style="color:var(--ml-green-700)">Back to search</a>
+        </div>`;
+      }
+    }
+
+    function render(profile, stock) {
+      const accent = profile.accent || profile.brand_color || '#177A3E';
+      const initials = getInitials(profile.name);
+      const item = medicineName
+        ? stock.items?.find(i => i.medicine_name?.toLowerCase().includes(medicineName))
+        : stock.items?.[0];
+      const age = formatAge(stock.last_updated);
+
+      document.title = `${profile.name} — MedicineLink`;
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', accent);
+
+      const availLabel = item ? (
+        item.availability === 'plenty' ? 'In stock' :
+        item.availability === 'few'    ? 'Few left' :
+        item.availability === 'out'    ? 'Not in stock' : 'Not reported'
+      ) : 'Unknown';
+      const availTone = item ? (
+        item.availability === 'plenty' ? 'ok' :
+        item.availability === 'few'    ? 'warn' :
+        item.availability === 'out'    ? 'neutral' : 'neutral'
+      ) : 'neutral';
+
+      const priceHtml = item?.price_ngn ? `<span class="product-price">${esc(naira(item.price_ngn))}</span>` :
+        item?.price_range ? `<span class="product-price" style="font-size:1rem">${esc(item.price_range)}</span>` :
+        item?.price_policy === 'hidden' ? `<span class="product-price" style="font-size:0.875rem">Price on request</span>` : '';
+
+      const nafdacHtml = item?.nafdac_number ? `
+        <div class="detail-card">
+          <p class="detail-card-title">NAFDAC Registration</p>
+          <div class="reg-status-row">
+            <div class="reg-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
+                <path d="M9 11.5l1.5 1.5 3-3"/>
+              </svg>
+            </div>
+            <span class="reg-label">Registered with NAFDAC</span>
+          </div>
+          <dl class="reg-grid">
+            <dt>Reg. number</dt><dd class="mono">${esc(item.nafdac_number)}</dd>
+            ${item.expiry_date ? `<dt>Expiry</dt><dd>${esc(item.expiry_date)}</dd>` : ''}
+          </dl>
+          <div class="reg-disclaimer">This confirms the product is registered, not that a particular pack is genuine. Check the batch number and expiry on the box.</div>
+        </div>` : '';
+
+      root.innerHTML = `
+        <div style="--ph-accent:${esc(accent)}">
+          <div class="detail-hero">
+            <div class="container">
+              <div class="detail-hero-top">
+                <button class="hero-back" onclick="history.back()" aria-label="Back">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6"/>
+                  </svg>
+                </button>
+                ${profile.demo ? '<span class="hero-demo-pill">Sample data</span>' : ''}
+              </div>
+              <div class="hero-pharmacy-row">
+                <div class="hero-avatar" aria-hidden="true">${esc(initials)}</div>
+                <div>
+                  <h1 class="hero-name">${esc(profile.name)}</h1>
+                  <p class="hero-meta">Open until ${profile.hours?.['mon-sat']?.split('–')[1] || '21:00'}</p>
+                </div>
+              </div>
+              <div class="hero-actions">
+                <a href="tel:${esc(profile.phone)}" class="btn-hero-primary">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1h3l1.5 3.5-1.75 1.75A10.5 10.5 0 0 0 10.75 10L12.5 8.25 16 9.75V13c0 1.1-.9 2-2 2C6.5 15 1 9.5 1 3c0-1.1.9-2 2-2z" fill="currentColor"/></svg>
+                  Call
+                </a>
+                <a href="https://wa.me/${esc(profile.whatsapp?.replace(/\D/g,'') || '')}" class="btn-hero-secondary" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-content">
+            <div class="container">
+              ${item ? `
+              <div class="detail-card">
+                <p class="detail-card-title">Product</p>
+                <div class="product-name-row">
+                  <p class="product-name">${esc(item.medicine_name)}${item.strength ? ' ' + esc(item.strength) : ''}</p>
+                  ${priceHtml}
+                </div>
+                ${item.form ? `<p class="product-form">${esc(item.form)}${item.pack_size ? ' · ' + esc(item.pack_size) : ''}</p>` : ''}
+                <div style="display:flex;flex-wrap:wrap;gap:6px">
+                  <span class="pill pill--${esc(availTone)}">${esc(availLabel)}</span>
+                  ${item.prescription_only ? '<span class="pill pill--rx">Prescription needed</span>' : ''}
+                </div>
+                ${age ? `<p class="detail-updated">Stock updated ${esc(age)} by the pharmacy</p>` : ''}
+              </div>
+              ` : ''}
+
+              ${nafdacHtml}
+
+              <div class="address-card">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <div>
+                  <p class="address-text">${esc(profile.address)}</p>
+                  <p class="address-hours">
+                    Mon–Sat ${esc(profile.hours?.['mon-sat'] || '')} · Sun ${esc(profile.hours?.sun || 'closed')}
+                  </p>
+                </div>
+              </div>
+
+              <div style="height:80px"></div>
+            </div>
+          </div>
+        </div>`;
+
+      const ctaEl = document.createElement('div');
+      ctaEl.className = 'sticky-cta';
+      ctaEl.innerHTML = `<button type="button" class="ml-btn" id="btn-reserve-sticky" style="background:var(--ph-accent,var(--ml-green-700))">Request reservation</button>`;
+      document.body.appendChild(ctaEl);
+
+      document.getElementById('btn-reserve-sticky')?.addEventListener('click', () => {
+        const wa = (profile.whatsapp || profile.phone || '').replace(/\D/g,'');
+        if (!wa) return;
+        const medicine = item ? `${item.medicine_name}${item.strength ? ' ' + item.strength : ''}` : '';
+        const msg = encodeURIComponent(`Hello, I would like to reserve ${medicine} at ${profile.name}. Is it available?`);
+        window.open(`https://wa.me/${wa}?text=${msg}`, '_blank');
+      });
+    }
+
+    load();
+  </script>
+</body>
+</html>

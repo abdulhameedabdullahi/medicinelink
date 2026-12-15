@@ -11,22 +11,22 @@ export function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-const NAIRA = '\u20A6';
-const EN_DASH = '\u2013';
+const NAIRA = '₦';
+const EN_DASH = '–';
 
 const STOCK = {
-  out: { label: 'Out of stock', tone: 'bad' },
-  few: { label: 'Few left', tone: 'warn' },
-  plenty: { label: 'In stock', tone: 'ok' },
+  out:     { label: 'Not in stock', tone: 'neutral' },
+  few:     { label: 'Few left',     tone: 'warn' },
+  plenty:  { label: 'In stock',     tone: 'ok' },
   unknown: { label: 'Not reported', tone: 'neutral' },
 };
 
 const NAFDAC = {
-  registered: { label: 'Registration found', tone: 'ok' },
-  not_found: { label: 'Not found in register', tone: 'warn' },
-  ambiguous: { label: 'Needs review', tone: 'warn' },
-  expired: { label: 'Registration expired', tone: 'bad' },
-  unchecked: { label: 'Not checked', tone: 'neutral' },
+  registered: { label: 'Registered',      tone: 'ok' },
+  not_found:  { label: 'Not in register', tone: 'bad' },
+  ambiguous:  { label: 'Needs review',    tone: 'warn' },
+  expired:    { label: 'Reg. expired',    tone: 'warn' },
+  unchecked:  { label: 'Not checked',     tone: 'neutral' },
 };
 
 const SHIELD_ICON =
@@ -40,15 +40,20 @@ export function renderResults(results, container, opts = {}) {
   container.removeAttribute('aria-busy');
   container.innerHTML = '';
   const list = results || [];
-  const failed = opts.partialError || list.some(r => r.error);
-  const shown = list.filter(r => !r.error);
 
-  if (failed) container.insertAdjacentHTML('beforeend', errorBlock());
-  if (!shown.length) {
-    if (!failed) container.insertAdjacentHTML('beforeend', emptyBlock());
+  if (opts.partialError && !list.length) {
+    container.insertAdjacentHTML('beforeend', errorBlock());
     return;
   }
-  for (const r of shown) {
+  if (!list.length) {
+    container.insertAdjacentHTML('beforeend', emptyBlock());
+    return;
+  }
+
+  if (opts.partialError) {
+    container.insertAdjacentHTML('beforeend', errorBlock());
+  }
+  for (const r of list) {
     container.insertAdjacentHTML('beforeend', buildCard(r));
   }
 }
@@ -57,14 +62,23 @@ export function renderLoading(container) {
   container.setAttribute('aria-busy', 'true');
   const skeleton = `
     <div class="result-card result-card--skeleton" aria-hidden="true">
-      <div class="skeleton skeleton--title"></div>
-      <div class="skeleton skeleton--line"></div>
-      <div class="skeleton skeleton--line skeleton--short"></div>
-      <div class="skeleton skeleton--pills"></div>
-      <div class="skeleton skeleton--button"></div>
+      <div class="card-head">
+        <div class="card-row" style="gap:10px">
+          <div class="skeleton" style="width:44px;height:44px;border-radius:14px;flex-shrink:0"></div>
+          <div style="flex:1">
+            <div class="skeleton skeleton--line" style="width:60%;margin:0"></div>
+            <div class="skeleton skeleton--line" style="width:40%;margin:4px 0 0"></div>
+          </div>
+          <div class="skeleton" style="width:64px;height:20px;margin:0;border-radius:8px"></div>
+        </div>
+        <div class="skeleton skeleton--pills" style="margin-top:10px"></div>
+      </div>
+      <div class="card-body">
+        <div class="skeleton skeleton--button"></div>
+      </div>
     </div>`;
   container.innerHTML =
-    '<div class="visually-hidden" role="listitem">Contacting pharmacies\u2026</div>' + skeleton.repeat(3);
+    '<div class="visually-hidden" role="listitem">Contacting pharmacies…</div>' + skeleton.repeat(3);
 }
 
 export function renderEmpty(container) {
@@ -82,6 +96,15 @@ export function renderNotice(container, text) {
   container.innerHTML = `<div class="state-block state-block--empty" role="listitem">${escapeHtml(text)}</div>`;
 }
 
+export function renderResultsHeading(found, total, headingEl, sublineEl) {
+  if (!headingEl) return;
+  if (!total) { headingEl.textContent = ''; return; }
+  headingEl.textContent = found > 0
+    ? `${found} of ${total} ${total !== 1 ? 'pharmacies' : 'pharmacy'} ${found !== 1 ? 'have' : 'has'} it`
+    : 'No pharmacy had it in stock';
+  if (sublineEl) sublineEl.textContent = 'Sorted by best match';
+}
+
 function emptyBlock() {
   return '<div class="state-block state-block--empty" role="listitem">' +
     'No pharmacy has reported this product yet. Try a different spelling or a nearby area.</div>';
@@ -96,51 +119,64 @@ function pill(text, tone, icon = '', extra = '') {
   return `<span class="pill pill--${tone}${extra ? ' ' + extra : ''}">${icon}${escapeHtml(text)}</span>`;
 }
 
+function getInitials(name) {
+  return String(name || '').trim().split(/\s+/).slice(0, 2)
+    .map(w => w[0] || '').join('').toUpperCase() || '?';
+}
+
+function failureCard(name, initials, title, detail) {
+  return `
+    <div class="result-card result-card--failure" role="listitem">
+      <div class="card-head">
+        <div class="card-row">
+          <div class="card-avatar card-avatar--muted" aria-hidden="true">${escapeHtml(initials)}</div>
+          <div class="card-name-block">
+            <span class="card-name">${escapeHtml(name)}</span>
+            <span class="card-meta">${escapeHtml(detail)}</span>
+          </div>
+        </div>
+        <div class="card-pill-row">
+          ${pill(title, 'neutral')}
+          <button type="button" class="btn-trace-link">Details</button>
+        </div>
+      </div>
+    </div>`;
+}
+
 function buildCard(r) {
   const name = r.pharmacy_name || r.pharmacy_id || '';
+  const initials = getInitials(name);
 
   if (r.skipped) {
-    return `
-      <div class="result-card result-card--skipped" role="listitem">
-        <div class="card-head">
-          <div class="card-row"><span class="card-name">${escapeHtml(name)}</span></div>
-          <p class="card-address">Skipped \u2014 you declined access to this pharmacy</p>
-        </div>
-      </div>`;
+    return failureCard(name, initials, 'Skipped', 'You declined access to this pharmacy');
+  }
+  if (r.error) {
+    const msg = r.error_type === 'timeout' ? 'No answer in time'
+              : r.error_type === 'load'    ? "Couldn't load this pharmacy's agent"
+              :                              'No answer';
+    return failureCard(name, initials, msg, 'This pharmacy did not respond in time');
   }
 
   const item = r.items && r.items.length ? r.items[0] : null;
   const hasDistance = typeof r.distance_km === 'number' && isFinite(r.distance_km);
   const age = formatAge(r.last_updated);
-
   const stock = STOCK[item && STOCK[item.availability] ? item.availability : 'unknown'];
-  const nafdac = NAFDAC[NAFDAC[r.nafdac_status] ? r.nafdac_status : 'unchecked'];
+  const nafdac = NAFDAC[r.nafdac_status] || NAFDAC.unchecked;
   const price = item ? priceText(item) : null;
-
-  // Stock and price sit on the card's top panel and the other pills follow in the body,
-  // so the pill order in the card stays: stock, price, NAFDAC, prescription, sample.
-  const offer = [
-    pill(stock.label, stock.tone),
-    price ? pill(price, 'neutral', '', 'pill--price') : '',
-  ].join('');
-  const pills = [
-    pill(nafdac.label, nafdac.tone, SHIELD_ICON),
-    item && item.prescription_only ? pill('Prescription needed', 'neutral') : '',
-    r.demo ? pill('Sample data', 'neutral') : '',
-  ].join('');
-
-  const head = `
-    <div class="card-head">
-      <div class="card-row">
-        <span class="card-name">${escapeHtml(name)}</span>
-        ${hasDistance ? `<span class="card-distance">${escapeHtml(r.distance_km.toFixed(1))} km</span>` : ''}
-      </div>
-      ${r.address ? `<p class="card-address">${escapeHtml(r.address)}</p>` : ''}
-      <div class="card-offer">${offer}</div>
-    </div>`;
-
-  const product = item ? productLabel(item) : '';
   const isOut = !!item && item.availability === 'out';
+  const product = item ? productLabel(item) : '';
+
+  const metaParts = [];
+  if (hasDistance) metaParts.push(`${r.distance_km.toFixed(1)} km`);
+  if (age) metaParts.push(`Updated ${age}`);
+  const meta = metaParts.join(' · ');
+
+  const pillRow = [
+    pill(stock.label, stock.tone),
+    !isOut ? pill(nafdac.label, nafdac.tone, SHIELD_ICON) : '',
+    item && item.prescription_only ? '<span class="pill pill--rx">Prescription needed</span>' : '',
+    r.demo ? pill('Sample data', 'neutral') : '',
+  ].filter(Boolean).join('');
 
   const reserve = item ? `
     <button
@@ -161,13 +197,22 @@ function buildCard(r) {
 
   return `
     <div class="result-card${isOut ? ' result-card--out' : ''}" role="listitem">
-      ${head}
+      <div class="card-head">
+        <div class="card-row">
+          <div class="card-avatar" aria-hidden="true">${escapeHtml(initials)}</div>
+          <div class="card-name-block">
+            <span class="card-name">${escapeHtml(name)}</span>
+            ${meta ? `<span class="card-meta">${escapeHtml(meta)}</span>` : ''}
+          </div>
+          ${price ? `<span class="card-price">${escapeHtml(price)}</span>` : ''}
+        </div>
+        <div class="card-pill-row">${pillRow}</div>
+      </div>
+      ${product || reserve ? `
       <div class="card-body">
         ${product ? `<p class="card-product">${escapeHtml(product)}</p>` : ''}
-        <div class="card-pills">${pills}</div>
-        ${age ? `<p class="card-updated">Updated ${escapeHtml(age)}</p>` : ''}
         ${reserve}
-      </div>
+      </div>` : ''}
     </div>`;
 }
 
@@ -179,7 +224,7 @@ function productLabel(item) {
 
 // Returns plain text (not HTML) or null when the item has no price info.
 function priceText(item) {
-  if (item.price_policy === 'hidden') return 'Ask pharmacy';
+  if (item.price_policy === 'hidden') return 'Price on request';
   if (item.price_range) return formatRange(item.price_range);
   if (item.price_ngn != null && item.price_ngn !== '' && isFinite(Number(item.price_ngn))) {
     return NAIRA + Number(item.price_ngn).toLocaleString('en-NG');
@@ -192,7 +237,7 @@ function formatRange(range) {
     return NAIRA + Number(range[0]).toLocaleString('en-NG') + EN_DASH + NAIRA + Number(range[1]).toLocaleString('en-NG');
   }
   const text = String(range);
-  const m = text.match(/^\s*(?:\u20A6|NGN|N)?\s*([\d,]+(?:\.\d+)?)\s*(?:-|\u2013|\u2014|to)\s*(?:\u20A6|NGN|N)?\s*([\d,]+(?:\.\d+)?)\s*$/i);
+  const m = text.match(/^\s*(?:₦|NGN|N)?\s*([\d,]+(?:\.\d+)?)\s*(?:-|–|—|to)\s*(?:₦|NGN|N)?\s*([\d,]+(?:\.\d+)?)\s*$/i);
   if (m) {
     const lo = Number(m[1].replace(/,/g, ''));
     const hi = Number(m[2].replace(/,/g, ''));
@@ -216,7 +261,7 @@ function formatAge(iso) {
   return `${Math.floor(hrs / 24)}d ago`;
 }
 
-// ── Sort / filter (unchanged) ────────────────────────────────────────────────
+// ── Sort / filter ────────────────────────────────────────────────────────────
 
 export function applySort(results, mode) {
   const copy = [...results];
@@ -280,7 +325,7 @@ export function renderParsedChips(parsed, container) {
   for (const { label, key } of fields) {
     if (parsed[key]) {
       const chip = document.createElement('span');
-      chip.className = 'chip';
+      chip.className = 'chip' + (key === 'area' ? ' chip--blue' : '');
       chip.innerHTML = `<span class="chip-label">${label}:</span>${escapeHtml(parsed[key])}`;
       container.appendChild(chip);
     }
