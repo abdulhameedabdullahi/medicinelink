@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Update stock — Pharmacy Kit</title>
+  <meta name="theme-color" content="#177A3E">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/components.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--ml-font); background: var(--ml-bg); color: var(--ml-ink); }
+    img, svg { display: block; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible { outline: none; box-shadow: var(--ml-focus); }
+    .container { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+
+    .site-header { background: var(--ml-surface); border-bottom: 1px solid var(--ml-line); position: sticky; top: 0; z-index: 10; }
+    .header-inner { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+    .ml-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .ml-site-name { font: 700 1rem/1.2 var(--ml-font); color: var(--ml-ink); }
+    .ml-site-by { display: block; font: 500 0.75rem/1 var(--ml-font); color: var(--ml-text-2); margin-top: 2px; }
+
+    /* ── Page layout ────────────────────────────────────────────────────────── */
+    .page-head { padding: 32px 0 24px; }
+    .page-title { font: 800 1.5rem/1.2 var(--ml-font); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .page-sub { font: 500 1rem/1.5 var(--ml-font); color: var(--ml-text-2); }
+
+    /* ── Stock table ────────────────────────────────────────────────────────── */
+    .stock-section { padding-bottom: 48px; }
+    .stock-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 0 16px;
+      flex: 1; min-width: 200px; max-width: 360px;
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-pill);
+      background: var(--ml-surface);
+    }
+    .search-box:focus-within { border-color: var(--ml-green-700); }
+    .search-box input { flex: 1; border: none; outline: none; background: transparent; font: 500 0.9375rem/1 var(--ml-font); color: var(--ml-ink); }
+    .search-box input::placeholder { color: var(--ml-text-2); }
+    .btn-add {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 0 20px;
+      background: var(--ml-green-700); color: #fff;
+      border: none; border-radius: var(--ml-r-md); cursor: pointer;
+      font: 700 0.9375rem/1 var(--ml-font);
+      flex-shrink: 0;
+    }
+    .btn-add:hover { background: var(--ml-green-800); }
+
+    .stock-table-wrap {
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-lg);
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: var(--ml-bg); }
+    th {
+      text-align: left; padding: 10px 16px;
+      font: 700 0.6875rem/1 var(--ml-font);
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--ml-text-2);
+      border-bottom: 1px solid var(--ml-line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ml-line);
+      font: 500 0.9375rem/1.4 var(--ml-font);
+      color: var(--ml-ink);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--ml-bg); }
+
+    .pill-avail {
+      display: inline-flex; align-items: center;
+      padding: 3px 10px; border-radius: var(--ml-r-pill);
+      font: 600 0.75rem/1 var(--ml-font);
+      white-space: nowrap;
+    }
+    .pill-plenty { background: var(--ml-ok-bg); color: var(--ml-ok-fg); }
+    .pill-few    { background: var(--ml-warn-bg); color: var(--ml-warn-fg); }
+    .pill-out    { background: var(--ml-line-2); color: var(--ml-text-2); }
+
+    .avail-select {
+      min-height: 36px; padding: 0 10px;
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-sm);
+      background: var(--ml-surface); color: var(--ml-ink);
+      font: 500 0.875rem/1 var(--ml-font);
+      cursor: pointer;
+    }
+    .avail-select:focus { outline: none; border-color: var(--ml-green-700); }
+
+    .price-input {
+      min-height: 36px; padding: 0 10px;
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-sm);
+      background: var(--ml-surface); color: var(--ml-ink);
+      font: 500 0.875rem/1 var(--ml-mono);
+      width: 110px;
+    }
+    .price-input:focus { outline: none; border-color: var(--ml-green-700); }
+
+    .btn-row-delete {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: var(--ml-r-sm);
+      background: none; border: 1px solid var(--ml-line); cursor: pointer;
+      color: var(--ml-text-2);
+    }
+    .btn-row-delete:hover { background: var(--ml-err-bg); border-color: var(--ml-err-fg); color: var(--ml-err-fg); }
+
+    /* ── Save bar ────────────────────────────────────────────────────────────── */
+    .save-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: var(--ml-surface);
+      border-top: 1px solid var(--ml-line);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+    .save-bar.visible { transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .save-bar { transition: none; } }
+    .save-bar-msg { font: 500 0.875rem/1 var(--ml-font); color: var(--ml-text-2); }
+    .save-bar-actions { display: flex; gap: 10px; }
+    .btn-save {
+      min-height: 44px; padding: 0 20px;
+      background: var(--ml-green-700); color: #fff;
+      border: none; border-radius: var(--ml-r-md); cursor: pointer;
+      font: 800 0.9375rem/1 var(--ml-font);
+    }
+    .btn-save:hover { background: var(--ml-green-800); }
+    .btn-revert {
+      min-height: 44px; padding: 0 16px;
+      background: var(--ml-surface); border: 1px solid var(--ml-line); color: var(--ml-ink);
+      border-radius: var(--ml-r-md); cursor: pointer;
+      font: 700 0.875rem/1 var(--ml-font);
+    }
+
+    /* ── Add row modal ───────────────────────────────────────────────────────── */
+    .ml-overlay { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; background: rgba(15,30,46,0.45); }
+    .ml-overlay.hidden { display: none; }
+    .ml-modal {
+      width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+      padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
+      border-radius: var(--ml-r-xl) var(--ml-r-xl) 0 0;
+      background: var(--ml-surface); color: var(--ml-ink); margin: 0 auto;
+    }
+    @media (min-width: 720px) { .ml-overlay { align-items: center; padding: 16px; } .ml-modal { border-radius: var(--ml-r-xl); } }
+    .modal-title { font: 800 1.25rem/1.2 var(--ml-font); letter-spacing: -0.02em; margin-bottom: 20px; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-header .modal-title { margin-bottom: 0; }
+    .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+    .modal-actions button { width: 100%; min-height: 48px; padding: 0 20px; border-radius: var(--ml-r-md); font: 700 0.9375rem/1 var(--ml-font); cursor: pointer; }
+    .modal-actions .btn-primary { background: var(--ml-green-700); color: #fff; border: none; }
+    .modal-actions .btn-primary:hover { background: var(--ml-green-800); }
+    .modal-actions .btn-secondary { background: var(--ml-surface); border: 1px solid var(--ml-line); color: var(--ml-ink); }
+    .btn-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--ml-line); border-radius: var(--ml-r-md); cursor: pointer; color: var(--ml-ink); }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-label { font: 700 0.75rem/1 var(--ml-font); color: var(--ml-text-2); text-transform: uppercase; letter-spacing: 0.06em; }
+    .form-label .optional { font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .form-input, .form-select {
+      min-height: 48px; padding: 0 16px;
+      border: 1px solid var(--ml-line); border-radius: var(--ml-r-md);
+      background: var(--ml-surface); color: var(--ml-ink);
+      font: 500 1rem/1 var(--ml-font);
+    }
+    .form-input:focus, .form-select:focus { outline: none; border-color: var(--ml-green-700); box-shadow: var(--ml-focus); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    @media (max-width: 600px) {
+      th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="ml-lockup" href="index.html">
+        <img src="brand/logo/mark-small.svg" width="20" height="23" alt="" aria-hidden="true">
+        <div>
+          <span class="ml-site-name">Pharmacy Kit</span>
+          <span class="ml-site-by">by MedicineLink</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1 class="page-title">Update stock</h1>
+        <p class="page-sub">Change availability and prices. Unsaved changes show a save bar at the bottom.</p>
+      </div>
+    </section>
+
+    <section class="stock-section">
+      <div class="container">
+        <div class="stock-toolbar">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="stock-search" placeholder="Filter medicines" autocomplete="off" aria-label="Filter stock list">
+          </div>
+          <button type="button" class="btn-add" id="btn-add-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Add medicine
+          </button>
+        </div>
+
+        <div class="stock-table-wrap">
+          <table id="stock-table" aria-label="Stock list">
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th>Availability</th>
+                <th>Price (NGN)</th>
+                <th>NAFDAC no.</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="stock-tbody">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <p id="no-results" style="display:none;padding:24px;text-align:center;font:500 0.9375rem/1 var(--ml-font);color:var(--ml-text-2)">No medicines match your search.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="save-bar" id="save-bar" aria-live="polite">
+    <span class="save-bar-msg" id="save-bar-msg">Unsaved changes</span>
+    <div class="save-bar-actions">
+      <button type="button" class="btn-revert" id="btn-revert">Revert</button>
+      <button type="button" class="btn-save" id="btn-save">Save stock.json</button>
+    </div>
+  </div>
+
+  <!-- Add medicine overlay -->
+  <div id="add-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="ml-modal">
+      <div class="modal-header">
+        <h2 id="add-title" class="modal-title">Add medicine</h2>
+        <button class="btn-icon" id="btn-close-add" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="a-name">Medicine name</label>
+        <input type="text" id="a-name" class="form-input" placeholder="e.g. Amoxicillin" autocomplete="off">
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="a-strength">Strength <span class="optional">(optional)</span></label>
+          <input type="text" id="a-strength" class="form-input" placeholder="e.g. 500 mg" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="a-form">Form <span class="optional">(optional)</span></label>
+          <input type="text" id="a-form" class="form-input" placeholder="e.g. capsule" autocomplete="off">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label" for="a-avail">Availability</label>
+          <select id="a-avail" class="form-select">
+            <option value="plenty">In stock</option>
+            <option value="few">Few left</option>
+            <option value="out">Out of stock</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="a-price">Price <span class="optional">(optional)</span></label>
+          <input type="number" id="a-price" class="form-input" placeholder="e.g. 1200" min="0" step="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="a-nafdac">NAFDAC number <span class="optional">(optional)</span></label>
+        <input type="text" id="a-nafdac" class="form-input" placeholder="e.g. A4-1234" autocomplete="off" style="font-family:var(--ml-mono)">
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font:500 0.9375rem/1.5 var(--ml-font);color:var(--ml-ink)">
+          <input type="checkbox" id="a-rx" style="width:18px;height:18px;accent-color:var(--ml-green-700)">
+          Prescription required
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="btn-confirm-add">Add to stock</button>
+        <button type="button" class="btn-secondary" id="btn-cancel-add">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    const DEMO_STOCK = [
+      { id: 'a1', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsule', availability: 'plenty', price_ngn: 1200, nafdac_number: 'A4-1234', prescription_only: true },
+      { id: 'a2', medicine_name: 'Paracetamol', strength: '500 mg', form: 'tablet', availability: 'plenty', price_ngn: 400, nafdac_number: null, prescription_only: false },
+      { id: 'a3', medicine_name: 'Metformin', strength: '850 mg', form: 'tablet', availability: 'few', price_ngn: 800, nafdac_number: null, prescription_only: true },
+      { id: 'a4', medicine_name: 'Omeprazole', strength: '20 mg', form: 'capsule', availability: 'plenty', price_ngn: 650, nafdac_number: null, prescription_only: false },
+      { id: 'a5', medicine_name: 'Ciprofloxacin', strength: '500 mg', form: 'tablet', availability: 'out', price_ngn: null, nafdac_number: null, prescription_only: true },
+    ];
+
+    let stock = JSON.parse(JSON.stringify(DEMO_STOCK));
+    let dirty = false;
+    let searchQuery = '';
+    let nextId = 100;
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function availLabel(a) {
+      return { plenty: 'In stock', few: 'Few left', out: 'Out of stock' }[a] ?? a;
+    }
+    function availClass(a) {
+      return { plenty: 'pill-plenty', few: 'pill-few', out: 'pill-out' }[a] ?? '';
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('stock-tbody');
+      const q = searchQuery.toLowerCase();
+      const filtered = q
+        ? stock.filter(r => `${r.medicine_name} ${r.strength || ''} ${r.form || ''}`.toLowerCase().includes(q))
+        : stock;
+
+      document.getElementById('no-results').style.display = filtered.length ? 'none' : '';
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr data-id="${esc(r.id)}">
+          <td>
+            <span style="font-weight:700">${esc(r.medicine_name)}</span>
+            ${r.strength || r.form ? `<span style="display:block;font-size:0.8125rem;color:var(--ml-text-2);margin-top:2px">${esc([r.strength, r.form].filter(Boolean).join(' '))}</span>` : ''}
+            ${r.prescription_only ? `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1.5px solid var(--ml-text-2);color:var(--ml-text-2);font:700 0.6875rem/1 var(--ml-font);margin-top:4px">Rx</span>` : ''}
+          </td>
+          <td>
+            <select class="avail-select" data-field="availability" aria-label="Availability for ${esc(r.medicine_name)}">
+              <option value="plenty" ${r.availability === 'plenty' ? 'selected' : ''}>In stock</option>
+              <option value="few" ${r.availability === 'few' ? 'selected' : ''}>Few left</option>
+              <option value="out" ${r.availability === 'out' ? 'selected' : ''}>Out of stock</option>
+            </select>
+          </td>
+          <td>
+            <input type="number" class="price-input" data-field="price_ngn" value="${r.price_ngn ?? ''}" placeholder="—" min="0" step="1" aria-label="Price for ${esc(r.medicine_name)}">
+          </td>
+          <td style="font-family:var(--ml-mono);font-size:0.875rem;color:var(--ml-text-2)">${esc(r.nafdac_number || '—')}</td>
+          <td>
+            <button type="button" class="btn-row-delete" data-delete aria-label="Remove ${esc(r.medicine_name)}">
+              <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
+          </td>
+        </tr>`).join('');
+
+      // wire inline changes
+      tbody.querySelectorAll('[data-field]').forEach(el => {
+        el.addEventListener('change', e => {
+          const id = el.closest('tr').dataset.id;
+          const row = stock.find(r => r.id === id);
+          if (!row) return;
+          const field = el.dataset.field;
+          const val = el.type === 'number' ? (el.value ? Number(el.value) : null) : el.value;
+          row[field] = val;
+          markDirty();
+        });
+      });
+
+      tbody.querySelectorAll('[data-delete]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.closest('tr').dataset.id;
+          stock = stock.filter(r => r.id !== id);
+          markDirty();
+          renderTable();
+        });
+      });
+    }
+
+    function markDirty() {
+      dirty = true;
+      document.getElementById('save-bar').classList.add('visible');
+    }
+
+    document.getElementById('stock-search').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      renderTable();
+    });
+
+    // Add medicine
+    const addOverlay = document.getElementById('add-overlay');
+    document.getElementById('btn-add-row').addEventListener('click', () => {
+      ['a-name','a-strength','a-form','a-nafdac','a-price'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('a-avail').value = 'plenty';
+      document.getElementById('a-rx').checked = false;
+      addOverlay.classList.remove('hidden');
+      document.getElementById('a-name').focus();
+    });
+    document.getElementById('btn-close-add').addEventListener('click', () => addOverlay.classList.add('hidden'));
+    document.getElementById('btn-cancel-add').addEventListener('click', () => addOverlay.classList.add('hidden'));
+    addOverlay.addEventListener('click', e => { if (e.target === addOverlay) addOverlay.classList.add('hidden'); });
+    document.getElementById('btn-confirm-add').addEventListener('click', () => {
+      const name = document.getElementById('a-name').value.trim();
+      if (!name) { document.getElementById('a-name').focus(); return; }
+      stock.push({
+        id: `new-${nextId++}`,
+        medicine_name: name,
+        strength: document.getElementById('a-strength').value.trim() || null,
+        form: document.getElementById('a-form').value.trim() || null,
+        availability: document.getElementById('a-avail').value,
+        price_ngn: document.getElementById('a-price').value ? Number(document.getElementById('a-price').value) : null,
+        nafdac_number: document.getElementById('a-nafdac').value.trim() || null,
+        prescription_only: document.getElementById('a-rx').checked,
+      });
+      markDirty();
+      renderTable();
+      addOverlay.classList.add('hidden');
+    });
+
+    // Save / revert
+    document.getElementById('btn-save').addEventListener('click', () => {
+      const json = JSON.stringify({ last_updated: new Date().toISOString(), items: stock }, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'stock.json';
+      a.click();
+      document.getElementById('save-bar-msg').textContent = 'Downloaded stock.json — replace the file on your site to update.';
+      dirty = false;
+    });
+
+    document.getElementById('btn-revert').addEventListener('click', () => {
+      stock = JSON.parse(JSON.stringify(DEMO_STOCK));
+      dirty = false;
+      searchQuery = '';
+      document.getElementById('stock-search').value = '';
+      document.getElementById('save-bar').classList.remove('visible');
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

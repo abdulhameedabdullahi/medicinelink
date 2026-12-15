@@ -2,6 +2,11 @@
   "metadata": {
     "description": "Check medicine stock and prices at Al-Hasan Pharmacy, Kano. Sample data only."
   },
+  "front_man": "pharmacy_desk",
+  "sly_data_policy": {
+    "outbound_fields": [],
+    "notes": "No private context fields. Stock data, prices and hours are published fields. No patient or user PII is stored or forwarded."
+  },
   "llm_config": {
     "model_name": "openai/gpt-4o-mini"
   },

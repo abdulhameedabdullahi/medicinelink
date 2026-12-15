@@ -2,6 +2,11 @@
   "metadata": {
     "description": "Reports whether a product appears in a snapshot of the NAFDAC public register. Registration status only. Sample data only."
   },
+  "front_man": "checker_desk",
+  "sly_data_policy": {
+    "outbound_fields": [],
+    "notes": "No private context. Only NAFDAC numbers supplied by the calling network flow in; only registration status flows out."
+  },
   "llm_config": {
     "model_name": "openai/gpt-4o-mini"
   },

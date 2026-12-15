@@ -2,6 +2,11 @@
   "metadata": {
     "description": "Find medicine stock and prices across independent pharmacies in Kano. Calls registered pharmacy networks after user consent."
   },
+  "front_man": "coordinator",
+  "sly_data_policy": {
+    "outbound_fields": [],
+    "notes": "No private context fields flow outbound. User query is the only input. Pharmacy results are shown directly to the user; no PII is forwarded to peer networks."
+  },
   "llm_config": {
     "model_name": "openai/gpt-4o-mini"
   },

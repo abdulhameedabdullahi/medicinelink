@@ -33,7 +33,7 @@
       <nav class="header-nav">
         <a href="#stock">Stock</a>
         <a href="#contact">Contact</a>
-        <a href="#assistant">Ask our assistant</a>
+        <a href="#assistant" id="nav-assistant">Ask our assistant</a>
       </nav>
     </div>
   </header>
@@ -95,7 +95,7 @@
       </div>
     </section>
 
-    <section id="assistant" class="assistant-section">
+    <section id="assistant" class="assistant-section" hidden>
       <div class="container">
         <h2>Ask our assistant</h2>
         <p class="section-note">Check if we have a specific medicine. This assistant only knows this pharmacy's stock.</p>
@@ -127,6 +127,16 @@
     } else {
       document.getElementById('map-link').remove();
     }
+
+    fetch('./profile.json').then(r => r.json()).then(profile => {
+      if (profile.assistant === true) {
+        document.getElementById('assistant').removeAttribute('hidden');
+      } else {
+        document.getElementById('nav-assistant')?.remove();
+      }
+    }).catch(() => {
+      document.getElementById('nav-assistant')?.remove();
+    });
   </script>
   <script type="module" src="site.js"></script>
   <script type="module" src="js/app.js"></script>
