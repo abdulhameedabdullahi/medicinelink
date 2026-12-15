@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your pharmacy — Pharmacy Kit</title>
+  <meta name="theme-color" content="#177A3E">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/components.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--ml-font); background: var(--ml-bg); color: var(--ml-ink); min-height: 100vh; }
+    img, svg { display: block; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible { outline: none; box-shadow: var(--ml-focus); }
+    .container { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+    /* ── Header ─────────────────────────────────────────────────────────────── */
+    .site-header {
+      background: var(--ml-surface);
+      border-bottom: 1px solid var(--ml-line);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .header-inner { display: flex; align-items: center; gap: 12px; min-height: 60px; }
+    .ml-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .ml-site-name { font: 700 1rem/1.2 var(--ml-font); color: var(--ml-ink); }
+    .ml-site-by { display: block; font: 500 0.75rem/1 var(--ml-font); color: var(--ml-text-2); margin-top: 2px; }
+
+    /* ── Step indicator ─────────────────────────────────────────────────────── */
+    .step-bar {
+      display: flex; align-items: center; gap: 0;
+      padding: 0;
+      background: var(--ml-surface);
+      border-bottom: 1px solid var(--ml-line);
+    }
+    .step-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 14px 8px 12px;
+      position: relative;
+    }
+    .step-item::after {
+      content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      width: 1px; height: 24px; background: var(--ml-line);
+    }
+    .step-item:last-child::after { display: none; }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--ml-line-2); color: var(--ml-text-2);
+      font: 700 0.75rem/1 var(--ml-font);
+    }
+    .step-label {
+      font: 600 0.6875rem/1 var(--ml-font);
+      color: var(--ml-text-2);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .step-item--active .step-num { background: var(--ml-green-700); color: #fff; }
+    .step-item--active .step-label { color: var(--ml-green-700); }
+    .step-item--done .step-num { background: var(--ml-ok-bg); color: var(--ml-ok-fg); }
+    .step-item--done .step-label { color: var(--ml-text-2); }
+
+    /* ── Wizard panels ──────────────────────────────────────────────────────── */
+    .wizard-panel { display: none; padding: 32px 0 48px; }
+    .wizard-panel.active { display: block; }
+    .panel-title {
+      font: 800 1.5rem/1.2 var(--ml-font);
+      letter-spacing: -0.02em;
+      color: var(--ml-ink);
+      margin-bottom: 8px;
+    }
+    .panel-sub {
+      font: 500 1rem/1.5 var(--ml-font);
+      color: var(--ml-text-2);
+      margin-bottom: 28px;
+    }
+
+    /* ── Form elements ──────────────────────────────────────────────────────── */
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-label {
+      font: 700 0.75rem/1 var(--ml-font);
+      color: var(--ml-text-2);
+      text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .form-label .optional { font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .form-input, .form-select, .form-textarea {
+      min-height: 52px; padding: 0 16px;
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-md);
+      background: var(--ml-surface); color: var(--ml-ink);
+      font: 500 1rem/1 var(--ml-font);
+    }
+    .form-textarea { min-height: 100px; padding: 14px 16px; line-height: 1.5; resize: vertical; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      outline: none; border-color: var(--ml-green-700); box-shadow: var(--ml-focus);
+    }
+    .form-hint { font: 500 0.8125rem/1.4 var(--ml-font); color: var(--ml-text-2); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ── Hours rows ─────────────────────────────────────────────────────────── */
+    .hours-row {
+      display: grid; grid-template-columns: 100px 1fr 1fr; gap: 10px; align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ml-line);
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { font: 600 0.875rem/1 var(--ml-font); color: var(--ml-ink); }
+    .hours-input { min-height: 44px; padding: 0 12px; border: 1px solid var(--ml-line); border-radius: var(--ml-r-sm); background: var(--ml-surface); color: var(--ml-ink); font: 500 0.875rem/1 var(--ml-font); }
+    .hours-input:focus { outline: none; border-color: var(--ml-green-700); }
+
+    /* ── Stock textarea ─────────────────────────────────────────────────────── */
+    .stock-editor {
+      width: 100%; min-height: 220px; padding: 14px 16px;
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-md);
+      background: var(--ml-surface); color: var(--ml-ink);
+      font: 500 0.875rem/1.6 var(--ml-mono);
+      resize: vertical;
+    }
+    .stock-editor:focus { outline: none; border-color: var(--ml-green-700); box-shadow: var(--ml-focus); }
+
+    /* ── Privacy info boxes ─────────────────────────────────────────────────── */
+    .privacy-card {
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-lg);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .privacy-card-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      background: var(--ml-surface);
+      border-bottom: 1px solid var(--ml-line);
+    }
+    .privacy-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .privacy-dot--green { background: var(--ml-ok-fg); }
+    .privacy-dot--amber { background: var(--ml-warn-fg); }
+    .privacy-title { font: 700 0.9375rem/1.2 var(--ml-font); color: var(--ml-ink); }
+    .privacy-body { padding: 14px 16px; font: 500 0.875rem/1.5 var(--ml-font); color: var(--ml-text-2); background: var(--ml-bg); }
+    .privacy-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .privacy-list li::before { content: '— '; color: var(--ml-text-2); }
+
+    /* ── Publish card ───────────────────────────────────────────────────────── */
+    .publish-preview {
+      background: var(--ml-surface);
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-lg);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .publish-preview-head {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--ml-line);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .publish-avatar {
+      width: 44px; height: 44px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 14px;
+      background: var(--ml-green-700); color: #fff;
+      font: 800 0.875rem/1 var(--ml-font);
+    }
+    .publish-name { font: 700 1rem/1.2 var(--ml-font); color: var(--ml-ink); }
+    .publish-address { font: 500 0.8125rem/1.3 var(--ml-font); color: var(--ml-text-2); margin-top: 2px; }
+    .publish-preview-body { padding: 14px 16px; }
+    .kv-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
+    .kv-grid dt { font: 700 0.6875rem/1 var(--ml-font); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ml-text-2); align-self: center; white-space: nowrap; }
+    .kv-grid dd { font: 500 0.9375rem/1.4 var(--ml-font); color: var(--ml-ink); overflow-wrap: anywhere; }
+    .publish-note {
+      padding: 12px 14px;
+      background: var(--ml-blue-50);
+      border: 1px solid var(--ml-line);
+      border-radius: var(--ml-r-md);
+      font: 500 0.875rem/1.5 var(--ml-font); color: var(--ml-text-2);
+      margin-bottom: 20px;
+    }
+    .download-block {
+      background: var(--ml-dark);
+      border-radius: var(--ml-r-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .download-title {
+      font: 700 0.875rem/1.2 var(--ml-font);
+      color: var(--ml-dark-text);
+      margin-bottom: 10px;
+    }
+    .download-code {
+      font: 500 0.875rem/1.6 var(--ml-mono);
+      color: var(--ml-dark-muted);
+      overflow-wrap: anywhere;
+    }
+    .download-code mark { background: rgba(255,255,255,0.08); color: var(--ml-dark-ok); padding: 1px 4px; border-radius: 3px; }
+
+    /* ── Nav buttons ────────────────────────────────────────────────────────── */
+    .wizard-nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 8px; margin-top: 8px;
+      border-top: 1px solid var(--ml-line);
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 0 28px;
+      background: var(--ml-green-700); color: #fff;
+      border: none; border-radius: var(--ml-r-md); cursor: pointer;
+      font: 800 0.9375rem/1 var(--ml-font);
+    }
+    .btn-primary:hover { background: var(--ml-green-800); }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 0 20px;
+      background: var(--ml-surface); border: 1px solid var(--ml-line); color: var(--ml-ink);
+      border-radius: var(--ml-r-md); cursor: pointer;
+      font: 700 0.9375rem/1 var(--ml-font);
+    }
+    .btn-back:hover { background: var(--ml-bg); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="ml-lockup" href="index.html">
+        <img src="brand/logo/mark-small.svg" width="20" height="23" alt="" aria-hidden="true">
+        <div>
+          <span class="ml-site-name">Pharmacy Kit</span>
+          <span class="ml-site-by">by MedicineLink</span>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <nav class="step-bar" aria-label="Setup steps">
+    <div class="step-item step-item--active" id="step-nav-1" aria-current="step">
+      <span class="step-num">1</span>
+      <span class="step-label">Your pharmacy</span>
+    </div>
+    <div class="step-item" id="step-nav-2">
+      <span class="step-num">2</span>
+      <span class="step-label">Stock</span>
+    </div>
+    <div class="step-item" id="step-nav-3">
+      <span class="step-num">3</span>
+      <span class="step-label">Privacy</span>
+    </div>
+    <div class="step-item" id="step-nav-4">
+      <span class="step-num">4</span>
+      <span class="step-label">Publish</span>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── Step 1: Your pharmacy ──────────────────────────────────────────── -->
+    <div class="wizard-panel active" id="panel-1">
+      <div class="container">
+        <h1 class="panel-title">Your pharmacy</h1>
+        <p class="panel-sub">Basic details shown on your public page.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="f-name">Pharmacy name</label>
+          <input type="text" id="f-name" class="form-input" placeholder="e.g. Al-Hasan Pharmacy" autocomplete="organization" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="f-address">Address</label>
+          <input type="text" id="f-address" class="form-input" placeholder="Street, area, city" autocomplete="street-address">
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="f-phone">Phone</label>
+            <input type="tel" id="f-phone" class="form-input" placeholder="+234 XXX XXXX XXX" autocomplete="tel">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-whatsapp">WhatsApp <span class="optional">(optional)</span></label>
+            <input type="tel" id="f-whatsapp" class="form-input" placeholder="Same as phone?" autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:4px">
+          <label class="form-label">Opening hours</label>
+          <div style="border:1px solid var(--ml-line);border-radius:var(--ml-r-md);overflow:hidden;background:var(--ml-surface)">
+            <div class="hours-row">
+              <span class="hours-day">Mon–Sat</span>
+              <input type="text" class="hours-input" id="f-hours-open" placeholder="08:00" value="08:00" aria-label="Mon–Sat opening time">
+              <input type="text" class="hours-input" id="f-hours-close" placeholder="21:00" value="21:00" aria-label="Mon–Sat closing time">
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Sunday</span>
+              <input type="text" class="hours-input" id="f-hours-sun-open" placeholder="Closed" aria-label="Sunday opening time">
+              <input type="text" class="hours-input" id="f-hours-sun-close" placeholder="Closed" aria-label="Sunday closing time">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-top:16px">
+          <div class="form-group">
+            <label class="form-label" for="f-lat">Latitude <span class="optional">(optional)</span></label>
+            <input type="number" id="f-lat" class="form-input" placeholder="e.g. 12.0022" step="any">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-lng">Longitude <span class="optional">(optional)</span></label>
+            <input type="number" id="f-lng" class="form-input" placeholder="e.g. 8.5227" step="any">
+          </div>
+        </div>
+
+        <div class="wizard-nav">
+          <span></span>
+          <button type="button" class="btn-primary" id="btn-next-1">
+            Next: Stock
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Step 2: Stock ──────────────────────────────────────────────────── -->
+    <div class="wizard-panel" id="panel-2">
+      <div class="container">
+        <h1 class="panel-title">Your stock list</h1>
+        <p class="panel-sub">List the medicines you stock. Each line: name, strength, form, price (optional). Edit this later at any time.</p>
+
+        <div class="form-group">
+          <label class="form-label" for="f-stock">Medicines</label>
+          <textarea id="f-stock" class="stock-editor" placeholder="Amoxicillin 500 mg capsule&#10;Paracetamol 500 mg tablet&#10;Metformin 850 mg tablet&#10;Lisinopril 10 mg tablet&#10;Omeprazole 20 mg capsule" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea>
+          <p class="form-hint">One medicine per line. Prices and NAFDAC numbers can be added later.</p>
+        </div>
+
+        <div class="form-group" style="margin-top:4px">
+          <label class="form-label">Or upload a CSV</label>
+          <label style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:1px dashed var(--ml-line);border-radius:var(--ml-r-md);background:var(--ml-surface);cursor:pointer;font:500 0.9375rem/1 var(--ml-font);color:var(--ml-text-2)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="csv-label">Choose CSV file</span>
+            <input type="file" id="f-csv" accept=".csv,text/csv" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
+          </label>
+          <p class="form-hint">Columns: medicine_name, strength, form, price_ngn, nafdac_number, prescription_only</p>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn-back" id="btn-back-2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-primary" id="btn-next-2">
+            Next: Privacy
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Step 3: Privacy ────────────────────────────────────────────────── -->
+    <div class="wizard-panel" id="panel-3">
+      <div class="container">
+        <h1 class="panel-title">What you publish</h1>
+        <p class="panel-sub">Pharmacy Kit publishes only what you enter here. You control your site.</p>
+
+        <div class="privacy-card">
+          <div class="privacy-card-head">
+            <span class="privacy-dot privacy-dot--green"></span>
+            <span class="privacy-title">Published publicly</span>
+          </div>
+          <div class="privacy-body">
+            <ul class="privacy-list">
+              <li>Your pharmacy's name, address, and phone number</li>
+              <li>Opening hours (Mon–Sat and Sunday)</li>
+              <li>Your stock list (medicine names and availability)</li>
+              <li>Prices, if you choose to include them</li>
+              <li>Your site URL (linked from MedicineLink patient search)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="privacy-card">
+          <div class="privacy-card-head">
+            <span class="privacy-dot privacy-dot--amber"></span>
+            <span class="privacy-title">Never published by this kit</span>
+          </div>
+          <div class="privacy-body">
+            <ul class="privacy-list">
+              <li>Your sales records or transaction history</li>
+              <li>Patient names or enquiry history</li>
+              <li>Your API keys or any credentials</li>
+              <li>Anything you have not entered into these fields</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="padding:16px;background:var(--ml-bg);border:1px solid var(--ml-line);border-radius:var(--ml-r-md);margin-top:4px">
+          <p style="font:500 0.875rem/1.55 var(--ml-font);color:var(--ml-text-2)">Your site files are generated locally and hosted on the platform you choose (GitHub Pages, Netlify, etc.). MedicineLink does not store or transmit your data.</p>
+        </div>
+
+        <div class="form-group" style="margin-top:20px">
+          <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer">
+            <input type="checkbox" id="f-privacy-agree" style="width:20px;height:20px;margin-top:2px;accent-color:var(--ml-green-700);flex-shrink:0">
+            <span style="font:500 0.9375rem/1.5 var(--ml-font);color:var(--ml-ink)">I understand what will be published and I agree to publish accurate stock information.</span>
+          </label>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn-back" id="btn-back-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-primary" id="btn-next-3" disabled>
+            Next: Publish
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Step 4: Publish ────────────────────────────────────────────────── -->
+    <div class="wizard-panel" id="panel-4">
+      <div class="container">
+        <h1 class="panel-title">Ready to publish</h1>
+        <p class="panel-sub">Review your details, then download your site files and deploy to any static host.</p>
+
+        <div class="publish-preview" id="publish-preview-card">
+          <div class="publish-preview-head">
+            <div class="publish-avatar" id="publish-avatar">PH</div>
+            <div>
+              <p class="publish-name" id="publish-name">Your pharmacy</p>
+              <p class="publish-address" id="publish-address"></p>
+            </div>
+          </div>
+          <div class="publish-preview-body">
+            <dl class="kv-grid" id="publish-kv"></dl>
+          </div>
+        </div>
+
+        <div class="publish-note">
+          Pharmacy Kit generates a static website you host yourself. No monthly fees. You update stock by editing one file.
+        </div>
+
+        <div class="download-block">
+          <p class="download-title">Deploy to Netlify (free)</p>
+          <p class="download-code">
+            1. Download your site files below<br>
+            2. Go to <mark>netlify.com/drop</mark><br>
+            3. Drag your folder into the drop zone<br>
+            4. Share your new URL with MedicineLink
+          </p>
+        </div>
+
+        <div class="wizard-nav">
+          <button type="button" class="btn-back" id="btn-back-4">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <button type="button" class="btn-primary" id="btn-download">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download site files
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module">
+    let currentStep = 1;
+
+    function goTo(step) {
+      document.querySelectorAll('.wizard-panel').forEach((p, i) => {
+        p.classList.toggle('active', i + 1 === step);
+      });
+      document.querySelectorAll('.step-item').forEach((item, i) => {
+        const n = i + 1;
+        item.classList.remove('step-item--active', 'step-item--done');
+        if (n === step) item.classList.add('step-item--active');
+        else if (n < step) item.classList.add('step-item--done');
+        item.setAttribute('aria-current', n === step ? 'step' : 'false');
+      });
+      currentStep = step;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getInitials(name) {
+      return String(name).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'PH';
+    }
+
+    function updatePublishPreview() {
+      const name = document.getElementById('f-name').value.trim() || 'Your pharmacy';
+      const address = document.getElementById('f-address').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const open = document.getElementById('f-hours-open').value;
+      const close = document.getElementById('f-hours-close').value;
+
+      document.getElementById('publish-avatar').textContent = getInitials(name);
+      document.getElementById('publish-name').textContent = name;
+      document.getElementById('publish-address').textContent = address;
+      document.getElementById('publish-kv').innerHTML = [
+        phone ? `<dt>Phone</dt><dd>${esc(phone)}</dd>` : '',
+        (open && close) ? `<dt>Mon–Sat</dt><dd>${esc(open)} – ${esc(close)}</dd>` : '',
+      ].filter(Boolean).join('');
+    }
+
+    document.getElementById('btn-next-1').addEventListener('click', () => goTo(2));
+    document.getElementById('btn-back-2').addEventListener('click', () => goTo(1));
+    document.getElementById('btn-next-2').addEventListener('click', () => goTo(3));
+    document.getElementById('btn-back-3').addEventListener('click', () => goTo(2));
+    document.getElementById('btn-next-3').addEventListener('click', () => { updatePublishPreview(); goTo(4); });
+    document.getElementById('btn-back-4').addEventListener('click', () => goTo(3));
+
+    document.getElementById('f-privacy-agree').addEventListener('change', e => {
+      document.getElementById('btn-next-3').disabled = !e.target.checked;
+    });
+
+    document.getElementById('f-csv').addEventListener('change', e => {
+      const f = e.target.files[0];
+      if (f) {
+        document.getElementById('csv-label').textContent = f.name;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const lines = ev.target.result.split('\n').filter(Boolean);
+          const header = lines[0]?.split(',').map(h => h.trim().toLowerCase());
+          const nameIdx = header?.indexOf('medicine_name') ?? 0;
+          const rows = lines.slice(1).map(r => r.split(',')[nameIdx]?.trim()).filter(Boolean);
+          if (rows.length) document.getElementById('f-stock').value = rows.join('\n');
+        };
+        reader.readAsText(f);
+      }
+    });
+
+    document.getElementById('btn-download').addEventListener('click', () => {
+      alert('In a full deployment, this would generate and download a zip of your pharmacy site files. For this demo, use one of the example pharmacy sites in pharmacy-kit/sites/.');
+    });
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+  </script>
+</body>
+</html>
