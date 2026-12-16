@@ -1,277 +1,228 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="care">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pharmacy Map — MedicineLink</title>
-  <meta name="description" content="Map of pharmacies near you in Kano.">
-  <meta name="theme-color" content="#177A3E">
-  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
-  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
-  <link rel="stylesheet" href="brand/fonts/fonts.css">
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="brand/tokens.css">
-  <link rel="stylesheet" href="brand/components.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/restyle.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-  <style>
-    body { padding-bottom: 72px; }
-    .map-page-header { position: sticky; top: 0; z-index: 400; }
-    #map {
-      position: fixed;
-      top: 60px; bottom: 72px; left: 0; right: 0;
-      z-index: 1;
-    }
-    @media (min-width: 720px) {
-      #map { bottom: 0; }
-      body { padding-bottom: 0; }
-      .bottom-nav { display: none; }
-    }
-    .map-fallback {
-      display: none; position: fixed;
-      top: 60px; bottom: 72px; left: 0; right: 0;
-      background: var(--ml-bg);
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 12px; padding: 24px;
-      text-align: center;
-    }
-    .map-fallback p { font: 500 1rem/1.5 var(--ml-font); color: var(--ml-text-2); }
-    .map-pharmacy-sheet {
-      position: fixed;
-      bottom: 72px; left: 0; right: 0;
-      z-index: 300;
-      background: var(--ml-surface);
-      border-top: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-xl) var(--ml-r-xl) 0 0;
-      padding: 20px 20px 24px;
-      transform: translateY(100%);
-      transition: transform 0.3s ease;
-    }
-    .map-pharmacy-sheet.open { transform: translateY(0); }
-    @media (prefers-reduced-motion: reduce) {
-      .map-pharmacy-sheet { transition: none; }
-    }
-    @media (min-width: 720px) {
-      .map-pharmacy-sheet { left: auto; right: 16px; bottom: 16px; width: 360px; border-radius: var(--ml-r-xl); border: 1px solid var(--ml-line); }
-      .map-pharmacy-sheet.open { transform: none; }
-    }
-    .sheet-handle {
-      width: 44px; height: 5px; border-radius: 3px;
-      background: var(--ml-line); margin: 0 auto 16px;
-    }
-    .sheet-pharmacy-row {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
-    }
-    .sheet-name {
-      font: 700 1rem/1.25 var(--ml-font); color: var(--ml-ink);
-      flex: 1; min-width: 0;
-    }
-    .sheet-meta {
-      font: 500 0.8125rem/1.3 var(--ml-font); color: var(--ml-text-2);
-      margin-top: 2px;
-    }
-    .sheet-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-    .sheet-actions { display: flex; gap: 10px; }
-    .sheet-actions .ml-btn { flex: 1; }
-    .sheet-close {
-      position: absolute; top: 16px; right: 16px;
-      background: none; border: none; cursor: pointer;
-      color: var(--ml-text-2); padding: 8px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharmacy Map — MedicineLink</title>
+<meta name="description" content="Map of pharmacies near you in Kano.">
+<meta name="theme-color" content="#EEF2EA">
+<link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="brand/fonts/fonts.css">
+<link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="brand/care.css">
+<link rel="stylesheet" href="brand/agent.css">
+<link rel="stylesheet" href="brand/components.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+#map {
+  position: fixed;
+  top: 64px; bottom: 84px; left: 0; right: 0;
+  z-index: 1;
+}
+@media (min-width: 1024px) {
+  #map { bottom: 0; }
+}
+.map-sheet {
+  position: fixed;
+  bottom: 84px; left: 0; right: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  border-top: 1px solid var(--line);
+  padding: 8px 20px 24px;
+  transform: translateY(100%);
+  transition: transform var(--dur-3) var(--ease);
+}
+.map-sheet.open { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .map-sheet { transition: none; } }
+@media (min-width: 1024px) {
+  .map-sheet { left: auto; right: 20px; bottom: 20px; width: 360px; border-radius: var(--r-xl); border: 1px solid var(--line); box-shadow: var(--shadow-3); }
+  .map-sheet.open { transform: none; }
+}
+.sheet-handle {
+  width: 44px; height: 5px; border-radius: 3px;
+  background: var(--line-2); margin: 0 auto 16px;
+}
+.sheet-ph-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.sheet-name { font: 700 1rem/1.25 var(--font-care); color: var(--ink); flex: 1; min-width: 0; }
+.sheet-meta { font: 500 .8125rem/1.3 var(--font-care); color: var(--ink-3); margin-top: 2px; }
+.sheet-hours { font: 500 .8125rem/1.4 var(--font-care); color: var(--ink-3); margin-bottom: 14px; }
+.sheet-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.sheet-actions { display: flex; gap: 10px; }
+.sheet-actions .btn { flex: 1; justify-content: center; }
+.sheet-close {
+  position: absolute; top: 16px; right: 16px;
+  background: none; border: none; cursor: pointer;
+  color: var(--ink-3); padding: 8px;
+  border-radius: var(--r-sm);
+}
+.sheet-close:hover { background: var(--surface-2); color: var(--ink); }
+.map-fallback {
+  display: none; position: fixed;
+  top: 64px; bottom: 84px; left: 0; right: 0;
+  background: var(--bg);
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px; padding: 24px; text-align: center;
+}
+.map-fallback.show { display: flex; }
+.map-fallback p { font: 500 1rem/1.5 var(--font-care); color: var(--ink-3); }
+/* Leaflet popup overrides */
+.leaflet-popup-content-wrapper { border-radius: var(--r-md) !important; box-shadow: var(--shadow-2) !important; font-family: var(--font-care) !important; }
+</style>
 </head>
 <body>
 
-  <header class="site-header map-page-header">
-    <div class="container header-inner">
-      <a class="ml-lockup" href="/">
-        <img src="brand/logo/mark-small.svg" width="26" height="30" alt="" aria-hidden="true">
-        <span class="ml-wordmark"><span class="ml-wordmark__a">Medicine</span><span class="ml-wordmark__b">Link</span></span>
-      </a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="map.html" aria-current="page">Map</a>
-        <a href="../checker/">Checker</a>
-        <a href="about.html">About</a>
-      </nav>
-      <div class="header-actions">
-        <button class="ml-btn--icon" aria-label="Go back" onclick="history.back()">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 18l-6-6 6-6"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7M5.5 9.5V19a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.9-3.2 8.5-7 9.5-3.8-1-7-4.6-7-9.5V6l7-3z"/><path d="M9 11.5l2 2 4-4.5"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 2.5h4l2 5-3 1.75A11 11 0 0013.75 14l1.75-3 5 2v4a2 2 0 01-2 2C9 19 5 11 5.5 2.5z"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
 
-  <div id="map" role="application" aria-label="Map of pharmacies near you"></div>
-
-  <div class="map-pharmacy-sheet" id="pharmacy-sheet" aria-live="polite">
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <button class="sheet-close" id="btn-close-sheet" aria-label="Close pharmacy details">
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-      </svg>
+<header class="topbar" role="banner">
+  <div class="container topbar__in">
+    <a class="lockup" href="/">
+      <img src="brand/logo/mark-ink.svg" width="30" height="30" alt="MedicineLink">
+      <span class="wordmark">Medicine<strong>Link</strong></span>
+    </a>
+    <nav class="topnav" aria-label="Site navigation">
+      <a href="/">Home</a>
+      <a href="map.html" aria-current="page">Map</a>
+      <a href="../checker/">Checker</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button class="iconbtn" aria-label="Go back" onclick="history.back()">
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
     </button>
-    <div id="sheet-content"></div>
   </div>
+</header>
 
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <a href="/" class="bnav-item">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-      </span>
-      <span class="bnav-label">Home</span>
-    </a>
-    <a href="map.html" class="bnav-item bnav-item--active" aria-current="page">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
-          <circle cx="12" cy="10" r="3"/>
-        </svg>
-      </span>
-      <span class="bnav-label">Map</span>
-    </a>
-    <a href="../checker/" class="bnav-item">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
-        </svg>
-      </span>
-      <span class="bnav-label">Checker</span>
-    </a>
-    <a href="about.html" class="bnav-item">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 16v-4M12 8h.01"/>
-        </svg>
-      </span>
-      <span class="bnav-label">About</span>
-    </a>
-  </nav>
+<div id="map" role="application" aria-label="Map of pharmacies near you"></div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script type="module">
-    const PHARMACIES = [
-      {
-        id: 'pharmacy-1',
-        name: 'Al-Hasan Pharmacy',
-        address: '12 Zaria Road, Sabon Gari, Kano',
-        lat: 12.0022, lng: 8.5227,
-        accent: '#1F5FBF',
-        hours: 'Mon–Sat 08:00–21:00 · Sun 12:00–18:00',
-        phone: '+234 803 000 0001',
-        whatsapp: '+2348030000001',
-        demo: true,
-      },
-      {
-        id: 'pharmacy-2',
-        name: "Fatima's Chemist",
-        address: '7 Nasarawa Road, Nasarawa GRA, Kano',
-        lat: 11.9971, lng: 8.5156,
-        accent: '#177A3E',
-        hours: 'Mon–Sat 07:30–20:00 · Sun closed',
-        phone: '+234 803 000 0002',
-        whatsapp: '+2348030000002',
-        demo: true,
-      },
-      {
-        id: 'pharmacy-3',
-        name: 'Unity Pharmacy',
-        address: '23 Kofar Nassarawa, Kofar Nassarawa, Kano',
-        lat: 12.0088, lng: 8.5312,
-        accent: '#6B4FA0',
-        hours: 'Mon–Sat 08:00–22:00 · Sun 09:00–17:00',
-        phone: '+234 803 000 0003',
-        whatsapp: '+2348030000003',
-        demo: true,
-      },
-    ];
+<div class="map-fallback" id="map-fallback">
+  <p>Map could not be loaded. <a href="/">Search from home</a> to find pharmacies.</p>
+</div>
 
-    function esc(s) {
-      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
+<div class="map-sheet" id="pharmacy-sheet" aria-live="polite">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <button class="sheet-close" id="btn-close-sheet" aria-label="Close pharmacy details">
+    <svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg>
+  </button>
+  <div id="sheet-content"></div>
+</div>
 
-    function getInitials(name) {
-      return String(name).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
-    }
+<nav class="bottomnav" aria-label="Main navigation">
+  <a href="/" aria-label="Home"><svg width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg></a>
+  <a href="map.html" aria-current="page" aria-label="Map"><svg width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg></a>
+  <a href="../checker/" aria-label="Checker"><svg width="22" height="22" aria-hidden="true"><use href="#i-shield"/></svg></a>
+  <a href="about.html" aria-label="About"><svg width="22" height="22" aria-hidden="true"><use href="#i-info"/></svg></a>
+</nav>
 
-    try {
-      const mapEl = document.getElementById('map');
-      const sheet = document.getElementById('pharmacy-sheet');
-      const sheetContent = document.getElementById('sheet-content');
-      const closeBtn = document.getElementById('btn-close-sheet');
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script type="module">
+  const PHARMACIES = [
+    {
+      id: 'pharmacy-1',
+      name: 'Al-Hasan Pharmacy',
+      address: '12 Zaria Road, Sabon Gari, Kano',
+      lat: 12.0022, lng: 8.5227,
+      accent: '#1F5FBF',
+      hours: 'Mon–Sat 08:00–21:00 · Sun 12:00–18:00',
+      phone: '+234 803 000 0001',
+      whatsapp: '+2348030000001',
+      demo: true,
+    },
+    {
+      id: 'pharmacy-2',
+      name: "Fatima's Chemist",
+      address: '7 Nasarawa Road, Nasarawa GRA, Kano',
+      lat: 11.9971, lng: 8.5156,
+      accent: '#177A3E',
+      hours: 'Mon–Sat 07:30–20:00 · Sun closed',
+      phone: '+234 803 000 0002',
+      whatsapp: '+2348030000002',
+      demo: true,
+    },
+    {
+      id: 'pharmacy-3',
+      name: 'Unity Pharmacy',
+      address: '23 Kofar Nassarawa, Kofar Nassarawa, Kano',
+      lat: 12.0088, lng: 8.5312,
+      accent: '#6B4FA0',
+      hours: 'Mon–Sat 08:00–22:00 · Sun 09:00–17:00',
+      phone: '+234 803 000 0003',
+      whatsapp: '+2348030000003',
+      demo: true,
+    },
+  ];
 
-      const map = L.map(mapEl, {
-        center: [12.0022, 8.5227],
-        zoom: 13,
-        zoomControl: true,
+  function esc(s) {
+    return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function getInitials(name) {
+    return String(name).trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase() || '?';
+  }
+
+  try {
+    const mapEl = document.getElementById('map');
+    const sheet = document.getElementById('pharmacy-sheet');
+    const sheetContent = document.getElementById('sheet-content');
+    const closeBtn = document.getElementById('btn-close-sheet');
+
+    const map = L.map(mapEl, {
+      center: [12.0022, 8.5227],
+      zoom: 13,
+      zoomControl: true,
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    PHARMACIES.forEach(ph => {
+      const initials = getInitials(ph.name);
+      const icon = L.divIcon({
+        className: '',
+        html: `<div style="background:#fff;border:2.5px solid ${ph.accent};border-radius:10px;padding:5px 10px;font:700 12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:${ph.accent};white-space:nowrap;box-shadow:0 2px 8px rgba(14,26,18,.14);">${esc(initials)}</div>`,
+        iconSize: [null, null],
+        iconAnchor: [24, 20],
       });
 
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19,
-      }).addTo(map);
+      const marker = L.marker([ph.lat, ph.lng], { icon, alt: ph.name }).addTo(map);
+      marker.on('click', () => showSheet(ph));
+    });
 
-      PHARMACIES.forEach(ph => {
-        const initials = getInitials(ph.name);
-        const icon = L.divIcon({
-          className: '',
-          html: `<div style="
-            background:#fff;border:2.5px solid ${ph.accent};
-            border-radius:8px;padding:4px 8px;
-            font:700 12px/1.3 system-ui,sans-serif;
-            color:${ph.accent};white-space:nowrap;
-            box-shadow:0 2px 8px rgba(0,0,0,0.12);">${esc(initials)}</div>`,
-          iconSize: [null, null],
-          iconAnchor: [24, 20],
-        });
+    closeBtn.addEventListener('click', () => sheet.classList.remove('open'));
 
-        const marker = L.marker([ph.lat, ph.lng], { icon, alt: ph.name }).addTo(map);
-        marker.on('click', () => showSheet(ph));
-      });
-
-      closeBtn.addEventListener('click', () => sheet.classList.remove('open'));
-
-      function showSheet(ph) {
-        const initials = getInitials(ph.name);
-        sheetContent.innerHTML = `
-          <div class="sheet-pharmacy-row">
-            <div class="card-avatar" style="background:${esc(ph.accent)}" aria-hidden="true">${esc(initials)}</div>
-            <div>
-              <p class="sheet-name">${esc(ph.name)}</p>
-              <p class="sheet-meta">${esc(ph.address)}</p>
-            </div>
+    function showSheet(ph) {
+      const initials = getInitials(ph.name);
+      sheetContent.innerHTML = `
+        <div class="sheet-ph-row">
+          <div class="card-avatar" style="background:${esc(ph.accent)};width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font:800 1rem/1 var(--font-care);color:#fff;flex-shrink:0" aria-hidden="true">${esc(initials)}</div>
+          <div>
+            <p class="sheet-name">${esc(ph.name)}</p>
+            <p class="sheet-meta">${esc(ph.address)}</p>
           </div>
-          <div class="sheet-pills">
-            <span class="pill pill--ok">In stock</span>
-            ${ph.demo ? '<span class="pill pill--neutral">Sample data</span>' : ''}
-          </div>
-          <p style="font:500 0.8125rem/1.4 var(--ml-font);color:var(--ml-text-2);margin-bottom:16px">${esc(ph.hours)}</p>
-          <div class="sheet-actions">
-            <a href="detail.html?pharmacy=${esc(ph.id)}" class="ml-btn">View details</a>
-            <a href="tel:${esc(ph.phone)}" class="ml-btn ml-btn--secondary">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1h3l1.5 3.5-1.75 1.75A10.5 10.5 0 0 0 10.75 10L12.5 8.25 16 9.75V13c0 1.1-.9 2-2 2C6.5 15 1 9.5 1 3c0-1.1.9-2 2-2z" fill="currentColor"/></svg>
-              Call
-            </a>
-          </div>`;
-        sheet.classList.add('open');
-        map.panTo([ph.lat, ph.lng]);
-      }
-
-    } catch (err) {
-      document.getElementById('map').style.display = 'none';
-      const fallback = document.createElement('div');
-      fallback.className = 'map-fallback';
-      fallback.innerHTML = '<p>Map could not be loaded. <a href="/">Search from home</a> to find pharmacies.</p>';
-      document.body.appendChild(fallback);
+        </div>
+        <div class="sheet-pills">
+          <span class="badge badge--ok">In stock</span>
+          ${ph.demo ? '<span class="badge badge--none">Sample data</span>' : ''}
+        </div>
+        <p class="sheet-hours">${esc(ph.hours)}</p>
+        <div class="sheet-actions">
+          <a href="detail.html?pharmacy=${esc(ph.id)}" class="btn btn--primary">View details</a>
+          <a href="tel:${esc(ph.phone)}" class="btn btn--ghost">
+            <svg width="16" height="16" aria-hidden="true"><use href="#i-phone"/></svg>
+            Call
+          </a>
+        </div>`;
+      sheet.classList.add('open');
+      map.panTo([ph.lat, ph.lng]);
     }
-  </script>
+
+  } catch (err) {
+    document.getElementById('map').style.display = 'none';
+    document.getElementById('map-fallback').classList.add('show');
+  }
+</script>
 </body>
 </html>

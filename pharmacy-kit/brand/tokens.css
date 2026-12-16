@@ -1,75 +1,142 @@
+/* =====================================================================
+   MedicineLink — design tokens (single source of truth)
+   Two modes share one brand:
+     [data-theme="care"]  → patients & pharmacies: premium, light, lemon-green
+     [data-theme="agent"] → the agentic layer: dark neon glass
+   Never hard-code a colour outside this file (logo SVGs excepted).
+   ===================================================================== */
+
+:root,
+[data-theme="care"] {
+  /* Brand */
+  --lime-500: #A6E22E;
+  --lime-600: #8ACB12;
+  --lime-100: #EEF8DA;
+  --lime-050: #F6FBEC;
+  --lime-text: #3D7A08;
+
+  /* Neutrals */
+  --ink: #0E1A12;
+  --ink-2: #55615A;
+  --ink-3: #7C8781;
+  --bg: #EEF2EA;
+  --surface: #FFFFFF;
+  --surface-2: #F6F8F3;
+  --line: #E2E8DD;
+  --line-2: #EDF1E9;
+
+  /* Photo / illustration backdrop */
+  --photo: #A9C7C9;
+  --photo-soft: #DDEBEB;
+
+  /* Status */
+  --ok-fg: #3D7A08;   --ok-bg: #EEF8DA;
+  --warn-fg: #8A5A00; --warn-bg: #FFF1D2;
+  --err-fg: #B42318;  --err-bg: #FDE7E4;
+  --none-fg: #55615A; --none-bg: #EDF1E9;
+  --info-fg: #1D5FB8; --info-bg: #E4EEFB;
+
+  /* Glass */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(255, 255, 255, 0.9);
+  --glass-blur: 20px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(14, 26, 18, 0.04), 0 1px 0 rgba(14, 26, 18, 0.03);
+  --shadow-2: 0 12px 32px -16px rgba(14, 26, 18, 0.18);
+  --shadow-3: 0 28px 60px -28px rgba(14, 26, 18, 0.28);
+  --shadow-lime: 0 10px 24px -10px rgba(138, 203, 18, 0.65);
+
+  /* Focus */
+  --focus: 0 0 0 3px #FFFFFF, 0 0 0 5px #0E1A12;
+}
+
+[data-theme="agent"] {
+  --a-bg: #070B18;
+  --a-bg-2: #0B1124;
+  --a-panel: rgba(18, 24, 52, 0.62);
+  --a-panel-solid: #111833;
+  --a-line: rgba(150, 165, 255, 0.16);
+  --a-line-strong: rgba(150, 165, 255, 0.34);
+  --a-text: #E8ECFF;
+  --a-text-2: #A3AED6;
+  --a-text-3: #6F7AA6;
+
+  --a-lime: #B8F84A;
+  --a-mint: #3EE6A8;
+  --a-violet: #8B7CFF;
+  --a-magenta: #E1457E;
+  --a-amber: #FFC65C;
+  --a-red: #FF6B6B;
+
+  --a-glow-mint: 0 0 0 1px rgba(62, 230, 168, 0.45), 0 0 24px rgba(62, 230, 168, 0.28);
+  --a-glow-lime: 0 0 0 1px rgba(184, 248, 74, 0.5), 0 0 28px rgba(184, 248, 74, 0.3);
+  --a-glow-panel: 0 0 0 1px var(--a-line), 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 60px -20px rgba(139, 124, 255, 0.25);
+  --a-blur: 18px;
+  --focus: 0 0 0 2px #070B18, 0 0 0 4px #B8F84A;
+}
+
 :root {
-  /* ── Brand greens ─────────────────────────────────────────────────────── */
-  --ml-green-700: #177A3E;
-  --ml-green-800: #11602F;
-  --ml-green-500: #1E9B4B;
-  --ml-lime-100:  #DDF5C2;
-  --ml-green-50:  #E4F5E9;
+  /* Type families */
+  --font-care: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-agent: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
 
-  /* ── Brand blues ──────────────────────────────────────────────────────── */
-  --ml-blue-600:  #1F5FBF;
-  --ml-blue-50:   #E3EDFB;
+  /* Type scale */
+  --fs-display: clamp(2rem, 1.4rem + 3vw, 3.5rem);
+  --fs-h1: clamp(1.625rem, 1.3rem + 1.6vw, 2.5rem);
+  --fs-h2: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  --fs-h3: 1.125rem;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-caption: 0.75rem;
+  --fs-label: 0.6875rem;
 
-  /* ── Neutrals ─────────────────────────────────────────────────────────── */
-  --ml-ink:      #0F1E2E;
-  --ml-text-2:   #4A5A66;
-  --ml-bg:       #F5F8F6;
-  --ml-surface:  #FFFFFF;
-  --ml-line:     #E3EAE5;
-  --ml-line-2:   #EEF1EF;
+  /* Radius */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
 
-  /* ── Status ───────────────────────────────────────────────────────────── */
-  --ml-ok-fg:   #177A3E; --ml-ok-bg:   #E4F5E9;
-  --ml-warn-fg: #7A4F00; --ml-warn-bg: #FFF3D6;
-  --ml-err-fg:  #A12D1C; --ml-err-bg:  #FBE6E2;
-  --ml-none-fg: #4A5A66; --ml-none-bg: #EEF1EF;
+  /* Space */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-20: 80px;
 
-  /* ── Dark surfaces (trace drawer, About network section) ──────────────── */
-  --ml-dark:        #0F1E2E;
-  --ml-dark-2:      #13283A;
-  --ml-dark-line:   #22384B;
-  --ml-dark-text:   #D5DEE4;
-  --ml-dark-muted:  #A9B8C2;
-  --ml-dark-ok:     #8EDB9F;
-  --ml-dark-warn:   #F5C76B;
-  --ml-dark-info:   #7FB2FF;
+  /* Layout */
+  --container: 1200px;
+  --container-narrow: 720px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-h-mobile: 84px;
+  --nav-h-desktop: 72px;
 
-  /* ── Type ─────────────────────────────────────────────────────────────── */
-  --ml-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ml-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms; --dur-2: 220ms; --dur-3: 360ms;
 
-  /* ── Shape ────────────────────────────────────────────────────────────── */
-  --ml-r-sm:   8px;
-  --ml-r-md:   14px;
-  --ml-r-lg:   20px;
-  --ml-r-xl:   28px;
-  --ml-r-pill: 999px;
-
-  /* ── Elevation / focus ────────────────────────────────────────────────── */
-  --ml-shadow-hairline: 0 1px 0 #E3EAE5;
-  --ml-focus: 0 0 0 3px #FFFFFF, 0 0 0 5px #1F5FBF;
-
-  /* ── Pharmacy accent (overridden per-pharmacy) ────────────────────────── */
-  --ph-accent: var(--ml-green-700);
-
-  /* ── Legacy aliases (kept during site-by-site migration) ─────────────── */
-  --ml-green:       var(--ml-green-700);
-  --ml-green-hover: var(--ml-green-800);
-  --ml-white:       var(--ml-surface);
-  --ml-paper:       var(--ml-bg);
-  --ml-line-soft:   var(--ml-line-2);
-  --ml-text-3:      var(--ml-text-2);
-  --ml-chip:        var(--ml-line-2);
-  --ml-accent:      var(--ml-green-700);
-  --ml-accent-hover: var(--ml-green-800);
-  --ml-radius-sm:   var(--ml-r-sm);
-  --ml-radius:      var(--ml-r-md);
-  --ml-radius-lg:   var(--ml-r-lg);
-  --ml-trace-bg:    var(--ml-dark);
-  --ml-trace-text:  var(--ml-dark-text);
-  --ml-trace-muted: var(--ml-dark-muted);
-  --ml-trace-ok:    var(--ml-dark-ok);
-  --ml-trace-err:   #F2A89B;
-  --ml-trace-warn:  var(--ml-dark-warn);
-  --ml-trace-load:  var(--ml-dark-info);
+  /* ── Legacy --ml-* aliases (keep old site CSS working during migration) ─── */
+  --ml-font: var(--font-care);
+  --ml-mono: var(--font-mono);
+  --ml-ink: var(--ink);
+  --ml-text-2: var(--ink-3);
+  --ml-bg: var(--bg);
+  --ml-surface: var(--surface);
+  --ml-line: var(--line);
+  --ml-line-2: var(--line-2);
+  --ml-green-700: #177A3E; --ml-green-800: #11602F; --ml-green-500: #1E9B4B;
+  --ml-lime-100: var(--lime-100); --ml-green-50: var(--lime-050);
+  --ml-blue-600: var(--info-fg); --ml-blue-50: var(--info-bg);
+  --ml-ok-fg: var(--ok-fg); --ml-ok-bg: var(--ok-bg);
+  --ml-warn-fg: var(--warn-fg); --ml-warn-bg: var(--warn-bg);
+  --ml-err-fg: var(--err-fg); --ml-err-bg: var(--err-bg);
+  --ml-none-fg: var(--none-fg); --ml-none-bg: var(--none-bg);
+  --ml-r-sm: 8px; --ml-r-md: 14px; --ml-r-lg: 20px; --ml-r-xl: 28px; --ml-r-pill: 999px;
+  --ml-shadow-hairline: var(--shadow-1);
+  --ml-focus: var(--focus);
+  --ml-dark: var(--a-bg); --ml-dark-2: var(--a-bg-2);
+  --ml-dark-line: rgba(150,165,255,0.34); --ml-dark-text: var(--a-text);
+  --ml-dark-muted: var(--a-text-2); --ml-dark-ok: var(--a-mint);
+  --ml-dark-warn: var(--a-amber); --ml-dark-info: #7FB2FF;
+  --ph-accent: var(--lime-500);
 }

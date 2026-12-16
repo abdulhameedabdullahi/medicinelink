@@ -114,4 +114,29 @@
   /* Motion */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-1: 120ms; --dur-2: 220ms; --dur-3: 360ms;
+
+  /* ── Legacy --ml-* aliases (keep old site CSS working during migration) ─── */
+  --ml-font: var(--font-care);
+  --ml-mono: var(--font-mono);
+  --ml-ink: var(--ink);
+  --ml-text-2: var(--ink-3);
+  --ml-bg: var(--bg);
+  --ml-surface: var(--surface);
+  --ml-line: var(--line);
+  --ml-line-2: var(--line-2);
+  --ml-green-700: #177A3E; --ml-green-800: #11602F; --ml-green-500: #1E9B4B;
+  --ml-lime-100: var(--lime-100); --ml-green-50: var(--lime-050);
+  --ml-blue-600: var(--info-fg); --ml-blue-50: var(--info-bg);
+  --ml-ok-fg: var(--ok-fg); --ml-ok-bg: var(--ok-bg);
+  --ml-warn-fg: var(--warn-fg); --ml-warn-bg: var(--warn-bg);
+  --ml-err-fg: var(--err-fg); --ml-err-bg: var(--err-bg);
+  --ml-none-fg: var(--none-fg); --ml-none-bg: var(--none-bg);
+  --ml-r-sm: 8px; --ml-r-md: 14px; --ml-r-lg: 20px; --ml-r-xl: 28px; --ml-r-pill: 999px;
+  --ml-shadow-hairline: var(--shadow-1);
+  --ml-focus: var(--focus);
+  --ml-dark: var(--a-bg); --ml-dark-2: var(--a-bg-2);
+  --ml-dark-line: rgba(150,165,255,0.34); --ml-dark-text: var(--a-text);
+  --ml-dark-muted: var(--a-text-2); --ml-dark-ok: var(--a-mint);
+  --ml-dark-warn: var(--a-amber); --ml-dark-info: #7FB2FF;
+  --ph-accent: var(--lime-500);
 }
