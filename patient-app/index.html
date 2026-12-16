@@ -1,86 +1,77 @@
 <!doctype html>
-<html lang="en">
-
+<html lang="en" data-theme="care">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MedicineLink — Find medicines near you in Kano</title>
-  <meta name="description"
-    content="Search across independent pharmacies in Kano for medicine stock, prices and NAFDAC registration status.">
-  <meta name="theme-color" content="#177A3E">
-  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
-  <link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
-  <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
-  <link rel="stylesheet" href="brand/fonts/fonts.css">
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="brand/tokens.css">
-  <link rel="stylesheet" href="brand/components.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/restyle.css">
-  <script type="module" src="site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MedicineLink — Find medicine near you in Kano</title>
+<meta name="description" content="Search across independent pharmacies in Kano for medicine stock, prices and NAFDAC registration status.">
+<meta name="theme-color" content="#EEF2EA">
+<link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+<link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
+<link rel="stylesheet" href="brand/fonts/fonts.css">
+<link rel="stylesheet" href="brand/tokens.css">
+<link rel="stylesheet" href="brand/care.css">
+<link rel="stylesheet" href="brand/agent.css">
+<link rel="stylesheet" href="brand/components.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="site.js"></script>
 </head>
-
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="ml-lockup" href="/">
-        <img src="brand/logo/mark-small.svg" width="26" height="30" alt="" aria-hidden="true">
-        <span class="ml-wordmark"><span class="ml-wordmark__a">Medicine</span><span class="ml-wordmark__b">Link</span></span>
-      </a>
-      <nav class="header-nav" aria-label="Main navigation">
-        <a href="/" aria-current="page">Home</a>
-        <a href="map.html">Map</a>
-        <a href="../checker/">Checker</a>
-        <a href="about.html">About</a>
-      </nav>
-      <div class="header-actions">
-        <button class="location-chip" id="btn-location" aria-label="Change area: Sabon Gari, Kano">
-          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/>
-          </svg>
-          <span id="location-label">Sabon Gari, Kano</span>
-        </button>
-        <button class="ml-btn--icon" id="btn-settings" aria-label="Open developer settings">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" stroke="currentColor" stroke-width="1.5" />
-            <path
-              d="M10 1v2M10 17v2M1 10h2M17 10h2M3.22 3.22l1.42 1.42M15.36 15.36l1.42 1.42M3.22 16.78l1.42-1.42M15.36 4.64l1.42-1.42"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
+<!-- Icon sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V19a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></symbol><symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0119 9.8C19 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5l-5.5 2v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.8-3.3 8.3-7.5 9.5-4.2-1.2-7.5-4.7-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol><symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l1.6-5h12.8L20 9.5M4 9.5h16M5 9.5V20h14V9.5M9.5 20v-5.5h5V20"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.2l3.7 3M17.8 7.2l-3.7 3M6.2 16.8l3.7-3M17.8 16.8l-3.7-3"/></symbol><symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M4 12h16"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></svg>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="container topbar__in">
+    <a class="lockup" href="/" aria-label="MedicineLink home">
+      <img src="brand/logo/mark-ink.svg" width="36" height="36" alt="">
+      <span class="wordmark">Medicine<b>Link</b></span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="/" aria-current="page">Home</a>
+      <a href="map.html">Map</a>
+      <a href="../checker/">Check a pack</a>
+      <a href="../pharmacy-kit/">For pharmacies</a>
+      <a href="about.html">How it works</a>
+    </nav>
+    <div class="row row--nowrap">
+      <button class="location-chip" id="btn-location" aria-label="Change area: Sabon Gari, Kano">
+        <svg width="14" height="14" aria-hidden="true"><use href="#i-map-pin"/></svg>
+        <span id="location-label">Sabon Gari, Kano</span>
+      </button>
+      <button class="iconbtn" id="btn-settings" aria-label="Developer settings">
+        <svg width="20" height="20" aria-hidden="true"><use href="#i-settings"/></svg>
+      </button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <!-- nsdeploy runtime mounts here — hidden; engine drives search via site actions -->
-    <div id="agent-app" hidden></div>
+<main>
+  <!-- Agent runtime (hidden, nsdeploy mounts here) -->
+  <div id="agent-app" hidden></div>
 
-    <section class="search-section">
-      <div class="container">
-        <h1>Find your medicine<br>without the walking.</h1>
-        <p class="subtitle">Ask once. We check nearby pharmacies and the NAFDAC register for you.</p>
+  <!-- ── Home section ─────────────────────────────────────────────────────── -->
+  <div class="page bg-hero">
+  <div class="container stack-lg home-section">
 
-        <form id="search-form" class="search-form" novalidate>
-          <div class="search-row">
-            <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.75" />
-              <path d="M14 14l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
-            </svg>
-            <label for="search-input" class="visually-hidden">Search for a medicine</label>
-            <input type="search" id="search-input" name="query" placeholder="e.g. Amoxicillin 500 mg" autocomplete="off"
-              spellcheck="false">
-            <button type="submit" class="ml-btn" id="btn-search">Search</button>
-            <button type="button" class="filter-btn" id="btn-filter" disabled
-              aria-label="Go to sort and filter options">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <path d="M2 4.5h14M5 9h8M7.5 13.5h3" stroke="currentColor" stroke-width="1.75"
-                  stroke-linecap="round" />
-              </svg>
-            </button>
-          </div>
+    <!-- Hero: headline + search -->
+    <div class="hero">
+      <div class="stack">
+        <p class="overline">Sabon Gari, Kano · 3 pharmacies online</p>
+        <h1 class="display"><span class="soft">Find your medicine,</span><br><em>without the walking.</em></h1>
+        <p class="lead">Ask once. We check nearby pharmacies and the NAFDAC register for you, in seconds.</p>
+
+        <form id="search-form" class="search" role="search" novalidate>
+          <svg width="20" height="20" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="search-input">Search medicine</label>
+          <input type="search" id="search-input" name="query" placeholder="e.g. Amoxicillin 500 mg" autocomplete="off" spellcheck="false">
+          <button class="btn btn--primary btn--sm" type="submit" id="btn-search">Search</button>
+          <button type="button" class="iconbtn" id="btn-filter" disabled aria-label="Sort and filter">
+            <svg width="20" height="20" aria-hidden="true"><use href="#i-sliders"/></svg>
+          </button>
         </form>
 
         <div class="examples" aria-label="Quick searches">
@@ -89,326 +80,300 @@
           <button class="btn-example" type="button">Paracetamol 500 mg</button>
           <button class="btn-example" type="button">Metformin 850 mg</button>
         </div>
-
-        <div class="feature-tiles" aria-label="Explore features">
-          <a href="../checker/" class="ml-tile ml-tile--lime">
-            <div class="tile-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
-                <path d="M9 11.5l1.5 1.5 3-3"/>
-              </svg>
-            </div>
-            <div class="tile-content">
-              <p class="tile-title">Check a pack</p>
-              <p class="tile-sub">NAFDAC register</p>
-            </div>
-          </a>
-          <a href="map.html" class="ml-tile ml-tile--blue">
-            <div class="tile-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div class="tile-content">
-              <p class="tile-title">Pharmacies</p>
-              <p class="tile-sub">3 near you</p>
-            </div>
-          </a>
-          <a href="../pharmacy-kit/" class="ml-tile">
-            <div class="tile-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
-              </svg>
-            </div>
-            <div class="tile-content">
-              <p class="tile-title">For pharmacies</p>
-              <p class="tile-sub">Get listed free</p>
-            </div>
-          </a>
-          <a href="about.html" class="ml-tile">
-            <div class="tile-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"/>
-                <path d="M12 16v-4M12 8h.01"/>
-              </svg>
-            </div>
-            <div class="tile-content">
-              <p class="tile-title">How it works</p>
-              <p class="tile-sub">About this app</p>
-            </div>
-          </a>
-        </div>
-
-        <section class="recent-section" id="recent-section" hidden>
-          <h2 class="recent-heading">Recent</h2>
-          <div id="recent-list" class="recent-list" role="list"></div>
-        </section>
       </div>
+    </div>
+
+    <!-- Feature tiles -->
+    <div class="tiles" aria-label="Shortcuts">
+      <a class="tile tile--lime" href="../checker/">
+        <span class="tile__icon">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-scan"/></svg>
+        </span>
+        <span>
+          <span class="tile__title">Check a pack</span><br>
+          <span class="tile__sub">Is it registered?</span>
+        </span>
+      </a>
+      <a class="tile" href="map.html">
+        <span class="tile__icon">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-map"/></svg>
+        </span>
+        <span>
+          <span class="tile__title">Pharmacies</span><br>
+          <span class="tile__sub">3 open near you</span>
+        </span>
+      </a>
+      <a class="tile tile--photo" href="../pharmacy-kit/">
+        <span class="tile__icon" style="background:#fff">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-store"/></svg>
+        </span>
+        <span>
+          <span class="tile__title">For pharmacies</span><br>
+          <span class="tile__sub">Publish your stock</span>
+        </span>
+      </a>
+      <a class="tile" href="about.html">
+        <span class="tile__icon">
+          <svg width="22" height="22" aria-hidden="true"><use href="#i-network"/></svg>
+        </span>
+        <span>
+          <span class="tile__title">How it works</span><br>
+          <span class="tile__sub">See the agents</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Recent searches -->
+    <section id="recent-section" hidden>
+      <div class="row between" style="margin-bottom:var(--s-3)">
+        <h2 class="h3">Recent searches</h2>
+      </div>
+      <div id="recent-list" class="recent-list" role="list"></div>
     </section>
 
-    <section id="results-section" class="results-section hidden" aria-label="Search results">
-      <div class="container">
-        <div class="results-top-row">
-          <div class="results-title-block">
-            <h2 id="results-heading" class="results-heading"></h2>
-            <p id="results-subline" class="results-subline">Sorted by best match</p>
-          </div>
-          <button type="button" class="map-btn" id="btn-map">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            Map
-          </button>
+    <p class="caption muted">Sample data. Prices and stock come from each pharmacy's own website.</p>
+
+  </div>
+  </div>
+
+  <!-- ── Results section ─────────────────────────────────────────────────── -->
+  <section id="results-section" class="page hidden" aria-label="Search results">
+  <div class="container stack-lg" style="padding-top:16px">
+
+    <!-- Results header -->
+    <div class="stack">
+      <div class="row between" style="flex-wrap:wrap;gap:8px;align-items:flex-end">
+        <div class="results-title-block">
+          <h2 id="results-heading" class="results-heading" aria-live="polite"></h2>
+          <p id="results-subline" class="results-subline">Sorted by best match</p>
         </div>
-
-        <div class="sort-toolbar" aria-label="Sort and filter results">
-          <div class="sort-group" role="group" aria-label="Sort by">
-            <button type="button" class="sort-chip" data-sort="default" aria-pressed="true">Best match</button>
-            <button type="button" class="sort-chip" data-sort="distance" aria-pressed="false">Nearest</button>
-            <button type="button" class="sort-chip" data-sort="price" aria-pressed="false">Cheapest</button>
-            <button type="button" class="sort-chip" data-sort="freshness" aria-pressed="false">Freshest</button>
-          </div>
-          <button type="button" class="sort-chip" id="chip-instock" aria-pressed="false">In stock only</button>
-        </div>
-
-        <div class="results-header">
-          <div id="parsed-chips" class="parsed-chips" aria-label="Parsed search terms"></div>
-          <div class="results-controls visually-hidden">
-            <label for="sort-select" class="visually-hidden">Sort results</label>
-            <select id="sort-select">
-              <option value="default">Sort: Best match</option>
-              <option value="price">Price: low to high</option>
-              <option value="distance">Distance: nearest first</option>
-              <option value="freshness">Updated: most recent</option>
-            </select>
-            <label class="checkbox-label">
-              <input type="checkbox" id="filter-instock"> In stock only
-            </label>
-          </div>
-        </div>
-
-        <div class="table-wrapper" role="region" aria-label="Pharmacy results">
-          <div id="results-body" class="results-list" role="list">
-            <!-- cards inserted by results.js -->
-          </div>
-        </div>
-
-        <div id="trace-teaser" class="trace-teaser hidden" role="complementary" aria-label="Agent trace summary"></div>
-
-        <p id="results-disclaimer" class="results-disclaimer hidden"></p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Agent trace drawer (Overlay C) -->
-  <div id="trace-drawer" class="trace-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="trace-drawer-title">
-    <div class="trace-drawer-panel">
-      <div class="trace-drawer-header">
-        <div class="trace-drawer-title-row">
-          <h2 id="trace-drawer-title" class="trace-drawer-title">Agent trace</h2>
-          <span id="trace-live-tag" class="trace-live-tag hidden" aria-live="polite">LIVE</span>
-          <span id="trace-count" class="trace-count-pill" aria-live="polite"></span>
-        </div>
-        <button class="trace-close-btn" id="btn-close-trace" aria-label="Close trace">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
+        <button type="button" class="map-btn" id="btn-map">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-map"/></svg>
+          Map
         </button>
       </div>
 
-      <div class="trace-network-card" id="trace-network-card">
-        <p class="trace-network-label">Network</p>
-        <div class="trace-network-diagram" id="trace-network-diagram" aria-hidden="true">
-          <div class="tnd-node tnd-node--you">You</div>
-          <div class="tnd-lines" id="tnd-lines">
-            <div class="tnd-line"></div>
-            <div class="tnd-line"></div>
-            <div class="tnd-line"></div>
-            <div class="tnd-line"></div>
-          </div>
-          <div class="tnd-agents" id="tnd-agents">
-            <div class="tnd-node tnd-node--ph" data-agent="pharmacy_1">PH1</div>
-            <div class="tnd-node tnd-node--ph" data-agent="pharmacy_2">PH2</div>
-            <div class="tnd-node tnd-node--ph" data-agent="pharmacy_3">PH3</div>
-            <div class="tnd-node tnd-node--check" data-agent="nafdac_checker">CHK</div>
-          </div>
+      <!-- Parsed chips -->
+      <div id="parsed-chips" class="chips" aria-label="Parsed search terms"></div>
+
+      <!-- Segmented sort -->
+      <div class="row between" style="flex-wrap:wrap;gap:8px">
+        <div></div>
+        <div class="segmented sort-toolbar" role="group" aria-label="Sort results">
+          <button class="sort-chip" data-sort="default" aria-pressed="true">Best</button>
+          <button class="sort-chip" data-sort="distance" aria-pressed="false">Nearest</button>
+          <button class="sort-chip" data-sort="price" aria-pressed="false">Cheapest</button>
+          <button class="sort-chip" data-sort="freshness" aria-pressed="false">Freshest</button>
         </div>
       </div>
 
-      <div id="trace-log" class="trace-log" role="log" aria-label="Agent call log"></div>
+      <!-- Stock filter chip -->
+      <div class="chips">
+        <button class="chip sort-chip" id="chip-instock" aria-pressed="false">In stock only</button>
+      </div>
 
-      <p class="trace-empty-msg" id="trace-empty-msg">No events yet. Start a search to see the agent trace.</p>
+      <!-- Hidden controls required by JS -->
+      <div class="sr-only" aria-hidden="true">
+        <label for="sort-select" class="sr-only">Sort</label>
+        <select id="sort-select">
+          <option value="default">Best match</option>
+          <option value="price">Cheapest</option>
+          <option value="distance">Nearest</option>
+          <option value="freshness">Freshest</option>
+        </select>
+        <label><input type="checkbox" id="filter-instock"> In stock only</label>
+      </div>
     </div>
+
+    <!-- Results list -->
+    <div id="results-body" class="results-list" role="list" aria-live="polite"></div>
+
+    <!-- Trace teaser -->
+    <div id="trace-teaser" class="hidden" role="complementary" aria-label="Agent summary"></div>
+
+    <!-- Disclaimer -->
+    <p id="results-disclaimer" class="caption muted hidden"></p>
+
   </div>
+  </section>
 
-  <nav class="bottom-nav" aria-label="Main navigation">
-    <a href="/" class="bnav-item bnav-item--active" aria-current="page">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-          <polyline points="9 22 9 12 15 12 15 22"/>
-        </svg>
-      </span>
-      <span class="bnav-label">Home</span>
-    </a>
-    <a href="map.html" class="bnav-item">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
-          <circle cx="12" cy="10" r="3"/>
-        </svg>
-      </span>
-      <span class="bnav-label">Map</span>
-    </a>
-    <a href="../checker/" class="bnav-item">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/>
-        </svg>
-      </span>
-      <span class="bnav-label">Checker</span>
-    </a>
-    <a href="about.html" class="bnav-item">
-      <span class="bnav-pill">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 16v-4M12 8h.01"/>
-        </svg>
-      </span>
-      <span class="bnav-label">About</span>
-    </a>
-  </nav>
+</main>
 
-  <!-- Consent overlay (shown by runtime before cross-origin agent calls) -->
-  <div id="consent-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
-    <div class="ml-modal">
-      <div class="consent-header">
-        <div class="card-avatar" id="consent-avatar" aria-hidden="true">PH</div>
-        <div>
-          <p id="consent-title" class="consent-pharmacy-name">Connecting to pharmacy</p>
-          <p id="consent-origin" class="consent-origin"></p>
+<!-- Bottom nav (mobile) -->
+<nav class="bottomnav" aria-label="Main navigation">
+  <a href="/" aria-current="page" aria-label="Home">
+    <svg width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg>
+  </a>
+  <a href="map.html" aria-label="Map">
+    <svg width="22" height="22" aria-hidden="true"><use href="#i-map"/></svg>
+  </a>
+  <a href="../checker/" aria-label="Check a pack">
+    <svg width="22" height="22" aria-hidden="true"><use href="#i-shield-check"/></svg>
+  </a>
+  <a href="about.html" aria-label="How it works">
+    <svg width="22" height="22" aria-hidden="true"><use href="#i-network"/></svg>
+  </a>
+</nav>
+
+<!-- ── Trace drawer (agent mode) ─────────────────────────────────────────── -->
+<div id="trace-drawer" class="a-drawer a-bg hidden" data-theme="agent" role="dialog" aria-modal="true" aria-labelledby="trace-drawer-title">
+  <div class="trace-drawer-panel">
+    <div class="trace-drawer-header">
+      <div class="trace-drawer-title-row">
+        <h2 id="trace-drawer-title" class="trace-drawer-title">Agent trace</h2>
+        <span id="trace-live-tag" class="trace-live-tag hidden" aria-live="polite">LIVE</span>
+        <span id="trace-count" class="trace-count-pill" aria-live="polite"></span>
+      </div>
+      <button class="trace-close-btn" id="btn-close-trace" aria-label="Close trace">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="trace-network-card" id="trace-network-card">
+      <p class="trace-network-label">Network</p>
+      <div class="trace-network-diagram" id="trace-network-diagram" aria-hidden="true">
+        <div class="tnd-node tnd-node--you">You</div>
+        <div class="tnd-lines" id="tnd-lines">
+          <div class="tnd-line"></div>
+          <div class="tnd-line"></div>
+          <div class="tnd-line"></div>
+          <div class="tnd-line"></div>
+        </div>
+        <div class="tnd-agents" id="tnd-agents">
+          <div class="tnd-node tnd-node--ph" data-agent="pharmacy_1">PH1</div>
+          <div class="tnd-node tnd-node--ph" data-agent="pharmacy_2">PH2</div>
+          <div class="tnd-node tnd-node--ph" data-agent="pharmacy_3">PH3</div>
+          <div class="tnd-node tnd-node--check" data-agent="nafdac_checker">CHK</div>
         </div>
       </div>
-      <p id="consent-purpose" class="consent-purpose"></p>
-      <label class="consent-all-label">
-        <input type="checkbox" id="consent-all">
-        Allow all MedicineLink pharmacies this session
-      </label>
-      <div class="modal-actions modal-actions--col">
-        <button class="ml-btn" id="btn-allow-session">Allow for this search session</button>
-        <button class="ml-btn ml-btn--secondary" id="btn-allow-once">Allow once</button>
-        <button class="ml-btn ml-btn--ghost" id="btn-deny">Don't allow</button>
+    </div>
+
+    <div id="trace-log" class="trace-log" role="log" aria-label="Agent call log"></div>
+
+    <p class="trace-empty-msg" id="trace-empty-msg">No events yet. Start a search to see the agent trace.</p>
+  </div>
+</div>
+
+<!-- ── Consent overlay ───────────────────────────────────────────────────── -->
+<div id="consent-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+  <div class="modal-sheet">
+    <div class="consent-header">
+      <div class="card-avatar" id="consent-avatar" aria-hidden="true">PH</div>
+      <div>
+        <p id="consent-title" class="consent-pharmacy-name">Connecting to pharmacy</p>
+        <p id="consent-origin" class="consent-origin"></p>
       </div>
     </div>
+    <p id="consent-purpose" class="consent-purpose"></p>
+    <label class="consent-all-label">
+      <input type="checkbox" id="consent-all">
+      Allow all MedicineLink pharmacies this session
+    </label>
+    <div class="modal-actions modal-actions--col">
+      <button class="btn btn--primary btn--block" id="btn-allow-session">Allow for this search session</button>
+      <button class="btn btn--ghost btn--block" id="btn-allow-once">Allow once</button>
+      <button class="btn btn--ghost btn--block" id="btn-deny" style="color:var(--err-fg)">Don't allow</button>
+    </div>
   </div>
+</div>
 
-  <!-- Reservation confirm -->
-  <div id="reservation-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true"
-    aria-labelledby="reservation-title">
-    <div class="ml-modal">
+<!-- ── Reservation overlay ──────────────────────────────────────────────── -->
+<div id="reservation-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="reservation-title">
+  <div class="modal-sheet">
+    <div class="modal-header">
       <h2 id="reservation-title" class="ml-modal-title">Request reservation?</h2>
-      <div id="reservation-details" class="reservation-details"></div>
-
-      <div class="form-group" style="margin-top:16px">
-        <label class="form-label">Quantity</label>
-        <div class="qty-stepper" role="group" aria-label="Quantity">
-          <button type="button" class="qty-btn" id="btn-qty-down" aria-label="Decrease quantity">−</button>
-          <span id="qty-display" class="qty-value" aria-live="polite">1</span>
-          <button type="button" class="qty-btn" id="btn-qty-up" aria-label="Increase quantity">+</button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="reservation-name">Your name <span style="font-weight:400;color:var(--ml-text-2)">(optional)</span></label>
-        <input type="text" id="reservation-name" class="form-input" placeholder="So the pharmacy knows who to expect" autocomplete="name" maxlength="80">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Message preview</label>
-        <div id="reservation-preview" class="msg-preview" aria-live="polite"></div>
-      </div>
-
-      <p class="reservation-note">
-        MedicineLink will not hold this item. The pharmacy must confirm directly by phone or WhatsApp.
-        Nothing is sent without tapping Confirm.
-      </p>
-      <div class="modal-actions">
-        <button class="ml-btn" id="btn-confirm-reservation">Confirm — open WhatsApp</button>
-        <button class="ml-btn ml-btn--secondary" id="btn-cancel-reservation">Cancel</button>
-      </div>
     </div>
-  </div>
+    <div id="reservation-details" class="reservation-details"></div>
 
-  <!-- Developer settings -->
-  <div id="settings-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-    <div class="ml-modal settings-card">
-      <div class="modal-header">
-        <h2 id="settings-title" class="ml-modal-title">Developer settings</h2>
-        <button class="ml-btn--icon" id="btn-close-settings" aria-label="Close settings">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
+    <div class="form-group">
+      <label class="form-label">Quantity</label>
+      <div class="qty-stepper" role="group" aria-label="Quantity">
+        <button type="button" class="qty-btn" id="btn-qty-down" aria-label="Decrease quantity">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-minus"/></svg>
+        </button>
+        <span id="qty-display" class="qty-value" aria-live="polite">1</span>
+        <button type="button" class="qty-btn" id="btn-qty-up" aria-label="Increase quantity">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-plus"/></svg>
         </button>
       </div>
-      <p class="settings-note">
-        MedicineLink uses a hosted AI router — no key is needed to search. Use these settings only if you want to supply
-        your own key (BYOK) for higher limits.
-      </p>
-      <form id="settings-form" novalidate>
-        <div class="form-group">
-          <label for="provider-select">Provider</label>
-          <select id="provider-select">
-            <option value="openrouter">OpenRouter</option>
-            <option value="openai">OpenAI</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="model-input">Model</label>
-          <input type="text" id="model-input" placeholder="e.g. openai/gpt-4o-mini" autocomplete="off">
-        </div>
-        <div class="form-group">
-          <label for="key-input">API key</label>
-          <input type="password" id="key-input" placeholder="Paste your API key" autocomplete="off">
-        </div>
-        <p id="key-test-result" class="key-test-result" aria-live="polite"></p>
-        <div class="settings-actions">
-          <button type="button" class="ml-btn ml-btn--secondary" id="btn-test-key">Test connection</button>
-          <button type="button" class="ml-btn" id="btn-save-key">Save</button>
-          <button type="button" class="ml-btn ml-btn--ghost ml-btn--danger" id="btn-delete-key">Delete saved
-            key</button>
-        </div>
-      </form>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="reservation-name">Your name <span style="font-weight:400;color:var(--ink-2)">(optional)</span></label>
+      <input type="text" id="reservation-name" class="form-input" placeholder="So the pharmacy knows who to expect" autocomplete="name" maxlength="80">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Message preview</label>
+      <div id="reservation-preview" class="msg-preview" aria-live="polite"></div>
+    </div>
+
+    <p class="reservation-note">MedicineLink will not hold this item. The pharmacy must confirm directly by phone or WhatsApp. Nothing is sent without tapping Confirm.</p>
+
+    <div class="modal-actions">
+      <button class="btn btn--primary btn--block" id="btn-confirm-reservation">Confirm — open WhatsApp</button>
+      <button class="btn btn--ghost btn--block" id="btn-cancel-reservation">Cancel</button>
     </div>
   </div>
+</div>
 
-  <!-- Area picker -->
-  <div id="area-overlay" class="ml-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="area-title">
-    <div class="ml-modal">
-      <div class="modal-header">
-        <h2 id="area-title" class="ml-modal-title">Choose your area</h2>
-        <button class="ml-btn--icon" id="btn-close-area" aria-label="Close area picker">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
-        </button>
+<!-- ── Developer settings overlay ───────────────────────────────────────── -->
+<div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <div class="modal-sheet settings-card">
+    <div class="modal-header">
+      <h2 id="settings-title" class="ml-modal-title">Developer settings</h2>
+      <button class="iconbtn" id="btn-close-settings" aria-label="Close settings">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <p class="settings-note">MedicineLink uses a hosted AI router — no key is needed to search. Use these settings only if you want to supply your own key (BYOK) for higher limits.</p>
+    <form id="settings-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="provider-select">Provider</label>
+        <select id="provider-select">
+          <option value="openrouter">OpenRouter</option>
+          <option value="openai">OpenAI</option>
+        </select>
       </div>
-      <div class="area-list">
-        <button class="area-item" data-area="Sabon Gari, Kano" type="button">Sabon Gari</button>
-        <button class="area-item" data-area="Nasarawa GRA, Kano" type="button">Nasarawa GRA</button>
-        <button class="area-item" data-area="Kofar Nassarawa, Kano" type="button">Kofar Nassarawa</button>
-        <button class="area-item" data-area="Fagge, Kano" type="button">Fagge</button>
-        <button class="area-item" data-area="Dala, Kano" type="button">Dala</button>
-        <button class="area-item" data-area="Gwale, Kano" type="button">Gwale</button>
+      <div class="form-group">
+        <label class="form-label" for="model-input">Model</label>
+        <input type="text" id="model-input" class="form-input" placeholder="e.g. openai/gpt-4o-mini" autocomplete="off">
       </div>
+      <div class="form-group">
+        <label class="form-label" for="key-input">API key</label>
+        <input type="password" id="key-input" class="form-input" placeholder="Paste your API key" autocomplete="off">
+      </div>
+      <p id="key-test-result" class="key-test-result" aria-live="polite"></p>
+      <div class="settings-actions">
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-test-key">Test connection</button>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-save-key">Save</button>
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-delete-key" style="color:var(--err-fg)">Delete saved key</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Area picker overlay ───────────────────────────────────────────────── -->
+<div id="area-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="area-title">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 id="area-title" class="ml-modal-title">Choose your area</h2>
+      <button class="iconbtn" id="btn-close-area" aria-label="Close area picker">
+        <svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="area-list">
+      <button class="area-item" data-area="Sabon Gari, Kano" type="button">Sabon Gari</button>
+      <button class="area-item" data-area="Nasarawa GRA, Kano" type="button">Nasarawa GRA</button>
+      <button class="area-item" data-area="Kofar Nassarawa, Kano" type="button">Kofar Nassarawa</button>
+      <button class="area-item" data-area="Fagge, Kano" type="button">Fagge</button>
+      <button class="area-item" data-area="Dala, Kano" type="button">Dala</button>
+      <button class="area-item" data-area="Gwale, Kano" type="button">Gwale</button>
     </div>
   </div>
+</div>
 
-  <script type="module" src="js/app.js"></script>
-  <script type="module" src="js/chips.js"></script>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/chips.js"></script>
 </body>
-
 </html>
