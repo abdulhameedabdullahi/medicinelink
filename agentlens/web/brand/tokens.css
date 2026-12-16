@@ -138,5 +138,5 @@
   --ml-dark-line: rgba(150,165,255,0.34); --ml-dark-text: var(--a-text);
   --ml-dark-muted: var(--a-text-2); --ml-dark-ok: var(--a-mint);
   --ml-dark-warn: var(--a-amber); --ml-dark-info: #7FB2FF;
-  --ph-accent: var(--lime-500);
+  --ph-accent: var(--ml-accent, var(--lime-500));
 }
