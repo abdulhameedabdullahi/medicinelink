@@ -20,15 +20,13 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="ml-lockup">
-        <img src="brand/logo/agentlens-mark.svg" width="22" height="22" alt="" aria-hidden="true">
-        <div>
-          <span class="ml-site-name">AgentLens</span>
-          <span class="ml-site-by">Open-source trust scanner · part of MedicineLink</span>
-        </div>
-      </div>
+  <header class="topbar" role="banner">
+    <div class="container topbar__in">
+      <a class="lockup" href="/">
+        <img src="brand/logo/agentlens-mark.svg" width="28" height="28" alt="AgentLens">
+        <span class="wordmark">Agent<strong>Lens</strong></span>
+      </a>
+      <span class="caption" style="margin-left:auto;color:var(--ink-3);font-size:var(--fs-caption)">Trust scanner · part of MedicineLink</span>
     </div>
   </header>
 
@@ -42,7 +40,7 @@
           <div class="input-row">
             <label for="url-input" class="visually-hidden">Site URL</label>
             <input type="url" id="url-input" placeholder="https://ml-pharmacy-1.netlify.app" autocomplete="off" spellcheck="false">
-            <button type="submit" class="ml-btn" id="btn-scan">Scan</button>
+            <button type="submit" class="btn--primary" id="btn-scan">Scan</button>
           </div>
           <div class="example-urls">
             <span>Try a MedicineLink site:</span>
@@ -102,7 +100,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>AgentLens · Open source · Part of <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink</a></p>
+      <p>AgentLens · Open source · Part of <a href="../../patient-app/">MedicineLink</a></p>
     </div>
   </footer>
 

@@ -16,29 +16,18 @@
   <link rel="stylesheet" href="tokens.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--ml-font); background: var(--ml-bg); color: var(--ml-ink); min-height: 100vh; }
+    body { font-family: var(--font-care); background: var(--bg); color: var(--ink); min-height: 100vh; }
     img, svg { display: block; }
     button, input, select, textarea { font: inherit; }
-    :focus-visible { outline: none; box-shadow: var(--ml-focus); }
+    :focus-visible { outline: none; box-shadow: var(--focus); }
     .container { max-width: 560px; margin: 0 auto; padding: 0 16px; }
-
-    /* ── Header ─────────────────────────────────────────────────────────────── */
-    .site-header {
-      background: var(--ml-surface);
-      border-bottom: 1px solid var(--ml-line);
-      position: sticky; top: 0; z-index: 10;
-    }
-    .header-inner { display: flex; align-items: center; gap: 12px; min-height: 60px; }
-    .ml-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-    .ml-site-name { font: 700 1rem/1.2 var(--ml-font); color: var(--ml-ink); }
-    .ml-site-by { display: block; font: 500 0.75rem/1 var(--ml-font); color: var(--ml-text-2); margin-top: 2px; }
 
     /* ── Step indicator ─────────────────────────────────────────────────────── */
     .step-bar {
       display: flex; align-items: center; gap: 0;
       padding: 0;
-      background: var(--ml-surface);
-      border-bottom: 1px solid var(--ml-line);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
     }
     .step-item {
       flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
@@ -47,193 +36,190 @@
     }
     .step-item::after {
       content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
-      width: 1px; height: 24px; background: var(--ml-line);
+      width: 1px; height: 24px; background: var(--line);
     }
     .step-item:last-child::after { display: none; }
     .step-num {
       width: 24px; height: 24px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      background: var(--ml-line-2); color: var(--ml-text-2);
-      font: 700 0.75rem/1 var(--ml-font);
+      background: var(--line-2); color: var(--ink-3);
+      font: 700 0.75rem/1 var(--font-care);
     }
     .step-label {
-      font: 600 0.6875rem/1 var(--ml-font);
-      color: var(--ml-text-2);
+      font: 600 0.6875rem/1 var(--font-care);
+      color: var(--ink-3);
       text-align: center;
       white-space: nowrap;
     }
-    .step-item--active .step-num { background: var(--ml-green-700); color: #fff; }
-    .step-item--active .step-label { color: var(--ml-green-700); }
-    .step-item--done .step-num { background: var(--ml-ok-bg); color: var(--ml-ok-fg); }
-    .step-item--done .step-label { color: var(--ml-text-2); }
+    .step-item--active .step-num { background: var(--lime-500); color: var(--ink); }
+    .step-item--active .step-label { color: var(--lime-600); }
+    .step-item--done .step-num { background: var(--ok-bg); color: var(--ok-fg); }
+    .step-item--done .step-label { color: var(--ink-3); }
 
     /* ── Wizard panels ──────────────────────────────────────────────────────── */
     .wizard-panel { display: none; padding: 32px 0 48px; }
     .wizard-panel.active { display: block; }
     .panel-title {
-      font: 800 1.5rem/1.2 var(--ml-font);
+      font: 800 1.5rem/1.2 var(--font-care);
       letter-spacing: -0.02em;
-      color: var(--ml-ink);
+      color: var(--ink);
       margin-bottom: 8px;
     }
     .panel-sub {
-      font: 500 1rem/1.5 var(--ml-font);
-      color: var(--ml-text-2);
+      font: 500 1rem/1.5 var(--font-care);
+      color: var(--ink-3);
       margin-bottom: 28px;
     }
 
     /* ── Form elements ──────────────────────────────────────────────────────── */
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
     .form-label {
-      font: 700 0.75rem/1 var(--ml-font);
-      color: var(--ml-text-2);
+      font: 700 0.75rem/1 var(--font-care);
+      color: var(--ink-3);
       text-transform: uppercase; letter-spacing: 0.06em;
     }
     .form-label .optional { font-weight: 400; text-transform: none; letter-spacing: 0; }
     .form-input, .form-select, .form-textarea {
       min-height: 52px; padding: 0 16px;
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-md);
-      background: var(--ml-surface); color: var(--ml-ink);
-      font: 500 1rem/1 var(--ml-font);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--surface); color: var(--ink);
+      font: 500 1rem/1 var(--font-care);
     }
     .form-textarea { min-height: 100px; padding: 14px 16px; line-height: 1.5; resize: vertical; }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
-      outline: none; border-color: var(--ml-green-700); box-shadow: var(--ml-focus);
+      outline: none; border-color: var(--lime-600); box-shadow: var(--focus);
     }
-    .form-hint { font: 500 0.8125rem/1.4 var(--ml-font); color: var(--ml-text-2); }
+    .form-hint { font: 500 0.8125rem/1.4 var(--font-care); color: var(--ink-3); }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     /* ── Hours rows ─────────────────────────────────────────────────────────── */
     .hours-row {
       display: grid; grid-template-columns: 100px 1fr 1fr; gap: 10px; align-items: center;
       padding: 10px 0;
-      border-bottom: 1px solid var(--ml-line);
+      border-bottom: 1px solid var(--line);
     }
     .hours-row:last-child { border-bottom: none; }
-    .hours-day { font: 600 0.875rem/1 var(--ml-font); color: var(--ml-ink); }
-    .hours-input { min-height: 44px; padding: 0 12px; border: 1px solid var(--ml-line); border-radius: var(--ml-r-sm); background: var(--ml-surface); color: var(--ml-ink); font: 500 0.875rem/1 var(--ml-font); }
-    .hours-input:focus { outline: none; border-color: var(--ml-green-700); }
+    .hours-day { font: 600 0.875rem/1 var(--font-care); color: var(--ink); }
+    .hours-input { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface); color: var(--ink); font: 500 0.875rem/1 var(--font-care); }
+    .hours-input:focus { outline: none; border-color: var(--lime-600); }
 
     /* ── Stock textarea ─────────────────────────────────────────────────────── */
     .stock-editor {
       width: 100%; min-height: 220px; padding: 14px 16px;
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-md);
-      background: var(--ml-surface); color: var(--ml-ink);
-      font: 500 0.875rem/1.6 var(--ml-mono);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      background: var(--surface); color: var(--ink);
+      font: 500 0.875rem/1.6 var(--font-mono);
       resize: vertical;
     }
-    .stock-editor:focus { outline: none; border-color: var(--ml-green-700); box-shadow: var(--ml-focus); }
+    .stock-editor:focus { outline: none; border-color: var(--lime-600); box-shadow: var(--focus); }
 
     /* ── Privacy info boxes ─────────────────────────────────────────────────── */
     .privacy-card {
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
       overflow: hidden;
       margin-bottom: 12px;
     }
     .privacy-card-head {
       display: flex; align-items: center; gap: 12px;
       padding: 14px 16px;
-      background: var(--ml-surface);
-      border-bottom: 1px solid var(--ml-line);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
     }
     .privacy-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .privacy-dot--green { background: var(--ml-ok-fg); }
-    .privacy-dot--amber { background: var(--ml-warn-fg); }
-    .privacy-title { font: 700 0.9375rem/1.2 var(--ml-font); color: var(--ml-ink); }
-    .privacy-body { padding: 14px 16px; font: 500 0.875rem/1.5 var(--ml-font); color: var(--ml-text-2); background: var(--ml-bg); }
+    .privacy-dot--green { background: var(--ok-fg); }
+    .privacy-dot--amber { background: var(--warn-fg); }
+    .privacy-title { font: 700 0.9375rem/1.2 var(--font-care); color: var(--ink); }
+    .privacy-body { padding: 14px 16px; font: 500 0.875rem/1.5 var(--font-care); color: var(--ink-3); background: var(--bg); }
     .privacy-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .privacy-list li::before { content: '— '; color: var(--ml-text-2); }
+    .privacy-list li::before { content: '— '; color: var(--ink-3); }
 
     /* ── Publish card ───────────────────────────────────────────────────────── */
     .publish-preview {
-      background: var(--ml-surface);
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
       overflow: hidden;
       margin-bottom: 24px;
     }
     .publish-preview-head {
       padding: 14px 16px 12px;
-      border-bottom: 1px solid var(--ml-line);
+      border-bottom: 1px solid var(--line);
       display: flex; align-items: center; gap: 12px;
     }
     .publish-avatar {
       width: 44px; height: 44px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       border-radius: 14px;
-      background: var(--ml-green-700); color: #fff;
-      font: 800 0.875rem/1 var(--ml-font);
+      background: var(--lime-500); color: var(--ink);
+      font: 800 0.875rem/1 var(--font-care);
     }
-    .publish-name { font: 700 1rem/1.2 var(--ml-font); color: var(--ml-ink); }
-    .publish-address { font: 500 0.8125rem/1.3 var(--ml-font); color: var(--ml-text-2); margin-top: 2px; }
+    .publish-name { font: 700 1rem/1.2 var(--font-care); color: var(--ink); }
+    .publish-address { font: 500 0.8125rem/1.3 var(--font-care); color: var(--ink-3); margin-top: 2px; }
     .publish-preview-body { padding: 14px 16px; }
     .kv-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; }
-    .kv-grid dt { font: 700 0.6875rem/1 var(--ml-font); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ml-text-2); align-self: center; white-space: nowrap; }
-    .kv-grid dd { font: 500 0.9375rem/1.4 var(--ml-font); color: var(--ml-ink); overflow-wrap: anywhere; }
+    .kv-grid dt { font: 700 0.6875rem/1 var(--font-care); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); align-self: center; white-space: nowrap; }
+    .kv-grid dd { font: 500 0.9375rem/1.4 var(--font-care); color: var(--ink); overflow-wrap: anywhere; }
     .publish-note {
       padding: 12px 14px;
-      background: var(--ml-blue-50);
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-md);
-      font: 500 0.875rem/1.5 var(--ml-font); color: var(--ml-text-2);
+      background: var(--info-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      font: 500 0.875rem/1.5 var(--font-care); color: var(--ink-3);
       margin-bottom: 20px;
     }
     .download-block {
-      background: var(--ml-dark);
-      border-radius: var(--ml-r-lg);
+      background: #070B18;
+      border-radius: var(--r-md);
       padding: 20px;
       margin-bottom: 24px;
     }
     .download-title {
-      font: 700 0.875rem/1.2 var(--ml-font);
-      color: var(--ml-dark-text);
+      font: 700 0.875rem/1.2 var(--font-care);
+      color: rgba(255,255,255,0.9);
       margin-bottom: 10px;
     }
     .download-code {
-      font: 500 0.875rem/1.6 var(--ml-mono);
-      color: var(--ml-dark-muted);
+      font: 500 0.875rem/1.6 var(--font-mono);
+      color: rgba(255,255,255,0.6);
       overflow-wrap: anywhere;
     }
-    .download-code mark { background: rgba(255,255,255,0.08); color: var(--ml-dark-ok); padding: 1px 4px; border-radius: 3px; }
+    .download-code mark { background: rgba(255,255,255,0.08); color: #3EE6A8; padding: 1px 4px; border-radius: 3px; }
 
     /* ── Nav buttons ────────────────────────────────────────────────────────── */
     .wizard-nav {
       display: flex; align-items: center; justify-content: space-between;
       gap: 12px; padding-top: 8px; margin-top: 8px;
-      border-top: 1px solid var(--ml-line);
+      border-top: 1px solid var(--line);
     }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 8px;
       min-height: 52px; padding: 0 28px;
-      background: var(--ml-green-700); color: #fff;
-      border: none; border-radius: var(--ml-r-md); cursor: pointer;
-      font: 800 0.9375rem/1 var(--ml-font);
+      background: var(--lime-500); color: var(--ink);
+      border: none; border-radius: var(--r-sm); cursor: pointer;
+      font: 800 0.9375rem/1 var(--font-care);
     }
-    .btn-primary:hover { background: var(--ml-green-800); }
+    .btn-primary:hover { background: var(--lime-600); }
     .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-back {
       display: inline-flex; align-items: center; gap: 8px;
       min-height: 52px; padding: 0 20px;
-      background: var(--ml-surface); border: 1px solid var(--ml-line); color: var(--ml-ink);
-      border-radius: var(--ml-r-md); cursor: pointer;
-      font: 700 0.9375rem/1 var(--ml-font);
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      border-radius: var(--r-sm); cursor: pointer;
+      font: 700 0.9375rem/1 var(--font-care);
     }
-    .btn-back:hover { background: var(--ml-bg); }
+    .btn-back:hover { background: var(--bg); }
   </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="ml-lockup" href="index.html">
-        <img src="brand/logo/mark-small.svg" width="20" height="23" alt="" aria-hidden="true">
-        <div>
-          <span class="ml-site-name">Pharmacy Kit</span>
-          <span class="ml-site-by">by MedicineLink</span>
-        </div>
+  <header class="topbar" role="banner">
+    <div class="container topbar__in">
+      <a class="lockup" href="index.html">
+        <img src="brand/logo/mark-small.svg" width="28" height="28" alt="Pharmacy Kit">
+        <span class="wordmark">Pharmacy <strong>Kit</strong></span>
       </a>
     </div>
   </header>
@@ -288,7 +274,7 @@
 
         <div class="form-group" style="margin-top:4px">
           <label class="form-label">Opening hours</label>
-          <div style="border:1px solid var(--ml-line);border-radius:var(--ml-r-md);overflow:hidden;background:var(--ml-surface)">
+          <div style="border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;background:var(--surface)">
             <div class="hours-row">
               <span class="hours-day">Mon–Sat</span>
               <input type="text" class="hours-input" id="f-hours-open" placeholder="08:00" value="08:00" aria-label="Mon–Sat opening time">
@@ -337,7 +323,7 @@
 
         <div class="form-group" style="margin-top:4px">
           <label class="form-label">Or upload a CSV</label>
-          <label style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:1px dashed var(--ml-line);border-radius:var(--ml-r-md);background:var(--ml-surface);cursor:pointer;font:500 0.9375rem/1 var(--ml-font);color:var(--ml-text-2)">
+          <label style="display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:1px dashed var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer;font:500 0.9375rem/1 var(--font-care);color:var(--ink-3)">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             <span id="csv-label">Choose CSV file</span>
             <input type="file" id="f-csv" accept=".csv,text/csv" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">
@@ -395,14 +381,14 @@
           </div>
         </div>
 
-        <div style="padding:16px;background:var(--ml-bg);border:1px solid var(--ml-line);border-radius:var(--ml-r-md);margin-top:4px">
-          <p style="font:500 0.875rem/1.55 var(--ml-font);color:var(--ml-text-2)">Your site files are generated locally and hosted on the platform you choose (GitHub Pages, Netlify, etc.). MedicineLink does not store or transmit your data.</p>
+        <div style="padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);margin-top:4px">
+          <p style="font:500 0.875rem/1.55 var(--font-care);color:var(--ink-3)">Your site files are generated locally and hosted on the platform you choose (GitHub Pages, Netlify, etc.). MedicineLink does not store or transmit your data.</p>
         </div>
 
         <div class="form-group" style="margin-top:20px">
           <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer">
-            <input type="checkbox" id="f-privacy-agree" style="width:20px;height:20px;margin-top:2px;accent-color:var(--ml-green-700);flex-shrink:0">
-            <span style="font:500 0.9375rem/1.5 var(--ml-font);color:var(--ml-ink)">I understand what will be published and I agree to publish accurate stock information.</span>
+            <input type="checkbox" id="f-privacy-agree" style="width:20px;height:20px;margin-top:2px;accent-color:var(--lime-600);flex-shrink:0">
+            <span style="font:500 0.9375rem/1.5 var(--font-care);color:var(--ink)">I understand what will be published and I agree to publish accurate stock information.</span>
           </label>
         </div>
 

@@ -21,19 +21,16 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="pharmacy-brand">
-        <img src="brand/logo/mark-small.svg" width="20" height="23" alt="" aria-hidden="true">
-        <div>
-          <span class="ml-site-name">Fatima's Chemist</span>
-          <span class="ml-site-by">Pharmacy Kit by MedicineLink</span>
-        </div>
-      </div>
-      <nav class="header-nav">
-        <a href="#stock">Stock</a>
-        <a href="#contact">Contact</a>
-        <a href="#assistant" id="nav-assistant">Ask our assistant</a>
+  <header class="topbar" role="banner">
+    <div class="container topbar__in">
+      <a class="lockup" href="/">
+        <img src="brand/logo/mark-small.svg" width="28" height="28" alt="" aria-hidden="true">
+        <span class="wordmark">Fatima's Chemist</span>
+      </a>
+      <nav style="display:flex;gap:16px;margin-left:auto;align-items:center">
+        <a href="#stock" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">Stock</a>
+        <a href="#contact" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">Contact</a>
+        <a href="#assistant" id="nav-assistant" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">Ask our assistant</a>
       </nav>
     </div>
   </header>
@@ -48,14 +45,14 @@
         </p>
         <p class="hero-hours">Mon–Sat 07:30–20:00 &middot; Sun closed</p>
         <div class="hero-actions">
-          <a href="tel:+234 803 000 0002" class="btn btn-primary ml-btn pill-btn">
+          <a href="tel:+234 803 000 0002" class="btn btn--primary btn--pill">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1h3l1.5 3.5-1.75 1.75A10.5 10.5 0 0 0 10.75 10L12.5 8.25 16 9.75V13c0 1.1-.9 2-2 2C6.5 15 1 9.5 1 3c0-1.1.9-2 2-2z" fill="currentColor"/></svg>
             Call
           </a>
-          <a href="https://wa.me/+2348030000002" class="btn btn-primary pill-btn" target="_blank" rel="noopener">
+          <a href="https://wa.me/+2348030000002" class="btn btn--primary btn--pill" target="_blank" rel="noopener">
             WhatsApp
           </a>
-          <a id="map-link" href="#" class="btn btn-secondary pill-btn" target="_blank" rel="noopener">
+          <a id="map-link" href="#" class="btn btn--ghost btn--pill" target="_blank" rel="noopener">
             Map
           </a>
         </div>
@@ -108,7 +105,7 @@
     <div class="container">
       <div class="footer-kit-line">
         <img src="brand/logo/mark-small.svg" width="14" height="16" alt="" aria-hidden="true">
-        <span>Pharmacy Kit by <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank" rel="noopener">MedicineLink</a></span>
+        <span>Pharmacy Kit by <a href="../../pharmacy-kit/">MedicineLink</a></span>
       </div>
       <nav class="footer-owner-nav" aria-label="Pharmacy owner tools">
         <a href="update-stock.html" class="footer-owner-link">Update stock</a>

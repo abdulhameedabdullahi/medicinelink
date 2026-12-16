@@ -20,19 +20,16 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="ml-lockup">
-        <img src="brand/logo/mark-small.svg" width="22" height="22" alt="" aria-hidden="true">
-        <div>
-          <span class="ml-site-name">Pharmacy Kit</span>
-          <span class="ml-site-by">by MedicineLink · for independent pharmacies in Kano</span>
-        </div>
-      </div>
-      <nav class="header-nav">
-        <a href="#how-it-works">How it works</a>
-        <a href="#demo">Demo sites</a>
-        <a href="template/onboarding.html" class="btn btn-primary btn-sm pill-btn">Get started</a>
+  <header class="topbar" role="banner">
+    <div class="container topbar__in">
+      <a class="lockup" href="/">
+        <img src="brand/logo/mark-small.svg" width="28" height="28" alt="Pharmacy Kit">
+        <span class="wordmark">Pharmacy <strong>Kit</strong></span>
+      </a>
+      <nav class="topbar__nav" style="display:flex;gap:20px;align-items:center;margin-left:auto">
+        <a href="#how-it-works" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">How it works</a>
+        <a href="#demo" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">Demo sites</a>
+        <a href="template/onboarding.html" class="btn btn--primary btn--pill" style="padding:0 16px;height:36px;font-size:0.8125rem">Get started</a>
       </nav>
     </div>
   </header>
@@ -45,8 +42,8 @@
         <h1>Publish your stock,<br>own your data</h1>
         <p class="hero-sub">Pharmacy Kit lets any independent pharmacy in Kano publish its medicine stock as a standalone website — no monthly fee, no platform lock-in. Patients find you through MedicineLink; you stay in control.</p>
         <div class="hero-actions">
-          <a href="template/onboarding.html" class="btn btn-primary pill-btn">Start setup wizard</a>
-          <a href="#demo" class="btn btn-secondary pill-btn">View demo sites</a>
+          <a href="template/onboarding.html" class="btn btn--primary btn--pill">Start setup wizard</a>
+          <a href="#demo" class="btn btn--ghost btn--pill">View demo sites</a>
         </div>
       </div>
     </section>
@@ -128,17 +125,17 @@
         <h2>Your data, your rules</h2>
         <div class="privacy-grid">
           <div class="privacy-card">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ml-green-700)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l5 2.5v4.5c0 3.75-2.1 7-5 8.5C9.1 16 7 12.75 7 9V4.5L12 2z"/></svg>
             <p class="pc-title">Published: stock and prices</p>
             <p class="pc-body">Your stock list, prices, address and opening hours are public. That is what patients need to find you.</p>
           </div>
           <div class="privacy-card">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ml-green-700)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"/><path d="M11 15v2m2-2v2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2z"/><path d="M11 15v2m2-2v2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             <p class="pc-title">Never published: patient data</p>
             <p class="pc-body">Patient names and reservation requests go directly to your WhatsApp. MedicineLink never sees them.</p>
           </div>
           <div class="privacy-card">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ml-green-700)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ok-fg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
             <p class="pc-title">No lock-in</p>
             <p class="pc-body">Your site is a folder of plain files. Download it, host it anywhere, or take it offline at any time.</p>
           </div>
@@ -150,7 +147,7 @@
       <div class="container">
         <h2>Ready to publish your stock?</h2>
         <p class="cta-sub">The setup wizard takes about 10 minutes. No sign-up required.</p>
-        <a href="template/onboarding.html" class="btn btn-primary pill-btn btn-lg">Start setup wizard</a>
+        <a href="template/onboarding.html" class="btn btn--primary btn--pill btn--lg">Start setup wizard</a>
       </div>
     </section>
 

@@ -16,22 +16,16 @@
   <link rel="stylesheet" href="tokens.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--ml-font); background: var(--ml-bg); color: var(--ml-ink); }
+    body { font-family: var(--font-care); background: var(--bg); color: var(--ink); }
     img, svg { display: block; }
     button, input, select, textarea { font: inherit; }
-    :focus-visible { outline: none; box-shadow: var(--ml-focus); }
+    :focus-visible { outline: none; box-shadow: var(--focus); }
     .container { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-
-    .site-header { background: var(--ml-surface); border-bottom: 1px solid var(--ml-line); position: sticky; top: 0; z-index: 10; }
-    .header-inner { display: flex; align-items: center; gap: 12px; min-height: 60px; }
-    .ml-lockup { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
-    .ml-site-name { font: 700 1rem/1.2 var(--ml-font); color: var(--ml-ink); }
-    .ml-site-by { display: block; font: 500 0.75rem/1 var(--ml-font); color: var(--ml-text-2); margin-top: 2px; }
 
     /* ── Page layout ────────────────────────────────────────────────────────── */
     .page-head { padding: 32px 0 24px; }
-    .page-title { font: 800 1.5rem/1.2 var(--ml-font); letter-spacing: -0.02em; margin-bottom: 8px; }
-    .page-sub { font: 500 1rem/1.5 var(--ml-font); color: var(--ml-text-2); }
+    .page-title { font: 800 1.5rem/1.2 var(--font-care); letter-spacing: -0.02em; margin-bottom: 8px; }
+    .page-sub { font: 500 1rem/1.5 var(--font-care); color: var(--ink-3); }
 
     /* ── Stock table ────────────────────────────────────────────────────────── */
     .stock-section { padding-bottom: 48px; }
@@ -44,91 +38,91 @@
       display: flex; align-items: center; gap: 8px;
       min-height: 48px; padding: 0 16px;
       flex: 1; min-width: 200px; max-width: 360px;
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-pill);
-      background: var(--ml-surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-pill);
+      background: var(--surface);
     }
-    .search-box:focus-within { border-color: var(--ml-green-700); }
-    .search-box input { flex: 1; border: none; outline: none; background: transparent; font: 500 0.9375rem/1 var(--ml-font); color: var(--ml-ink); }
-    .search-box input::placeholder { color: var(--ml-text-2); }
+    .search-box:focus-within { border-color: var(--lime-600); }
+    .search-box input { flex: 1; border: none; outline: none; background: transparent; font: 500 0.9375rem/1 var(--font-care); color: var(--ink); }
+    .search-box input::placeholder { color: var(--ink-3); }
     .btn-add {
       display: inline-flex; align-items: center; gap: 8px;
       min-height: 48px; padding: 0 20px;
-      background: var(--ml-green-700); color: #fff;
-      border: none; border-radius: var(--ml-r-md); cursor: pointer;
-      font: 700 0.9375rem/1 var(--ml-font);
+      background: var(--lime-500); color: var(--ink);
+      border: none; border-radius: var(--r-sm); cursor: pointer;
+      font: 700 0.9375rem/1 var(--font-care);
       flex-shrink: 0;
     }
-    .btn-add:hover { background: var(--ml-green-800); }
+    .btn-add:hover { background: var(--lime-600); }
 
     .stock-table-wrap {
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-lg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
       overflow: hidden;
     }
     table { width: 100%; border-collapse: collapse; }
-    thead tr { background: var(--ml-bg); }
+    thead tr { background: var(--bg); }
     th {
       text-align: left; padding: 10px 16px;
-      font: 700 0.6875rem/1 var(--ml-font);
+      font: 700 0.6875rem/1 var(--font-care);
       text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--ml-text-2);
-      border-bottom: 1px solid var(--ml-line);
+      color: var(--ink-3);
+      border-bottom: 1px solid var(--line);
       white-space: nowrap;
     }
     td {
       padding: 12px 16px;
-      border-bottom: 1px solid var(--ml-line);
-      font: 500 0.9375rem/1.4 var(--ml-font);
-      color: var(--ml-ink);
+      border-bottom: 1px solid var(--line);
+      font: 500 0.9375rem/1.4 var(--font-care);
+      color: var(--ink);
       vertical-align: top;
     }
     tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: var(--ml-bg); }
+    tbody tr:hover { background: var(--bg); }
 
     .pill-avail {
       display: inline-flex; align-items: center;
-      padding: 3px 10px; border-radius: var(--ml-r-pill);
-      font: 600 0.75rem/1 var(--ml-font);
+      padding: 3px 10px; border-radius: var(--r-pill);
+      font: 600 0.75rem/1 var(--font-care);
       white-space: nowrap;
     }
-    .pill-plenty { background: var(--ml-ok-bg); color: var(--ml-ok-fg); }
-    .pill-few    { background: var(--ml-warn-bg); color: var(--ml-warn-fg); }
-    .pill-out    { background: var(--ml-line-2); color: var(--ml-text-2); }
+    .pill-plenty { background: var(--ok-bg); color: var(--ok-fg); }
+    .pill-few    { background: var(--warn-bg); color: var(--warn-fg); }
+    .pill-out    { background: var(--line-2); color: var(--ink-3); }
 
     .avail-select {
       min-height: 36px; padding: 0 10px;
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-sm);
-      background: var(--ml-surface); color: var(--ml-ink);
-      font: 500 0.875rem/1 var(--ml-font);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xs);
+      background: var(--surface); color: var(--ink);
+      font: 500 0.875rem/1 var(--font-care);
       cursor: pointer;
     }
-    .avail-select:focus { outline: none; border-color: var(--ml-green-700); }
+    .avail-select:focus { outline: none; border-color: var(--lime-600); }
 
     .price-input {
       min-height: 36px; padding: 0 10px;
-      border: 1px solid var(--ml-line);
-      border-radius: var(--ml-r-sm);
-      background: var(--ml-surface); color: var(--ml-ink);
-      font: 500 0.875rem/1 var(--ml-mono);
+      border: 1px solid var(--line);
+      border-radius: var(--r-xs);
+      background: var(--surface); color: var(--ink);
+      font: 500 0.875rem/1 var(--font-mono);
       width: 110px;
     }
-    .price-input:focus { outline: none; border-color: var(--ml-green-700); }
+    .price-input:focus { outline: none; border-color: var(--lime-600); }
 
     .btn-row-delete {
       display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: var(--ml-r-sm);
-      background: none; border: 1px solid var(--ml-line); cursor: pointer;
-      color: var(--ml-text-2);
+      width: 36px; height: 36px; border-radius: var(--r-xs);
+      background: none; border: 1px solid var(--line); cursor: pointer;
+      color: var(--ink-3);
     }
-    .btn-row-delete:hover { background: var(--ml-err-bg); border-color: var(--ml-err-fg); color: var(--ml-err-fg); }
+    .btn-row-delete:hover { background: var(--err-bg); border-color: var(--err-fg); color: var(--err-fg); }
 
     /* ── Save bar ────────────────────────────────────────────────────────────── */
     .save-bar {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-      background: var(--ml-surface);
-      border-top: 1px solid var(--ml-line);
+      background: var(--surface);
+      border-top: 1px solid var(--line);
       padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       transform: translateY(100%);
@@ -136,20 +130,20 @@
     }
     .save-bar.visible { transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) { .save-bar { transition: none; } }
-    .save-bar-msg { font: 500 0.875rem/1 var(--ml-font); color: var(--ml-text-2); }
+    .save-bar-msg { font: 500 0.875rem/1 var(--font-care); color: var(--ink-3); }
     .save-bar-actions { display: flex; gap: 10px; }
     .btn-save {
       min-height: 44px; padding: 0 20px;
-      background: var(--ml-green-700); color: #fff;
-      border: none; border-radius: var(--ml-r-md); cursor: pointer;
-      font: 800 0.9375rem/1 var(--ml-font);
+      background: var(--lime-500); color: var(--ink);
+      border: none; border-radius: var(--r-sm); cursor: pointer;
+      font: 800 0.9375rem/1 var(--font-care);
     }
-    .btn-save:hover { background: var(--ml-green-800); }
+    .btn-save:hover { background: var(--lime-600); }
     .btn-revert {
       min-height: 44px; padding: 0 16px;
-      background: var(--ml-surface); border: 1px solid var(--ml-line); color: var(--ml-ink);
-      border-radius: var(--ml-r-md); cursor: pointer;
-      font: 700 0.875rem/1 var(--ml-font);
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      border-radius: var(--r-sm); cursor: pointer;
+      font: 700 0.875rem/1 var(--font-care);
     }
 
     /* ── Add row modal ───────────────────────────────────────────────────────── */
@@ -158,30 +152,30 @@
     .ml-modal {
       width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
       padding: 24px 24px calc(24px + env(safe-area-inset-bottom, 0px));
-      border-radius: var(--ml-r-xl) var(--ml-r-xl) 0 0;
-      background: var(--ml-surface); color: var(--ml-ink); margin: 0 auto;
+      border-radius: var(--r-xl) var(--r-xl) 0 0;
+      background: var(--surface); color: var(--ink); margin: 0 auto;
     }
-    @media (min-width: 720px) { .ml-overlay { align-items: center; padding: 16px; } .ml-modal { border-radius: var(--ml-r-xl); } }
-    .modal-title { font: 800 1.25rem/1.2 var(--ml-font); letter-spacing: -0.02em; margin-bottom: 20px; }
+    @media (min-width: 720px) { .ml-overlay { align-items: center; padding: 16px; } .ml-modal { border-radius: var(--r-xl); } }
+    .modal-title { font: 800 1.25rem/1.2 var(--font-care); letter-spacing: -0.02em; margin-bottom: 20px; }
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
     .modal-header .modal-title { margin-bottom: 0; }
     .modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
-    .modal-actions button { width: 100%; min-height: 48px; padding: 0 20px; border-radius: var(--ml-r-md); font: 700 0.9375rem/1 var(--ml-font); cursor: pointer; }
-    .modal-actions .btn-primary { background: var(--ml-green-700); color: #fff; border: none; }
-    .modal-actions .btn-primary:hover { background: var(--ml-green-800); }
-    .modal-actions .btn-secondary { background: var(--ml-surface); border: 1px solid var(--ml-line); color: var(--ml-ink); }
-    .btn-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--ml-line); border-radius: var(--ml-r-md); cursor: pointer; color: var(--ml-ink); }
+    .modal-actions button { width: 100%; min-height: 48px; padding: 0 20px; border-radius: var(--r-sm); font: 700 0.9375rem/1 var(--font-care); cursor: pointer; }
+    .modal-actions .btn-primary { background: var(--lime-500); color: var(--ink); border: none; }
+    .modal-actions .btn-primary:hover { background: var(--lime-600); }
+    .modal-actions .btn-secondary { background: var(--surface); border: 1px solid var(--line); color: var(--ink); }
+    .btn-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--line); border-radius: var(--r-sm); cursor: pointer; color: var(--ink); }
 
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
-    .form-label { font: 700 0.75rem/1 var(--ml-font); color: var(--ml-text-2); text-transform: uppercase; letter-spacing: 0.06em; }
+    .form-label { font: 700 0.75rem/1 var(--font-care); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
     .form-label .optional { font-weight: 400; text-transform: none; letter-spacing: 0; }
     .form-input, .form-select {
       min-height: 48px; padding: 0 16px;
-      border: 1px solid var(--ml-line); border-radius: var(--ml-r-md);
-      background: var(--ml-surface); color: var(--ml-ink);
-      font: 500 1rem/1 var(--ml-font);
+      border: 1px solid var(--line); border-radius: var(--r-sm);
+      background: var(--surface); color: var(--ink);
+      font: 500 1rem/1 var(--font-care);
     }
-    .form-input:focus, .form-select:focus { outline: none; border-color: var(--ml-green-700); box-shadow: var(--ml-focus); }
+    .form-input:focus, .form-select:focus { outline: none; border-color: var(--lime-600); box-shadow: var(--focus); }
     .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     @media (max-width: 600px) {
@@ -191,14 +185,11 @@
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="ml-lockup" href="index.html">
-        <img src="brand/logo/mark-small.svg" width="20" height="23" alt="" aria-hidden="true">
-        <div>
-          <span class="ml-site-name">Pharmacy Kit</span>
-          <span class="ml-site-by">by MedicineLink</span>
-        </div>
+  <header class="topbar" role="banner">
+    <div class="container topbar__in">
+      <a class="lockup" href="index.html">
+        <img src="brand/logo/mark-small.svg" width="28" height="28" alt="Pharmacy Kit">
+        <span class="wordmark">Pharmacy <strong>Kit</strong></span>
       </a>
     </div>
   </header>
@@ -241,7 +232,7 @@
           </table>
         </div>
 
-        <p id="no-results" style="display:none;padding:24px;text-align:center;font:500 0.9375rem/1 var(--ml-font);color:var(--ml-text-2)">No medicines match your search.</p>
+        <p id="no-results" style="display:none;padding:24px;text-align:center;font:500 0.9375rem/1 var(--font-care);color:var(--ink-3)">No medicines match your search.</p>
       </div>
     </section>
   </main>
@@ -294,11 +285,11 @@
       </div>
       <div class="form-group">
         <label class="form-label" for="a-nafdac">NAFDAC number <span class="optional">(optional)</span></label>
-        <input type="text" id="a-nafdac" class="form-input" placeholder="e.g. A4-1234" autocomplete="off" style="font-family:var(--ml-mono)">
+        <input type="text" id="a-nafdac" class="form-input" placeholder="e.g. A4-1234" autocomplete="off" style="font-family:var(--font-mono)">
       </div>
       <div class="form-group">
-        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font:500 0.9375rem/1.5 var(--ml-font);color:var(--ml-ink)">
-          <input type="checkbox" id="a-rx" style="width:18px;height:18px;accent-color:var(--ml-green-700)">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font:500 0.9375rem/1.5 var(--font-care);color:var(--ink)">
+          <input type="checkbox" id="a-rx" style="width:18px;height:18px;accent-color:var(--lime-600)">
           Prescription required
         </label>
       </div>
@@ -348,8 +339,8 @@
         <tr data-id="${esc(r.id)}">
           <td>
             <span style="font-weight:700">${esc(r.medicine_name)}</span>
-            ${r.strength || r.form ? `<span style="display:block;font-size:0.8125rem;color:var(--ml-text-2);margin-top:2px">${esc([r.strength, r.form].filter(Boolean).join(' '))}</span>` : ''}
-            ${r.prescription_only ? `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1.5px solid var(--ml-text-2);color:var(--ml-text-2);font:700 0.6875rem/1 var(--ml-font);margin-top:4px">Rx</span>` : ''}
+            ${r.strength || r.form ? `<span style="display:block;font-size:0.8125rem;color:var(--ink-3);margin-top:2px">${esc([r.strength, r.form].filter(Boolean).join(' '))}</span>` : ''}
+            ${r.prescription_only ? `<span style="display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;border:1.5px solid var(--ink-3);color:var(--ink-3);font:700 0.6875rem/1 var(--font-care);margin-top:4px">Rx</span>` : ''}
           </td>
           <td>
             <select class="avail-select" data-field="availability" aria-label="Availability for ${esc(r.medicine_name)}">
@@ -361,7 +352,7 @@
           <td>
             <input type="number" class="price-input" data-field="price_ngn" value="${r.price_ngn ?? ''}" placeholder="—" min="0" step="1" aria-label="Price for ${esc(r.medicine_name)}">
           </td>
-          <td style="font-family:var(--ml-mono);font-size:0.875rem;color:var(--ml-text-2)">${esc(r.nafdac_number || '—')}</td>
+          <td style="font-family:var(--font-mono);font-size:0.875rem;color:var(--ink-3)">${esc(r.nafdac_number || '—')}</td>
           <td>
             <button type="button" class="btn-row-delete" data-delete aria-label="Remove ${esc(r.medicine_name)}">
               <svg width="14" height="14" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M1 1l16 16M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>

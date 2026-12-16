@@ -21,15 +21,13 @@
 
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="ml-lockup">
-        <img src="brand/logo/checker-mark.svg" width="22" height="26" alt="" aria-hidden="true">
-        <div>
-          <span class="ml-site-name">Registration Checker</span>
-          <span class="ml-site-by">by MedicineLink · checks the NAFDAC register</span>
-        </div>
-      </div>
+  <header class="topbar" role="banner">
+    <div class="container topbar__in">
+      <a class="lockup" href="/">
+        <img src="brand/logo/checker-mark.svg" width="28" height="28" alt="Registration Checker">
+        <span class="wordmark">Registration <strong>Checker</strong></span>
+      </a>
+      <span class="overline muted" style="margin-left:auto;font-size:var(--fs-caption)">by MedicineLink</span>
     </div>
   </header>
 
@@ -43,7 +41,7 @@
           <div class="input-row">
             <label for="check-input" class="visually-hidden">Medicine name or NAFDAC number</label>
             <input type="search" id="check-input" placeholder="e.g. Amoxicillin 500 mg or A4-1234" autocomplete="off">
-            <button type="submit" class="ml-btn">Check</button>
+            <button type="submit" class="btn btn--primary" style="flex-shrink:0;height:44px;padding:0 20px;border-radius:var(--r-sm)">Check</button>
           </div>
           <p class="form-hint">Enter a medicine name, strength, and/or NAFDAC registration number.</p>
         </form>
@@ -91,8 +89,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>Registration Checker · Part of <a href="https://github.com/YOUR_ORG/medicinelink" target="_blank"
-          rel="noopener">MedicineLink</a></p>
+      <p>Registration Checker · Part of <a href="../patient-app/">MedicineLink</a></p>
       <p class="footer-note">
         Register data: NAFDAC public register, snapshot <span id="footer-snapshot-date">—</span>.
         This is a subset for demonstration purposes only.
