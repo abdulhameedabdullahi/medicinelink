@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="care">
+<html lang="en" data-theme="agent">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>AgentLens — Agentic site trust scanner</title>
   <meta name="description" content="Paste a URL to inspect an agentic website's public files for security and trust risks.">
-  <meta name="theme-color" content="#EEF2EA">
+  <meta name="theme-color" content="#070B18">
   <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
   <link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
@@ -18,15 +18,15 @@
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="a-bg">
 
-  <header class="topbar" role="banner">
-    <div class="container topbar__in">
+  <header class="a-topbar" role="banner">
+    <div class="container a-topbar__in">
       <a class="lockup" href="/">
         <img src="brand/logo/agentlens-mark.svg" width="28" height="28" alt="AgentLens">
         <span class="wordmark">Agent<strong>Lens</strong></span>
       </a>
-      <span class="caption" style="margin-left:auto;color:var(--ink-3);font-size:var(--fs-caption)">Trust scanner · part of MedicineLink</span>
+      <span class="caption" style="margin-left:auto;color:var(--a-text-3);font-size:var(--fs-caption)">Trust scanner · part of MedicineLink</span>
     </div>
   </header>
 
@@ -40,7 +40,7 @@
           <div class="input-row">
             <label for="url-input" class="visually-hidden">Site URL</label>
             <input type="url" id="url-input" placeholder="https://ml-pharmacy-1.netlify.app" autocomplete="off" spellcheck="false">
-            <button type="submit" class="btn--primary" id="btn-scan">Scan</button>
+            <button type="submit" class="a-btn a-btn--lime" id="btn-scan">Scan</button>
           </div>
           <div class="example-urls">
             <span>Try a MedicineLink site:</span>
@@ -100,7 +100,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>AgentLens · Open source · Part of <a href="../../patient-app/">MedicineLink</a></p>
+      <p>AgentLens · Open source · Part of <a href="http://localhost:8000/">MedicineLink</a></p>
     </div>
   </footer>
 

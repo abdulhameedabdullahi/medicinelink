@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="care">
+<html lang="en" data-theme="agent">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Page not found — AgentLens</title>
-  <meta name="theme-color" content="#EEF2EA">
+  <meta name="theme-color" content="#070B18">
   <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
@@ -17,18 +17,18 @@
   <link rel="stylesheet" href="css/style.css">
   <style>
     .err-page { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; text-align: center; padding: 48px 24px; }
-    .err-code { font: 800 6rem/1 var(--font-care); letter-spacing: -0.04em; color: var(--lime-500); }
-    .err-title { font: 800 1.5rem/1.2 var(--font-care); letter-spacing: -0.02em; color: var(--ink); margin-top: 8px; }
-    .err-sub { font: 500 1rem/1.5 var(--font-care); color: var(--ink-3); margin-top: 10px; max-width: 340px; }
+    .err-code { font: 800 6rem/1 var(--font-agent); letter-spacing: -0.04em; color: var(--a-lime); }
+    .err-title { font: 800 1.5rem/1.2 var(--font-agent); letter-spacing: -0.02em; color: var(--a-text); margin-top: 8px; }
+    .err-sub { font: 500 1rem/1.5 var(--font-agent); color: var(--a-text-3); margin-top: 10px; max-width: 340px; }
     .err-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
-    .btn-err { display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:var(--r-sm);font:700 0.9375rem/1 var(--font-care);text-decoration:none; }
-    .btn-err--primary { background:var(--lime-600);color:var(--ink); }
-    .btn-err--secondary { background:var(--surface);border:1px solid var(--line);color:var(--ink); }
+    .btn-err { display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 0.9375rem/1 var(--font-agent);text-decoration:none; }
+    .btn-err--primary { background:var(--a-lime);color:var(--ink);box-shadow:var(--a-glow-lime); }
+    .btn-err--secondary { background:rgba(150,165,255,0.08);border:1px solid var(--a-line-strong);color:var(--a-text); }
   </style>
 </head>
-<body>
-  <header class="topbar" role="banner">
-    <div class="container topbar__in">
+<body class="a-bg">
+  <header class="a-topbar" role="banner">
+    <div class="container a-topbar__in">
       <a class="lockup" href="/">
         <img src="brand/logo/agentlens-mark.svg" width="28" height="28" alt="AgentLens">
         <span class="wordmark">Agent<strong>Lens</strong></span>
@@ -43,7 +43,7 @@
       <p class="err-sub">The page you are looking for does not exist or has been moved.</p>
       <div class="err-actions">
         <a href="/" class="btn-err btn-err--primary">Scan a site</a>
-        <a href="../../patient-app/" class="btn-err btn-err--secondary">MedicineLink home</a>
+        <a href="http://localhost:8000/" class="btn-err btn-err--secondary">MedicineLink home</a>
       </div>
     </div>
   </main>
