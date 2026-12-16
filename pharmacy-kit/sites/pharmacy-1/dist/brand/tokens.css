@@ -11,12 +11,14 @@
   /* Brand */
   --lime-500: #A6E22E;
   --lime-600: #8ACB12;
+  --lime-200: #C6E68A;
   --lime-100: #EEF8DA;
   --lime-050: #F6FBEC;
   --lime-text: #3D7A08;
 
   /* Neutrals */
   --ink: #0E1A12;
+  --ink-hover: #1C2B21;
   --ink-2: #55615A;
   --ink-3: #7C8781;
   --bg: #EEF2EA;
@@ -68,6 +70,11 @@
   --a-magenta: #E1457E;
   --a-amber: #FFC65C;
   --a-red: #FF6B6B;
+  --a-fail: #C93B5E;
+  --a-ink-on-mint: #04140D;
+  --a-ink-on-amber: #1A1200;
+  --a-node-bg: #0E1530;
+  --a-node-muted: #4B5788;
 
   --a-glow-mint: 0 0 0 1px rgba(62, 230, 168, 0.45), 0 0 24px rgba(62, 230, 168, 0.28);
   --a-glow-lime: 0 0 0 1px rgba(184, 248, 74, 0.5), 0 0 28px rgba(184, 248, 74, 0.3);
