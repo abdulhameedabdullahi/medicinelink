@@ -116,7 +116,7 @@
 .trace-teaser-text { flex: 1; min-width: 0; }
 .trace-teaser-main { display: block; font-weight: 700; font-size: var(--fs-small); color: var(--a-text, #E8ECFF); }
 .trace-teaser-sub { display: block; font-size: var(--fs-caption); color: var(--a-text-2, #A3AED6); margin-top: 2px; }
-.trace-teaser-link { height: 32px; padding: 0 14px; border-radius: var(--r-pill); border: 0; background: var(--a-lime, #B8F84A); color: #0E1A12; font: 700 var(--fs-caption) var(--font-agent, var(--font-care)); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.trace-teaser-link { height: 32px; padding: 0 14px; border-radius: var(--r-pill); border: 0; background: var(--a-lime, #B8F84A); color: var(--ink); font: 700 var(--fs-caption) var(--font-agent, var(--font-care)); letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
 
 /* ── Trace drawer (agent mode) ────────────────────────────────────────────── */
 #trace-drawer { background: var(--a-bg, #070B18); }
@@ -125,7 +125,7 @@
 .trace-drawer-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); padding-bottom: var(--s-4); border-bottom: 1px solid var(--a-line, rgba(150,165,255,0.16)); margin-bottom: var(--s-4); }
 .trace-drawer-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .trace-drawer-title { font-family: var(--font-agent); font-size: var(--fs-h3); font-weight: 600; color: var(--a-text, #E8ECFF); margin: 0; }
-.trace-live-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--a-lime, #B8F84A); color: #0E1A12; font: 700 10px var(--font-agent); letter-spacing: 0.1em; text-transform: uppercase; }
+.trace-live-tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: var(--a-lime, #B8F84A); color: var(--ink); font: 700 10px var(--font-agent); letter-spacing: 0.1em; text-transform: uppercase; }
 .trace-count-pill { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: rgba(150,165,255,0.12); color: var(--a-text-2, #A3AED6); font: 600 var(--fs-caption) var(--font-mono); }
 .trace-close-btn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(150,165,255,0.1); color: var(--a-text, #E8ECFF); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
 .trace-close-btn:hover { background: rgba(150,165,255,0.18); }

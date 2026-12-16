@@ -87,7 +87,7 @@ h1 {
 .count-badge {
   font: 700 0.75rem/1 var(--font-care);
   padding: 2px 8px; border-radius: var(--r-xs);
-  color: #FFFFFF;
+  color: var(--surface);
 }
 .count-fail { background: var(--err-fg); }
 .count-warn { background: var(--warn-fg); }

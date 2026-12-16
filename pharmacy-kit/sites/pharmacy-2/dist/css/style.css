@@ -17,7 +17,7 @@ button, input, select, textarea { font: inherit; }
 /* ── Hero band ────────────────────────────────────────────────────────────── */
 .hero-section {
   background: var(--ph-accent, var(--lime-600));
-  color: #FFFFFF;
+  color: var(--surface);
   padding: 32px 0 28px;
 }
 .hero-section h1 {
@@ -45,13 +45,13 @@ button, input, select, textarea { font: inherit; }
 }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn--primary {
-  background: #FFFFFF;
+  background: var(--surface);
   color: var(--ph-accent, var(--lime-600));
 }
 .btn--primary:hover:not(:disabled) { background: rgba(255,255,255,0.9); }
 .btn--ghost {
   background: rgba(255,255,255,0.16);
-  color: #FFFFFF;
+  color: var(--surface);
 }
 .btn--ghost:hover:not(:disabled) { background: rgba(255,255,255,0.26); }
 .btn--pill { border-radius: var(--r-pill); }
@@ -166,7 +166,7 @@ button, input, select, textarea { font: inherit; }
 }
 .chat-messages { min-height: 160px; max-height: 320px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .chat-msg { max-width: 80%; padding: 10px 14px; border-radius: var(--r-sm); font: 500 1rem/1.5 var(--font-care); }
-.chat-msg-user  { background: var(--ph-accent, var(--lime-600)); color: #FFFFFF; align-self: flex-end; }
+.chat-msg-user  { background: var(--ph-accent, var(--lime-600)); color: var(--surface); align-self: flex-end; }
 .chat-msg-agent { background: var(--bg); color: var(--ink); align-self: flex-start; }
 .chat-msg-error { background: var(--err-bg); color: var(--err-fg); align-self: flex-start; }
 .chat-form { display: flex; border-top: 1px solid var(--line); }
@@ -174,7 +174,7 @@ button, input, select, textarea { font: inherit; }
   flex: 1; padding: 12px 16px; border: none; outline: none;
   font: 500 1rem/1 var(--font-care); background: var(--surface); color: var(--ink);
 }
-.chat-form .btn { border-radius: 0; min-height: 48px; background: var(--ph-accent, var(--lime-600)); color: #FFFFFF; }
+.chat-form .btn { border-radius: 0; min-height: 48px; background: var(--ph-accent, var(--lime-600)); color: var(--surface); }
 .chat-settings-row { padding: 8px 16px; border-top: 1px solid var(--line); font: 500 0.875rem/1 var(--font-care); color: var(--ink-3); }
 .btn-link-sm { background: none; border: none; color: var(--ink); cursor: pointer; font: inherit; padding: 0; text-decoration: underline; }
 
