@@ -21,9 +21,6 @@
     .err-title { font: 800 1.5rem/1.2 var(--font-agent); letter-spacing: -0.02em; color: var(--a-text); margin-top: 8px; }
     .err-sub { font: 500 1rem/1.5 var(--font-agent); color: var(--a-text-3); margin-top: 10px; max-width: 340px; }
     .err-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 28px; }
-    .btn-err { display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 0.9375rem/1 var(--font-agent);text-decoration:none; }
-    .btn-err--primary { background:var(--a-lime);color:var(--ink);box-shadow:var(--a-glow-lime); }
-    .btn-err--secondary { background:rgba(150,165,255,0.08);border:1px solid var(--a-line-strong);color:var(--a-text); }
   </style>
 </head>
 <body class="a-bg">
@@ -42,8 +39,8 @@
       <h1 class="err-title">Page not found</h1>
       <p class="err-sub">The page you are looking for does not exist or has been moved.</p>
       <div class="err-actions">
-        <a href="/" class="btn-err btn-err--primary">Scan a site</a>
-        <a href="http://localhost:8000/" class="btn-err btn-err--secondary">MedicineLink home</a>
+        <a href="/" class="a-btn a-btn--lime">Scan a site</a>
+        <a href="http://localhost:8000/" class="a-btn a-btn--ghost">MedicineLink home</a>
       </div>
     </div>
   </main>

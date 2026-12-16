@@ -71,6 +71,7 @@
   --a-amber: #FFC65C;
   --a-red: #FF6B6B;
   --a-fail: #C93B5E;
+  --a-err-fg: #F2A89B;    /* soft error text on dark backgrounds */
   --a-ink-on-mint: #04140D;
   --a-ink-on-amber: #1A1200;
   --a-node-bg: #0E1530;

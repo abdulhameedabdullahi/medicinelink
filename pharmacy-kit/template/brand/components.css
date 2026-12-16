@@ -298,7 +298,7 @@ details[open] .ml-trace-summary::before { transform: rotate(90deg); }
 .ml-trace-time   { color: var(--ml-dark-muted); white-space: nowrap; flex-shrink: 0; }
 .ml-trace-event  { font-weight: 600; white-space: nowrap; flex-shrink: 0; }
 .ml-trace-event--ok    { color: var(--ml-dark-ok); }
-.ml-trace-event--error { color: #F2A89B; }
+.ml-trace-event--error { color: var(--a-err-fg); }
 .ml-trace-event--warn  { color: var(--ml-dark-warn); }
 .ml-trace-event--load  { color: var(--ml-dark-info); }
 .ml-trace-detail { color: var(--ml-dark-text); word-break: break-all; }
