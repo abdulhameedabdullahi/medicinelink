@@ -182,7 +182,7 @@
       const initials = getInitials(ph.name);
       const icon = L.divIcon({
         className: '',
-        html: `<div style="background:#fff;border:2.5px solid ${ph.accent};border-radius:10px;padding:5px 10px;font:700 12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:${ph.accent};white-space:nowrap;box-shadow:0 2px 8px rgba(14,26,18,.14);">${esc(initials)}</div>`,
+        html: `<div style="background:var(--surface);border:2.5px solid ${ph.accent};border-radius:10px;padding:5px 10px;font:700 12px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:${ph.accent};white-space:nowrap;box-shadow:0 2px 8px rgba(14,26,18,.14);">${esc(initials)}</div>`,
         iconSize: [null, null],
         iconAnchor: [24, 20],
       });
@@ -197,7 +197,7 @@
       const initials = getInitials(ph.name);
       sheetContent.innerHTML = `
         <div class="sheet-ph-row">
-          <div class="card-avatar" style="background:${esc(ph.accent)};width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font:800 1rem/1 var(--font-care);color:#fff;flex-shrink:0" aria-hidden="true">${esc(initials)}</div>
+          <div class="card-avatar" style="background:${esc(ph.accent)};width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font:800 1rem/1 var(--font-care);color:var(--surface);flex-shrink:0" aria-hidden="true">${esc(initials)}</div>
           <div>
             <p class="sheet-name">${esc(ph.name)}</p>
             <p class="sheet-meta">${esc(ph.address)}</p>
