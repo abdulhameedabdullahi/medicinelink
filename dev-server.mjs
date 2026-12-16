@@ -15,6 +15,7 @@
  *   8003  pharmacy-3
  *   8004  checker
  *   8005  agentlens/web
+ *   8006  pharmacy-kit (landing page)
  */
 
 import http from 'node:http';
@@ -31,6 +32,7 @@ const SITES = [
   { port: 8003, dir: 'pharmacy-kit/sites/pharmacy-3/dist',         name: 'pharmacy-3'  },
   { port: 8004, dir: 'checker',                                     name: 'checker'     },
   { port: 8005, dir: 'agentlens/web',                              name: 'agentlens'   },
+  { port: 8006, dir: 'pharmacy-kit',                               name: 'pharmacy-kit' },
 ];
 
 // Pharmacy origins that the patient-app is allowed to load.
