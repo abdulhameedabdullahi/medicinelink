@@ -30,6 +30,6 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://openrouter.ai https://api.openai.com https://api.otari.ai https://eu.api.otari.ai https://*.netlify.app; frame-src 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://tile.openstreetmap.org; connect-src 'self' https://openrouter.ai https://api.openai.com https://api.otari.ai https://eu.api.otari.ai https://*.netlify.app https://ml-router.medicinelink.workers.dev http://localhost:8001 http://localhost:8002 http://localhost:8003 http://localhost:8004; frame-src 'self' http://localhost:8001 http://localhost:8002 http://localhost:8003 http://localhost:8004 https://ml-pharmacy-1.netlify.app https://ml-pharmacy-2.netlify.app https://ml-pharmacy-3.netlify.app https://ml-checker.netlify.app"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

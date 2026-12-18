@@ -11,7 +11,7 @@
     "sun": "closed"
   },
   "accent": "#177A3E",
-  "assistant": false,
+  "assistant": true,
   "brand_color": "#16a34a",
   "demo": true,
   "privacy": {

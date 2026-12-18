@@ -6,7 +6,16 @@
       "front_man": "pharmacy_desk",
       "hocon": "./pharmacy.network.json",
       "description": "Check medicine stock and prices at {{PHARMACY_NAME}}, Kano.",
-      "tags": ["agentified-website", "sample-data"]
+      "tags": [
+        "agentified-website",
+        "sample-data"
+      ],
+      "sample_queries": [
+        "Do you have paracetamol 500 mg in stock?",
+        "How much is amoxicillin 500 mg capsules?",
+        "What time do you open on Sunday?",
+        "Can you deliver my medicine to my house?"
+      ]
     }
   ],
   "llm_router": {
@@ -15,10 +24,11 @@
     "publisher_funded": true,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": ["http://localhost:8000"],
+  "allowed_peers": [],
   "peer_policy": {
     "mode": "closed",
-    "deny_origins": []
+    "deny_origins": [],
+    "note": "Calls no partner sites. MedicineLink calls this network through the bridge."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -26,6 +36,24 @@
     "front_man": "pharmacy_desk",
     "available": false,
     "reason": "Static bundle."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pharmacy",
+        "front_man": "pharmacy_desk",
+        "aliases": [
+          "pharmacy",
+          "pharmacy_desk"
+        ],
+        "url": "pharmacy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
   },
   "deployment": {
     "mode": "static",
@@ -39,6 +67,9 @@
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": ["get_stock", "get_store_info"]
+    "agentTools": [
+      "get_stock",
+      "get_store_info"
+    ]
   }
 }

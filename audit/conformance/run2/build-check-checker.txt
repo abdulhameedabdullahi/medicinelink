@@ -1,0 +1,18 @@
+Network: nafdac_checker.network.json
+Front agent: checker_desk
+Agents: 1
+  - checker_desk: 403 instruction chars (+0 CRUSE context added by the runtime); tools: []
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: metadata.sample_queries is empty. Add questions the site can really answer.
+WARNING: checker_desk: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.
+WARNING: Manifest: allowed_peers lists http://localhost:8000, but no agent calls a network or MCP server there.
+ERROR: Manifest: networks[0].name is "nafdac_checker", expected "nafdac_checker.network.json".
+ERROR: Manifest: linking and agent_mcp are required. Copy them from templates/agent-manifest.json.
+ERROR: actions.agentTools lists check_registrations, but no agent lists website_check_registrations in its tools, so no agent can call it. List website_check_registrations in the tools of each agent that uses it.
+ERROR: checker_desk: instructions mention website_check_registrations, but its tools do not list website_check_registrations. An agent can call only the website tools it lists.
+ERROR: ../medicinelink/checker/nafdac_checker.network.json is out of date with the HOCON or the manifest. Run without --check.
+ERROR: ..\medicinelink\checker\bridge\action-bridge.html is out of date with the HOCON or the manifest. Run without --check.
+ERROR: ..\medicinelink\checker\bridge\agent-manifest.json is out of date with the HOCON or the manifest. Run without --check.
+FAILED with 7 error(s).
+EXIT 1

@@ -146,7 +146,7 @@
 <nav class="bottomnav" aria-label="Main navigation">
   <a href="/" aria-label="Home"><svg width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg></a>
   <a href="map.html" aria-label="Map"><svg width="22" height="22" aria-hidden="true"><use href="#i-pin"/></svg></a>
-  <a href="http://localhost:8004/" aria-label="Checker"><svg width="22" height="22" aria-hidden="true"><use href="#i-shield"/></svg></a>
+  <a href="https://ml-checker.netlify.app/" data-site-link="checker" aria-label="Checker"><svg width="22" height="22" aria-hidden="true"><use href="#i-shield"/></svg></a>
   <a href="about.html" aria-label="About"><svg width="22" height="22" aria-hidden="true"><use href="#i-info"/></svg></a>
 </nav>
 
@@ -307,6 +307,12 @@
   }
 
   load();
+</script>
+<script>
+(function () {
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+  document.querySelectorAll('[data-site-link="checker"]').forEach(function (a) { a.href = 'http://localhost:8004/'; });
+}());
 </script>
 </body>
 </html>

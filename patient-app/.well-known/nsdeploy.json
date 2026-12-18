@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "medicinelink",
+      "front_man": "coordinator",
+      "aliases": [
+        "medicinelink",
+        "coordinator"
+      ],
+      "url": "medicinelink"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

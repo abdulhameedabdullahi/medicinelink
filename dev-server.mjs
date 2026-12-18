@@ -80,6 +80,22 @@ function corsHeaders() {
   };
 }
 
+// The committed JSON (links.json, allowed_peers) names the live https origins, so a
+// deploy is always correct. Locally, each live origin is served as its local port.
+const LIVE_TO_LOCAL = [
+  ['https://medicinelink.netlify.app', 'http://localhost:8000'],
+  ['https://ml-pharmacy-1.netlify.app', 'http://localhost:8001'],
+  ['https://ml-pharmacy-2.netlify.app', 'http://localhost:8002'],
+  ['https://ml-pharmacy-3.netlify.app', 'http://localhost:8003'],
+  ['https://ml-checker.netlify.app', 'http://localhost:8004'],
+];
+
+function localiseJson(buf) {
+  let text = buf.toString('utf8');
+  for (const [live, local] of LIVE_TO_LOCAL) text = text.split(live).join(local);
+  return Buffer.from(text, 'utf8');
+}
+
 // CSP allows LLM providers + all local ports for cross-origin iframes.
 const LOCAL_ORIGINS = SITES.map(s => `http://localhost:${s.port}`).join(' ');
 const CSP = [
@@ -87,7 +103,9 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  `connect-src 'self' https://openrouter.ai https://api.openai.com https://api.otari.ai https://eu.api.otari.ai ${LOCAL_ORIGINS}`,
+  // Mirrors production netlify.toml: the sites' publisher-funded router must be reachable,
+  // or every agent page fails before it sends a model request (conformance P1).
+  `connect-src 'self' https://ml-router.medicinelink.workers.dev https://openrouter.ai https://api.openai.com https://api.otari.ai https://eu.api.otari.ai ${LOCAL_ORIGINS}`,
   `frame-src 'self' ${LOCAL_ORIGINS}`,
 ].join('; ');
 
@@ -138,8 +156,13 @@ function createServer(siteDir, port, name) {
 
     fs.readFile(filePath, (err, data) => {
       if (err) {
-        if (err.code === 'ENOENT') {
-          // SPA fallback: return index.html for unknown paths
+        if (err.code === 'ENOENT' && path.extname(urlPath)) {
+          // A missing file (e.g. /links.json) is a 404, as on Netlify, which has no
+          // SPA redirect. Answering with index.html made agents read HTML as JSON.
+          res.writeHead(404, { ...baseHeaders(), 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end('Not found');
+        } else if (err.code === 'ENOENT') {
+          // SPA fallback: return index.html for unknown extensionless paths
           fs.readFile(path.join(root, 'index.html'), (err2, data2) => {
             if (err2) { res.writeHead(404); res.end('Not found'); return; }
             res.writeHead(200, { ...headers, 'Content-Type': 'text/html; charset=utf-8' });
@@ -152,7 +175,7 @@ function createServer(siteDir, port, name) {
         return;
       }
       res.writeHead(200, headers);
-      res.end(data);
+      res.end(ext === '.json' ? localiseJson(data) : data);
     });
   });
 

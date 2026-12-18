@@ -1,0 +1,11 @@
+Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check: turn A ended: the page sent no model request.
+Page check: opening the page, typing a stand-in OpenRouter key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check: turn A ended: the page sent no model request.
+Page check: opening the page, typing a stand-in Otari key (your key never goes into the page).
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).

@@ -1,0 +1,10 @@
+$ node skills/agentify-website/scripts/check_partner.mjs https://ml-pharmacy-3.netlify.app/pharmacy --origin https://medicinelink.netlify.app
+
+Partner network: https://ml-pharmacy-3.netlify.app/pharmacy
+Caller origin: https://medicinelink.netlify.app
+Read: https://ml-pharmacy-3.netlify.app/agent-manifest.json (404)
+
+ERROR: The manifest at https://ml-pharmacy-3.netlify.app/agent-manifest.json answered 404, not 200. The folder before the network name must hold agent-manifest.json.
+FAILED with 1 error(s).
+
+EXIT 1

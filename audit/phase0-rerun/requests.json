@@ -1,0 +1,1793 @@
+[
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/about.html",
+    "host": "localhost:8000",
+    "frame": "about:blank",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/fonts.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/tokens.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/care.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/agent.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/components.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/css/style.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/logo/mark-neon.svg",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "image",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/settings.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-400-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/jetbrains-mono-latin-500-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-800-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/space-grotesk-latin-700-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/space-grotesk-latin-600-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/jetbrains-mono-latin-400-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-600-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/logo/favicon.svg",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "other",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-500-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-700-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/about.html",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/about.html",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/fonts.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/tokens.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/care.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/agent.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/components.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/css/style.css",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "stylesheet",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/site.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/app.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/chips.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/logo/mark-ink.svg",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "image",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/consent.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/settings.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/trace.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/results.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/index.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/images/molecule-pattern.svg",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "image",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-400-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-500-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-800-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-600-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-700-normal.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-600-italic.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-800-italic.woff2",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "font",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/engine.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/trace.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/ui.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/kernel.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/hocon.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/actions.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/byok.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/openrouter-connect.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/otari-connect.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/llm.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/sandbox.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/remote.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/runner.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/mcp.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/model.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/cruse.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/execution-stream.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/turn-control.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/action-transport.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/web-crypto.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/generated/graph.gen.mjs",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/generated/validation.gen.mjs",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/cruse-render.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/turn-status.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/in-use-line.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/enter-key.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/trusted-types.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/logo/favicon.svg",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "other",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/provider-error.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/provider-http-error.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/form-actions.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/discovered-actions.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/agent-manifest.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "https://openrouter.ai/agent-manifest.json",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/medicinelink.network.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/links.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/site-actions.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/agent-manifest.json",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/pharmacy.network.json",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/links.json",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/bridge/action-bridge.html",
+    "host": "localhost:8001",
+    "frame": "",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/runtime/action-bridge.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/runtime/action-transport.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/runtime/actions.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/runtime/form-actions.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/runtime/discovered-actions.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/runtime/trusted-types.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/runtime/web-crypto.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/bridge/agent-manifest.json",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/bridge/bridge-actions.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/agent-manifest.json",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/pharmacy.network.json",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/links.json",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/bridge/action-bridge.html",
+    "host": "localhost:8002",
+    "frame": "",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/runtime/action-bridge.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/runtime/action-transport.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/runtime/actions.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/runtime/form-actions.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/runtime/discovered-actions.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/runtime/web-crypto.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/runtime/trusted-types.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/bridge/agent-manifest.json",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/bridge/bridge-actions.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/agent-manifest.json",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/pharmacy.network.json",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/links.json",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/bridge/action-bridge.html",
+    "host": "localhost:8003",
+    "frame": "",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/runtime/action-bridge.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/runtime/action-transport.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/runtime/actions.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/runtime/form-actions.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/runtime/discovered-actions.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/runtime/trusted-types.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/runtime/web-crypto.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/bridge/agent-manifest.json",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/bridge/bridge-actions.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/agent-manifest.json",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/nafdac_checker.network.json",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/links.json",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/bridge/action-bridge.html",
+    "host": "localhost:8004",
+    "frame": "",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/runtime/action-bridge.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/runtime/action-transport.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/runtime/actions.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/runtime/form-actions.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/runtime/discovered-actions.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/runtime/trusted-types.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/runtime/web-crypto.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/bridge/agent-manifest.json",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/bridge/bridge-actions.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/js/lookup.js",
+    "host": "localhost:8004",
+    "frame": "http://localhost:8004/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://openrouter.ai/api/v1/chat/completions",
+    "host": "openrouter.ai",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/agent-manifest.json",
+    "host": "localhost:8000",
+    "frame": "about:blank",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/agent-manifest.json",
+    "host": "localhost:8001",
+    "frame": "about:blank",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/agent-manifest.json",
+    "host": "localhost:8002",
+    "frame": "about:blank",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/agent-manifest.json",
+    "host": "localhost:8003",
+    "frame": "about:blank",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8004/agent-manifest.json",
+    "host": "localhost:8004",
+    "frame": "about:blank",
+    "type": "document",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  }
+]

@@ -12,10 +12,13 @@
     "build": "npm run build --workspaces --if-present",
     "build:pharmacies": "npm run build --workspace=pharmacy-kit",
     "dev:all": "node dev-server.mjs",
-    "agentlens:ci": "node agentlens/src/cli.js --ci patient-app checker",
+    "agentlens:ci": "node agentlens/src/cli.js --ci --own-origin https://medicinelink.netlify.app --own-origin https://ml-pharmacy-1.netlify.app --own-origin https://ml-pharmacy-2.netlify.app --own-origin https://ml-pharmacy-3.netlify.app --own-origin https://ml-checker.netlify.app --own-origin https://ml-agentlens.netlify.app --own-origin https://ml-router.medicinelink.workers.dev patient-app checker pharmacy-kit/sites/pharmacy-1/dist pharmacy-kit/sites/pharmacy-2/dist pharmacy-kit/sites/pharmacy-3/dist",
     "test": "node --test \"tests/**/*.test.mjs\"",
     "test:browser": "node tests/browser/cards.mjs",
-    "build:brand": "node scripts/copy-brand.mjs"
+    "build:brand": "node scripts/copy-brand.mjs",
+    "conformance": "node scripts/conformance.mjs",
+    "conformance:live": "node scripts/conformance.mjs --live",
+    "conformance:files": "node scripts/conformance.mjs --only build,partner"
   },
   "engines": {
     "node": ">=22"
@@ -26,6 +29,7 @@
     "@fontsource/plus-jakarta-sans": "^5.3.1",
     "@fontsource/public-sans": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
+    "leaflet": "^1.9.4",
     "playwright-core": "^1.66.0"
   },
   "dependencies": {

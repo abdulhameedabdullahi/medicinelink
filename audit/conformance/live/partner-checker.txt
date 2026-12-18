@@ -1,0 +1,9 @@
+$ node skills/agentify-website/scripts/check_partner.mjs https://ml-checker.netlify.app/nafdac_checker --origin https://medicinelink.netlify.app
+
+Partner network: https://ml-checker.netlify.app/nafdac_checker
+Caller origin: https://medicinelink.netlify.app
+
+ERROR: The manifest at https://ml-checker.netlify.app/agent-manifest.json cannot be fetched: Connect Timeout Error (attempted addresses: 63.176.8.218:443, 35.157.26.135:443, timeout: 10000ms).
+FAILED with 1 error(s).
+
+EXIT 1

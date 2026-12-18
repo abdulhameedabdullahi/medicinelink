@@ -1,0 +1,27 @@
+$ node skills/agentify-website/scripts/build_network.mjs C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\medicinelink.hocon --manifest C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\agent-manifest.json --check
+
+Network: medicinelink
+Front agent: coordinator
+Agents: 1
+Toolbox agents for website actions: 2, 2 of them added by this build for names agents list
+  - coordinator: 3778 instruction chars (+1612 CRUSE context added by the runtime); tools: [pharmacy_1, pharmacy_2, pharmacy_3, nafdac_checker, website_show_results, website_request_reservation]
+  - website_show_results: toolbox agent for the website action show_results (added)
+  - website_request_reservation: toolbox agent for the website action request_reservation (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: partner_rules differs from templates/network.hocon. Copy it unchanged, with website_<read_action> replaced by the read action that gives the partner's link.
+WARNING: link_slots makes the chat ask the visitor for a URL and allows that origin for the whole page. Name the partner's full URL in tools instead.
+WARNING: Manifest: allowed_peers lists https://ml-pharmacy-1.netlify.app, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-pharmacy-2.netlify.app, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-pharmacy-3.netlify.app, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-checker.netlify.app, but no agent calls a network or MCP server there.
+OK: these files are up to date:
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\medicinelink.network.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\agent-mcp.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\.well-known\nsdeploy.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\.well-known\nsdeploy-agent.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\bridge\action-bridge.html
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\bridge\agent-manifest.json
+
+EXIT 0

@@ -45,6 +45,8 @@ test('AL-3c duplicates detected under tools', () => {
 test('AL-3d flags agents without schema under tools', () => {
   assert.equal(checkInputSchemas('n', withTools([{ name: 'x' }])).status, 'warn');
   assert.equal(checkInputSchemas('n', withTools([agent()])).status, 'pass');
+  // build_network.mjs toolbox agents carry no parameters: the site action supplies them.
+  assert.equal(checkInputSchemas('n', withTools([agent(), { name: 'website_x', toolbox: 'website_x' }])).status, 'pass');
 });
 
 test('AL-3e warns only for deprecated agents key', () => {
@@ -85,4 +87,43 @@ test('runAllChecks: tools passes without AL-3e; agents warns AL-3e and has no AL
   assert.ok(!dep.some(r => r.id === 'AL-3b' && r.status === 'fail'));
   const none = await run({ front_man: 'desk' });
   assert.ok(none.some(r => r.id === 'AL-3b' && r.status === 'fail'));
+});
+
+// AL-4d: a visitor's key must only ever go to a provider, never to a host we control.
+import { checkByokRouterNotOurs } from '../agentlens/src/checks.js';
+const m4d = (byok, extra = {}) => JSON.stringify({
+  llm_router: { base_url: 'https://ml-router.medicinelink.workers.dev/api/v1', publisher_funded: true, byok_router: byok },
+  allowed_peers: ['https://ml-pharmacy-1.netlify.app'],
+  ...extra,
+});
+
+test('AL-4d passes when byok_router is a provider host', () => {
+  assert.equal(checkByokRouterNotOurs(m4d('https://openrouter.ai/api/v1'), 'https://medicinelink.netlify.app').status, 'pass');
+  assert.equal(checkByokRouterNotOurs(m4d('https://api.openai.com/v1'), 'https://medicinelink.netlify.app').status, 'pass');
+});
+
+test('AL-4d fails when byok_router is our router, our account, our site or a peer', () => {
+  const site = 'https://medicinelink.netlify.app';
+  for (const bad of [
+    'https://ml-router.medicinelink.workers.dev/api/v1',      // the router itself
+    'https://ml-router.medicinelink.workers.dev/byok',        // same host, other path
+    'https://other.medicinelink.workers.dev/v1',              // same Workers account
+    'https://medicinelink.netlify.app/api',                   // the site itself
+    'https://ml-pharmacy-1.netlify.app/v1',                   // a declared peer
+    'https://proxy.example.org/v1',                           // declared via ownOrigins
+  ]) {
+    const r = checkByokRouterNotOurs(m4d(bad), site, ['https://proxy.example.org']);
+    assert.equal(r.status, 'fail', bad);
+    assert.equal(r.id, 'AL-4d');
+  }
+});
+
+test('AL-4d fails when byok_router is missing, not https, or unparseable', () => {
+  assert.equal(checkByokRouterNotOurs(m4d(undefined), 'https://x.netlify.app').status, 'fail');
+  assert.equal(checkByokRouterNotOurs(m4d('http://openrouter.ai/api/v1'), 'https://x.netlify.app').status, 'fail');
+  assert.equal(checkByokRouterNotOurs(m4d('not a url'), 'https://x.netlify.app').status, 'fail');
+});
+
+test('AL-4d is skipped (pass) when no router is declared', () => {
+  assert.equal(checkByokRouterNotOurs(JSON.stringify({}), 'https://x.netlify.app').status, 'pass');
 });

@@ -1,0 +1,27 @@
+Partner network: http://localhost:8002/pharmacy
+Caller origin: http://localhost:8000
+Read: http://localhost:8002/agent-manifest.json (200)
+Read: http://localhost:8002/pharmacy.network.json (200)
+Read: http://localhost:8002/links.json (200)
+Read: http://localhost:8002/bridge/action-bridge.html (200)
+Read: http://localhost:8002/runtime/action-bridge.js (200)
+Read: http://localhost:8002/bridge/agent-manifest.json (200)
+Read: http://localhost:8002/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://localhost:8002/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the pharmacy desk assistant at Fatima's Chemist, Kano (sample data). For medicine stock and price questions, call website_get_stock. For address, hours and contact questions, call website_get_store_info. Answer only from what these tools return. Never invent stock, prices or registration sta…"
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - pharmacy_desk (front agent): model openai/gpt-4o-mini, max_steps 6
+      nothing beyond the partner's own agents
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://localhost:8002"
+  tools of the calling agent: "http://localhost:8002/pharmacy"
+  link_labels in the .hocon: "http://localhost:8002/pharmacy": "Fatima's Chemist Assistant" (suggested; write your own)
+  Tool name the model sees: pharmacy
+
+WARNING: links.json at http://localhost:8002/links.json is not valid JSON. The runtime then ignores it.
+OK: http://localhost:8002/pharmacy can be called from http://localhost:8000.
+EXIT 0

@@ -1,0 +1,91 @@
+{
+  "sentinel": "sk-test-DISQ-CHECK",
+  "testResult": "✓ Connection works",
+  "engineState": {
+    "byokKeySet": true,
+    "router": "https://openrouter.ai/api/v1",
+    "routerOverride": "https://openrouter.ai/api/v1"
+  },
+  "consentPrompts": [
+    "localhost:8001",
+    "localhost:8002",
+    "localhost:8003",
+    "localhost:8004"
+  ],
+  "byHost": {
+    "localhost:8000": {
+      "requests": 80,
+      "withSentinel": 0,
+      "withAuthorization": 0
+    },
+    "openrouter.ai": {
+      "requests": 17,
+      "withSentinel": 16,
+      "withAuthorization": 16
+    },
+    "localhost:8001": {
+      "requests": 15,
+      "withSentinel": 1,
+      "withAuthorization": 0
+    },
+    "localhost:8002": {
+      "requests": 14,
+      "withSentinel": 0,
+      "withAuthorization": 0
+    },
+    "localhost:8003": {
+      "requests": 14,
+      "withSentinel": 0,
+      "withAuthorization": 0
+    },
+    "localhost:8004": {
+      "requests": 15,
+      "withSentinel": 0,
+      "withAuthorization": 0
+    }
+  },
+  "providerRequestsCarryingKey": [
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]",
+    "POST https://openrouter.ai/api/v1/chat/completions [header:authorization]"
+  ],
+  "leaks": [
+    {
+      "source": "context",
+      "method": "GET",
+      "url": "http://localhost:8001/agent-manifest.json",
+      "host": "localhost:8001",
+      "frame": "http://localhost:8000/",
+      "type": "fetch",
+      "sentinelIn": [
+        "header:x-leak"
+      ],
+      "hasAuthorization": false,
+      "hasCookie": false
+    }
+  ],
+  "storageHolders": [
+    "http://localhost:8000 keys: ml_settings"
+  ],
+  "other": {
+    "cookiesWithKey": [],
+    "inFinalUrl": false,
+    "inPageText": false,
+    "inTrace": false,
+    "inConsole": []
+  },
+  "finalUrl": "http://localhost:8000/"
+}

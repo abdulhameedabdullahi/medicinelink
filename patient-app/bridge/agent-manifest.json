@@ -1,5 +1,9 @@
 {
-  "networks": [{"name": "medicinelink"}],
+  "networks": [
+    {
+      "name": "medicinelink"
+    }
+  ],
   "actions": {
     "version": 1,
     "module": "./bridge-actions.js"

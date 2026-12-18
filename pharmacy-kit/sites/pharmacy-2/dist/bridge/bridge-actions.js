@@ -34,7 +34,8 @@ export function registerActions(actions) {
     description: 'Look up medicine stock, availability and price at this pharmacy. Sample data only.',
     effect: 'read',
     availability: 'bridge',
-    callerOrigins: ['http://localhost:8000'],
+    // Reads of public data only. The live patient app, and the local dev server.
+    callerOrigins: ['https://medicinelink.netlify.app', 'http://localhost:8000'],
     inputSchema: {
       type: 'object',
       additionalProperties: false,

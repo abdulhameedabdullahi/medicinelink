@@ -199,6 +199,13 @@ function renderJsonFile(path, profile) {
   writeFileSync(path, text, 'utf-8');
 }
 
+/** Same replacement for the HOCON source, with the name escaped as inside a JSON string. */
+function renderTextFile(path, profile) {
+  if (!existsSync(path)) return;
+  const escaped = JSON.stringify(String(profile.name ?? '')).slice(1, -1);
+  writeFileSync(path, readFileSync(path, 'utf-8').replace(/\{\{PHARMACY_NAME\}\}/g, () => escaped), 'utf-8');
+}
+
 /** Refuse to clear or write anywhere that overlaps a source folder. */
 function assertSafeOutput(outDir, siteDir) {
   const inside = (child, parent) => {
@@ -245,11 +252,17 @@ function buildSite(siteDir, outRoot) {
   // Write generated files
   writeFileSync(join(distDir, 'stock.json'), JSON.stringify(stockData, null, 2), 'utf-8');
 
-  // Render JSON templates (manifest and network come from the template)
-  for (const f of ['agent-manifest.json', 'pharmacy.network.json']) {
+  // Render the network source and every file build_network.mjs generated from it in
+  // the template. The same text replacement in source and outputs keeps
+  // `build_network.mjs <dist>/pharmacy.hocon --check` up to date (CI runs it).
+  for (const f of [
+    'agent-manifest.json', 'pharmacy.network.json', 'agent-mcp.json',
+    '.well-known/nsdeploy.json', '.well-known/nsdeploy-agent.json', 'bridge/agent-manifest.json',
+  ]) {
     const p = join(distDir, f);
     if (existsSync(p)) renderJsonFile(p, profile);
   }
+  renderTextFile(join(distDir, 'pharmacy.hocon'), profile);
 
   // Inject profile into index.html
   const htmlPath = join(distDir, 'index.html');

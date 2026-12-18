@@ -6,7 +6,16 @@
       "front_man": "coordinator",
       "hocon": "./medicinelink.network.json",
       "description": "Find medicine stock and prices across independent pharmacies in Kano.",
-      "tags": ["agentified-website", "sample-data"]
+      "tags": [
+        "agentified-website",
+        "sample-data"
+      ],
+      "sample_queries": [
+        "Find paracetamol 500 mg tablets",
+        "Who has amoxicillin 500 mg capsules, cheapest first?",
+        "Is the artemether-lumefantrine at these pharmacies NAFDAC registered?",
+        "What can I take instead of amoxicillin?"
+      ]
     }
   ],
   "llm_router": {
@@ -15,10 +24,16 @@
     "publisher_funded": true,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": ["http://localhost:8001", "http://localhost:8002", "http://localhost:8003", "http://localhost:8004"],
+  "allowed_peers": [
+    "https://ml-pharmacy-1.netlify.app",
+    "https://ml-pharmacy-2.netlify.app",
+    "https://ml-pharmacy-3.netlify.app",
+    "https://ml-checker.netlify.app"
+  ],
   "peer_policy": {
     "mode": "closed",
-    "deny_origins": []
+    "deny_origins": [],
+    "note": "Calls the MedicineLink pharmacies and the NAFDAC checker in allowed_peers, each after the visitor agrees."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -26,6 +41,24 @@
     "front_man": "coordinator",
     "available": false,
     "reason": "Static bundle."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "medicinelink",
+        "front_man": "coordinator",
+        "aliases": [
+          "medicinelink",
+          "coordinator"
+        ],
+        "url": "medicinelink"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
   },
   "deployment": {
     "mode": "static",
@@ -39,6 +72,9 @@
     "version": 1,
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
-    "agentTools": ["show_results", "request_reservation"]
+    "agentTools": [
+      "show_results",
+      "request_reservation"
+    ]
   }
 }

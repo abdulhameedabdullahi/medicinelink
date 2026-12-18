@@ -1,0 +1,20 @@
+Network: pharmacy.network.json
+Front agent: pharmacy_desk
+Agents: 1
+  - pharmacy_desk: 511 instruction chars (+0 CRUSE context added by the runtime); tools: []
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: metadata.sample_queries is empty. Add questions the site can really answer.
+WARNING: pharmacy_desk: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.
+WARNING: Manifest: allowed_peers lists http://localhost:8000, but no agent calls a network or MCP server there.
+ERROR: Manifest: networks[0].name is "pharmacy", expected "pharmacy.network.json".
+ERROR: Manifest: linking and agent_mcp are required. Copy them from templates/agent-manifest.json.
+ERROR: actions.agentTools lists get_stock, but no agent lists website_get_stock in its tools, so no agent can call it. List website_get_stock in the tools of each agent that uses it.
+ERROR: actions.agentTools lists get_store_info, but no agent lists website_get_store_info in its tools, so no agent can call it. List website_get_store_info in the tools of each agent that uses it.
+ERROR: pharmacy_desk: instructions mention website_get_stock, but its tools do not list website_get_stock. An agent can call only the website tools it lists.
+ERROR: pharmacy_desk: instructions mention website_get_store_info, but its tools do not list website_get_store_info. An agent can call only the website tools it lists.
+ERROR: ../medicinelink/pharmacy-kit/sites/pharmacy-3/dist/pharmacy.network.json is out of date with the HOCON or the manifest. Run without --check.
+ERROR: ..\medicinelink\pharmacy-kit\sites\pharmacy-3\dist\bridge\action-bridge.html is out of date with the HOCON or the manifest. Run without --check.
+ERROR: ..\medicinelink\pharmacy-kit\sites\pharmacy-3\dist\bridge\agent-manifest.json is out of date with the HOCON or the manifest. Run without --check.
+FAILED with 9 error(s).
+EXIT 1

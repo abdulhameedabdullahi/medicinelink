@@ -109,7 +109,7 @@
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
           <a class="a-btn a-btn--mint" href="/">Search now</a>
-          <a class="a-btn a-btn--ghost" href="http://localhost:8006/">For pharmacies</a>
+          <a class="a-btn a-btn--ghost" href="https://ml-pharmacy-kit.netlify.app/" data-site-link="pharmacy-kit">For pharmacies</a>
         </div>
       </section>
 
@@ -170,7 +170,7 @@
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
         <label class="sr-only" for="lens-url">Site URL</label>
         <input id="lens-url" class="a-input" style="flex:1;min-width:220px" placeholder="https://any-agentic-site.example">
-        <a class="a-btn a-btn--lime" href="http://localhost:8005/">Scan site</a>
+        <a class="a-btn a-btn--lime" href="https://ml-agentlens.netlify.app/" data-site-link="agentlens">Scan site</a>
       </div>
     </section>
 
@@ -217,6 +217,14 @@
   import { initSettings, openSettings } from './js/settings.js';
   initSettings();
   document.getElementById('btn-open-settings')?.addEventListener('click', openSettings);
+</script>
+<script>
+(function () {
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+  document.querySelectorAll('[data-site-link="checker"]').forEach(function (a) { a.href = 'http://localhost:8004/'; });
+  document.querySelectorAll('[data-site-link="pharmacy-kit"]').forEach(function (a) { a.href = 'http://localhost:8006/'; });
+  document.querySelectorAll('[data-site-link="agentlens"]').forEach(function (a) { a.href = 'http://localhost:8005/'; });
+}());
 </script>
 </body>
 </html>

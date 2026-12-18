@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "nafdac_checker",
+  "front_man": "checker_desk",
+  "available": false,
+  "reason": "Static bundle."
+}

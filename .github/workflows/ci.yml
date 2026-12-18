@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Daily live check of the deployed sites, the URLs judges will test.
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tests, AgentLens and Stage 1 conformance (local)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: medicinelink
+      # The organisers' checks: conformance/check_site.mjs and the agentify-website scripts.
+      # Always the latest main, as judges use.
+      - uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: agentic-web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: medicinelink
+        run: npm ci
+      - name: Unit tests
+        working-directory: medicinelink
+        run: npm test
+      - name: AgentLens
+        working-directory: medicinelink
+        run: npm run agentlens:ci
+      - name: Pharmacy builds are up to date
+        working-directory: medicinelink
+        run: |
+          node pharmacy-kit/build.js --out "$RUNNER_TEMP/fresh"
+          for i in 1 2 3; do
+            node scripts/diff-dist.mjs "$RUNNER_TEMP/fresh/pharmacy-$i" "pharmacy-kit/sites/pharmacy-$i/dist"
+          done
+      # build_network.mjs --check, check_partner.mjs, then check_site.mjs --local-site
+      # on all five agent sites. Uses the runner's Google Chrome (installed from .deb,
+      # so its sandbox works under AppArmor).
+      - name: Stage 1 conformance (local)
+        working-directory: medicinelink
+        env:
+          CHROME: /usr/bin/google-chrome
+          CONFORMANCE_OPENROUTER_API_KEY: ${{ secrets.CONFORMANCE_OPENROUTER_API_KEY }}
+        run: npm run conformance
+      - name: Keep the full output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-local
+          path: medicinelink/audit/conformance/local/
+
+  live:
+    name: Stage 1 conformance (live https sites)
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: medicinelink
+      - uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: agentic-web
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stage 1 conformance (live)
+        working-directory: medicinelink
+        env:
+          CHROME: /usr/bin/google-chrome
+          CONFORMANCE_OPENROUTER_API_KEY: ${{ secrets.CONFORMANCE_OPENROUTER_API_KEY }}
+        run: npm run conformance:live
+      - name: Keep the full output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-live
+          path: medicinelink/audit/conformance/live/

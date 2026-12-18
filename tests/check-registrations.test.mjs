@@ -27,7 +27,8 @@ test('check_registrations is registered with the designed policy in both files',
     assert.equal(def.name, 'check_registrations');
     assert.equal(def.effect, 'read');
     assert.equal(def.timeoutMs, 5000);
-    assert.deepEqual(def.callerOrigins, ['http://localhost:8000']);
+    // The live patient app must be listed, or the deployed bridge shares nothing.
+    assert.deepEqual(def.callerOrigins, ['https://medicinelink.netlify.app', 'http://localhost:8000']);
     assert.equal(typeof def.execute, 'function');
   }
   assert.equal(bridge.availability, 'bridge');

@@ -360,6 +360,7 @@ initAreaPicker();
 renderRecent();
 searchForm.addEventListener('submit', handleSearch);
 document.getElementById('btn-settings').addEventListener('click', openSettings);
+document.getElementById('btn-own-key')?.addEventListener('click', openSettings);
 
 function esc(s) {
   if (typeof s !== 'string') return String(s ?? '');

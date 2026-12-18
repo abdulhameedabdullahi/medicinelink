@@ -5,7 +5,7 @@ const DEFAULT_MODELS = {
   openai: 'gpt-4o-mini',
 };
 
-const API_BASE = {
+export const API_BASE = {
   openrouter: 'https://openrouter.ai/api/v1',
   openai: 'https://api.openai.com/v1',
 };
@@ -27,6 +27,14 @@ export function saveSettings(settings) {
 export function deleteSettings() {
   localStorage.removeItem(STORAGE_KEY);
   document.dispatchEvent(new CustomEvent('settings-changed', { detail: {} }));
+}
+
+// The visitor's provider endpoint, key and model for the agent runtime. The key is
+// only ever sent to the provider base URL chosen here, never to our router.
+export function byokBootOptions() {
+  const s = getSettings();
+  if (!s.key) return {};
+  return { byokKey: s.key, router: API_BASE[s.provider] || API_BASE.openrouter, model: s.model || '' };
 }
 
 export async function testKey(provider, model, key) {

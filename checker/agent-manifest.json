@@ -9,6 +9,12 @@
       "tags": [
         "agentified-website",
         "sample-data"
+      ],
+      "sample_queries": [
+        "Is NAFDAC number A4-1234 registered?",
+        "Check these NAFDAC numbers: 04-5678, A4-0021",
+        "Is this pack of amoxicillin genuine?",
+        "What dose of paracetamol should I take?"
       ]
     }
   ],
@@ -18,12 +24,11 @@
     "publisher_funded": true,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": [
-    "http://localhost:8000"
-  ],
+  "allowed_peers": [],
   "peer_policy": {
     "mode": "closed",
-    "deny_origins": []
+    "deny_origins": [],
+    "note": "Calls no partner sites. MedicineLink calls this network through the bridge."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -31,6 +36,24 @@
     "front_man": "checker_desk",
     "available": false,
     "reason": "Static bundle."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "nafdac_checker",
+        "front_man": "checker_desk",
+        "aliases": [
+          "nafdac_checker",
+          "checker_desk"
+        ],
+        "url": "nafdac_checker"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
   },
   "deployment": {
     "mode": "static",

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "nafdac_checker",
+      "front_man": "checker_desk",
+      "aliases": [
+        "nafdac_checker",
+        "checker_desk"
+      ],
+      "url": "nafdac_checker"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

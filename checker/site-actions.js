@@ -18,7 +18,8 @@ export function registerActions(actions) {
     name: 'check_registrations',
     description: 'Look up up to 10 NAFDAC numbers in the register snapshot. Returns one status per valid number. Sample data.',
     effect: 'read',
-    callerOrigins: ['http://localhost:8000'],
+    // Reads of public data only. The live patient app, and the local dev server.
+    callerOrigins: ['https://medicinelink.netlify.app', 'http://localhost:8000'],
     timeoutMs: 5000,
     inputSchema: {
       type: 'object',

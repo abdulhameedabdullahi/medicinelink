@@ -1,13 +1,20 @@
 const ALLOWED_ORIGINS = new Set([
   'https://medicinelink.netlify.app',
+  'https://ml-pharmacy-1.netlify.app',
+  'https://ml-pharmacy-2.netlify.app',
+  'https://ml-pharmacy-3.netlify.app',
+  'https://ml-checker.netlify.app',
+  'https://ml-agentlens.netlify.app',
   'http://localhost:8000',
   'http://localhost:8001',
   'http://localhost:8002',
   'http://localhost:8003',
+  'http://localhost:8004',
   'http://127.0.0.1:8000',
   'http://127.0.0.1:8001',
   'http://127.0.0.1:8002',
   'http://127.0.0.1:8003',
+  'http://127.0.0.1:8004',
 ]);
 
 const UPSTREAM = 'https://openrouter.ai/api/v1';
@@ -26,7 +33,9 @@ function corsHeaders(origin) {
   return {
     'Access-Control-Allow-Origin': origin,
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+    // Authorization is deliberately NOT allowed: a visitor's key must never reach
+    // this worker (challenge rule). Browsers fail the preflight before sending it.
+    'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
   };
 }
@@ -46,6 +55,10 @@ export default {
       if (!ALLOWED_ORIGINS.has(origin)) {
         return new Response('Forbidden', { status: 403 });
       }
+      const asked = (request.headers.get('Access-Control-Request-Headers') || '').toLowerCase();
+      if (asked.split(',').map(h => h.trim()).includes('authorization')) {
+        return new Response('Visitor keys are not accepted here', { status: 403 });
+      }
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
 
@@ -55,6 +68,15 @@ export default {
 
     if (request.method !== 'POST') {
       return new Response('Method not allowed', { status: 405, headers: corsHeaders(origin) });
+    }
+
+    // A visitor's key goes straight to their provider, never here. Refuse any
+    // request that carries one, without reading, logging or forwarding it.
+    if (request.headers.has('Authorization') || request.headers.has('x-api-key') || request.headers.has('api-key')) {
+      return new Response(
+        JSON.stringify({ error: { code: 'visitor_key_refused', message: 'This free router never accepts your own key. Your key is sent only to the AI provider you chose.' } }),
+        { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) } }
+      );
     }
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -83,8 +105,8 @@ export default {
     const url = new URL(request.url);
     const upstreamUrl = UPSTREAM + url.pathname.replace(/^\/api\/v1/, '') + url.search;
 
-    const upstreamHeaders = new Headers(request.headers);
-    upstreamHeaders.delete('Authorization');
+    // Build upstream headers from an allow-list; nothing else from the visitor is forwarded.
+    const upstreamHeaders = new Headers({ 'Content-Type': request.headers.get('Content-Type') || 'application/json' });
     upstreamHeaders.set('Authorization', `Bearer ${env.OPENROUTER_API_KEY}`);
     upstreamHeaders.set('HTTP-Referer', 'https://medicinelink.netlify.app');
     upstreamHeaders.set('X-Title', 'MedicineLink');
@@ -92,7 +114,7 @@ export default {
     const upstreamReq = new Request(upstreamUrl, {
       method: 'POST',
       headers: upstreamHeaders,
-      body: request.body,
+      body: await request.arrayBuffer(),
     });
 
     const upstreamRes = await fetch(upstreamReq);

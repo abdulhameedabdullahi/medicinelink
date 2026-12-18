@@ -1,0 +1,25 @@
+Network: medicinelink.network.json
+Front agent: coordinator
+Agents: 1
+  - coordinator: 2952 instruction chars (+0 CRUSE context added by the runtime); tools: [pharmacy_1, pharmacy_2, pharmacy_3, nafdac_checker]
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
+WARNING: metadata.sample_queries is empty. Add questions the site can really answer.
+WARNING: coordinator: instructions do not say to treat tool results as data. Keep the template's {grounding_rules}.
+WARNING: coordinator: callers' arguments reach it as raw JSON. Name the text parameter "request" to pass plain text.
+WARNING: coordinator: calls a partner, but its instructions lack {partner_rules}. Keep the template's partner rules.
+WARNING: link_slots makes the chat ask the visitor for a URL and allows that origin for the whole page. Name the partner's full URL in tools instead.
+WARNING: Manifest: allowed_peers lists http://localhost:8001, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists http://localhost:8002, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists http://localhost:8003, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists http://localhost:8004, but no agent calls a network or MCP server there.
+ERROR: Manifest: networks[0].name is "medicinelink", expected "medicinelink.network.json".
+ERROR: Manifest: linking and agent_mcp are required. Copy them from templates/agent-manifest.json.
+ERROR: actions.agentTools lists show_results, but no agent lists website_show_results in its tools, so no agent can call it. List website_show_results in the tools of each agent that uses it.
+ERROR: actions.agentTools lists request_reservation, but no agent lists website_request_reservation in its tools, so no agent can call it. List website_request_reservation in the tools of each agent that uses it.
+ERROR: coordinator: instructions mention website_show_results, but its tools do not list website_show_results. An agent can call only the website tools it lists.
+ERROR: ../medicinelink/patient-app/medicinelink.network.json is out of date with the HOCON or the manifest. Run without --check.
+ERROR: ..\medicinelink\patient-app\bridge\action-bridge.html is out of date with the HOCON or the manifest. Run without --check.
+ERROR: ..\medicinelink\patient-app\bridge\agent-manifest.json is out of date with the HOCON or the manifest. Run without --check.
+FAILED with 8 error(s).
+EXIT 1

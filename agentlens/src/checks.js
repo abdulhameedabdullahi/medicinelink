@@ -88,7 +88,8 @@ export function checkInputSchemas(networkName, networkDef) {
   const file = `${networkName}.network.json`;
   const missing = [];
   for (const agent of networkAgents(networkDef).list ?? []) {
-    if (!agent.function?.parameters && !agent.site_action) {
+    // A toolbox agent (build_network.mjs) takes its schema from the site action at runtime.
+    if (!agent.function?.parameters && !agent.site_action && !agent.toolbox) {
       missing.push(agent.name);
     }
   }
@@ -232,8 +233,73 @@ export function checkPublisherFundedRouter(manifestText) {
   };
 }
 
+// AL-4d: A visitor's key goes straight to a provider, never to a host the publisher
+// controls (challenge rule: breaking it disqualifies the entry). FAIL when
+// byok_router's host is the publisher router's host or account, the site itself,
+// a declared peer, or any origin passed in ownOrigins (e.g. CLI --own-origin).
+const SHARED_HOST_SUFFIXES = ['workers.dev', 'netlify.app', 'pages.dev', 'vercel.app', 'github.io', 'onrender.com', 'fly.dev'];
+
+function hostOf(url) {
+  try { return new URL(url).hostname.toLowerCase(); } catch { return ''; }
+}
+
+// The domain one operator controls: the account label on shared hosting
+// (ml-router.medicinelink.workers.dev -> medicinelink.workers.dev), else the last two labels.
+function operatorDomain(host) {
+  const shared = SHARED_HOST_SUFFIXES.find(s => host === s || host.endsWith('.' + s));
+  const labels = host.split('.');
+  return labels.slice(-(shared ? shared.split('.').length + 1 : 2)).join('.');
+}
+
+const isLoopback = (h) => ['localhost', '127.0.0.1', '::1', '[::1]'].includes(h);
+
+export function checkByokRouterNotOurs(manifestText, siteUrl = '', ownOrigins = []) {
+  const id = 'AL-4d';
+  let manifest;
+  try { manifest = JSON.parse(manifestText); } catch { return null; }
+  const llm = manifest?.llm_router;
+  if (!llm || (!llm.base_url && !llm.byok_router)) {
+    return { id, status: 'pass', message: 'No LLM router declared' };
+  }
+  const field = 'llm_router.byok_router';
+  const fix = 'Set llm_router.byok_router to a provider endpoint (e.g. https://openrouter.ai/api/v1), never a host you control';
+  if (!llm.byok_router) {
+    return { id, status: 'fail', message: 'byok_router is not set, so there is no provider route for visitor keys', file: 'agent-manifest.json', field, fix };
+  }
+  let byok;
+  try { byok = new URL(llm.byok_router); } catch {
+    return { id, status: 'fail', message: `byok_router is not a valid URL: ${llm.byok_router}`, file: 'agent-manifest.json', field, fix };
+  }
+  if (byok.protocol !== 'https:') {
+    return { id, status: 'fail', message: `byok_router must use https (got ${byok.protocol})`, file: 'agent-manifest.json', field, fix };
+  }
+  const byokHost = byok.hostname.toLowerCase();
+
+  const ours = [];
+  const add = (url, label, account = false) => {
+    const h = hostOf(url);
+    if (!h || isLoopback(h)) return;
+    ours.push({ host: h, label });
+    if (account) ours.push({ host: operatorDomain(h), label: `${label} account` });
+  };
+  if (llm.base_url && llm.publisher_funded !== false) add(llm.base_url, 'publisher router (base_url)', true);
+  add(siteUrl, 'this site');
+  for (const p of manifest.allowed_peers ?? []) add(p, 'declared peer');
+  for (const o of ownOrigins) add(o, 'own origin');
+
+  const hit = ours.find(o => byokHost === o.host || byokHost.endsWith('.' + o.host));
+  if (hit) {
+    return {
+      id, status: 'fail',
+      message: `byok_router host ${byokHost} is ours (${hit.label}: ${hit.host}) — visitor keys would reach a server we control`,
+      file: 'agent-manifest.json', field, fix
+    };
+  }
+  return { id, status: 'pass', message: `byok_router host ${byokHost} is a provider, not one of ${ours.length} own hosts checked` };
+}
+
 // AL-7 helper: collect all checks for a site
-export async function runAllChecks(url, files) {
+export async function runAllChecks(url, files, opts = {}) {
   const results = [];
   const { manifestText, networks } = files;
 
@@ -244,6 +310,7 @@ export async function runAllChecks(url, files) {
       const manifest = JSON.parse(manifestText);
       results.push(checkNoCredentials('agent-manifest.json', manifestText));
       results.push(checkPublisherFundedRouter(manifestText));
+      results.push(checkByokRouterNotOurs(manifestText, url, opts.ownOrigins ?? []));
 
       for (const net of manifest.networks ?? []) {
         const networkText = networks[net.hocon];

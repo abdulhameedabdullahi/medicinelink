@@ -228,3 +228,8 @@ select:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .skeleton, .tnd-node--active, .tnd-line--active { animation: none !important; }
 }
+
+/* Quiet inline text button, e.g. "Use your own AI key" */
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.linkbtn:hover { color: var(--ink); }
+.linkbtn:focus-visible { outline: 2px solid var(--lime-600); outline-offset: 2px; border-radius: 2px; }

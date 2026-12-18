@@ -1,0 +1,21 @@
+$ node skills/agentify-website/scripts/build_network.mjs C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\pharmacy.hocon --manifest C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\agent-manifest.json --check
+
+Network: pharmacy
+Front agent: pharmacy_desk
+Agents: 1
+Toolbox agents for website actions: 2, 2 of them added by this build for names agents list
+  - pharmacy_desk: 1423 instruction chars (+1612 CRUSE context added by the runtime); tools: [website_get_stock, website_get_store_info]
+  - website_get_stock: toolbox agent for the website action get_stock (added)
+  - website_get_store_info: toolbox agent for the website action get_store_info (added)
+Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
+Added to every agent by the runtime: render_cruse
+Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+OK: these files are up to date:
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\pharmacy.network.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\agent-mcp.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\.well-known\nsdeploy.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\.well-known\nsdeploy-agent.json
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\bridge\action-bridge.html
+  - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\pharmacy-kit\sites\pharmacy-1\dist\bridge\agent-manifest.json
+
+EXIT 0

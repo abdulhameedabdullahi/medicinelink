@@ -8,6 +8,7 @@
  *   node src/cli.js --fixtures <dir>   # scan a local fixture directory
  *   node src/cli.js --ci <url> [url…]  # CI mode: exit 1 on any fail
  *   node src/cli.js --json <url>       # output as JSON
+ *   --own-origin <url> (repeatable)    # hosts you control; AL-4d fails if byok_router points at one
  */
 
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
@@ -42,11 +43,11 @@ async function scanUrl(url, opts = {}) {
     console.error(`  Could not fetch manifest: ${e.message}`);
   }
 
-  const results = await runAllChecks(base, { manifestText, networks });
+  const results = await runAllChecks(base, { manifestText, networks }, opts);
   return { url: base, results };
 }
 
-async function scanFixture(dir) {
+async function scanFixture(dir, opts = {}) {
   const absDir = resolve(dir);
   const manifestPath = join(absDir, 'agent-manifest.json');
 
@@ -65,7 +66,7 @@ async function scanFixture(dir) {
     } catch {}
   }
 
-  const results = await runAllChecks(`file://${absDir}`, { manifestText, networks });
+  const results = await runAllChecks(`file://${absDir}`, { manifestText, networks }, opts);
   return { url: `fixture:${dir}`, results };
 }
 
@@ -79,7 +80,13 @@ async function main() {
   const isCI = args.includes('--ci');
   const isJson = args.includes('--json');
   const isFixtures = args.includes('--fixtures');
-  const targets = args.filter(a => !a.startsWith('--'));
+  const ownOrigins = [];
+  const targets = [];
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === '--own-origin') { ownOrigins.push(args[++i]); continue; }
+    if (!args[i].startsWith('--')) targets.push(args[i]);
+  }
+  const opts = { ownOrigins };
 
   if (!targets.length) { console.error('No target URL or directory provided.'); process.exit(1); }
 
@@ -88,9 +95,9 @@ async function main() {
   for (const target of targets) {
     let result;
     if (isFixtures || existsSync(resolve(target))) {
-      result = await scanFixture(target);
+      result = await scanFixture(target, opts);
     } else {
-      result = await scanUrl(target);
+      result = await scanUrl(target, opts);
     }
 
     console.log(formatReport(result.url, result.results, { color: !isCI, json: isJson }));

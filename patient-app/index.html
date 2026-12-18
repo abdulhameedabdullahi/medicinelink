@@ -33,8 +33,8 @@
     <nav class="topnav" aria-label="Main navigation">
       <a href="/" aria-current="page">Home</a>
       <a href="map.html">Map</a>
-      <a href="http://localhost:8004/">Check a pack</a>
-      <a href="http://localhost:8006/">For pharmacies</a>
+      <a href="https://ml-checker.netlify.app/" data-site-link="checker">Check a pack</a>
+      <a href="https://ml-pharmacy-kit.netlify.app/" data-site-link="pharmacy-kit">For pharmacies</a>
       <a href="about.html">How it works</a>
     </nav>
     <div class="row row--nowrap">
@@ -42,7 +42,7 @@
         <svg width="14" height="14" aria-hidden="true"><use href="#i-map-pin"/></svg>
         <span id="location-label">Sabon Gari, Kano</span>
       </button>
-      <button class="iconbtn" id="btn-settings" aria-label="Developer settings">
+      <button class="iconbtn" id="btn-settings" aria-label="Developer settings" aria-controls="settings-overlay">
         <svg width="20" height="20" aria-hidden="true"><use href="#i-settings"/></svg>
       </button>
     </div>
@@ -67,8 +67,8 @@
         <form id="search-form" class="search" role="search" novalidate>
           <svg width="20" height="20" aria-hidden="true"><use href="#i-search"/></svg>
           <label class="sr-only" for="search-input">Search medicine</label>
-          <input type="search" id="search-input" name="query" placeholder="e.g. Amoxicillin 500 mg" autocomplete="off" spellcheck="false">
-          <button class="btn btn--primary btn--sm" type="submit" id="btn-search">Search</button>
+          <input type="search" id="search-input" data-agent-check="input" name="query" placeholder="e.g. Amoxicillin 500 mg" autocomplete="off" spellcheck="false">
+          <button class="btn btn--primary btn--sm" type="submit" id="btn-search" data-agent-check="send">Search</button>
           <button type="button" class="iconbtn" id="btn-filter" disabled aria-label="Sort and filter">
             <svg width="20" height="20" aria-hidden="true"><use href="#i-sliders"/></svg>
           </button>
@@ -85,7 +85,7 @@
 
     <!-- Feature tiles -->
     <div class="tiles" aria-label="Shortcuts">
-      <a class="tile tile--lime" href="http://localhost:8004/">
+      <a class="tile tile--lime" href="https://ml-checker.netlify.app/" data-site-link="checker">
         <span class="tile__icon">
           <svg width="22" height="22" aria-hidden="true"><use href="#i-scan"/></svg>
         </span>
@@ -103,7 +103,7 @@
           <span class="tile__sub">3 open near you</span>
         </span>
       </a>
-      <a class="tile tile--photo" href="http://localhost:8006/">
+      <a class="tile tile--photo" href="https://ml-pharmacy-kit.netlify.app/" data-site-link="pharmacy-kit">
         <span class="tile__icon" style="background:var(--surface)">
           <svg width="22" height="22" aria-hidden="true"><use href="#i-store"/></svg>
         </span>
@@ -131,7 +131,8 @@
       <div id="recent-list" class="recent-list" role="list"></div>
     </section>
 
-    <p class="caption muted">Sample data. Prices and stock come from each pharmacy's own website.</p>
+    <p class="caption muted">Sample data. Prices and stock come from each pharmacy's own website.
+      · <button type="button" class="linkbtn" id="btn-own-key" aria-controls="settings-overlay" aria-label="Use your own AI key (API key settings)">Use your own AI key</button></p>
 
   </div>
   </div>
@@ -207,7 +208,7 @@
   <a href="map.html" aria-label="Map">
     <svg width="22" height="22" aria-hidden="true"><use href="#i-map"/></svg>
   </a>
-  <a href="http://localhost:8004/" aria-label="Check a pack">
+  <a href="https://ml-checker.netlify.app/" data-site-link="checker" aria-label="Check a pack">
     <svg width="22" height="22" aria-hidden="true"><use href="#i-shield-check"/></svg>
   </a>
   <a href="about.html" aria-label="How it works">
@@ -341,12 +342,12 @@
       </div>
       <div class="form-group">
         <label class="form-label" for="key-input">API key</label>
-        <input type="password" id="key-input" class="form-input" placeholder="Paste your API key" autocomplete="off">
+        <input type="password" id="key-input" data-agent-check="key" class="form-input" placeholder="Paste your API key" autocomplete="off">
       </div>
       <p id="key-test-result" class="key-test-result" aria-live="polite"></p>
       <div class="settings-actions">
         <button type="button" class="btn btn--ghost btn--sm" id="btn-test-key">Test connection</button>
-        <button type="button" class="btn btn--primary btn--sm" id="btn-save-key">Save</button>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-save-key" data-agent-check="key-save">Save</button>
         <button type="button" class="btn btn--ghost btn--sm" id="btn-delete-key" style="color:var(--err-fg)">Delete saved key</button>
       </div>
     </form>
@@ -375,5 +376,12 @@
 
 <script type="module" src="js/app.js"></script>
 <script type="module" src="js/chips.js"></script>
+<script>
+(function () {
+  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+  document.querySelectorAll('[data-site-link="checker"]').forEach(function (a) { a.href = 'http://localhost:8004/'; });
+  document.querySelectorAll('[data-site-link="pharmacy-kit"]').forEach(function (a) { a.href = 'http://localhost:8006/'; });
+}());
+</script>
 </body>
 </html>

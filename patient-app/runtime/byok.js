@@ -106,10 +106,16 @@ export function portableByokRouter(router) {
   return value;
 }
 
+// MedicineLink: cookie mirroring is OFF everywhere. Cookies ignore ports, so on
+// localhost a mirrored key was sent in the Cookie header to every local site
+// (pharmacies, checker) on every request. A visitor's key goes only to the provider.
 export function canUseByokCookie() {
-  if (typeof location === "undefined") return false;
-  const host = location.hostname;
-  return host === "localhost" || host === "127.0.0.1" || host === "::1" || host === "[::1]";
+  return false;
+}
+
+// Expire any key cookie an older build left behind, so it stops travelling.
+if (typeof document !== "undefined" && document.cookie.includes(`${COOKIE_NAME}=`)) {
+  document.cookie = `${COOKIE_NAME}=; Path=/; Max-Age=0; SameSite=Lax`;
 }
 
 // Keep the key, router and model of the setup applied in this tab. Router and
