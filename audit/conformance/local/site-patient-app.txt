@@ -48,6 +48,28 @@ Page check:   the page asked "Choose your area Sabon Gari Nasarawa GRA Kofar Nas
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
 Page check:   model request 1 from coordinator (7 tools); the check's script answered: its final text.
 Page check: the real request's turn ended: the page went quiet.
+Page check:   no real request was sent in this visit.
+Page check: waiting 30 seconds before the real request again.
+Page check: the real request, visit 2 of up to 3. A stand-in key goes into the page. CONFORMANCE_OPENROUTER_API_KEY is not set, so a request to OpenRouter will be skipped.
+Page check:   the page asked "Agent trace LIVE Network You PH1 PH2 PH3 CHK No events yet. Start a search to see the agent trace.".
+Page check:   the page asked "PH Connecting to pharmacy Allow all MedicineLink pharmacies this session Allow for this search session Allow once Don't …".
+Page check:   the page asked "Request reservation? Quantity 1 Your name (optional) Message preview MedicineLink will not hold this item. The pharmacy …".
+Page check:   the page asked "Developer settings MedicineLink uses a hosted AI router — no key is needed to search. Use these settings only if you wan…".
+Page check:   the page asked "Choose your area Sabon Gari Nasarawa GRA Kofar Nassarawa Fagge Dala Gwale".
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from coordinator (7 tools); the check's script answered: its final text.
+Page check: the real request's turn ended: the page went quiet.
+Page check:   no real request was sent in this visit.
+Page check: waiting 60 seconds before the real request again.
+Page check: the real request, visit 3 of up to 3. A stand-in key goes into the page. CONFORMANCE_OPENROUTER_API_KEY is not set, so a request to OpenRouter will be skipped.
+Page check:   the page asked "Agent trace LIVE Network You PH1 PH2 PH3 CHK No events yet. Start a search to see the agent trace.".
+Page check:   the page asked "PH Connecting to pharmacy Allow all MedicineLink pharmacies this session Allow for this search session Allow once Don't …".
+Page check:   the page asked "Request reservation? Quantity 1 Your name (optional) Message preview MedicineLink will not hold this item. The pharmacy …".
+Page check:   the page asked "Developer settings MedicineLink uses a hosted AI router — no key is needed to search. Use these settings only if you wan…".
+Page check:   the page asked "Choose your area Sabon Gari Nasarawa GRA Kofar Nassarawa Fagge Dala Gwale".
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from coordinator (7 tools); the check's script answered: its final text.
+Page check: the real request's turn ended: the page went quiet.
 Page check:   the page sent its request to openrouter.ai, model openai/gpt-4o-mini; the check skipped it, since CONFORMANCE_OPENROUTER_API_KEY is not set.
 Conformance check, published files: http://localhost:8000/
 Read: http://localhost:8000/agent-manifest.json (200)
@@ -102,7 +124,7 @@ PASS    F1 files.secrets: No API key in the public files (§4)
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
-Page check: http://localhost:8000/ (Chrome/159.0.8154.59, data-agent-check marks)
+Page check: http://localhost:8000/ (Chrome/159.0.8154.113, data-agent-check marks)
 WARN    P1 page.runs: The page runs its published network on a model (§3, §6)
           PASS: The page made 7 model requests for ml-router.medicinelink.workers.dev with the instructions of coordinator, and it ran the tool the check asked for. The check's script stood in for the model.
           With no key, the site's own router did not answer the page's request, so the check used a visitor's key instead.

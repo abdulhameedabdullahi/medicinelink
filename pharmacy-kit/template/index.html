@@ -18,9 +18,10 @@
   <link rel="stylesheet" href="brand/components.css">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="brand/glass.css">
   {{BRAND_OVERRIDE}}
 </head>
-<body>
+<body data-site="pharmacy">
 
   <header class="topbar" role="banner">
     <div class="container topbar__in">
@@ -28,10 +29,10 @@
         <img src="brand/logo/mark-small.svg" width="28" height="28" alt="" aria-hidden="true">
         <span class="wordmark">{{PHARMACY_NAME}}</span>
       </a>
-      <nav style="display:flex;gap:16px;margin-left:auto;align-items:center">
-        <a href="#stock" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">Stock</a>
-        <a href="#contact" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">Contact</a>
-        <a href="#assistant" id="nav-assistant" style="font:600 0.875rem/1 var(--font-care);color:var(--ink-3);text-decoration:none">Ask our assistant</a>
+      <nav class="sitenav" aria-label="Page sections">
+        <a href="#stock" class="sitenav__opt">Stock</a>
+        <a href="#contact" class="sitenav__opt">Contact</a>
+        <a href="#assistant" id="nav-assistant">Ask our assistant</a>
       </nav>
     </div>
   </header>

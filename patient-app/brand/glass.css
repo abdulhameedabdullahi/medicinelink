@@ -1,0 +1,319 @@
+/* =====================================================================
+   MedicineLink — GLASS layer
+   Load LAST on every page (after each site's own CSS).
+   1. Layered page background (aurora + pattern + grain) behind content
+   2. Frosted-glass surfaces for shared + per-site components
+   3. Agent runtime chat (ns-*) themed through its CSS variables
+   4. Responsive fixes
+   All colours come from tokens.css.
+   ===================================================================== */
+
+/* ---------- 1. Background layers --------------------------------------- */
+/* Stack, bottom to top:
+     html::before  aurora colour wash (drifts)
+     html::after   hairline grid + molecule pattern + film grain
+     body::before  large frosted-glass orb (blurs the aurora behind it)
+     body::after   frosted-glass ring, opposite corner
+     page content  (glass cards on top of all of it)                     */
+html, body { overflow-x: clip; }
+body { isolation: isolate; min-height: 100vh; }
+
+/* Layer A: drifting aurora blobs */
+html::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(32vmax 28vmax at 12% 8%,  var(--au-lime) 0%, transparent 70%),
+    radial-gradient(36vmax 30vmax at 92% 18%, var(--au-teal) 0%, transparent 70%),
+    radial-gradient(30vmax 26vmax at 70% 88%, var(--au-mint) 0%, transparent 70%),
+    radial-gradient(26vmax 22vmax at 18% 78%, var(--au-sun)  0%, transparent 70%),
+    radial-gradient(40vmax 30vmax at 50% 40%, var(--au-white) 0%, transparent 72%);
+  filter: blur(30px);
+  animation: gl-drift 38s ease-in-out infinite alternate;
+}
+/* Layer B: molecule pattern + hairline grid + film grain */
+html::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    url("images/grain.svg"),
+    url("images/molecule-pattern.svg") right -60px top 40px / 260px repeat-y,
+    linear-gradient(var(--au-grid) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, var(--au-grid) 1px, transparent 1px) 0 0 / 44px 44px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 85%);
+          mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 85%);
+  opacity: 0.9;
+}
+@keyframes gl-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  50%  { transform: translate3d(-3vmax, 2vmax, 0) rotate(8deg) scale(1.06); }
+  100% { transform: translate3d(2vmax, -2vmax, 0) rotate(-6deg) scale(1.02); }
+}
+@keyframes gl-float {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to   { transform: translate3d(-2vmax, 3vmax, 0) rotate(12deg); }
+}
+
+/* Layer C: large frosted orb, top right */
+body::before {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  width: clamp(260px, 34vw, 520px); aspect-ratio: 1; top: -8vmax; right: -6vmax; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, var(--gl-edge) 0%, var(--gl-bg-soft) 38%, transparent 72%), var(--gl-bg-soft);
+  border: 1px solid var(--gl-edge);
+  box-shadow: inset 0 0 60px var(--gl-edge-soft), var(--gl-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7);
+  animation: gl-float 26s ease-in-out infinite alternate;
+}
+/* Layer D: frosted ring, bottom left */
+body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  width: clamp(200px, 24vw, 380px); aspect-ratio: 1; bottom: -6vmax; left: -5vmax; border-radius: 50%;
+  background: transparent;
+  border: clamp(18px, 2.4vw, 34px) solid var(--gl-bg-soft);
+  box-shadow: inset 0 1px 0 var(--gl-edge), 0 0 0 1px var(--gl-edge-soft), var(--gl-shadow);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5);
+  animation: gl-float 32s ease-in-out infinite alternate-reverse;
+}
+
+/* Agent (dark) pages: deeper neon aurora, dark glass shapes */
+html[data-theme="agent"]::before {
+  background:
+    radial-gradient(34vmax 28vmax at 8% 6%,   var(--a-au-teal) 0%, transparent 70%),
+    radial-gradient(30vmax 26vmax at 60% 38%, var(--a-au-violet) 0%, transparent 70%),
+    radial-gradient(34vmax 30vmax at 96% 96%, var(--a-au-magenta) 0%, transparent 70%),
+    radial-gradient(24vmax 20vmax at 88% 10%, var(--a-au-lime) 0%, transparent 70%);
+  filter: blur(36px);
+}
+html[data-theme="agent"]::after {
+  background:
+    linear-gradient(var(--a-line) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, var(--a-line) 1px, transparent 1px) 0 0 / 36px 36px;
+  opacity: 0.35;
+}
+[data-theme="agent"] body::before {
+  background: radial-gradient(circle at 30% 25%, var(--a-gl-edge) 0%, var(--a-gl-bg) 45%, transparent 75%), var(--a-gl-bg);
+  border-color: var(--a-gl-edge); box-shadow: var(--a-gl-shadow);
+}
+[data-theme="agent"] body::after { border-color: var(--a-gl-bg); box-shadow: 0 0 0 1px var(--a-gl-edge); }
+
+/* Let the layers show through formerly opaque page wrappers */
+.bg-hero { background: transparent; }
+.content-sheet { background: transparent; }
+
+/* ---------- 2. Glass surfaces (care theme) ----------------------------- */
+/* One recipe, many components */
+.topnav, .bottomnav, .iconbtn, .location-chip, .chip:not([aria-pressed="true"]):not(.chip--active),
+.search, .card, .tile:not(.tile--lime), .stat, .segmented, .table-wrap, .note:not(.note--info),
+.choice, .input, .sheet,
+/* pharmacy site */
+.stock-search, .stock-card, .contact-dl,
+/* checker */
+.input-row, .result-card, .disclaimer-box, .guide-note,
+/* pharmacy-kit landing */
+.pharmacy-card, .privacy-card, .step-num,
+/* wizard + stock editor */
+.step-bar, .publish-preview, .form-input, .form-select, .form-textarea, .hours-input,
+.stock-table-wrap, .search-box, .ml-modal, .download-block {
+  background-color: var(--gl-bg);
+  background-image: var(--gl-sheen);
+  -webkit-backdrop-filter: var(--gl-blur);
+          backdrop-filter: var(--gl-blur);
+  border-color: var(--gl-edge-soft);
+  box-shadow: var(--gl-shadow);
+}
+[data-theme="agent"] .input-row { background-color: var(--a-gl-bg); background-image: var(--a-gl-sheen); border-color: var(--a-gl-edge); box-shadow: var(--a-gl-shadow); }
+
+.card, .tile, .stock-card, .result-card, .pharmacy-card, .privacy-card, .contact-dl, .publish-preview, .stock-table-wrap {
+  border: 1px solid var(--gl-edge-soft);
+  transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), background-color var(--dur-2) var(--ease);
+}
+.card--link:hover, .tile:hover, .stock-card:hover, .pharmacy-card:hover {
+  transform: translateY(-3px);
+  background-color: var(--gl-bg-strong);
+  box-shadow: var(--gl-shadow-hi);
+}
+.search, .input-row, .stock-search, .search-box { background-color: var(--gl-bg-strong); }
+.search:focus-within, .input-row:focus-within, .stock-search:focus-within, .search-box:focus-within {
+  background-color: var(--gl-bg-solid);
+  box-shadow: var(--gl-shadow-hi), 0 0 0 2px var(--ink);
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus, .hours-input:focus, .input:focus { background-color: var(--gl-bg-solid); }
+
+/* Lime tile + primary buttons get a glossy sheen instead of glass */
+.tile--lime, .btn--primary, .chip[aria-pressed="true"], .chip--active, .topnav a[aria-current="page"], .bottomnav a[aria-current="page"] {
+  background-image: var(--gl-sheen);
+}
+
+/* Sticky top bar: frosted strip with a hairline */
+.topbar, .a-topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--gl-bg-soft);
+  -webkit-backdrop-filter: var(--gl-blur);
+          backdrop-filter: var(--gl-blur);
+  border-bottom: 1px solid var(--gl-edge-soft);
+  box-shadow: 0 1px 0 var(--gl-line);
+}
+.topbar__in, .a-topbar__in { min-height: 64px; display: flex; align-items: center; gap: var(--s-4); }
+.topnav { border: 1px solid var(--gl-edge-soft); }
+.bottomnav { border: 1px solid var(--gl-edge); box-shadow: var(--gl-shadow-hi); }
+
+/* Shared site nav (pharmacy, kit) */
+.sitenav { display: flex; gap: 4px; margin-left: auto; align-items: center; padding: 4px; border-radius: var(--r-pill); background: var(--gl-bg); border: 1px solid var(--gl-edge-soft); box-shadow: var(--gl-shadow); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); }
+.sitenav a:not(.btn) { padding: 8px 14px; border-radius: var(--r-pill); font: 600 var(--fs-small)/1 var(--font-care); color: var(--ink-2); text-decoration: none; }
+.sitenav a:not(.btn):hover { background: var(--gl-bg-strong); color: var(--ink); text-decoration: none; }
+.sitenav .btn { height: 36px; padding: 0 16px; font-size: 0.8125rem; }
+@media (max-width: 560px) { .sitenav a.sitenav__opt { display: none; } }
+
+/* Footers: frosted base */
+.site-footer {
+  background: var(--gl-bg-soft);
+  -webkit-backdrop-filter: var(--gl-blur);
+          backdrop-filter: var(--gl-blur);
+  border-top: 1px solid var(--gl-edge-soft);
+}
+
+/* Scrims + overlays blur what is behind */
+.scrim, .ml-overlay { background: var(--gl-scrim); -webkit-backdrop-filter: blur(8px) saturate(1.2); backdrop-filter: blur(8px) saturate(1.2); }
+.sheet, .ml-modal { background-color: var(--gl-bg-strong); box-shadow: var(--gl-shadow-hi); }
+.save-bar { background: var(--gl-bg-strong); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); border-top: 1px solid var(--gl-edge); }
+
+/* ---------- Pharmacy site hero: accent glass card ---------------------- */
+[data-site="pharmacy"] .hero-section {
+  position: relative; overflow: hidden; isolation: isolate;
+  width: min(100% - 24px, 1000px); margin: 16px auto 8px;
+  padding: clamp(28px, 5vw, 48px) 0 clamp(24px, 4vw, 40px);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(60% 90% at 100% 0%, var(--gl-on-accent-hi) 0%, transparent 60%),
+    radial-gradient(50% 80% at 0% 100%, var(--gl-accent-shade) 0%, transparent 70%),
+    var(--ph-accent, var(--lime-600));
+  box-shadow: var(--gl-shadow-hi);
+}
+[data-site="pharmacy"] .hero-section::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.22;
+  background: url("images/molecule-pattern.svg") right -30px center / 220px repeat-y;
+  filter: invert(1);
+}
+[data-site="pharmacy"] .hero-section::after {
+  content: ""; position: absolute; z-index: -1; width: 280px; height: 280px; right: -60px; bottom: -120px; border-radius: 50%;
+  background: var(--gl-on-accent); border: 1px solid var(--gl-on-accent-edge);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+[data-site="pharmacy"] .hero-section h1 { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem); letter-spacing: -0.03em; }
+[data-site="pharmacy"] .hero-section .btn--ghost {
+  background: var(--gl-on-accent); border: 1px solid var(--gl-on-accent-edge);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+[data-site="pharmacy"] .hero-section .btn--ghost:hover { background: var(--gl-on-accent-hi); }
+[data-site="pharmacy"] .hero-section .btn--primary { box-shadow: var(--gl-shadow); }
+[data-site="pharmacy"] .stock-card { border-radius: var(--r-lg); padding: 16px 18px; }
+[data-site="pharmacy"] .contact-dl { border-radius: var(--r-lg); padding: 20px; }
+
+/* ---------- Kit landing + checker heroes: glass panel ------------------ */
+[data-site="kit"] .hero-section .container,
+[data-site="checker"] .search-section .container {
+  position: relative;
+}
+[data-site="kit"] .hero-section .container::after,
+[data-site="checker"] .search-section .container::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 340px; height: 340px; right: -40px; top: -40px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--au-white), var(--au-lime) 60%, transparent 72%);
+  filter: blur(4px); opacity: 0.8;
+}
+[data-site="kit"] .how-section, [data-site="kit"] .demo-section, [data-site="kit"] .privacy-section, [data-site="kit"] .cta-section,
+[data-site="kit"] section + section { background: transparent; border-color: var(--gl-line); }
+[data-site="kit"] .steps-list { gap: 14px; }
+[data-site="kit"] .step-item { padding: 16px 18px; border-radius: var(--r-lg); background: var(--gl-bg); background-image: var(--gl-sheen); border: 1px solid var(--gl-edge-soft); box-shadow: var(--gl-shadow); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); }
+[data-site="kit"] .step-num { background: var(--lime-500); background-image: var(--gl-sheen); }
+[data-site="kit"] .cta-section .container { padding: 40px 24px; border-radius: var(--r-xl); background: var(--gl-bg); background-image: var(--gl-sheen); border: 1px solid var(--gl-edge-soft); box-shadow: var(--gl-shadow-hi); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); }
+
+/* Wizard step bar: floating glass pill */
+.step-bar { border: 1px solid var(--gl-edge-soft); border-radius: var(--r-lg); margin: 12px auto 0; max-width: 960px; overflow: hidden; }
+
+/* ---------- 3. Agent runtime chat (ns-*), themed via its variables ----- */
+#agent-app {
+  --ns-font: var(--font-care);
+  --ns-fg: var(--ink);
+  --ns-muted: var(--ink-2);
+  --ns-bg: transparent;
+  --ns-primary: var(--ink);
+  --ns-accent: var(--gl-edge-soft);
+  --ns-border: var(--gl-line);
+  --ns-panelbg: var(--gl-bg-soft);
+  --ns-msgbg: var(--gl-bg-strong);
+  --ns-radius: 18px;
+}
+[data-site="pharmacy"] #agent-app { --ns-primary: var(--ph-accent); }
+/* Brand lime Send button with dark text on non-pharmacy sites */
+body:not([data-site="pharmacy"]) #agent-app .ns-send { background-color: var(--lime-500); color: var(--ink); box-shadow: var(--shadow-lime); }
+#agent-app .ns-app {
+  border-radius: var(--r-xl); padding: 16px;
+  background-color: var(--gl-bg); background-image: var(--gl-sheen);
+  border: 1px solid var(--gl-edge-soft); box-shadow: var(--gl-shadow-hi);
+  -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur);
+}
+#agent-app .ns-header { border-bottom: 1px solid var(--gl-line); padding-bottom: 12px; }
+#agent-app .ns-title { font-weight: 800; letter-spacing: -0.01em; }
+#agent-app .ns-llmbadge { font-weight: 600; font-size: 11px; background: var(--gl-bg-strong); color: var(--ink-2); border: 1px solid var(--gl-line); }
+#agent-app .ns-devtoggle { border-radius: var(--r-pill); background: var(--gl-bg-strong); }
+#agent-app .ns-chat { border: 1px solid var(--gl-edge-soft); border-radius: var(--r-lg); background: var(--gl-bg-soft); }
+#agent-app .ns-msg { box-shadow: var(--shadow-1); }
+#agent-app .ns-msg.bot { border: 1px solid var(--gl-edge); }
+#agent-app .ns-inputbar { border-top-color: var(--gl-line); background: var(--gl-bg-soft); }
+#agent-app .ns-inputbar input { height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1px solid var(--gl-line); background: var(--gl-bg-solid); font-size: 15px; }
+#agent-app .ns-inputbar button { height: 44px; padding: 0 20px; border-radius: var(--r-pill); font-weight: 700; background-image: var(--gl-sheen); }
+#agent-app .ns-inputbar button#ns-newchat { background: var(--gl-bg-strong) !important; color: var(--ink) !important; border: 1px solid var(--gl-line) !important; }
+#agent-app .ns-agents { border-color: var(--gl-edge-soft); border-radius: var(--r-lg); }
+#agent-app .ns-anode { background: var(--gl-bg-strong); border-color: var(--gl-edge); border-radius: 14px; }
+#agent-app .ns-split { background: var(--gl-line); }
+#agent-app .ns-modal-card { border-radius: var(--r-lg); }
+/* Section wrappers around the chat lose their own white boxes */
+.chat-container, .assistant-section .chat-container { background: transparent; border: 0; max-width: none; }
+@media (max-width: 760px) {
+  #agent-app .ns-app { grid-template-columns: minmax(0, 1fr); padding: 12px; overflow-x: hidden; }
+  #agent-app .ns-split, #agent-app .ns-agents { display: none; }
+  #agent-app .ns-header { flex-wrap: wrap; }
+}
+
+/* ---------- Agent (dark) pages ----------------------------------------- */
+[data-theme="agent"] .a-topbar, body.a-bg .a-topbar { background: var(--a-gl-bg); border-bottom-color: var(--a-gl-edge); box-shadow: none; }
+[data-theme="agent"] .lockup, [data-theme="agent"] .wordmark { color: var(--a-text); }
+[data-theme="agent"] .wordmark strong, [data-theme="agent"] .wordmark b { color: var(--a-lime); }
+[data-theme="agent"] .check-group, [data-theme="agent"] .about-note {
+  background-color: var(--a-gl-bg); background-image: var(--a-gl-sheen);
+  border-color: var(--a-gl-edge); box-shadow: var(--a-gl-shadow);
+  -webkit-backdrop-filter: blur(var(--a-blur)) saturate(1.3); backdrop-filter: blur(var(--a-blur)) saturate(1.3);
+}
+[data-theme="agent"] .site-footer { background: var(--a-gl-bg); border-top-color: var(--a-gl-edge); }
+[data-site="agentlens"] .about-section .container {
+  padding: 24px; border-radius: 24px;
+  background-color: var(--a-gl-bg); background-image: var(--a-gl-sheen);
+  border: 1px solid var(--a-gl-edge); box-shadow: var(--a-gl-shadow);
+  -webkit-backdrop-filter: blur(var(--a-blur)); backdrop-filter: blur(var(--a-blur));
+}
+[data-site="agentlens"] .about-section { padding-inline: 16px; }
+
+/* ---------- 4. Responsive fixes ---------------------------------------- */
+.location-chip { white-space: nowrap; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+.location-chip span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 420px) {
+  .topbar .lockup .wordmark { font-size: 1.05rem; }
+  /* icon-only area chip on small phones; its aria-label still names the area */
+  .location-chip span { display: none; }
+}
+.sitenav a { white-space: nowrap; }
+/* body-prefixed so these beat the pages' own inline <style> blocks */
+body .hours-input, body .form-input, body .form-select, body .form-textarea { min-width: 0; width: 100%; max-width: 100%; }
+body .form-row-2 > *, body .hours-row > * { min-width: 0; }
+@media (max-width: 480px) {
+  body .hours-row { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  body .form-row-2 { grid-template-columns: minmax(0, 1fr); }
+}
+.lockup { min-width: 0; }
+.lockup .wordmark { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Fallbacks -------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .tile:not(.tile--lime), .search, .stock-card, .result-card, .input-row, .pharmacy-card,
+  .privacy-card, .contact-dl, .sheet, .ml-modal, .topbar, #agent-app .ns-app { background-color: var(--gl-bg-solid); }
+}
+@media (prefers-reduced-motion: reduce) { html::before, body::before, body::after { animation: none; } }

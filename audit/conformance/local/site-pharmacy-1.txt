@@ -74,7 +74,7 @@ PASS    F1 files.secrets: No API key in the public files (§4)
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
-Page check: http://localhost:8001/ (Chrome/159.0.8154.59, the reference layout)
+Page check: http://localhost:8001/ (Chrome/159.0.8154.113, the reference layout)
 WARN    P1 page.runs: The page runs its published network on a model (§3, §6)
           PASS: The page made 5 model requests for ml-router.medicinelink.workers.dev with the instructions of pharmacy_desk, and it ran the tool the check asked for. The check's script stood in for the model.
           With no key, the site's own router did not answer the page's request, so the check used a visitor's key instead.

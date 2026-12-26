@@ -43,6 +43,32 @@
   --glass-line: rgba(255, 255, 255, 0.9);
   --glass-blur: 20px;
 
+  /* Glass layers (used by glass.css) */
+  --gl-bg: rgba(255, 255, 255, 0.55);
+  --gl-bg-strong: rgba(255, 255, 255, 0.74);
+  --gl-bg-soft: rgba(255, 255, 255, 0.34);
+  --gl-bg-solid: rgba(255, 255, 255, 0.94);   /* no backdrop-filter fallback */
+  --gl-edge: rgba(255, 255, 255, 0.85);
+  --gl-edge-soft: rgba(255, 255, 255, 0.5);
+  --gl-line: rgba(14, 26, 18, 0.07);
+  --gl-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.12) 42%, rgba(255, 255, 255, 0) 60%);
+  --gl-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 1px 2px rgba(14, 26, 18, 0.04), 0 18px 40px -22px rgba(14, 26, 18, 0.28);
+  --gl-shadow-hi: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 4px rgba(14, 26, 18, 0.05), 0 30px 60px -26px rgba(14, 26, 18, 0.36);
+  --gl-blur: blur(18px) saturate(1.6);
+  --gl-scrim: rgba(14, 26, 18, 0.28);
+  --gl-on-accent: rgba(255, 255, 255, 0.18);
+  --gl-on-accent-hi: rgba(255, 255, 255, 0.3);
+  --gl-on-accent-edge: rgba(255, 255, 255, 0.42);
+  --gl-accent-shade: rgba(0, 0, 0, 0.28);
+
+  /* Background aurora layers */
+  --au-lime: rgba(166, 226, 46, 0.5);
+  --au-teal: rgba(120, 190, 196, 0.55);
+  --au-mint: rgba(190, 236, 214, 0.6);
+  --au-sun: rgba(255, 228, 150, 0.45);
+  --au-white: rgba(255, 255, 255, 0.85);
+  --au-grid: rgba(14, 26, 18, 0.035);
+
   /* Elevation */
   --shadow-1: 0 1px 2px rgba(14, 26, 18, 0.04), 0 1px 0 rgba(14, 26, 18, 0.03);
   --shadow-2: 0 12px 32px -16px rgba(14, 26, 18, 0.18);
@@ -81,6 +107,15 @@
   --a-glow-lime: 0 0 0 1px rgba(184, 248, 74, 0.5), 0 0 28px rgba(184, 248, 74, 0.3);
   --a-glow-panel: 0 0 0 1px var(--a-line), 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 60px -20px rgba(139, 124, 255, 0.25);
   --a-blur: 18px;
+  --a-gl-bg: rgba(18, 24, 52, 0.48);
+  --a-gl-bg-strong: rgba(14, 20, 44, 0.72);
+  --a-gl-edge: rgba(184, 200, 255, 0.18);
+  --a-gl-sheen: linear-gradient(135deg, rgba(184, 200, 255, 0.12) 0%, rgba(184, 200, 255, 0) 45%);
+  --a-gl-shadow: inset 0 1px 0 rgba(184, 200, 255, 0.14), 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+  --a-au-teal: rgba(20, 184, 166, 0.30);
+  --a-au-violet: rgba(139, 124, 255, 0.26);
+  --a-au-magenta: rgba(225, 69, 126, 0.26);
+  --a-au-lime: rgba(184, 248, 74, 0.12);
   --focus: 0 0 0 2px #070B18, 0 0 0 4px #B8F84A;
 }
 
