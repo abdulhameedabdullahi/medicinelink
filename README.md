@@ -49,16 +49,18 @@ node agentlens/src/cli.js --fixtures agentlens/fixtures/clean
 node agentlens/src/cli.js --fixtures patient-app
 ```
 
-`npm run agentlens:ci` runs it in CI mode on `patient-app` and `checker`. The web report is served on port 8005 by `npm run dev:all`.
+`npm run agentlens:ci` runs it in CI mode on all five agent sites: `patient-app`, `checker` and the three pharmacy `dist/` folders. The web report is served on port 8005 by `npm run dev:all`.
 
 ## Tests
 
 ```
 npm test
-npm run test:browser
+npm run conformance
 ```
 
-`npm test` runs the Node tests in `tests/`. `npm run test:browser` runs the browser checks on the result cards (`tests/browser/cards.mjs`, using `playwright-core`).
+`npm test` runs the Node tests in `tests/`. `npm run conformance` runs the challenge's Stage 1 check (`check_site.mjs` from the agentic-web repo, expected at `../agentic-web`) against the local sites; `npm run conformance:live` runs it against the deployed ones. Reports go to `audit/conformance/`.
+
+`npm run test:browser` (`tests/browser/cards.mjs`) is out of date since the result-card redesign and is not run in CI.
 
 ## Sample data
 
@@ -81,7 +83,7 @@ Three pharmacies plus the checker use all 4 remote calls. A retry, or a fourth p
 
 ## Deployment status
 
-The live router host is not deployed yet. The items still to be filled in before deployment are listed in [docs/deploy-checklist.md](docs/deploy-checklist.md). Until then, live search runs only against the local setup and depends on a reachable router.
+Not deployed yet. The code already uses the production addresses; the router and the Netlify sites still have to be created under them. The steps are in [docs/deploy-checklist.md](docs/deploy-checklist.md). Until then, search works only locally, and only once the router is reachable.
 
 ## Demo script (under 2 minutes)
 
@@ -100,3 +102,7 @@ Adapted from the product requirements document, section "Demo video script and s
 ## Wording rule
 
 Result cards and checker pages must not describe a product as genuine, safe, verified or authentic. Registration status uses only these labels: Registration found, Registration expired, Needs review, Not found in register, Not checked.
+
+## License
+
+Apache License 2.0. See [LICENSE](LICENSE).
