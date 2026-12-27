@@ -1,15 +1,18 @@
 import { requestConsent } from './js/consent.js';
-import { byokBootOptions } from './js/settings.js';
+import { byokBootOptions } from './js/judge-key.js';
+import { quietChat } from './brand/quiet-chat.js';
 
 if (typeof window !== 'undefined') {
+  quietChat(document);
   const { boot } = await import('./runtime/index.js');
   const result = await boot('#agent-app', {
     originUrl: new URL('./', import.meta.url).href,
     sandboxWorkerUrl: new URL('runtime/sandbox-worker.js', import.meta.url).href,
+    // Empty unless a judge saved their own key on judges.html.
     ...byokBootOptions(),
   });
-  // A saved or deleted key takes effect on a fresh engine.
-  document.addEventListener('settings-changed', () => location.reload());
   result.engine.onActionConfirm = async () => true;
-  result.engine.onConsent = async (info) => requestConsent(info.peerOrigin, info.peerLabel);
+  // The runtime wants "allow" | "always" | "decline"; anything else counts as "decline".
+  result.engine.onConsent = async (info) =>
+    (await requestConsent(info.peerOrigin, info.peerLabel)) ? 'allow' : 'decline';
 }

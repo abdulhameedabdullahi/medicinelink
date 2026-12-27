@@ -24,7 +24,7 @@ export function lookupProduct(register, { nafdac_number, medicine, strength, for
   if (medicine) {
     const q = medicine.toLowerCase();
     let matches = products.filter(p =>
-      p.product_name.toLowerCase().includes(q) ||
+      (p.product_name || '').toLowerCase().includes(q) ||
       p.active_ingredient?.toLowerCase().includes(q)
     );
 

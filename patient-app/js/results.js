@@ -1,3 +1,4 @@
+import { registerStatusLabel } from '../brand/register-wording.js';
 // Pharmacy data comes from independent third-party sites. Every
 // pharmacy-supplied value must go through escapeHtml() before it is placed in
 // innerHTML or in an attribute. Labels and class names below come from fixed
@@ -21,13 +22,17 @@ const STOCK = {
   unknown: { label: 'Not reported', tone: 'neutral' },
 };
 
-const NAFDAC = {
-  registered: { label: 'Registered',      tone: 'ok' },
-  not_found:  { label: 'Not in register', tone: 'bad' },
-  ambiguous:  { label: 'Needs review',    tone: 'warn' },
-  expired:    { label: 'Reg. expired',    tone: 'warn' },
-  unchecked:  { label: 'Not checked',     tone: 'neutral' },
-};
+const NAFDAC_TONE = { registered: 'ok', not_found: 'bad', ambiguous: 'warn', expired: 'warn' };
+
+// The register this network reads: data/register-meta.json, written by
+// scripts/import-register.mjs. Until it loads, statuses read as the sample register.
+let registerMeta = { sample: true, snapshot_date: null };
+export function setRegisterMeta(meta) { if (meta) registerMeta = meta; }
+
+function nafdacPill(status) {
+  const known = Object.hasOwn(NAFDAC_TONE, status);
+  return { label: known ? registerStatusLabel(registerMeta, status) : 'Not checked', tone: known ? NAFDAC_TONE[status] : 'neutral' };
+}
 
 const SHIELD_ICON =
   '<svg class="pill-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
@@ -161,7 +166,7 @@ function buildCard(r) {
   const hasDistance = typeof r.distance_km === 'number' && isFinite(r.distance_km);
   const age = formatAge(r.last_updated);
   const stock = STOCK[item && STOCK[item.availability] ? item.availability : 'unknown'];
-  const nafdac = NAFDAC[r.nafdac_status] || NAFDAC.unchecked;
+  const nafdac = nafdacPill(r.nafdac_status);
   const price = item ? priceText(item) : null;
   const isOut = !!item && item.availability === 'out';
   const product = item ? productLabel(item) : '';

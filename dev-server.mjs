@@ -88,6 +88,8 @@ const LIVE_TO_LOCAL = [
   ['https://ml-pharmacy-2.netlify.app', 'http://localhost:8002'],
   ['https://ml-pharmacy-3.netlify.app', 'http://localhost:8003'],
   ['https://ml-checker.netlify.app', 'http://localhost:8004'],
+  // Opt-in: ROUTER_LOCAL=http://localhost:8787 points the sites at `wrangler dev`.
+  ...(process.env.ROUTER_LOCAL ? [['https://ml-router.medicinelink.workers.dev', process.env.ROUTER_LOCAL]] : []),
 ];
 
 function localiseJson(buf) {
@@ -105,7 +107,9 @@ const CSP = [
   "font-src 'self'",
   // Mirrors production netlify.toml: the sites' publisher-funded router must be reachable,
   // or every agent page fails before it sends a model request (conformance P1).
-  `connect-src 'self' https://ml-router.medicinelink.workers.dev https://openrouter.ai https://api.openai.com https://api.otari.ai https://eu.api.otari.ai ${LOCAL_ORIGINS}`,
+  // `https:` lets judges.html reach the custom OpenAI-compatible base URL a judge types;
+  // patient-app/netlify.toml allows the same. The key still goes only to that URL.
+  `connect-src 'self' https: ${LOCAL_ORIGINS}${process.env.ROUTER_LOCAL ? ` ${new URL(process.env.ROUTER_LOCAL).origin}` : ''}`,
   `frame-src 'self' ${LOCAL_ORIGINS}`,
 ].join('; ');
 

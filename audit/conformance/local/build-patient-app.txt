@@ -11,7 +11,7 @@ Website tools: each agent gets only the toolbox agents in its tools. On this sit
 Added to every agent by the runtime: render_cruse
 Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
 WARNING: partner_rules differs from templates/network.hocon. Copy it unchanged, with website_<read_action> replaced by the read action that gives the partner's link.
-WARNING: link_slots makes the chat ask the visitor for a URL and allows that origin for the whole page. Name the partner's full URL in tools instead.
+WARNING: link_slots makes the chat ask the visitor for a URL. Name the partner's full URL in tools instead.
 WARNING: Manifest: allowed_peers lists https://ml-pharmacy-1.netlify.app, but no agent calls a network or MCP server there.
 WARNING: Manifest: allowed_peers lists https://ml-pharmacy-2.netlify.app, but no agent calls a network or MCP server there.
 WARNING: Manifest: allowed_peers lists https://ml-pharmacy-3.netlify.app, but no agent calls a network or MCP server there.

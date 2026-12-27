@@ -6,6 +6,7 @@
  */
 
 import { lookupProduct } from './lookup.js';
+import { registerStatusLabel, registerSourceLine } from '../brand/register-wording.js';
 
 let registerData = null;
 
@@ -22,16 +23,8 @@ function renderResult(result, query) {
   const card = document.getElementById('result-card');
   section.classList.remove('hidden');
 
-  const statusLabels = {
-    registered: 'Registration found',
-    not_found: 'Not found in register',
-    ambiguous: 'Needs review',
-    expired: 'Registration expired',
-    error: 'Not checked',
-  };
-
   const statusClass = `status-${result.status}`;
-  const label = statusLabels[result.status] ?? result.status;
+  const label = registerStatusLabel(registerData, result.status);
 
   let matchHtml = '';
   if (result.matches?.length) {
@@ -50,7 +43,7 @@ function renderResult(result, query) {
       </li>`;
     }).join('') + `</ul>`;
   } else if (result.status === 'not_found') {
-    matchHtml = `<p class="no-match">No match found for "${esc(query)}" in this register snapshot.</p>`;
+    matchHtml = `<p class="no-match">No match found for "${esc(query)}" in the register snapshot.</p>`;
   }
 
   card.innerHTML = `
@@ -59,7 +52,7 @@ function renderResult(result, query) {
       <span class="result-query">for: ${esc(query)}</span>
     </div>
     ${matchHtml}
-    ${result.snapshot_date ? `<p class="snapshot-line">Snapshot date: ${esc(result.snapshot_date)}</p>` : ''}`;
+    <p class="snapshot-line">${esc(registerSourceLine(registerData))}</p>`;
 }
 
 async function handleCheck(event) {
@@ -101,11 +94,11 @@ async function init() {
 
   try {
     const reg = await loadRegister();
-    const date = reg.snapshot_date;
-    document.getElementById('snapshot-date-display').textContent = date || 'unknown';
-    document.getElementById('footer-snapshot-date').textContent = date || 'unknown';
+    const line = registerSourceLine(reg);
+    document.getElementById('register-source').textContent = line;
+    document.getElementById('footer-register-source').textContent = line;
   } catch (e) {
-    document.getElementById('snapshot-date-display').textContent = 'could not load';
+    document.getElementById('register-source').textContent = 'The register could not load.';
   }
 }
 

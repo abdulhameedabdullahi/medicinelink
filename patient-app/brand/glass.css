@@ -253,8 +253,12 @@ body:not([data-site="pharmacy"]) #agent-app .ns-send { background-color: var(--l
 }
 #agent-app .ns-header { border-bottom: 1px solid var(--gl-line); padding-bottom: 12px; }
 #agent-app .ns-title { font-weight: 800; letter-spacing: -0.01em; }
-#agent-app .ns-llmbadge { font-weight: 600; font-size: 11px; background: var(--gl-bg-strong); color: var(--ink-2); border: 1px solid var(--gl-line); }
-#agent-app .ns-devtoggle { border-radius: var(--r-pill); background: var(--gl-bg-strong); }
+/* MedicineLink pays for its model route: visitors never see the runtime's model
+   settings panel or its key/model badge. Judges set their own key on judges.html. */
+#agent-app .ns-llmbadge,
+#agent-app .ns-devtoggle,
+#agent-app .ns-settings,
+#agent-app [data-ns-slot="settings"] { display: none !important; }
 #agent-app .ns-chat { border: 1px solid var(--gl-edge-soft); border-radius: var(--r-lg); background: var(--gl-bg-soft); }
 #agent-app .ns-msg { box-shadow: var(--shadow-1); }
 #agent-app .ns-msg.bot { border: 1px solid var(--gl-edge); }

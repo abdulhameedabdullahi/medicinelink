@@ -38,10 +38,6 @@
     </a>
     <div style="display:flex;align-items:center;gap:10px">
       <span class="a-pill a-pill--live">Live network</span>
-      <button class="a-btn a-btn--ghost" id="btn-open-settings" style="height:38px;padding:0 14px">
-        <svg width="16" height="16" aria-hidden="true"><use href="#i-settings"/></svg>
-        Settings
-      </button>
     </div>
   </header>
 
@@ -178,47 +174,6 @@
   </main>
 </div>
 
-<!-- Settings overlay -->
-<div id="settings-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-  <div class="modal-sheet settings-card" data-theme="care">
-    <div class="modal-header">
-      <h2 id="settings-title" class="ml-modal-title">Developer settings</h2>
-      <button class="iconbtn" id="btn-close-settings" aria-label="Close settings">
-        <svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg>
-      </button>
-    </div>
-    <p class="settings-note">MedicineLink uses a hosted AI router — no key is needed to search. Use these settings only if you want to supply your own key (BYOK) for higher limits.</p>
-    <form id="settings-form" novalidate>
-      <div class="form-group">
-        <label class="form-label" for="provider-select">Provider</label>
-        <select id="provider-select">
-          <option value="openrouter">OpenRouter</option>
-          <option value="openai">OpenAI</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="model-input">Model</label>
-        <input type="text" id="model-input" class="form-input" placeholder="e.g. openai/gpt-4o-mini" autocomplete="off">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="key-input">API key</label>
-        <input type="password" id="key-input" class="form-input" placeholder="Paste your API key" autocomplete="off">
-      </div>
-      <p id="key-test-result" class="key-test-result" aria-live="polite"></p>
-      <div class="settings-actions">
-        <button type="button" class="btn btn--ghost btn--sm" id="btn-test-key">Test connection</button>
-        <button type="button" class="btn btn--primary btn--sm" id="btn-save-key">Save</button>
-        <button type="button" class="btn btn--ghost btn--sm" id="btn-delete-key" style="color:var(--err-fg)">Delete saved key</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<script type="module">
-  import { initSettings, openSettings } from './js/settings.js';
-  initSettings();
-  document.getElementById('btn-open-settings')?.addEventListener('click', openSettings);
-</script>
 <script>
 (function () {
   if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;

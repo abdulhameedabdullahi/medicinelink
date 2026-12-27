@@ -6,6 +6,18 @@ compatibility_date = "2024-01-01"
 binding = "RL_KV"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"
 
-# Set the provider key with:
-#   wrangler secret put OPENROUTER_API_KEY
-# Never commit the key to the repo.
+# Provider keys are worker secrets, one per provider, tried in this order
+# (a provider whose secret is not set is skipped):
+#   npx wrangler secret put OPENROUTER_API_KEY
+#   npx wrangler secret put OTARI_API_KEY
+#   npx wrangler secret put GROQ_API_KEY
+# Never commit a key to the repo. For `wrangler dev`, put test values in router/.dev.vars
+# (git-ignored).
+#
+# Optional caps and models (defaults in src/providers.js), e.g.:
+# [vars]
+# OPENROUTER_DAILY_REQUESTS = "2000"
+# OPENROUTER_DAILY_USD = "2"
+# OTARI_MODEL = "alibaba/qwen3.8-flash"
+# GROQ_DAILY_REQUESTS = "900"
+# IP_REQUESTS_PER_HOUR = "150"

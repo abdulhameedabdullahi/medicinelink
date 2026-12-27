@@ -225,13 +225,13 @@
           <div class="reg-icon">
             <svg width="20" height="20" aria-hidden="true"><use href="#i-shield"/></svg>
           </div>
-          <span class="reg-label">Registered with NAFDAC</span>
+          <span class="reg-label">Registration number listed by the pharmacy</span>
         </div>
         <dl class="kv">
           <dt>Reg. number</dt><dd class="mono">${esc(item.nafdac_number)}</dd>
-          ${item.expiry_date ? `<dt>Expiry</dt><dd>${esc(item.expiry_date)}</dd>` : ''}
+          ${item.expiry_date ? `<dt>Pack expiry</dt><dd>${esc(item.expiry_date)}</dd>` : ''}
         </dl>
-        <p class="reg-note">This confirms the product is registered, not that a particular pack is genuine. Check the batch number and expiry on the box.</p>
+        <p class="reg-note">A search on MedicineLink checks this number in the register snapshot. Being on the register does not show where a particular pack came from. Check the batch number and expiry on the box.</p>
       </div>` : '';
 
     root.innerHTML = `

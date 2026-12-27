@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-2",
-  "last_updated": "2026-12-26T16:11:27.126Z",
+  "last_updated": "2026-12-27T03:25:05.906Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "range",
@@ -90,7 +90,7 @@
     },
     {
       "medicine_name": "Metformin",
-      "brand": "Glucophage",
+      "brand": "Brand B",
       "strength": "500 mg",
       "form": "tablet",
       "pack_size": "30 tablets",

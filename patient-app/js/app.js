@@ -1,7 +1,8 @@
-import { initSettings, openSettings } from './settings.js';
 import { addTrace, clearTrace, initTrace, openTrace, setLive } from './trace.js';
-import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, applyFilter, renderParsedChips, renderResultsHeading } from './results.js';
+import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, applyFilter, renderParsedChips, renderResultsHeading, setRegisterMeta } from './results.js';
+import { REGISTER_LIMIT } from '../brand/register-wording.js';
 import { initConsent } from './consent.js';
+import { BUSY_MESSAGE } from '../brand/quiet-chat.js';
 
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
@@ -60,7 +61,7 @@ document.addEventListener('ml-show-results', (e) => {
   const isDemo = currentResults.some(r => r.demo);
   if (disclaimerEl) {
     disclaimerEl.textContent = (isDemo ? 'Sample data. ' : '') +
-      'Registration status does not prove a pack is genuine.';
+      REGISTER_LIMIT;
     disclaimerEl.classList.remove('hidden');
   }
 
@@ -229,7 +230,12 @@ async function handleSearch(event) {
     }
     const result = await engine.runTurn(query);
     addTrace({ type: 'search-end', answerLength: result?.text?.length ?? 0 });
-    if (!currentResults.length) {
+    // The model route answers with this plain message when it is busy: say so, rather
+    // than "no results", which would wrongly suggest no pharmacy has the medicine.
+    if (!currentResults.length && String(result?.text || '').includes(BUSY_MESSAGE)) {
+      renderNotice(resultsBody, BUSY_MESSAGE);
+      if (headingEl) headingEl.textContent = '';
+    } else if (!currentResults.length) {
       renderEmpty(resultsBody);
       if (headingEl) headingEl.textContent = 'No results';
     }
@@ -353,14 +359,12 @@ document.getElementById('btn-map')?.addEventListener('click', () => {
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 
 initTrace();
-initSettings();
+fetch('data/register-meta.json').then((r) => (r.ok ? r.json() : null)).then(setRegisterMeta).catch(() => {});
 initConsent();
 initReservation();
 initAreaPicker();
 renderRecent();
 searchForm.addEventListener('submit', handleSearch);
-document.getElementById('btn-settings').addEventListener('click', openSettings);
-document.getElementById('btn-own-key')?.addEventListener('click', openSettings);
 
 function esc(s) {
   if (typeof s !== 'string') return String(s ?? '');

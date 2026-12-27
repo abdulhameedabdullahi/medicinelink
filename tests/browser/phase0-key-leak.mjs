@@ -1,7 +1,8 @@
 // Phase 0 live check: a visitor's BYOK key must reach ONLY the provider host.
 //
 // Drives the real patient app (dev servers on 8000-8006) in Chrome:
-//   1. Developer settings: provider OpenRouter, key = SENTINEL, Test connection, Save.
+//   1. judges.html (the only page with a key field): pick PRESET, key = SENTINEL,
+//      Test connection, Save.
 //   2. Search "Amoxicillin 500 mg", allowing every consent prompt for the session.
 // Every request from every frame and worker is recorded with its full headers and
 // body. Requests to non-local hosts are answered locally (route.fulfill) so the
@@ -10,13 +11,22 @@
 // network (coordinator -> pharmacies -> checker) actually runs.
 //
 // Usage: node tests/browser/phase0-key-leak.mjs [outDir]
+//   PRESET=otari|otari-eu|openai|openrouter|anthropic|custom (default openrouter)
+//   CUSTOM_BASE=https://llm.example.test/v1 (for PRESET=custom)
 // Exit 1 if the sentinel appears anywhere other than requests to the provider host.
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import path from 'node:path';
 
 const SENTINEL = 'sk-test-DISQ-CHECK';
-const PROVIDER_HOST = 'openrouter.ai';
+const PRESET = process.env.PRESET || 'openrouter';
+const CUSTOM_BASE = process.env.CUSTOM_BASE || 'https://llm.example.test/v1';
+const PRESET_BASE = {
+  otari: 'https://api.otari.ai/api/v1', 'otari-eu': 'https://eu.api.otari.ai/api/v1',
+  openai: 'https://api.openai.com/v1', openrouter: 'https://openrouter.ai/api/v1',
+  anthropic: 'https://api.anthropic.com/v1', custom: CUSTOM_BASE,
+};
+const PROVIDER_HOST = new URL(PRESET_BASE[PRESET]).hostname;
 const APP = 'http://localhost:8000';
 const OUT = path.resolve(process.argv[2] || 'audit/phase0');
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
@@ -83,20 +93,18 @@ const page = await context.newPage();
 page.on('console', (m) => consoleLines.push(`[${m.type()}] ${m.text()}`));
 page.on('worker', (w) => consoleLines.push(`worker: ${w.url()}`));
 
-// 1. Save the key via Developer settings on the About page.
-await page.goto(`${APP}/about.html`);
-await page.click('#btn-open-settings');
-await page.selectOption('#provider-select', 'openrouter');
-await page.fill('#key-input', SENTINEL);
-await page.click('#btn-test-key');
-await page.waitForFunction(() => /✓|✗/.test(document.getElementById('key-test-result').textContent), null, { timeout: 15000 });
-const testResult = await page.textContent('#key-test-result');
-await page.fill('#key-input', SENTINEL);
-await page.click('#btn-save-key');
-await page.waitForTimeout(500);
+// 1. Save the key on judges.html, the only page with a key field.
+await page.goto(`${APP}/judges.html`);
+await page.selectOption('#preset', PRESET);
+if (PRESET === 'custom') { await page.fill('#base-url', CUSTOM_BASE); await page.fill('#model', 'scripted-test-model'); }
+await page.fill('#key', SENTINEL);
+await page.click('#btn-test');
+await page.waitForFunction(() => /works|Did not work/.test(document.getElementById('result').textContent), null, { timeout: 15000 });
+const testResult = await page.textContent('#result');
+await page.fill('#key', SENTINEL);
+await Promise.all([page.waitForURL(`${APP}/`), page.click('#btn-save')]);
 
-// 2. Search from Home, allowing each consent prompt for the session.
-await page.goto(`${APP}/`);
+// 2. Search from Home (Save opened it), allowing each consent prompt for the session.
 await page.waitForFunction(() => !!window.__nsweb?.engine, null, { timeout: 20000 });
 const engineState = await page.evaluate(() => ({ byokKeySet: !!window.__nsweb.engine.byokKey, router: window.__nsweb.engine.userRouter?.baseUrl, routerOverride: window.__nsweb.engine.routerOverride }));
 if (CONTROL) await page.evaluate((k) => fetch('http://localhost:8001/agent-manifest.json', { headers: { 'X-Leak': k } }).catch(() => {}), SENTINEL);
@@ -158,7 +166,7 @@ const other = {
 const byHost = {};
 for (const r of records) { byHost[r.host] ??= { requests: 0, withSentinel: 0, withAuthorization: 0 }; byHost[r.host].requests++; if (r.sentinelIn.length) byHost[r.host].withSentinel++; if (r.hasAuthorization) byHost[r.host].withAuthorization++; }
 
-const report = { sentinel: SENTINEL, testResult, engineState, consentPrompts: consentLog, byHost, providerRequestsCarryingKey: providerCarries.map((r) => `${r.method} ${r.url} [${r.sentinelIn}]`), leaks, storageHolders, other, finalUrl };
+const report = { preset: PRESET, providerHost: PROVIDER_HOST, sentinel: SENTINEL, testResult, engineState, consentPrompts: consentLog, byHost, providerRequestsCarryingKey: providerCarries.map((r) => `${r.method} ${r.url} [${r.sentinelIn}]`), leaks, storageHolders, other, finalUrl };
 fs.writeFileSync(path.join(OUT, 'requests.json'), JSON.stringify(records, null, 2));
 fs.writeFileSync(path.join(OUT, 'report.json'), JSON.stringify(report, null, 2));
 fs.writeFileSync(path.join(OUT, 'console.txt'), consoleLines.join('\n'));

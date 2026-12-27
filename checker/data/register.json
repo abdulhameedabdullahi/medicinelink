@@ -1,8 +1,7 @@
 {
-  "source": "NAFDAC public register",
-  "source_url": "https://www.nafdac.gov.ng/registered-products/",
-  "snapshot_date": "2026-12-01",
-  "note": "Subset covering common medicines and all MedicineLink demo products. See source_url for the full register.",
+  "source": "MedicineLink sample data (fictional)",
+  "note": "Fictional demo register: invented numbers, fictional manufacturers. Not NAFDAC data. Replaced by scripts/import-register.mjs with the real snapshot.",
+  "snapshot_date": null,
   "sample": true,
   "products": [
     {
@@ -11,17 +10,17 @@
       "active_ingredient": "Amoxicillin trihydrate",
       "strength": "500 mg",
       "form": "capsule",
-      "holder": "Fidson Healthcare Plc",
+      "holder": "Sample Labs A (fictional)",
       "status": "active",
       "expiry": "2028-12-31"
     },
     {
       "nafdac_number": "A4-1234B",
-      "product_name": "Amoxil Capsules",
+      "product_name": "Amoxicillin Capsules (brand B)",
       "active_ingredient": "Amoxicillin trihydrate",
       "strength": "500 mg",
       "form": "capsule",
-      "holder": "GlaxoSmithKline Consumer Nigeria Plc",
+      "holder": "Sample Labs B (fictional)",
       "status": "active",
       "expiry": "2028-06-30"
     },
@@ -31,7 +30,7 @@
       "active_ingredient": "Artesunate",
       "strength": "50 mg",
       "form": "tablet",
-      "holder": "Swipha Pharmaceuticals Ltd",
+      "holder": "Sample Labs C (fictional)",
       "status": "active",
       "expiry": "2028-09-30"
     },
@@ -41,7 +40,7 @@
       "active_ingredient": "Metronidazole",
       "strength": "400 mg",
       "form": "tablet",
-      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "holder": "Sample Labs D (fictional)",
       "status": "active",
       "expiry": "2029-01-31"
     },
@@ -51,7 +50,7 @@
       "active_ingredient": "Metformin hydrochloride",
       "strength": "850 mg",
       "form": "tablet",
-      "holder": "Chi Pharmaceutical Ltd",
+      "holder": "Sample Labs A (fictional)",
       "status": "active",
       "expiry": "2028-10-31"
     },
@@ -61,7 +60,7 @@
       "active_ingredient": "Amlodipine besylate",
       "strength": "5 mg",
       "form": "tablet",
-      "holder": "Pfizer Nigeria Ltd",
+      "holder": "Sample Labs B (fictional)",
       "status": "active",
       "expiry": "2028-07-31"
     },
@@ -71,7 +70,7 @@
       "active_ingredient": "Lisinopril",
       "strength": "5 mg",
       "form": "tablet",
-      "holder": "Pharmapack Nigeria Ltd",
+      "holder": "Sample Labs C (fictional)",
       "status": "active",
       "expiry": "2027-08-31"
     },
@@ -81,7 +80,7 @@
       "active_ingredient": "Chloroquine phosphate",
       "strength": "250 mg",
       "form": "tablet",
-      "holder": "May & Baker Nigeria Plc",
+      "holder": "Sample Labs D (fictional)",
       "status": "active",
       "expiry": "2028-02-28"
     },
@@ -91,17 +90,17 @@
       "active_ingredient": "Omeprazole",
       "strength": "20 mg",
       "form": "capsule",
-      "holder": "Strides Shasun Ltd",
+      "holder": "Sample Labs A (fictional)",
       "status": "active",
       "expiry": "2028-11-30"
     },
     {
       "nafdac_number": "A4-0001",
-      "product_name": "Paracetamol Tablets (old brand)",
+      "product_name": "Paracetamol Tablets (old pack)",
       "active_ingredient": "Paracetamol",
       "strength": "500 mg",
       "form": "tablet",
-      "holder": "Demo Pharma Co.",
+      "holder": "Sample Labs B (fictional)",
       "status": "expired",
       "expiry": "2025-06-30"
     },
@@ -111,7 +110,7 @@
       "active_ingredient": "Paracetamol",
       "strength": "500 mg",
       "form": "tablet",
-      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "holder": "Sample Labs D (fictional)",
       "status": "active",
       "expiry": "2029-03-31"
     },
@@ -121,7 +120,7 @@
       "active_ingredient": "Paracetamol",
       "strength": "500 mg",
       "form": "tablet",
-      "holder": "Fidson Healthcare Plc",
+      "holder": "Sample Labs A (fictional)",
       "status": "active",
       "expiry": "2028-09-30"
     },
@@ -131,7 +130,7 @@
       "active_ingredient": "Ibuprofen",
       "strength": "400 mg",
       "form": "tablet",
-      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "holder": "Sample Labs D (fictional)",
       "status": "active",
       "expiry": "2029-02-28"
     },
@@ -141,7 +140,7 @@
       "active_ingredient": "Loperamide hydrochloride",
       "strength": "2 mg",
       "form": "capsule",
-      "holder": "May & Baker Nigeria Plc",
+      "holder": "Sample Labs D (fictional)",
       "status": "active",
       "expiry": "2028-11-30"
     },
@@ -151,7 +150,7 @@
       "active_ingredient": "Cetirizine hydrochloride",
       "strength": "10 mg",
       "form": "tablet",
-      "holder": "Fidson Healthcare Plc",
+      "holder": "Sample Labs A (fictional)",
       "status": "active",
       "expiry": "2028-08-31"
     },
@@ -161,7 +160,7 @@
       "active_ingredient": "Clotrimazole",
       "strength": "1%",
       "form": "cream",
-      "holder": "GlaxoSmithKline Consumer Nigeria Plc",
+      "holder": "Sample Labs B (fictional)",
       "status": "active",
       "expiry": "2028-06-30"
     },
@@ -171,7 +170,7 @@
       "active_ingredient": "Ciprofloxacin hydrochloride",
       "strength": "500 mg",
       "form": "tablet",
-      "holder": "Pharmapack Nigeria Ltd",
+      "holder": "Sample Labs C (fictional)",
       "status": "active",
       "expiry": "2028-10-31"
     },
@@ -181,7 +180,7 @@
       "active_ingredient": "Sulfamethoxazole + Trimethoprim",
       "strength": "480 mg",
       "form": "tablet",
-      "holder": "Chi Pharmaceutical Ltd",
+      "holder": "Sample Labs A (fictional)",
       "status": "active",
       "expiry": "2028-07-31"
     },
@@ -191,7 +190,7 @@
       "active_ingredient": "Diazepam",
       "strength": "5 mg",
       "form": "tablet",
-      "holder": "Swipha Pharmaceuticals Ltd",
+      "holder": "Sample Labs C (fictional)",
       "status": "active",
       "expiry": "2027-12-31"
     },
@@ -201,7 +200,7 @@
       "active_ingredient": "Zinc sulfate monohydrate",
       "strength": "20 mg",
       "form": "tablet",
-      "holder": "Emzor Pharmaceutical Industries Ltd",
+      "holder": "Sample Labs D (fictional)",
       "status": "active",
       "expiry": "2029-01-31"
     },
@@ -211,7 +210,7 @@
       "active_ingredient": "Glucose + Sodium chloride + Potassium chloride",
       "strength": "per sachet",
       "form": "sachet",
-      "holder": "May & Baker Nigeria Plc",
+      "holder": "Sample Labs D (fictional)",
       "status": "active",
       "expiry": "2029-06-30"
     }

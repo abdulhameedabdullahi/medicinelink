@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-1",
-  "last_updated": "2026-12-26T16:11:26.864Z",
+  "last_updated": "2026-12-27T03:25:05.431Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "exact",
@@ -94,8 +94,8 @@
       "expiry_date": "2027-11-30"
     },
     {
-      "medicine_name": "Amoxicillin (Amoxil)",
-      "brand": "Amoxil",
+      "medicine_name": "Amoxicillin (brand B)",
+      "brand": "Brand B",
       "strength": "500 mg",
       "form": "capsule",
       "pack_size": "21 capsules",

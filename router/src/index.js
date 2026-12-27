@@ -1,3 +1,21 @@
+// MedicineLink publisher-funded model route (Cloudflare Worker).
+//
+// The sites' manifests name this worker as llm_router.base_url with publisher_funded:
+// true, so visitors never need a key. It forwards POST /api/v1/chat/completions to the
+// first provider that is available, in order: OpenRouter → Otari → Groq.
+//
+// - Each provider's key is its own worker secret (wrangler secret put …). A provider
+//   whose secret is not set is skipped. No key is ever in this file, a log or a response.
+// - A provider is skipped for the rest of the day once its daily request cap or its
+//   estimated daily spend cap is reached. Any network error, timeout or non-2xx answer
+//   moves on to the next provider.
+// - When none is available (or this visitor's hourly limit is reached), the visitor gets
+//   HTTP 200 with an ordinary assistant message: BUSY_MESSAGE.
+// - A visitor's own key never reaches this worker: requests carrying Authorization,
+//   x-api-key or api-key are refused unread, and CORS never allows those headers.
+
+import { BUSY_MESSAGE, PROVIDERS } from './providers.js';
+
 const ALLOWED_ORIGINS = new Set([
   'https://medicinelink.netlify.app',
   'https://ml-pharmacy-1.netlify.app',
@@ -17,17 +35,23 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:8004',
 ]);
 
-const UPSTREAM = 'https://openrouter.ai/api/v1';
-const RATE_LIMIT_PER_HOUR = 10;
-const DAILY_CAP_REQUESTS = 500;
+const DEFAULTS = {
+  IP_REQUESTS_PER_HOUR: 150, // one search is ~20 model calls across the network
+  UPSTREAM_TIMEOUT_MS: 25000, // until the provider starts answering
+  MAX_BODY_BYTES: 256 * 1024,
+  MAX_TOKENS: 2048,
+};
 
-function hourSlot() {
-  return Math.floor(Date.now() / 3_600_000);
+const REFUSED_HEADERS = ['authorization', 'x-api-key', 'api-key'];
+const RETURNED_HEADERS = ['content-type', 'cache-control'];
+
+function num(env, name, fallback) {
+  const v = Number(env?.[name]);
+  return Number.isFinite(v) && String(env?.[name]).trim() !== '' ? v : fallback;
 }
 
-function daySlot() {
-  return Math.floor(Date.now() / 86_400_000);
-}
+function daySlot(now) { return Math.floor(now / 86_400_000); }
+function hourSlot(now) { return Math.floor(now / 3_600_000); }
 
 function corsHeaders(origin) {
   return {
@@ -37,14 +61,71 @@ function corsHeaders(origin) {
     // this worker (challenge rule). Browsers fail the preflight before sending it.
     'Access-Control-Allow-Headers': 'Content-Type',
     'Access-Control-Max-Age': '86400',
+    Vary: 'Origin',
   };
 }
 
-async function incrementKv(env, key, ttl) {
+async function kvNumber(env, key) {
   const raw = await env.RL_KV.get(key);
-  const count = raw ? parseInt(raw, 10) + 1 : 1;
-  await env.RL_KV.put(key, String(count), { expirationTtl: ttl });
-  return count;
+  const n = raw ? Number(raw) : 0;
+  return Number.isFinite(n) ? n : 0;
+}
+
+async function kvAdd(env, key, amount, ttl) {
+  const next = (await kvNumber(env, key)) + amount;
+  await env.RL_KV.put(key, String(next), { expirationTtl: ttl });
+  return next;
+}
+
+/** The provider list with this deployment's variables applied. */
+function providerConfig(env) {
+  return PROVIDERS.map((p) => ({
+    ...p,
+    model: env?.[`${p.id}_MODEL`] || p.model,
+    dailyRequests: num(env, `${p.id}_DAILY_REQUESTS`, p.dailyRequests),
+    dailyUsd: num(env, `${p.id}_DAILY_USD`, p.dailyUsd),
+    usdPerRequest: num(env, `${p.id}_USD_PER_REQUEST`, p.usdPerRequest),
+  }));
+}
+
+/** Why a provider cannot take a request today, or null when it can. */
+async function unavailableReason(env, p, day) {
+  if (!env?.[p.secret]) return 'no-secret';
+  const used = await kvNumber(env, `prov:${p.id}:req:${day}`);
+  if (used >= p.dailyRequests) return 'request-cap';
+  if (p.usdPerRequest > 0 && (used + 1) * p.usdPerRequest > p.dailyUsd) return 'spend-cap';
+  return null;
+}
+
+/** An ordinary assistant reply with BUSY_MESSAGE, streamed or not, as the request asked. */
+function busyResponse(origin, stream, reason) {
+  const base = { id: 'ml-busy', created: Math.floor(Date.now() / 1000), model: 'medicinelink' };
+  const headers = { ...corsHeaders(origin), 'X-Nsdeploy-LLM-Route': 'publisher-funded', 'X-ML-Busy': reason };
+  if (stream) {
+    const chunk = { ...base, object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant', content: BUSY_MESSAGE }, finish_reason: 'stop' }] };
+    return new Response(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`, {
+      status: 200, headers: { ...headers, 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' },
+    });
+  }
+  const body = { ...base, object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: BUSY_MESSAGE }, finish_reason: 'stop' }] };
+  return new Response(JSON.stringify(body), { status: 200, headers: { ...headers, 'Content-Type': 'application/json' } });
+}
+
+/** POST one request body to one provider; resolves once the provider starts answering. */
+async function callProvider(env, p, payload, timeoutMs) {
+  const body = { ...payload };
+  if (p.model) body.model = p.model;
+  const headers = new Headers({ 'Content-Type': 'application/json', Authorization: `Bearer ${env[p.secret]}` });
+  for (const [k, v] of Object.entries(p.extraHeaders || {})) headers.set(k, v);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(`${p.baseUrl}/chat/completions`, {
+      method: 'POST', headers, body: JSON.stringify(body), signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer); // the timeout covers waiting for the answer to start, not the stream
+  }
 }
 
 export default {
@@ -52,89 +133,79 @@ export default {
     const origin = request.headers.get('Origin') || '';
 
     if (request.method === 'OPTIONS') {
-      if (!ALLOWED_ORIGINS.has(origin)) {
-        return new Response('Forbidden', { status: 403 });
-      }
-      const asked = (request.headers.get('Access-Control-Request-Headers') || '').toLowerCase();
-      if (asked.split(',').map(h => h.trim()).includes('authorization')) {
+      if (!ALLOWED_ORIGINS.has(origin)) return new Response('Forbidden', { status: 403 });
+      const asked = (request.headers.get('Access-Control-Request-Headers') || '').toLowerCase()
+        .split(',').map((h) => h.trim());
+      if (asked.some((h) => REFUSED_HEADERS.includes(h))) {
         return new Response('Visitor keys are not accepted here', { status: 403 });
       }
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
 
-    if (!ALLOWED_ORIGINS.has(origin)) {
-      return new Response('Forbidden origin', { status: 403 });
-    }
-
+    if (!ALLOWED_ORIGINS.has(origin)) return new Response('Forbidden origin', { status: 403 });
     if (request.method !== 'POST') {
       return new Response('Method not allowed', { status: 405, headers: corsHeaders(origin) });
     }
 
-    // A visitor's key goes straight to their provider, never here. Refuse any
-    // request that carries one, without reading, logging or forwarding it.
-    if (request.headers.has('Authorization') || request.headers.has('x-api-key') || request.headers.has('api-key')) {
+    // A visitor's key goes straight to their provider, never here. Refuse any request
+    // that carries one, without reading, logging or forwarding it.
+    if (REFUSED_HEADERS.some((h) => request.headers.has(h))) {
       return new Response(
-        JSON.stringify({ error: { code: 'visitor_key_refused', message: 'This free router never accepts your own key. Your key is sent only to the AI provider you chose.' } }),
-        { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) } }
-      );
-    }
-
-    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const ipKey = `rate:${ip}:${hourSlot()}`;
-    const dayKey = `daily:${daySlot()}`;
-
-    const [ipCount, dayCount] = await Promise.all([
-      env.RL_KV.get(ipKey).then(v => (v ? parseInt(v, 10) : 0)),
-      env.RL_KV.get(dayKey).then(v => (v ? parseInt(v, 10) : 0)),
-    ]);
-
-    if (ipCount >= RATE_LIMIT_PER_HOUR) {
-      return new Response(
-        JSON.stringify({ error: { message: 'Rate limit exceeded. Try again later.' } }),
-        { status: 429, headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) } }
-      );
-    }
-
-    if (dayCount >= DAILY_CAP_REQUESTS) {
-      return new Response(
-        JSON.stringify({ error: { message: 'Daily capacity reached. Service resumes tomorrow.' } }),
-        { status: 429, headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) } }
+        JSON.stringify({ error: { code: 'visitor_key_refused', message: 'This route does not take keys.' } }),
+        { status: 400, headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) } },
       );
     }
 
     const url = new URL(request.url);
-    const upstreamUrl = UPSTREAM + url.pathname.replace(/^\/api\/v1/, '') + url.search;
-
-    // Build upstream headers from an allow-list; nothing else from the visitor is forwarded.
-    const upstreamHeaders = new Headers({ 'Content-Type': request.headers.get('Content-Type') || 'application/json' });
-    upstreamHeaders.set('Authorization', `Bearer ${env.OPENROUTER_API_KEY}`);
-    upstreamHeaders.set('HTTP-Referer', 'https://medicinelink.netlify.app');
-    upstreamHeaders.set('X-Title', 'MedicineLink');
-
-    const upstreamReq = new Request(upstreamUrl, {
-      method: 'POST',
-      headers: upstreamHeaders,
-      body: await request.arrayBuffer(),
-    });
-
-    const upstreamRes = await fetch(upstreamReq);
-
-    const responseHeaders = new Headers(upstreamRes.headers);
-    for (const [k, v] of Object.entries(corsHeaders(origin))) {
-      responseHeaders.set(k, v);
+    if (!/^\/api\/v1\/chat\/completions\/?$/.test(url.pathname)) {
+      return new Response('Not found', { status: 404, headers: corsHeaders(origin) });
     }
-    responseHeaders.set('X-Nsdeploy-LLM-Route', 'publisher-funded');
 
-    ctx.waitUntil(
-      Promise.all([
-        incrementKv(env, ipKey, 3600),
-        incrementKv(env, dayKey, 86400),
-      ])
-    );
+    const raw = await request.text();
+    if (raw.length > num(env, 'MAX_BODY_BYTES', DEFAULTS.MAX_BODY_BYTES)) {
+      return new Response('Request too large', { status: 413, headers: corsHeaders(origin) });
+    }
+    let payload;
+    try { payload = JSON.parse(raw); } catch { payload = null; }
+    if (!payload || typeof payload !== 'object' || !Array.isArray(payload.messages)) {
+      return new Response('Bad request', { status: 400, headers: corsHeaders(origin) });
+    }
+    const stream = payload.stream === true;
+    const maxTokens = num(env, 'MAX_TOKENS', DEFAULTS.MAX_TOKENS);
+    if (!(payload.max_tokens > 0) || payload.max_tokens > maxTokens) payload.max_tokens = maxTokens;
 
-    return new Response(upstreamRes.body, {
-      status: upstreamRes.status,
-      headers: responseHeaders,
-    });
+    const now = Date.now();
+    const day = daySlot(now);
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const ipKey = `rate:${ip}:${hourSlot(now)}`;
+    if ((await kvNumber(env, ipKey)) >= num(env, 'IP_REQUESTS_PER_HOUR', DEFAULTS.IP_REQUESTS_PER_HOUR)) {
+      return busyResponse(origin, stream, 'ip-limit');
+    }
+    const waitUntil = (p) => (ctx?.waitUntil ? ctx.waitUntil(p) : p);
+    waitUntil(kvAdd(env, ipKey, 1, 3600));
+
+    const timeoutMs = num(env, 'UPSTREAM_TIMEOUT_MS', DEFAULTS.UPSTREAM_TIMEOUT_MS);
+    for (const p of providerConfig(env)) {
+      const reason = await unavailableReason(env, p, day);
+      if (reason) continue;
+      let res;
+      try {
+        res = await callProvider(env, p, payload, timeoutMs);
+      } catch (err) {
+        console.log(`provider ${p.id} failed: ${err?.name === 'AbortError' ? 'timeout' : 'network error'}`);
+        continue;
+      }
+      if (!res.ok) {
+        console.log(`provider ${p.id} answered HTTP ${res.status}`);
+        try { await res.body?.cancel(); } catch { /* already closed */ }
+        continue;
+      }
+      waitUntil(kvAdd(env, `prov:${p.id}:req:${day}`, 1, 2 * 86400));
+      const headers = new Headers(corsHeaders(origin));
+      for (const h of RETURNED_HEADERS) if (res.headers.get(h)) headers.set(h, res.headers.get(h));
+      headers.set('X-Nsdeploy-LLM-Route', 'publisher-funded');
+      return new Response(res.body, { status: 200, headers });
+    }
+    return busyResponse(origin, stream, 'all-unavailable');
   },
 };
