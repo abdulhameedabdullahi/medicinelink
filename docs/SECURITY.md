@@ -92,7 +92,7 @@ MedicineLink shows only whether a NAFDAC number appears in a snapshot of the reg
 - "On the NAFDAC register (snapshot [date])"
 - "Not found on the register"
 
-It never says "verified", "genuine", "safe" or "authentic". Being on the register does not show where a particular pack came from. While the register is sample data, the badge says "Sample register".
+It never says "verified", "genuine", "safe" or "authentic". Being on the register does not show where a particular pack came from. The register is a snapshot of the NAFDAC public register (collected via Drug Check) taken on 16 July 2026, so badges name that date. If the register is ever swapped back to sample data, every badge says "Sample register" instead.
 
 MedicineLink gives no diagnosis, doses or alternatives. It refers those questions to a pharmacist or doctor.
 

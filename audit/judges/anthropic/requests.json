@@ -112,21 +112,10 @@
   {
     "source": "context",
     "method": "GET",
-    "url": "http://localhost:8000/runtime/model.js",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-800-normal.woff2",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/judges.html",
-    "type": "script",
-    "sentinelIn": [],
-    "hasAuthorization": false,
-    "hasCookie": false
-  },
-  {
-    "source": "context",
-    "method": "GET",
-    "url": "http://localhost:8000/agent-manifest.json",
-    "host": "localhost:8000",
-    "frame": "http://localhost:8000/judges.html",
-    "type": "fetch",
+    "type": "font",
     "sentinelIn": [],
     "hasAuthorization": false,
     "hasCookie": false
@@ -156,7 +145,7 @@
   {
     "source": "context",
     "method": "GET",
-    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-800-normal.woff2",
+    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-700-normal.woff2",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/judges.html",
     "type": "font",
@@ -167,10 +156,21 @@
   {
     "source": "context",
     "method": "GET",
-    "url": "http://localhost:8000/brand/fonts/plus-jakarta-sans-latin-700-normal.woff2",
+    "url": "http://localhost:8000/runtime/model.js",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/judges.html",
-    "type": "font",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/agent-manifest.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/judges.html",
+    "type": "fetch",
     "sentinelIn": [],
     "hasAuthorization": false,
     "hasCookie": false
@@ -302,17 +302,6 @@
     "source": "context",
     "method": "GET",
     "url": "http://localhost:8000/js/app.js",
-    "host": "localhost:8000",
-    "frame": "http://localhost:8000/",
-    "type": "script",
-    "sentinelIn": [],
-    "hasAuthorization": false,
-    "hasCookie": false
-  },
-  {
-    "source": "context",
-    "method": "GET",
-    "url": "http://localhost:8000/js/chips.js",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/",
     "type": "script",
@@ -466,6 +455,17 @@
   {
     "source": "context",
     "method": "GET",
+    "url": "http://localhost:8000/js/hold.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
     "url": "http://localhost:8000/js/trace.js",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/",
@@ -478,6 +478,39 @@
     "source": "context",
     "method": "GET",
     "url": "http://localhost:8000/js/results.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/brand/register-wording.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/verify.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/js/peers.js",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/",
     "type": "script",
@@ -536,6 +569,50 @@
     "host": "localhost:8000",
     "frame": "http://localhost:8000/",
     "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/links.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/medicinelink.network.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/config.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/data/register-meta.json",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
     "sentinelIn": [],
     "hasAuthorization": false,
     "hasCookie": false
@@ -610,6 +687,28 @@
     "source": "context",
     "method": "GET",
     "url": "http://localhost:8000/runtime/actions.js",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/generated/graph.gen.mjs",
+    "host": "localhost:8000",
+    "frame": "http://localhost:8000/",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8000/runtime/generated/validation.gen.mjs",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/",
     "type": "script",
@@ -720,28 +819,6 @@
     "source": "context",
     "method": "GET",
     "url": "http://localhost:8000/runtime/web-crypto.js",
-    "host": "localhost:8000",
-    "frame": "http://localhost:8000/",
-    "type": "script",
-    "sentinelIn": [],
-    "hasAuthorization": false,
-    "hasCookie": false
-  },
-  {
-    "source": "context",
-    "method": "GET",
-    "url": "http://localhost:8000/runtime/generated/graph.gen.mjs",
-    "host": "localhost:8000",
-    "frame": "http://localhost:8000/",
-    "type": "script",
-    "sentinelIn": [],
-    "hasAuthorization": false,
-    "hasCookie": false
-  },
-  {
-    "source": "context",
-    "method": "GET",
-    "url": "http://localhost:8000/runtime/generated/validation.gen.mjs",
     "host": "localhost:8000",
     "frame": "http://localhost:8000/",
     "type": "script",
@@ -1061,6 +1138,95 @@
   },
   {
     "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8001/js/hold.js",
+    "host": "localhost:8001",
+    "frame": "http://localhost:8001/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
     "method": "POST",
     "url": "https://api.anthropic.com/v1/chat/completions",
     "host": "api.anthropic.com",
@@ -1213,7 +1379,7 @@
   {
     "source": "context",
     "method": "GET",
-    "url": "http://localhost:8002/runtime/web-crypto.js",
+    "url": "http://localhost:8002/runtime/trusted-types.js",
     "host": "localhost:8002",
     "frame": "http://localhost:8002/bridge/action-bridge.html",
     "type": "script",
@@ -1224,7 +1390,7 @@
   {
     "source": "context",
     "method": "GET",
-    "url": "http://localhost:8002/runtime/trusted-types.js",
+    "url": "http://localhost:8002/runtime/web-crypto.js",
     "host": "localhost:8002",
     "frame": "http://localhost:8002/bridge/action-bridge.html",
     "type": "script",
@@ -1252,6 +1418,95 @@
     "type": "script",
     "sentinelIn": [],
     "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8002/js/hold.js",
+    "host": "localhost:8002",
+    "frame": "http://localhost:8002/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
     "hasCookie": false
   },
   {
@@ -1408,7 +1663,7 @@
   {
     "source": "context",
     "method": "GET",
-    "url": "http://localhost:8003/runtime/trusted-types.js",
+    "url": "http://localhost:8003/runtime/web-crypto.js",
     "host": "localhost:8003",
     "frame": "http://localhost:8003/bridge/action-bridge.html",
     "type": "script",
@@ -1419,7 +1674,7 @@
   {
     "source": "context",
     "method": "GET",
-    "url": "http://localhost:8003/runtime/web-crypto.js",
+    "url": "http://localhost:8003/runtime/trusted-types.js",
     "host": "localhost:8003",
     "frame": "http://localhost:8003/bridge/action-bridge.html",
     "type": "script",
@@ -1447,6 +1702,95 @@
     "type": "script",
     "sentinelIn": [],
     "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "GET",
+    "url": "http://localhost:8003/js/hold.js",
+    "host": "localhost:8003",
+    "frame": "http://localhost:8003/bridge/action-bridge.html",
+    "type": "script",
+    "sentinelIn": [],
+    "hasAuthorization": false,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
+    "hasCookie": false
+  },
+  {
+    "source": "context",
+    "method": "POST",
+    "url": "https://api.anthropic.com/v1/chat/completions",
+    "host": "api.anthropic.com",
+    "frame": "http://localhost:8000/",
+    "type": "fetch",
+    "sentinelIn": [
+      "header:authorization"
+    ],
+    "hasAuthorization": true,
     "hasCookie": false
   },
   {
@@ -1653,19 +1997,6 @@
     "type": "script",
     "sentinelIn": [],
     "hasAuthorization": false,
-    "hasCookie": false
-  },
-  {
-    "source": "context",
-    "method": "POST",
-    "url": "https://api.anthropic.com/v1/chat/completions",
-    "host": "api.anthropic.com",
-    "frame": "http://localhost:8000/",
-    "type": "fetch",
-    "sentinelIn": [
-      "header:authorization"
-    ],
-    "hasAuthorization": true,
     "hasCookie": false
   },
   {

@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-1",
-  "last_updated": "2026-12-29T16:55:51.008Z",
+  "last_updated": "2026-12-29T18:10:03.098Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "exact",
@@ -15,18 +15,18 @@
       "price_ngn": 2500,
       "availability": "plenty",
       "prescription_only": true,
-      "nafdac_number": "A4-1234",
+      "nafdac_number": "A11-0969",
       "expiry_date": "2027-06-30"
     },
     {
-      "medicine_name": "Artesunate",
-      "strength": "50 mg",
+      "medicine_name": "Artesunate + Amodiaquine",
+      "strength": "50 mg + 135 mg",
       "form": "tablet",
       "pack_size": "12 tablets",
       "price_ngn": 1800,
       "availability": "plenty",
       "prescription_only": true,
-      "nafdac_number": "A4-5678",
+      "nafdac_number": "A4-100886",
       "expiry_date": "2027-03-31"
     },
     {
@@ -48,7 +48,7 @@
       "price_ngn": 300,
       "availability": "plenty",
       "prescription_only": false,
-      "nafdac_number": "A4-5556",
+      "nafdac_number": "A11-0033",
       "expiry_date": "2028-06-30"
     },
     {
@@ -59,7 +59,7 @@
       "price_ngn": 800,
       "availability": "plenty",
       "prescription_only": true,
-      "nafdac_number": "A4-9012",
+      "nafdac_number": "04-7953",
       "expiry_date": "2027-09-30"
     },
     {
@@ -70,7 +70,7 @@
       "price_ngn": 600,
       "availability": "plenty",
       "prescription_only": false,
-      "nafdac_number": "A4-5555",
+      "nafdac_number": "04-8512",
       "expiry_date": "2027-12-31"
     },
     {
@@ -102,7 +102,7 @@
       "price_ngn": 2800,
       "availability": "few",
       "prescription_only": true,
-      "nafdac_number": "A4-1234B",
+      "nafdac_number": "A4-9408",
       "expiry_date": "2027-06-30"
     },
     {
@@ -113,7 +113,7 @@
       "price_ngn": 650,
       "availability": "plenty",
       "prescription_only": true,
-      "nafdac_number": "A4-3456",
+      "nafdac_number": "04-1785",
       "expiry_date": "2027-08-31"
     },
     {
@@ -124,7 +124,7 @@
       "price_ngn": 1400,
       "availability": "out",
       "prescription_only": true,
-      "nafdac_number": "A4-6789",
+      "nafdac_number": "A11-0554",
       "expiry_date": "2027-08-31"
     }
   ]

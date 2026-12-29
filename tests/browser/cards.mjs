@@ -236,10 +236,10 @@ async function suiteDetails(browser) {
 
   const twoHoursAgo = new Date(Date.now() - 2 * 3600e3).toISOString();
   const fiveDaysAgo = new Date(Date.now() - 5 * 86400e3).toISOString();
-  const LONG = '12 Zaria Road, Sabon Gari, Kano, beside the central market, opposite the old railway station gate, Kano State, Nigeria, near the big mosque';
+  const LONG = '1 Sample Street (demo), Kano, beside the central market, opposite the old railway station gate, Kano State, Nigeria, near the big mosque';
   const MOCK = [
-    { pharmacy_name: 'Full Pharmacy', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsule', availability: 'plenty', price_ngn: 2500, pharmacy_address: LONG, pharmacy_phone: '+234 803 000 0001', pharmacy_whatsapp: '+2348030000001', last_updated: twoHoursAgo, nafdac_status: 'registered' },
-    { pharmacy_name: 'Partial Chemist', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsule', availability: 'few', price_ngn: 2800, pharmacy_address: '7 Nasarawa Road, Kano', last_updated: 'not-a-date' },
+    { pharmacy_name: 'Full Pharmacy', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsule', availability: 'plenty', price_ngn: 2500, pharmacy_address: LONG, pharmacy_phone: '+234 000 000 0001', pharmacy_whatsapp: '+2340000000001', last_updated: twoHoursAgo, nafdac_status: 'registered' },
+    { pharmacy_name: 'Partial Chemist', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsule', availability: 'few', price_ngn: 2800, pharmacy_address: '2 Sample Street (demo), Kano', last_updated: 'not-a-date' },
     { pharmacy_name: 'Bare Meds', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsule', availability: 'unknown' },
     { pharmacy_name: 'Old Stock <img src=x onerror="window.__xss=1">', medicine_name: 'Amoxicillin', availability: 'plenty', price_ngn: 100, pharmacy_address: '<script>window.__xss=2</script> 5 "Quote" Road', pharmacy_whatsapp: 'n/a', last_updated: fiveDaysAgo },
     { pharmacy_name: 'Empty Strings', medicine_name: 'Amoxicillin', availability: 'plenty', price_ngn: 300, pharmacy_address: '', last_updated: '' },
@@ -280,8 +280,8 @@ async function suiteDetails(browser) {
   log(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'no horizontal page overflow with long address'); log(f.address === LONG && f.addrStyle.ws === 'nowrap' && f.addrStyle.to === 'ellipsis' && f.addrStyle.truncated, 'full address: one line, ellipsis, actually truncated at 360px');
   log(f.updated === 'Updated 2h ago', 'valid ISO -> "' + f.updated + '"');
   log(f.nafdac === 'Registration found', 'nafdac_status registered -> "' + f.nafdac + '"');
-  log(f.phone === '+234 803 000 0001' && f.wa === '+2348030000001', 'Reserve attrs carry phone/whatsapp: ' + f.phone + ' | ' + f.wa);
-  log(p.address === '7 Nasarawa Road, Kano' && p.updated === null, 'invalid date omitted (no Updated row), address shown');
+  log(f.phone === '+234 000 000 0001' && f.wa === '+2340000000001', 'Reserve attrs carry phone/whatsapp: ' + f.phone + ' | ' + f.wa);
+  log(p.address === '2 Sample Street (demo), Kano' && p.updated === null, 'invalid date omitted (no Updated row), address shown');
   log(bare.address === null && bare.updated === null, 'no address/updated elements when absent');
   log(es.address === null && es.updated === null, 'empty-string address/date omitted');
   log(old.updated === 'Updated 5d ago', 'date 5 days old -> "' + old.updated + '"');
@@ -301,7 +301,7 @@ async function suiteDetails(browser) {
     return r;
   }
   const r1 = await confirmFor('Full Pharmacy');
-  log(r1.opened.length === 1 && r1.opened[0].startsWith('https://wa.me/2348030000001?text='), 'wa.me link uses digits only: ' + r1.opened[0]?.slice(0, 40));
+  log(r1.opened.length === 1 && r1.opened[0].startsWith('https://wa.me/2340000000001?text='), 'wa.me link uses digits only: ' + r1.opened[0]?.slice(0, 40));
   const r2 = await confirmFor('Old Stock');
   log(r2.opened && r2.opened.length === 0, 'WhatsApp "n/a" and no phone -> no wa.me link opened');
   const r3 = await confirmFor('Bare Meds');

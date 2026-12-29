@@ -76,7 +76,7 @@ test('status: patient app reads it by id; unknown id is 404', async () => {
 
 test('list needs the right PIN on the pharmacy origin; shows name for the pharmacist', async () => {
   const env = makeEnv();
-  const { data } = await create(env, { whatsapp: '+234 803 000 0009' });
+  const { data } = await create(env, { whatsapp: '+234 000 000 0009' });
   assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds')).status, 401);
   assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: '000000' })).status, 401);
   assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: PIN1, origin: PATIENT })).status, 403);
@@ -87,7 +87,7 @@ test('list needs the right PIN on the pharmacy origin; shows name for the pharma
   assert.equal(list.holds.length, 1);
   assert.equal(list.holds[0].hold_id, data.hold_id);
   assert.equal(list.holds[0].first_name, 'Musa');
-  assert.equal(list.holds[0].whatsapp, '+2348030000009');
+  assert.equal(list.holds[0].whatsapp, '+2340000000009');
 });
 
 test('confirm: held until the pick-up time by default, or the time the pharmacist sets', async () => {
@@ -217,9 +217,9 @@ test('logs carry no names, items, numbers or ids', async (t) => {
   const orig = console.log;
   console.log = (...a) => lines.push(a.join(' '));
   t.after(() => { console.log = orig; });
-  const { data } = await create(env, { whatsapp: '+2348030000009' });
+  const { data } = await create(env, { whatsapp: '+2340000000009' });
   await call(env, 'POST', `/api/holds/${data.hold_id}/decision`, { pin: PIN1, body: { decision: 'hold' } });
   console.log = orig;
   const all = lines.join('\n');
-  for (const secret of ['Musa', 'Amlodipine', '2348030000009', data.hold_id, PIN1]) assert.ok(!all.includes(secret), secret);
+  for (const secret of ['Musa', 'Amlodipine', '2340000000009', data.hold_id, PIN1]) assert.ok(!all.includes(secret), secret);
 });

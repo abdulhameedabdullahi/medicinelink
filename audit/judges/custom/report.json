@@ -16,27 +16,27 @@
   ],
   "byHost": {
     "localhost:8000": {
-      "requests": 81,
+      "requests": 88,
       "withSentinel": 0,
       "withAuthorization": 0
     },
     "llm.example.test": {
-      "requests": 22,
-      "withSentinel": 21,
-      "withAuthorization": 21
+      "requests": 39,
+      "withSentinel": 38,
+      "withAuthorization": 38
     },
     "localhost:8001": {
-      "requests": 14,
+      "requests": 15,
       "withSentinel": 0,
       "withAuthorization": 0
     },
     "localhost:8002": {
-      "requests": 14,
+      "requests": 15,
       "withSentinel": 0,
       "withAuthorization": 0
     },
     "localhost:8003": {
-      "requests": 14,
+      "requests": 15,
       "withSentinel": 0,
       "withAuthorization": 0
     },
@@ -47,6 +47,23 @@
     }
   },
   "providerRequestsCarryingKey": [
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
+    "POST https://llm.example.test/v1/chat/completions [header:authorization]",
     "POST https://llm.example.test/v1/chat/completions [header:authorization]",
     "POST https://llm.example.test/v1/chat/completions [header:authorization]",
     "POST https://llm.example.test/v1/chat/completions [header:authorization]",

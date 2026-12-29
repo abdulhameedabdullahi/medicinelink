@@ -145,7 +145,7 @@ export function decide(body) {
 
   if (role === 'checker_desk') {
     if (n === 0) {
-      const numbers = [...new Set(input.match(/\b[A-Z]\d-\d{3,6}[A-Z]?\b/g) || [])].slice(0, 10);
+      const numbers = [...new Set(input.match(/\b[A-Z0-9]{1,4}-\d{3,6}(?:-[A-Z]+|[A-Z])?\b/g) || [])].slice(0, 10);
       return { calls: [call('website_check_registrations', { nafdac_numbers: numbers })] };
     }
     return { text: JSON.stringify(res(calls[0])) };

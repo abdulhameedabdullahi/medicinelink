@@ -9,7 +9,7 @@
   ✔ every row has an Ask to hold button
   ✔ Not today rows cannot be held
   ✔ never says verified/genuine
-  ✔ register badge says "Sample register" while the register is sample data
+  ✔ register badge: "On the NAFDAC register (snapshot …)", no "Sample register"
   ✔ rows are labelled Sample data
   ✔ trace flags the injected text
   ✔ trace shows the model's wrong availability was replaced by the file
@@ -29,7 +29,7 @@
   ✔ demo PIN filled in, labelled Sample data
   ✔ pharmacist sees item, quantity and first name
   ✔ no HTML from requests is rendered
-  ✔ patient sees: "Held for you until 9:34 pm"
+  ✔ patient sees: "Held for you until 10:15 pm"
   ✔ decline: "Not available at Fatima's Chemist"
   ✔ cancel before the pharmacy window: nothing reaches the pharmacist
   ✔ "What can I take instead?" → ask a pharmacist or doctor

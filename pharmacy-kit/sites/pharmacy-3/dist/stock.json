@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-3",
-  "last_updated": "2026-12-29T16:55:51.931Z",
+  "last_updated": "2026-12-29T18:10:04.264Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "hidden",
@@ -24,7 +24,7 @@
       "pack_size": "30 tablets",
       "availability": "plenty",
       "prescription_only": false,
-      "nafdac_number": "A4-8891",
+      "nafdac_number": "04-0694",
       "expiry_date": "2027-10-31",
       "price_policy": "hidden"
     },
@@ -35,7 +35,7 @@
       "pack_size": "21 capsules",
       "availability": "few",
       "prescription_only": true,
-      "nafdac_number": "A4-1234",
+      "nafdac_number": "A11-0969",
       "expiry_date": "2027-04-30",
       "price_policy": "hidden"
     },
@@ -46,7 +46,7 @@
       "pack_size": "12 tablets",
       "availability": "out",
       "prescription_only": true,
-      "nafdac_number": "A4-5678",
+      "nafdac_number": "A4-0000-DEMO",
       "expiry_date": "2026-12-31",
       "price_policy": "hidden"
     },
@@ -57,18 +57,18 @@
       "pack_size": "10 capsules",
       "availability": "plenty",
       "prescription_only": false,
-      "nafdac_number": "A4-8892",
+      "nafdac_number": "A11-0552",
       "expiry_date": "2028-01-31",
       "price_policy": "hidden"
     },
     {
-      "medicine_name": "Cetirizine",
+      "medicine_name": "Loratadine",
       "strength": "10 mg",
       "form": "tablet",
       "pack_size": "10 tablets",
       "availability": "plenty",
       "prescription_only": false,
-      "nafdac_number": "A4-8893",
+      "nafdac_number": "A11-100770",
       "expiry_date": "2027-08-31",
       "price_policy": "hidden"
     },
@@ -79,7 +79,7 @@
       "pack_size": "21 tablets",
       "availability": "plenty",
       "prescription_only": true,
-      "nafdac_number": "A4-9012",
+      "nafdac_number": "A11-100615",
       "expiry_date": "2028-02-28",
       "price_policy": "hidden"
     },
@@ -90,7 +90,7 @@
       "pack_size": "10 sachets",
       "availability": "plenty",
       "prescription_only": false,
-      "nafdac_number": "A4-5556",
+      "nafdac_number": "A11-100583",
       "expiry_date": "2028-05-31",
       "price_policy": "hidden"
     },
@@ -111,7 +111,7 @@
       "pack_size": "15 g",
       "availability": "plenty",
       "prescription_only": false,
-      "nafdac_number": "A4-8894",
+      "nafdac_number": "04-1533",
       "expiry_date": "2027-09-30",
       "price_policy": "hidden"
     },
@@ -122,7 +122,7 @@
       "pack_size": "30 tablets",
       "availability": "few",
       "prescription_only": true,
-      "nafdac_number": "A4-6789",
+      "nafdac_number": "A11-100743",
       "expiry_date": "2027-06-30",
       "price_policy": "hidden"
     }

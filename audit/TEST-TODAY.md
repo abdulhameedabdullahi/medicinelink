@@ -53,7 +53,7 @@ ROUTER_LOCAL=http://localhost:8799 npm run dev:all
 
 - [ ] The heading reads "2 of 3 pharmacies have it". The order is **Has it** (Fatima's Chemist), then **Few left** (Unity Pharmacy), then **Not today** (Al-Hasan, the "usual chemist that ran out").
 - [ ] Each row shows the distance, then the item and price (only where the pharmacy shows prices), then "Stock updated … by the pharmacy".
-- [ ] Each row says "Sample data". The register badge says "Sample register: listed". Nothing says "verified" or "genuine".
+- [ ] Each row says "Sample data". The register badge says "On the NAFDAC register (snapshot 16 Jul 2026)". Nothing says "verified" or "genuine".
 - [ ] Each row has **Ask to hold**. On the "Not today" row the button is greyed out: "Not available today".
 - [ ] The dark bar at the bottom says "3 pharmacy sites answered in … s".
 

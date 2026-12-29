@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { parseCsv, rowsFromJson, detectColumns, parseDate, buildRegister, deriveStatus, SOURCE } from '../scripts/import-register.mjs';
+import { parseCsv, rowsFromJson, detectColumns, parseDate, buildRegister, deriveStatus, isPlaceholderNumber, SOURCE } from '../scripts/import-register.mjs';
 import { registerStatusLabel, registerSourceLine, isRealRegister } from '../shared/brand/register-wording.js';
 
 const CSV = '\uFEFFNAFDAC Reg. No;Product Name;Generic Name;Strength;Dosage Form;Applicant;Expiry Date\r\n'
@@ -53,7 +53,7 @@ test('buildRegister: real source, sample false, dedupe keeps the later expiry, s
   assert.equal(register.sample, false);
   assert.equal(register.snapshot_date, '2026-12-20');
   assert.equal(register.count, 2);
-  assert.deepEqual(skipped, { no_number: 1, bad_number: 0, duplicate: 1 });
+  assert.deepEqual(skipped, { no_number: 1, bad_number: 0, placeholder: 0, duplicate: 1 });
   const a = register.products.find((p) => p.nafdac_number === 'A4-1001');
   assert.equal(a.expiry, '2030-01-31');
   const b = register.products.find((p) => p.nafdac_number === 'A4-1002');
@@ -93,4 +93,17 @@ test('wording: real register names NAFDAC and the snapshot date; sample never do
       assert.doesNotMatch(registerStatusLabel(m, s), /verified|genuine/i);
     }
   }
+});
+
+test('placeholder numbers such as 00-0000 ("no NRN") are skipped, not imported', () => {
+  assert.equal(isPlaceholderNumber('00-0000'), true);
+  assert.equal(isPlaceholderNumber('0000'), true);
+  assert.equal(isPlaceholderNumber('04-8186'), false);
+  assert.equal(isPlaceholderNumber('A4-0000'), false);
+  const { register, skipped } = buildRegister([
+    { 'NAFDAC Reg No': '00-0000', 'Product Name': 'Thigh Support (no NRN)' },
+    { 'NAFDAC Reg No': 'A4-1001', 'Product Name': 'Alpha Tabs' },
+  ], { snapshotDate: '2026-07-16' });
+  assert.equal(skipped.placeholder, 1);
+  assert.deepEqual(register.products.map((p) => p.nafdac_number), ['A4-1001']);
 });

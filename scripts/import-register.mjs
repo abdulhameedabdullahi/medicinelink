@@ -119,6 +119,11 @@ export function normaliseNumber(raw) {
   return String(raw ?? '').trim().toUpperCase().replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '');
 }
 
+/** True for numbers with no letter and no digit other than 0, e.g. "00-0000" (no NRN). */
+export function isPlaceholderNumber(number) {
+  return !/[A-Z1-9]/.test(number);
+}
+
 /**
  * "expired" when the export says so or the registration's expiry is before the snapshot,
  * otherwise "active". With neither a status nor an expiry column, "active": the row is on
@@ -143,12 +148,14 @@ export function buildRegister(rows, { snapshotDate, sourceFile = '' }) {
   }
   const products = [];
   const seen = new Map();
-  const skipped = { no_number: 0, bad_number: 0, duplicate: 0 };
+  const skipped = { no_number: 0, bad_number: 0, placeholder: 0, duplicate: 0 };
   const unparsedDates = [];
   for (const r of rows) {
     const number = normaliseNumber(r[columns.nafdac_number]);
     if (!number) { skipped.no_number++; continue; }
     if (number.length > 16 || !/^[A-Z0-9-]+$/.test(number)) { skipped.bad_number++; continue; }
+    // "00-0000" and the like: a placeholder for "no NRN", not a registration number.
+    if (isPlaceholderNumber(number)) { skipped.placeholder++; continue; }
     const p = { nafdac_number: number };
     for (const field of ['product_name', 'active_ingredient', 'strength', 'form', 'holder', 'category']) {
       if (columns[field] && String(r[columns[field]] ?? '').trim()) p[field] = String(r[columns[field]]).trim().replace(/\s+/g, ' ');
@@ -214,7 +221,7 @@ function main(argv) {
   for (const [f, h] of Object.entries(columns)) console.log(`  ${f.padEnd(18)} <- "${h}"`);
   const missing = Object.keys(FIELD_ALIASES).filter((f) => !columns[f]);
   if (missing.length) console.log(`Not in this export (left out): ${missing.join(', ')}`);
-  console.log(`Kept ${register.count} products; skipped ${skipped.no_number} without a number, ${skipped.bad_number} with an unusable number, ${skipped.duplicate} duplicates.`);
+  console.log(`Kept ${register.count} products; skipped ${skipped.no_number} without a number, ${skipped.bad_number} with an unusable number, ${skipped.placeholder} placeholder numbers (00-0000), ${skipped.duplicate} duplicates.`);
   const expired = register.products.filter((p) => p.status === 'expired').length;
   console.log(`Status: ${register.count - expired} active, ${expired} expired (as of ${snapshotDate}).`);
   if (unparsedDates.length) console.log(`Dates kept as text (format not recognised), e.g.: ${unparsedDates.join(' | ')}`);

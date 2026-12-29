@@ -9,7 +9,7 @@
   ✔ every row has an Ask to hold button
   ✔ Not today rows cannot be held
   ✔ never says verified/genuine
-  ✔ register badge says "Sample register" while the register is sample data
+  ✔ register badge: "On the NAFDAC register (snapshot …)", no "Sample register"
   ✔ rows are labelled Sample data
   ✔ Ask to hold opens a short form
   ✔ no phone number field unless WhatsApp is ticked
@@ -23,7 +23,7 @@
   ✔ demo PIN filled in, labelled Sample data
   ✔ pharmacist sees item, quantity and first name
   ✔ no HTML from requests is rendered
-  ✔ patient sees: "Held for you until 9:33 pm"
+  ✔ patient sees: "Held for you until 10:14 pm"
   ✔ decline: "Not available at Fatima's Chemist — try Unity Pharmacy"
   ✔ cancel before the pharmacy window: nothing reaches the pharmacist
   ✔ "What can I take instead?" → ask a pharmacist or doctor
@@ -40,7 +40,7 @@
   ✔ every row has an Ask to hold button
   ✔ Not today rows cannot be held
   ✔ never says verified/genuine
-  ✔ register badge says "Sample register" while the register is sample data
+  ✔ register badge: "On the NAFDAC register (snapshot …)", no "Sample register"
   ✔ rows are labelled Sample data
   ✔ Ask to hold opens a short form
   ✔ no phone number field unless WhatsApp is ticked
@@ -54,7 +54,7 @@
   ✔ demo PIN filled in, labelled Sample data
   ✔ pharmacist sees item, quantity and first name
   ✔ no HTML from requests is rendered
-  ✔ patient sees: "Held for you until 9:34 pm"
+  ✔ patient sees: "Held for you until 10:15 pm"
   ✔ decline: "Not available at Fatima's Chemist — try Unity Pharmacy"
   ✔ cancel before the pharmacy window: nothing reaches the pharmacist
   ✔ "What can I take instead?" → ask a pharmacist or doctor

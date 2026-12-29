@@ -27,10 +27,6 @@ Page check: turn C ended: the page went quiet.
 Page check: the real request, visit 1 of up to 3.
 Page check:   the page asked "Agent trace LIVE Network You PH1 PH2 PH3 CHK No events yet. Start a search to see the agent trace.".
 Page check:   the page asked "PH Connecting to pharmacy Allow for this visit Allow once Don't allow".
-Page check:   the page asked "Ask the pharmacy to hold it Prescription needed: bring it when you pick up. Your first name How many packs? 1 Pick up by…".
-Page check:   the page asked "Confirm on the pharmacy's own site For safety, the pharmacy's own site sends the request. A small window opens there: ch…".
-Page check:   the page asked "View as: Pharmacist Opens a sample pharmacy's Requests screen on its own site, in a new tab, with the demo PIN filled in…".
-Page check:   the page asked "Choose your area Sabon Gari Nasarawa GRA Kofar Nassarawa Distances are approximate, from the area's sample pharmacy. Sam…".
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
 Page check: the real request's turn ended: the page went quiet.
 Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a model reply: "MedicineLink is very busy right now. Please try again in a few minutes."

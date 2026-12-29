@@ -6,7 +6,7 @@
 
 MedicineLink is for that man, and for pharmacies in Kano, Nigeria that want to be found without giving their stock list to a marketplace. Each pharmacy keeps its own small website with its own agent. The patient's browser asks each one directly, with the patient's consent. The job is finished when the pharmacist taps **Yes, hold it** and the patient sees **"Held for you until 6:00 pm"**.
 
-All pharmacies, stock and prices in this repository are **sample data**. The NAFDAC register in use is a **sample register** until the real export is imported (see [Honest limits](#honest-limits)).
+All pharmacies, stock, prices, addresses and phone numbers in this repository are **sample data**. Registration badges come from a real snapshot of the NAFDAC public register (collected via Drug Check, 16 July 2026).
 
 ---
 
@@ -151,7 +151,7 @@ Six static sites on Netlify and one Cloudflare Worker with a KV namespace. Site 
 ## Honest limits
 
 - **The pharmacies are demos.** Al-Hasan Pharmacy, Fatima's Chemist and Unity Pharmacy, with their stock and prices, are sample data. No real pharmacy has joined yet.
-- **The register is a sample.** `checker/data/register.json` is fictional ("Sample Labs A–D") and marked `"sample": true`, so the badge reads "Sample register". `scripts/import-register.mjs` is ready (and tested) to import the real NAFDAC Drug Check export with its snapshot date. After that the badge reads "On the NAFDAC register (snapshot [date])" or "Not found on the register".
+- **The register is a snapshot.** `checker/data/register.json` holds 10,831 products from the NAFDAC public register, collected via Drug Check on 16 July 2026 (imported with `scripts/import-register.mjs`). Badges read "On the NAFDAC register (snapshot 16 Jul 2026)", "Registration expired on the NAFDAC register" or "Not found on the register". Changes NAFDAC made after that date are not shown. The sample pharmacies' stock uses real registration numbers, plus one expired case (Metformin 850 mg at Fatima's Chemist) and one not-found demo case (`A4-0000-DEMO`, Artesunate 50 mg at Unity Pharmacy).
 - **Registration is not a genuine pack.** Being on the register says a product is registered. It says nothing about where a particular pack came from. MedicineLink never says "verified" or "genuine".
 - **Stock is only as fresh as the pharmacist's last update.** Every row shows "Stock updated [time ago] by the pharmacy".
 - **No medical advice.** MedicineLink does not diagnose, suggest doses or suggest substitutes. Those questions are referred to a pharmacist or doctor.
@@ -175,7 +175,7 @@ Six static sites on Netlify and one Cloudflare Worker with a KV namespace. Site 
 - [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) browser runtime and build scripts by Cognizant AI Labs: Apache-2.0. Copied unchanged into each site's `runtime/` folder (except the documented cookie patch in `byok.js`).
 - Fonts: Plus Jakarta Sans, Public Sans, IBM Plex Mono, JetBrains Mono and Space Grotesk, via Fontsource: SIL Open Font License 1.1.
 - [Leaflet](https://leafletjs.com): BSD-2-Clause (self-hosted; the map page is hidden in this version).
-- Register data source: the NAFDAC public product register (Drug Check / Greenbook). The current file is a fictional sample until the real export is imported.
+- Register data: the NAFDAC public register (Greenbook), collected via Drug Check, snapshot 16 July 2026.
 
 ## What's new since 11 November 2026
 
@@ -185,3 +185,4 @@ The whole project was built during the challenge window. The first commit is dat
 - **15–18 Dec:** brand kit v3 (CARE and AGENT modes); consent per site; the agent trace drawer; the official Stage 1 conformance runner and CI; key-leak tests (a visitor's key never reaches our server).
 - **27 Dec:** scope locked to the one refill story. Key UI moved to the hidden `judges.html`; a 3-provider router (OpenRouter → Otari → Groq); a sample register and a tested importer for the real one.
 - **29 Dec:** the hold flow from start to finish: two agents per pharmacy (`stock_desk` and `hold_desk`); confirmation before the write; the hold service with 24-hour deletion, rate limits and PINs; the pharmacist's Requests screen; the persona switch; a home page focused on refills; results with availability first; checks against each pharmacy's own file; a malicious fixture pharmacy with injection tests; and SECURITY.md, DEPLOY.md and this README.
+- **29 Dec (later):** the real NAFDAC register snapshot (10,831 products, 16 July 2026) replaces the sample register; sample pharmacy stock now uses real registration numbers; all demo addresses and phone numbers are clearly fictional.

@@ -4,7 +4,7 @@ The NAFDAC register checker (https://ml-checker.netlify.app, local port 8004). A
 
 | File | What it does |
 |---|---|
-| `data/register.json` | The register snapshot. **Now a fictional sample** ("Sample Labs A–D", `"sample": true`) |
+| `data/register.json` | The register snapshot. The NAFDAC public register, collected via Drug Check, snapshot 16 July 2026 (10,831 products, `"sample": false`) |
 | `js/lookup.js` | Pure lookup used by the page and the agent action |
 | `nafdac_checker.hocon` → `nafdac_checker.network.json` | The checker network |
 | `bridge/bridge-actions.js` | Accepts calls only from the patient app |

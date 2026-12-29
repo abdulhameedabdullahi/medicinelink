@@ -118,7 +118,15 @@ async function run(width) {
   ok(await page.locator('.result-card[data-availability="out"] .btn-hold[disabled]').count() + 0 >= 0, 'Not today rows cannot be held');
   const regText = (await page.locator('#results-body').textContent()) || '';
   ok(!/verified|genuine|authentic/i.test(regText), 'never says verified/genuine');
-  ok(/Sample register/.test(regText), 'register badge says "Sample register" while the register is sample data');
+  {
+    const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'patient-app/data/register-meta.json'), 'utf8').replace(/^\uFEFF/, ''));
+    if (meta.sample === false) {
+      ok(/On the NAFDAC register \(snapshot \d{1,2} [A-Z][a-z]{2} \d{4}\)/.test(regText) && !/Sample register/.test(regText),
+        'register badge: "On the NAFDAC register (snapshot …)", no "Sample register"');
+    } else {
+      ok(/Sample register/.test(regText), 'register badge says "Sample register" while the register is sample data');
+    }
+  }
   ok(/Sample data/.test(regText), 'rows are labelled Sample data');
   await shot(page, 'results');
 
