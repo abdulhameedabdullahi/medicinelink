@@ -116,12 +116,18 @@ function buildBody(entry) {
     case 'call-end':      return `${esc(entry.origin)} ← ${esc(entry.agent)} ${entry.duration != null ? `(${entry.duration}ms)` : ''}`;
     case 'call-error':    return `${esc(entry.origin)} / ${esc(entry.agent)}: ${esc(entry.error)}`;
     case 'search-end':    return `done`;
-    default:              return esc(JSON.stringify(entry));
+    case 'tool':          return `${esc(entry.origin)} · ${esc(entry.agent)} ran`;
+    case 'tool-error':    return `${esc(entry.origin)} · ${esc(entry.agent)} failed`;
+    case 'injection-flag': return `⚠ ${esc(entry.origin)} — ${esc(entry.purpose)}`;
+    default:
+      if (entry.purpose || entry.origin) return `${esc(entry.origin || '')}${entry.purpose ? ` — ${esc(entry.purpose)}` : ''}${entry.error ? `: ${esc(entry.error)}` : ''}`;
+      return esc(JSON.stringify({ ...entry, ts: undefined, offset: undefined }));
   }
 }
 
 function typeToClass(type) {
-  if (type.includes('error')) return 'type-error';
+  if (type.includes('error') || type.includes('injection') || type.includes('mismatch')) return 'type-error';
+  if (type.startsWith('hold')) return 'type-consent';
   if (type.includes('consent')) return 'type-consent';
   if (type.includes('load') || type.includes('network')) return 'type-load';
   if (type.includes('call')) return 'type-call';

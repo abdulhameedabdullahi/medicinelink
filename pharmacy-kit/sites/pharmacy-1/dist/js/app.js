@@ -104,6 +104,10 @@ function priceText(item) {
 
 loadAndRenderStock();
 
+if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+  document.querySelectorAll('[data-site-link="patient"]').forEach((a) => { a.href = 'http://localhost:8000/'; });
+}
+
 function esc(s) {
   return String(s ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

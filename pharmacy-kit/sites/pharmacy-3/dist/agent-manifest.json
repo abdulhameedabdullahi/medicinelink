@@ -5,16 +5,16 @@
       "name": "pharmacy",
       "front_man": "pharmacy_desk",
       "hocon": "./pharmacy.network.json",
-      "description": "Check medicine stock and prices at Unity Pharmacy, Kano.",
+      "description": "Check medicine stock and prices at Unity Pharmacy, Kano, and ask the pharmacy to hold a medicine.",
       "tags": [
         "agentified-website",
         "sample-data"
       ],
       "sample_queries": [
-        "Do you have paracetamol 500 mg in stock?",
+        "Do you have amlodipine 5 mg tablets in stock?",
         "How much is amoxicillin 500 mg capsules?",
         "What time do you open on Sunday?",
-        "Can you deliver my medicine to my house?"
+        "Please hold 1 pack of amlodipine 5 mg tablets until 6 pm today."
       ]
     }
   ],
@@ -69,7 +69,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_stock",
-      "get_store_info"
+      "get_store_info",
+      "request_hold"
     ]
   }
 }

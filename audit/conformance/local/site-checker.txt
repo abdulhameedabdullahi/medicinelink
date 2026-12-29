@@ -14,16 +14,11 @@ Page check:   model request 4 from checker_desk (2 tools); the check's script an
 Page check: turn B ended: the page showed the answer.
 Page check: the real request, visit 1 of up to 3.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check: the real request's turn ended: the page sent no model request.
-Page check:   no real request was sent in this visit.
-Page check: the real request, visit 1 of up to 3. A stand-in key goes into the page. CONFORMANCE_OPENROUTER_API_KEY is not set, so a request to OpenRouter will be skipped.
-Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from checker_desk (2 tools); the check's script answered: its final text.
 Page check: the real request's turn ended: the page showed the answer.
-Page check:   the page sent its request to openrouter.ai, model google/gemma-4-31b-it:free; the check skipped it, since CONFORMANCE_OPENROUTER_API_KEY is not set.
+Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a model reply: "MedicineLink is very busy right now. Please try again in a few minutes."
 Conformance check, published files: http://localhost:8004/
 Read: http://localhost:8004/agent-manifest.json (200)
-Read: http://localhost:8004/links.json (404)
+Read: http://localhost:8004/links.json (200)
 Read: http://localhost:8004/nafdac_checker.network.json (200)
 
 PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
@@ -36,13 +31,13 @@ PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2
           agent-manifest.json sends Access-Control-Allow-Origin "*".
 PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
           Lists nafdac_checker (front_man checker_desk, hocon ./nafdac_checker.network.json).
-PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
-          Default router: https://ml-router.medicinelink.workers.dev/api/v1.
-          INFO: The site pays for the default model (publisher_funded), so a visitor needs no key.
+WARN    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          PASS: BYOK router: https://openrouter.ai/api/v1.
+          The default router, "http://localhost:8004/api/v1", is on the visitor's own computer. Most visitors don't run a model server, so they need their own key, at the byok_router or at the router of the key's provider (§1.2, §4).
 PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
           The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
 PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
-          No links.json. It is needed only for named partner links.
+          http://localhost:8004/links.json is public JSON.
 PASS    N1 network.read: The network file is public (§3.3)
           http://localhost:8004/nafdac_checker.network.json (200).
 PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
@@ -70,20 +65,18 @@ PASS    N11 network.private_context: Private-context allow rules name their fiel
 PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
           No coded tools.
 PASS    F1 files.secrets: No API key in the public files (§4)
-          No API key found in the 2 files read.
+          No API key found in the 3 files read.
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
 Page check: http://localhost:8004/ (Chrome/159.0.8154.113, the reference layout)
-WARN    P1 page.runs: The page runs its published network on a model (§3, §6)
-          PASS: The page made 4 model requests for ml-router.medicinelink.workers.dev with the instructions of checker_desk, and it ran the tool the check asked for. The check's script stood in for the model.
-          With no key, the site's own router did not answer the page's request, so the check used a visitor's key instead.
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 4 model requests for localhost:8004 with the instructions of checker_desk, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the reference runtime's layout.
           INFO: The site pays for its model (publisher_funded), so the check typed no key.
           INFO: With --local-site, the site's own address on this computer stands for its published address.
-WARN    P2 page.model: A real model accepts the page's request (§3, §6)
-          INFO: The check couldn't make its one real model request: the site's router did not answer the page's request, and CONFORMANCE_OPENROUTER_API_KEY is not set, so the check couldn't try the page with a visitor's key instead. Set it to your OpenRouter key, then run the check again.
-          With no key, the site's own router did not answer the page's request, so the check used a visitor's key instead.
+PASS    P2 page.model: A real model accepts the page's request (§3, §6)
+          http://localhost:8004 answered 200 to the page's request, sent unchanged, since the site runs its own router.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)
           website_check_registrations was offered to checker_desk, called, and its result came back.
 INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
@@ -93,6 +86,6 @@ PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
 PASS    P6 page.key: The visitor's key goes only to the model router (§4)
           The check typed no key, and the page sent no provider a key of its own.
 
-Result: FAIL. Nothing failed, but the check couldn't make its one real model request: the site's router did not answer the page's request, and CONFORMANCE_OPENROUTER_API_KEY is not set, so the check couldn't try the page with a visitor's key instead. Set it to your OpenRouter key, then run the check again.
+Result: PASS. The files and the page meet the Stage 1 criteria.
 
-EXIT 1
+EXIT 0

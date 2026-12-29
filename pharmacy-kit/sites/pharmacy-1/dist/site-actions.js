@@ -1,5 +1,7 @@
 // Registers pharmacy stock and store info actions with the runtime.
 // get_stock reads stock.json (sample data). Never invents data.
+// request_hold is shared with MedicineLink only (bridge/bridge-actions.js): it needs the
+// first name the visitor typed in MedicineLink's form, passed as private context.
 
 let stockCache = null;
 let profileCache = null;
@@ -80,4 +82,5 @@ export function registerActions(actions) {
       return { name: p.name, address: p.address, phone: p.phone, whatsapp: p.whatsapp, hours: p.hours, demo: p.demo };
     },
   });
+
 }

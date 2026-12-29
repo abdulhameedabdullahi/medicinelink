@@ -82,24 +82,35 @@ function corsHeaders() {
 
 // The committed JSON (links.json, allowed_peers) names the live https origins, so a
 // deploy is always correct. Locally, each live origin is served as its local port.
+const WORKER_PORT = Number(process.env.WORKER_PORT || 8787);
+const WORKER_LOCAL = `http://localhost:${WORKER_PORT}`;
+const MODEL_LOCAL = (process.env.ROUTER_LOCAL || WORKER_LOCAL).replace(/\/$/, '');
 const LIVE_TO_LOCAL = [
   ['https://medicinelink.netlify.app', 'http://localhost:8000'],
   ['https://ml-pharmacy-1.netlify.app', 'http://localhost:8001'],
   ['https://ml-pharmacy-2.netlify.app', 'http://localhost:8002'],
   ['https://ml-pharmacy-3.netlify.app', 'http://localhost:8003'],
   ['https://ml-checker.netlify.app', 'http://localhost:8004'],
-  // Opt-in: ROUTER_LOCAL=http://localhost:8787 points the sites at `wrangler dev`.
-  ...(process.env.ROUTER_LOCAL ? [['https://ml-router.medicinelink.workers.dev', process.env.ROUTER_LOCAL]] : []),
+  // Model calls go to the in-process worker, or to ROUTER_LOCAL when set.
+  ['https://ml-router.medicinelink.workers.dev/api/v1', `${MODEL_LOCAL}/api/v1`],
+  // Everything else on the worker (the hold API) is the in-process worker.
+  ['https://ml-router.medicinelink.workers.dev', WORKER_LOCAL],
 ];
 
-function localiseJson(buf) {
+// SAME_ORIGIN_MODEL=1: each site serves the model route at its own address (/api/v1),
+// proxied to the worker or ROUTER_LOCAL. The Stage 1 check with --local-site lets a page
+// reach only its own address, the way a live site reaches its public router.
+const SAME_ORIGIN_MODEL = process.env.SAME_ORIGIN_MODEL === '1';
+
+function localiseJson(buf, port) {
   let text = buf.toString('utf8');
+  if (SAME_ORIGIN_MODEL && port) text = text.split('https://ml-router.medicinelink.workers.dev/api/v1').join(`http://localhost:${port}/api/v1`);
   for (const [live, local] of LIVE_TO_LOCAL) text = text.split(live).join(local);
   return Buffer.from(text, 'utf8');
 }
 
 // CSP allows LLM providers + all local ports for cross-origin iframes.
-const LOCAL_ORIGINS = SITES.map(s => `http://localhost:${s.port}`).join(' ');
+const LOCAL_ORIGINS = [...SITES.map(s => `http://localhost:${s.port}`), WORKER_LOCAL].join(' ');
 const CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -109,7 +120,7 @@ const CSP = [
   // or every agent page fails before it sends a model request (conformance P1).
   // `https:` lets judges.html reach the custom OpenAI-compatible base URL a judge types;
   // patient-app/netlify.toml allows the same. The key still goes only to that URL.
-  `connect-src 'self' https: ${LOCAL_ORIGINS}${process.env.ROUTER_LOCAL ? ` ${new URL(process.env.ROUTER_LOCAL).origin}` : ''}`,
+  `connect-src 'self' https: ${LOCAL_ORIGINS} ${new URL(MODEL_LOCAL).origin}`,
   `frame-src 'self' ${LOCAL_ORIGINS}`,
 ].join('; ');
 
@@ -119,6 +130,21 @@ function baseHeaders() {
     'Referrer-Policy':        'strict-origin-when-cross-origin',
     'Content-Security-Policy': CSP,
   };
+}
+
+/** Forward a same-origin model request to the router (streams the answer back). */
+function proxyModel(req, res) {
+  const target = new URL(req.url, MODEL_LOCAL);
+  const headers = { 'content-type': req.headers['content-type'] || 'application/json' };
+  if (req.headers.origin) headers.origin = req.headers.origin;
+  const up = http.request(target, { method: req.method, headers }, (r) => {
+    const h = { ...r.headers };
+    delete h['access-control-allow-origin'];
+    res.writeHead(r.statusCode || 502, h);
+    r.pipe(res);
+  });
+  up.on('error', () => { if (!res.headersSent) res.writeHead(502); res.end(); });
+  req.pipe(up);
 }
 
 function createServer(siteDir, port, name) {
@@ -132,6 +158,7 @@ function createServer(siteDir, port, name) {
     }
 
     let urlPath = new URL(req.url, `http://localhost:${port}`).pathname;
+    if (SAME_ORIGIN_MODEL && urlPath.startsWith('/api/v1/')) { proxyModel(req, res); return; }
     // Directory → index.html
     if (urlPath.endsWith('/')) urlPath += 'index.html';
 
@@ -179,7 +206,7 @@ function createServer(siteDir, port, name) {
         return;
       }
       res.writeHead(200, headers);
-      res.end(ext === '.json' ? localiseJson(data) : data);
+      res.end(ext === '.json' ? localiseJson(data, port) : data);
     });
   });
 
@@ -198,6 +225,75 @@ function createServer(siteDir, port, name) {
   return server;
 }
 
-console.log('\nMedicineLink dev servers starting…\n');
-SITES.forEach(({ port, dir, name }) => createServer(dir, port, name));
-console.log('\nAll sites ready. Press Ctrl+C to stop.\n');
+// ── The worker, in-process ───────────────────────────────────────────────────
+// The same code Cloudflare runs (router/src/index.js), with an in-memory KV that
+// honours expirationTtl. Restarting the dev server clears all holds.
+
+// Demo PINs of the three sample pharmacies, as documented in the README for judges.
+// router/.dev.vars may set others (and the production worker uses its own secrets).
+export const DEMO_PINS = { PIN_PHARMACY_1: '482193', PIN_PHARMACY_2: '593204', PIN_PHARMACY_3: '604315' };
+
+function readDevVars() {
+  const file = path.join(__dirname, 'router', '.dev.vars');
+  const vars = {};
+  if (!fs.existsSync(file)) return vars;
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*"?(.*?)"?\s*$/);
+    if (m && !line.trim().startsWith('#')) vars[m[1]] = m[2];
+  }
+  return vars;
+}
+
+export function memoryKv() {
+  const store = new Map();
+  return {
+    async get(k) { const e = store.get(k); if (!e) return null; if (e.exp && e.exp <= Date.now()) { store.delete(k); return null; } return e.v; },
+    async put(k, v, opts = {}) { store.set(k, { v: String(v), exp: opts.expirationTtl ? Date.now() + opts.expirationTtl * 1000 : null }); },
+    async delete(k) { store.delete(k); },
+  };
+}
+
+export async function startWorker(port = WORKER_PORT, extraEnv = {}) {
+  const { default: worker } = await import('./router/src/index.js');
+  const devVars = readDevVars();
+  // Local testing makes many requests from one address; production keeps the strict limit.
+  const env = { HOLD_CREATES_PER_HOUR: '500', ...DEMO_PINS, ...devVars, ...extraEnv, RL_KV: memoryKv() };
+  const providers = ['OPENROUTER_API_KEY', 'OTARI_API_KEY', 'GROQ_API_KEY'].filter(k => env[k]);
+  const server = http.createServer(async (req, res) => {
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const headers = new Headers();
+      for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
+      headers.set('CF-Connecting-IP', req.socket.remoteAddress || 'local');
+      const body = ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks);
+      const request = new Request(`http://localhost:${port}${req.url}`, { method: req.method, headers, body });
+      const response = await worker.fetch(request, env, { waitUntil: (p) => p });
+      res.writeHead(response.status, Object.fromEntries(response.headers));
+      if (response.body) for await (const chunk of response.body) res.write(chunk);
+      res.end();
+    } catch (err) {
+      console.error('  worker error:', err.message);
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    }
+  });
+  await new Promise((resolve) => server.listen(port, resolve));
+  return { server, env, providers };
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  console.log('\nMedicineLink dev servers starting…\n');
+  // SITE_OVERRIDES='{"pharmacy-3":"<dir>"}' serves another folder for a site (the
+  // browser tests use it for the malicious fixture pharmacy).
+  const overrides = process.env.SITE_OVERRIDES ? JSON.parse(process.env.SITE_OVERRIDES) : {};
+  SITES.forEach(({ port, dir, name }) => createServer(overrides[name] || dir, port, name));
+  const { providers } = await startWorker();
+  console.log(`  ${'worker'.padEnd(14)} → ${WORKER_LOCAL}  (holds + model route; providers with a key in router/.dev.vars: ${providers.join(', ') || 'none'})`);
+  if (process.env.ROUTER_LOCAL) console.log(`  model calls    → ${MODEL_LOCAL} (ROUTER_LOCAL)`);
+  else if (!providers.length) console.log('  NOTE: no provider key in router/.dev.vars, so searches get the "very busy" reply. See README → Run locally.');
+  console.log('\nAll sites ready. Press Ctrl+C to stop.\n');
+}
+
+export { createServer, SITES };

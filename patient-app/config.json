@@ -1,0 +1,4 @@
+{
+  "holds_api": "https://ml-router.medicinelink.workers.dev/api",
+  "note": "The MedicineLink hold service (status reads only, by request id). The local dev server serves it at http://localhost:8787/api."
+}

@@ -15,6 +15,7 @@
 //   x-api-key or api-key are refused unread, and CORS never allows those headers.
 
 import { BUSY_MESSAGE, PROVIDERS } from './providers.js';
+import { handleHolds, isHoldPath } from './holds.js';
 
 const ALLOWED_ORIGINS = new Set([
   'https://medicinelink.netlify.app',
@@ -131,6 +132,14 @@ async function callProvider(env, p, payload, timeoutMs) {
 export default {
   async fetch(request, env, ctx) {
     const origin = request.headers.get('Origin') || '';
+
+    // Hold requests (patient → pharmacy). Their own CORS and origin rules: holds.js.
+    if (isHoldPath(new URL(request.url).pathname)) {
+      if (REFUSED_HEADERS.some((h) => request.headers.has(h))) {
+        return new Response('Keys are not accepted here', { status: 400 });
+      }
+      return handleHolds(request, env);
+    }
 
     if (request.method === 'OPTIONS') {
       if (!ALLOWED_ORIGINS.has(origin)) return new Response('Forbidden', { status: 403 });

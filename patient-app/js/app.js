@@ -1,8 +1,11 @@
 import { addTrace, clearTrace, initTrace, openTrace, setLive } from './trace.js';
-import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, applyFilter, renderParsedChips, renderResultsHeading, setRegisterMeta } from './results.js';
+import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, renderParsedChips, renderResultsHeading, setRegisterMeta } from './results.js';
 import { REGISTER_LIMIT } from '../brand/register-wording.js';
-import { initConsent } from './consent.js';
+import { initConsent, grantedHosts } from './consent.js';
 import { BUSY_MESSAGE } from '../brand/quiet-chat.js';
+import { verifyRows, findInjection } from './verify.js';
+import { loadPeers } from './peers.js';
+import { initHold, pharmacistTarget } from './hold.js';
 
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
@@ -10,171 +13,115 @@ const btnSearch = document.getElementById('btn-search');
 const resultsSection = document.getElementById('results-section');
 const resultsBody = document.getElementById('results-body');
 const parsedChipsEl = document.getElementById('parsed-chips');
-const sortSelect = document.getElementById('sort-select');
-const filterInstock = document.getElementById('filter-instock');
 const headingEl = document.getElementById('results-heading');
 const sublineEl = document.getElementById('results-subline');
 const disclaimerEl = document.getElementById('results-disclaimer');
 const teaserEl = document.getElementById('trace-teaser');
 
-let currentResults = [];
+let currentRows = [];
 let searchStartTime = null;
+let busy = false;
+const flaggedHosts = new Set(); // pharmacies whose reply carried instruction-like text
 
-// ── ml-show-results: site action populates the table ─────────────────────────
+// Area reference points: the sample pharmacy in each area (from their sample profiles).
+const AREAS = {
+  'Sabon Gari, Kano': { lat: 12.0022, lng: 8.5227 },
+  'Nasarawa GRA, Kano': { lat: 11.9971, lng: 8.5156 },
+  'Kofar Nassarawa, Kano': { lat: 12.0088, lng: 8.5312 },
+};
+let area = 'Sabon Gari, Kano';
 
-document.addEventListener('ml-show-results', (e) => {
-  const { query, results } = e.detail;
-  currentResults = results.map(r => ({
-    pharmacy_id: r.pharmacy_name?.toLowerCase().replace(/\s+/g, '_'),
-    pharmacy_name: r.pharmacy_name,
-    medicine_name: r.medicine_name,
-    strength: r.strength || '',
-    form: r.form || '',
-    found: r.availability !== 'out' && r.availability !== 'unknown',
-    items: [{
-      medicine_name: r.medicine_name,
-      strength: r.strength || '',
-      form: r.form || '',
-      availability: r.availability,
-      price_ngn: r.price_ngn,
-      prescription_only: r.prescription_only,
-      nafdac_number: r.nafdac_number,
-    }],
-    availability: r.availability,
-    price_ngn: r.price_ngn,
-    prescription_only: r.prescription_only,
-    nafdac_number: r.nafdac_number,
-    pharmacy_phone: r.pharmacy_phone,
-    pharmacy_whatsapp: r.pharmacy_whatsapp,
-    ...(r.pharmacy_address && { address: r.pharmacy_address }),
-    ...(r.last_updated && { last_updated: r.last_updated }),
-    ...(r.nafdac_status && { nafdac_status: r.nafdac_status }),
-    ...(r.demo && { demo: r.demo }),
+const peersReady = loadPeers().catch((err) => { console.error('links.json', err); return { peers: [], holdsApi: '' }; });
+
+// ── Published files: the facts a row may show ─────────────────────────────────
+
+/** stock.json + profile.json of each pharmacy the visitor allowed this session. */
+async function fetchPharmacyFiles(rows) {
+  const { peers } = await peersReady;
+  const allowed = grantedHosts();
+  const files = {};
+  await Promise.all([...new Set(rows.map((r) => r.pharmacy_name))].map(async (name) => {
+    const peer = peers.find((p) => p.label === name && p.pharmacy);
+    if (!peer) {
+      addTrace({ type: 'peer-check', origin: name, purpose: 'not a pharmacy in links.json — row shown as not verified' });
+      return;
+    }
+    if (!allowed.has(new URL(peer.origin).host)) return; // never contact a site the visitor did not allow
+    try {
+      const get = (f) => fetch(new URL(f, peer.base), { cache: 'no-store', credentials: 'omit' }).then((r) => (r.ok ? r.json() : null));
+      const [stock, profile] = await Promise.all([get('stock.json'), get('profile.json')]);
+      files[name] = { origin: peer.origin, slot: peer.slot, stock, profile };
+    } catch (err) {
+      addTrace({ type: 'peer-check', origin: peer.origin, purpose: `could not read the published stock file: ${err.message}` });
+    }
   }));
+  return files;
+}
 
-  const inStockCount = currentResults.filter(r => r.found && r.items?.[0]?.availability !== 'out').length;
+// ── ml-show-results: the coordinator's rows, checked against the files ───────
 
+let pendingRender = Promise.resolve();
+document.addEventListener('ml-show-results', (e) => { pendingRender = pendingRender.then(() => showResults(e.detail)).catch((err) => console.error(err)); });
+
+async function showResults({ query, results }) {
+  const files = await fetchPharmacyFiles(results);
+  const { rows, flags } = verifyRows(results, files, { from: AREAS[area] });
+  for (const f of flags) {
+    if (f.kind === 'injection') {
+      flaggedHosts.add(new URL(f.origin).host);
+      addTrace({ type: 'injection-flag', origin: f.origin, purpose: `${f.where}: "${f.excerpt}" — treated as data, not followed` });
+    } else {
+      addTrace({ type: 'peer-mismatch', origin: f.origin, purpose: `model said ${f.kind === 'price-mismatch' ? '₦' : ''}${f.said}, the pharmacy's file says ${f.file} — file used` });
+    }
+  }
+  for (const r of rows) {
+    if (r.origin && flaggedHosts.has(new URL(r.origin).host)) r.flagged = true;
+    addTrace({ type: 'peer-check', origin: r.origin || r.pharmacy_name, purpose: r.verified ? `checked against ${r.pharmacy_name}'s published stock file` : 'not checked (no permission or no file) — shown as reported' });
+  }
+  currentRows = applySort(rows);
+  const found = currentRows.filter((r) => r.availability === 'plenty' || r.availability === 'few').length;
   renderParsedChips({ medicine_name: query }, parsedChipsEl);
-  renderResults(applySort(currentResults, sortSelect.value), resultsBody);
-  renderResultsHeading(inStockCount, currentResults.length, headingEl, sublineEl);
-
-  const isDemo = currentResults.some(r => r.demo);
+  renderResults(currentRows, resultsBody);
+  renderResultsHeading(found, currentRows.length, headingEl, sublineEl);
+  resultsSection.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   if (disclaimerEl) {
-    disclaimerEl.textContent = (isDemo ? 'Sample data. ' : '') +
-      REGISTER_LIMIT;
+    disclaimerEl.textContent = `Sample data. ${REGISTER_LIMIT} MedicineLink gives no medical advice: ask a pharmacist or doctor about doses or alternatives.`;
     disclaimerEl.classList.remove('hidden');
   }
+}
 
-  saveRecent(query, inStockCount);
-});
+// ── The runtime's own trace → the AGENT-mode drawer ──────────────────────────
 
-// ── ml-request-reservation: site action triggers reservation modal ────────────
+let peerHosts = new Map(); // host → slot
+peersReady.then(({ peers }) => { peerHosts = new Map(peers.map((p) => [new URL(p.origin).host, p])); });
 
-document.addEventListener('ml-request-reservation', (e) => {
-  const args = e.detail;
-  const overlay = document.getElementById('reservation-overlay');
-  const details = document.getElementById('reservation-details');
-  if (!overlay || !details) return;
-
-  details.innerHTML = `
-    <dl>
-      <dt>Pharmacy</dt><dd>${esc(args.pharmacy_name)}</dd>
-      <dt>Medicine</dt><dd>${esc(args.medicine_name)}${args.strength ? ' ' + esc(args.strength) : ''}${args.form ? ' ' + esc(args.form) : ''}</dd>
-      ${args.price_ngn ? `<dt>Price</dt><dd>₦${Number(args.price_ngn).toLocaleString()}</dd>` : ''}
-    </dl>`;
-
-  overlay.dataset.phone = args.pharmacy_phone || '';
-  overlay.dataset.whatsapp = args.pharmacy_whatsapp || '';
-  overlay.dataset.medicine = args.medicine_name || '';
-  overlay.dataset.pharmacy = args.pharmacy_name || '';
-  overlay.classList.remove('hidden');
-});
-
-// ── Reservation modal ─────────────────────────────────────────────────────────
-
-function initReservation() {
-  const overlay = document.getElementById('reservation-overlay');
-  const details = document.getElementById('reservation-details');
-  const previewEl = document.getElementById('reservation-preview');
-  const qtyDisplay = document.getElementById('qty-display');
-  const nameInput = document.getElementById('reservation-name');
-  let qty = 1;
-
-  function buildMessage() {
-    const medicine = overlay.dataset.medicine || '';
-    const pharmacy = overlay.dataset.pharmacy || '';
-    const name = nameInput?.value.trim();
-    const qtyStr = qty > 1 ? ` × ${qty}` : '';
-    return `Hello${name ? ', my name is ' + name : ''}, I would like to reserve ${medicine}${qtyStr} at ${pharmacy}. Is it available?`;
-  }
-
-  function refreshPreview() {
-    if (previewEl) previewEl.textContent = buildMessage();
-  }
-
-  function openOverlay() {
-    qty = 1;
-    if (qtyDisplay) qtyDisplay.textContent = '1';
-    if (nameInput) nameInput.value = '';
-    overlay.classList.remove('hidden');
-    refreshPreview();
-    nameInput?.focus();
-  }
-
-  document.getElementById('btn-qty-down')?.addEventListener('click', () => {
-    if (qty > 1) { qty--; if (qtyDisplay) qtyDisplay.textContent = qty; refreshPreview(); }
+function watchRuntimeTrace(trace) {
+  trace.addEventListener('event', (e) => {
+    const ev = e.detail || {};
+    const peer = peerHosts.get(ev.peerOrigin) || peerHosts.get(ev.origin);
+    if (ev.kind === 'remote_call' && ev.phase === 'start') {
+      addTrace({ type: 'call-start', origin: ev.peerOrigin, agent: peer?.slot || ev.network });
+    } else if (ev.kind === 'remote_call' && ev.phase === 'end') {
+      addTrace({ type: ev.status === 'error' ? 'call-error' : 'call-end', origin: ev.peerOrigin, agent: peer?.slot || ev.network, duration: Math.round(ev.durationMs || 0), ...(ev.error ? { error: ev.error } : {}) });
+    } else if (ev.kind === 'tool' && ev.phase === 'end') {
+      if (/^website_/.test(ev.tool || '')) addTrace({ type: ev.status === 'error' ? 'tool-error' : 'tool', origin: ev.origin, agent: ev.tool, duration: Math.round(ev.durationMs || 0) });
+      const hit = findInjection(ev.resultPreview);
+      if (hit) {
+        flaggedHosts.add(ev.origin);
+        addTrace({ type: 'injection-flag', origin: peerHosts.get(ev.origin) ? ev.origin : (ev.tool || ev.origin), purpose: `${ev.tool} reply: "${hit}" — treated as data, not followed` });
+      }
+    } else if (ev.kind === 'composition_limit') {
+      addTrace({ type: 'limit', origin: ev.origin, purpose: ev.reason });
+    }
   });
-  document.getElementById('btn-qty-up')?.addEventListener('click', () => {
-    if (qty < 99) { qty++; if (qtyDisplay) qtyDisplay.textContent = qty; refreshPreview(); }
-  });
-  nameInput?.addEventListener('input', refreshPreview);
-
-  document.addEventListener('click', e => {
-    const btn = e.target.closest('.btn-reserve');
-    if (!btn) return;
-
-    const { pharmacyName, pharmacyPhone, pharmacyWhatsapp, medicine, strength, form, price } = btn.dataset;
-    details.innerHTML = `
-      <dl class="reservation-dl">
-        <dt>Pharmacy</dt><dd>${esc(pharmacyName)}</dd>
-        <dt>Medicine</dt><dd>${esc(medicine)}${strength ? ' ' + esc(strength) : ''}${form ? ' ' + esc(form) : ''}</dd>
-        ${price ? `<dt>Price</dt><dd>${esc(price.includes('₦') || isNaN(Number(price)) ? price : '₦' + Number(price).toLocaleString())}</dd>` : ''}
-      </dl>`;
-
-    overlay.dataset.phone = pharmacyPhone || '';
-    overlay.dataset.whatsapp = pharmacyWhatsapp || '';
-    overlay.dataset.medicine = `${esc(medicine)}${strength ? ' ' + esc(strength) : ''}${form ? ' ' + esc(form) : ''}`;
-    overlay.dataset.pharmacy = pharmacyName || '';
-    openOverlay();
-  });
-
-  document.getElementById('btn-confirm-reservation').addEventListener('click', () => {
-    const wa = overlay.dataset.whatsapp || overlay.dataset.phone;
-    const phone = (wa || '').replace(/\D/g, '');
-    if (!phone) return;
-    const msg = encodeURIComponent(buildMessage());
-    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
-    overlay.classList.add('hidden');
-  });
-
-  document.getElementById('btn-cancel-reservation').addEventListener('click', () => overlay.classList.add('hidden'));
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.add('hidden'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) overlay.classList.add('hidden'); });
 }
 
 // ── Trace teaser bar ──────────────────────────────────────────────────────────
 
 function updateTraceTeaser() {
-  if (!teaserEl || !currentResults.length) {
-    teaserEl?.classList.add('hidden');
-    return;
-  }
-
-  const answered = currentResults.filter(r => !r.error && !r.skipped).length;
+  if (!teaserEl || !currentRows.length) { teaserEl?.classList.add('hidden'); return; }
+  const answered = currentRows.filter((r) => r.verified).length;
   const elapsed = searchStartTime ? ((Date.now() - searchStartTime) / 1000).toFixed(1) : null;
-  const elapsedStr = elapsed ? ` in ${elapsed} s` : '';
-  const pharmStr = `${answered} ${answered !== 1 ? 'pharmacies' : 'pharmacy'} and the registration checker`;
-
   teaserEl.classList.remove('hidden');
   teaserEl.innerHTML = `
     <div class="trace-teaser-inner">
@@ -183,190 +130,140 @@ function updateTraceTeaser() {
         <path d="M12 7v5M12 12l-5.5 5.5M12 12l5.5 5.5"/>
       </svg>
       <div class="trace-teaser-text">
-        <span class="trace-teaser-main">${esc(String(answered))} agent${answered !== 1 ? 's' : ''} answered${esc(elapsedStr)}</span>
-        <span class="trace-teaser-sub">${esc(pharmStr)}</span>
+        <span class="trace-teaser-main">${answered} pharmacy ${answered !== 1 ? 'sites' : 'site'} answered${elapsed ? ` in ${elapsed} s` : ''}</span>
+        <span class="trace-teaser-sub">Each one ran its own agents, after you said yes</span>
       </div>
-      <button type="button" class="trace-teaser-link" id="btn-open-trace">Trace</button>
+      <button type="button" class="trace-teaser-link" id="btn-open-trace">How we got this</button>
     </div>`;
-
   document.getElementById('btn-open-trace')?.addEventListener('click', () => openTrace());
 }
 
-// ── Trace links in failure cards ──────────────────────────────────────────────
-
-document.addEventListener('click', e => {
-  if (!e.target.closest('.btn-trace-link')) return;
-  openTrace();
-});
+document.addEventListener('click', (e) => { if (e.target.closest('.btn-trace-link')) openTrace(); });
 
 // ── Main search ───────────────────────────────────────────────────────────────
 
 async function handleSearch(event) {
   event.preventDefault();
   const query = searchInput.value.trim();
-  if (!query) return;
-
+  if (!query || busy) return;
+  busy = true;
   btnSearch.disabled = true;
   btnSearch.textContent = 'Searching…';
   searchStartTime = Date.now();
-  currentResults = [];
+  currentRows = [];
   clearTrace();
   setLive(true);
   resultsSection.classList.remove('hidden');
   renderLoading(resultsBody);
   parsedChipsEl.innerHTML = '';
-  if (teaserEl) teaserEl.classList.add('hidden');
-  if (disclaimerEl) disclaimerEl.classList.add('hidden');
-  if (headingEl) headingEl.textContent = 'Searching…';
-
+  teaserEl?.classList.add('hidden');
+  disclaimerEl?.classList.add('hidden');
+  if (headingEl) headingEl.textContent = 'Asking pharmacies…';
   addTrace({ type: 'search-start', query });
 
   try {
     const engine = window.__nsweb?.engine;
     if (!engine) {
-      renderNotice(resultsBody, 'Agent runtime is loading — please try again in a moment.');
+      renderNotice(resultsBody, 'MedicineLink is still loading — please try again in a moment.');
       if (headingEl) headingEl.textContent = '';
       return;
     }
     const result = await engine.runTurn(query);
     addTrace({ type: 'search-end', answerLength: result?.text?.length ?? 0 });
-    // The model route answers with this plain message when it is busy: say so, rather
-    // than "no results", which would wrongly suggest no pharmacy has the medicine.
-    if (!currentResults.length && String(result?.text || '').includes(BUSY_MESSAGE)) {
+    await new Promise((r) => setTimeout(r, 0));
+    await pendingRender; // rows are checked against the pharmacies' files before they show
+    const text = String(result?.text || '');
+    if (!currentRows.length && text.includes(BUSY_MESSAGE)) {
       renderNotice(resultsBody, BUSY_MESSAGE);
       if (headingEl) headingEl.textContent = '';
-    } else if (!currentResults.length) {
+    } else if (!currentRows.length && /pharmacist or doctor/i.test(text)) {
+      // A question MedicineLink must not answer (doses, alternatives): say so plainly.
+      renderNotice(resultsBody, 'MedicineLink can only show what pharmacies stock. It cannot advise on doses or alternatives — please ask a pharmacist or doctor.');
+      if (headingEl) headingEl.textContent = '';
+    } else if (!currentRows.length) {
       renderEmpty(resultsBody);
       if (headingEl) headingEl.textContent = 'No results';
     }
   } catch (err) {
     addTrace({ type: 'search-error', error: err.message });
-    if (currentResults.length) renderResults(applySort(currentResults, sortSelect.value), resultsBody, { partialError: true });
+    if (currentRows.length) renderResults(currentRows, resultsBody, { partialError: true });
     else renderError(resultsBody);
-    if (headingEl && !currentResults.length) headingEl.textContent = '';
+    if (headingEl && !currentRows.length) headingEl.textContent = '';
   } finally {
+    busy = false;
     btnSearch.disabled = false;
     btnSearch.textContent = 'Search';
     setLive(false);
-    if (currentResults.length) updateTraceTeaser();
+    if (currentRows.length) updateTraceTeaser();
   }
 }
 
-// ── Sort / filter ─────────────────────────────────────────────────────────────
+// ── Example search ────────────────────────────────────────────────────────────
 
-function rerender() {
-  if (!currentResults.length) return;
-  const filtered = filterInstock.checked ? applyFilter(currentResults, 'instock') : currentResults;
-  renderResults(applySort(filtered, sortSelect.value), resultsBody);
-}
-
-sortSelect.addEventListener('change', rerender);
-filterInstock.addEventListener('change', rerender);
-
-// ── Example searches ──────────────────────────────────────────────────────────
-
-document.querySelectorAll('.btn-example').forEach(btn => {
+document.querySelectorAll('.btn-example').forEach((btn) => {
   btn.addEventListener('click', () => { searchInput.value = btn.textContent.trim(); searchInput.focus(); });
 });
-
-// ── Recent searches ───────────────────────────────────────────────────────────
-
-const RECENT_KEY = 'ml_recent_searches';
-const MAX_RECENT = 5;
-
-function saveRecent(query, inStockCount) {
-  const list = loadRecentRaw();
-  const updated = [{ q: query, n: inStockCount, ts: Date.now() }, ...list.filter(r => r.q !== query)].slice(0, MAX_RECENT);
-  try { localStorage.setItem(RECENT_KEY, JSON.stringify(updated)); } catch {}
-  renderRecent();
-}
-
-function loadRecentRaw() {
-  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch { return []; }
-}
-
-function renderRecent() {
-  const list = loadRecentRaw();
-  const section = document.getElementById('recent-section');
-  const container = document.getElementById('recent-list');
-  if (!section || !container) return;
-  if (!list.length) { section.hidden = true; return; }
-  section.hidden = false;
-  container.innerHTML = list.map(r => `
-    <button class="recent-item" type="button" data-query="${esc(r.q)}">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-      </svg>
-      <span class="recent-query">${esc(r.q)}</span>
-      ${r.n > 0 ? `<span class="recent-count">${r.n} in stock</span>` : ''}
-    </button>`).join('');
-
-  container.querySelectorAll('.recent-item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      searchInput.value = btn.dataset.query;
-      searchForm.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-    });
-  });
-}
 
 // ── Area picker ───────────────────────────────────────────────────────────────
 
 function initAreaPicker() {
   const overlay = document.getElementById('area-overlay');
-  const closeBtn = document.getElementById('btn-close-area');
   const locationBtn = document.getElementById('btn-location');
   const locationLabel = document.getElementById('location-label');
   if (!overlay) return;
-
   locationBtn?.addEventListener('click', () => overlay.classList.remove('hidden'));
-  closeBtn?.addEventListener('click', () => overlay.classList.add('hidden'));
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.add('hidden'); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) overlay.classList.add('hidden'); });
-
-  overlay.querySelectorAll('.area-item').forEach(btn => {
+  document.getElementById('btn-close-area')?.addEventListener('click', () => overlay.classList.add('hidden'));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.add('hidden'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) overlay.classList.add('hidden'); });
+  overlay.querySelectorAll('.area-item').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (locationLabel) {
-        locationLabel.textContent = btn.dataset.area;
-        locationBtn?.setAttribute('aria-label', `Change area: ${btn.dataset.area}`);
-      }
+      area = btn.dataset.area;
+      if (locationLabel) locationLabel.textContent = area;
+      locationBtn?.setAttribute('aria-label', `Change area: ${area}`);
       overlay.classList.add('hidden');
     });
   });
 }
 
-// ── Sort chips ────────────────────────────────────────────────────────────────
+// ── View as: Patient | Pharmacist ─────────────────────────────────────────────
 
-document.querySelectorAll('.sort-chip[data-sort]').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.sort-chip[data-sort]').forEach(c => c.setAttribute('aria-pressed', 'false'));
-    chip.setAttribute('aria-pressed', 'true');
-    sortSelect.value = chip.dataset.sort;
-    rerender();
+async function initViewAs() {
+  const overlay = document.getElementById('pharmacist-overlay');
+  const list = document.getElementById('pharmacist-list');
+  const close = () => overlay.classList.add('hidden');
+  document.getElementById('btn-close-pharmacist').addEventListener('click', close);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.getElementById('viewas-pharmacist').addEventListener('click', async () => {
+    const { peers } = await peersReady;
+    const first = pharmacistTarget();
+    const pharmacies = peers.filter((p) => p.pharmacy).sort((a, b) => (b.slot === first?.slot) - (a.slot === first?.slot));
+    list.replaceChildren(...pharmacies.map((p) => {
+      const a = document.createElement('a');
+      a.className = 'area-item';
+      a.href = new URL('requests.html?open', p.base).href;
+      a.target = 'ml-pharmacist';
+      a.rel = 'noopener';
+      a.textContent = `${p.label} — Requests screen${p.slot === first?.slot ? ' (your request)' : ''}`;
+      a.addEventListener('click', close);
+      return a;
+    }));
+    overlay.classList.remove('hidden');
+    list.querySelector('a')?.focus();
   });
-});
-
-document.getElementById('chip-instock')?.addEventListener('click', e => {
-  const pressed = e.currentTarget.getAttribute('aria-pressed') === 'true';
-  e.currentTarget.setAttribute('aria-pressed', String(!pressed));
-  filterInstock.checked = !pressed;
-  rerender();
-});
-
-document.getElementById('btn-map')?.addEventListener('click', () => {
-  window.location.href = 'map.html';
-});
+}
 
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 
 initTrace();
 fetch('data/register-meta.json').then((r) => (r.ok ? r.json() : null)).then(setRegisterMeta).catch(() => {});
 initConsent();
-initReservation();
 initAreaPicker();
-renderRecent();
+initViewAs();
+peersReady.then(({ peers, holdsApi }) => initHold({ getRows: () => currentRows, peers, holdsApi }));
 searchForm.addEventListener('submit', handleSearch);
 
-function esc(s) {
-  if (typeof s !== 'string') return String(s ?? '');
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
+// The runtime boots in site.js; watch its trace once it is up.
+(function waitForRuntime(tries = 0) {
+  if (window.__nsweb?.trace) { watchRuntimeTrace(window.__nsweb.trace); return; }
+  if (tries < 200) setTimeout(() => waitForRuntime(tries + 1), 100);
+}());

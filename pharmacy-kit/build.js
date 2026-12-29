@@ -264,10 +264,9 @@ function buildSite(siteDir, outRoot) {
   }
   renderTextFile(join(distDir, 'pharmacy.hocon'), profile);
 
-  // Inject profile into index.html
-  const htmlPath = join(distDir, 'index.html');
-  if (existsSync(htmlPath)) {
-    injectProfile(htmlPath, profile, { itemCount: stockData.items.length });
+  // Inject the profile into every page at the site root (index, requests, upload-stock, …)
+  for (const page of readdirSync(distDir).filter(f => f.endsWith('.html'))) {
+    injectProfile(join(distDir, page), profile, { itemCount: stockData.items.length });
   }
   // Write profile.json into dist so the network can load it
   writeFileSync(join(distDir, 'profile.json'), JSON.stringify(profile, null, 2), 'utf-8');

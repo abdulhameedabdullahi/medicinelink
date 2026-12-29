@@ -1,0 +1,18 @@
+# router
+
+One Cloudflare Worker (`https://ml-router.medicinelink.workers.dev`, local port 8787 under `npm run dev:all`) that serves two things.
+
+**1. The model router** (`/api/v1/...`, `src/index.js`, `src/providers.js`). MedicineLink pays for the model: the browser calls the Worker, which adds the provider key on its side and fails over OpenRouter → Otari → Groq. It refuses any request carrying `Authorization`, `x-api-key` or `api-key`, so a visitor's key can never pass through it. Limits per IP and a daily cap per provider.
+
+**2. The hold service** (`/api/holds`, `src/holds.js`).
+
+| Route | Who may call it |
+|---|---|
+| `POST /api/holds` | A pharmacy's own origin, for that pharmacy only |
+| `GET /api/holds/:id` | The patient app, by the unguessable id |
+| `GET /api/pharmacies/:pid/holds` | That pharmacy's origin, with `X-ML-Pin` |
+| `POST /api/holds/:id/decision` | That pharmacy's origin, with `X-ML-Pin` (`hold` or `decline`) |
+
+It stores only pharmacy, item, quantity, first name, pick-up time, an optional WhatsApp number and the status, in KV (`RL_KV`), deleted after 24 hours. Inputs are validated with length limits; names with HTML are refused; CORS is limited to our origins; logs contain no personal data; creates and PIN failures are rate-limited per IP.
+
+Secrets (names only): `OPENROUTER_API_KEY`, `OTARI_API_KEY`, `GROQ_API_KEY`, `PIN_PHARMACY_1`, `PIN_PHARMACY_2`, `PIN_PHARMACY_3`. Locally they go in `router/.dev.vars` (git-ignored). Deploy steps: [docs/DEPLOY.md](../docs/DEPLOY.md). Tests: `tests/holds.test.mjs`, `tests/router.test.mjs`.
