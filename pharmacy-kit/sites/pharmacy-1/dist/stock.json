@@ -1,6 +1,6 @@
 {
   "pharmacy_id": "pharmacy-1",
-  "last_updated": "2026-12-27T03:25:05.431Z",
+  "last_updated": "2026-12-29T16:55:51.008Z",
   "privacy": {
     "show_quantity": false,
     "show_price": "exact",
@@ -114,6 +114,17 @@
       "availability": "plenty",
       "prescription_only": true,
       "nafdac_number": "A4-3456",
+      "expiry_date": "2027-08-31"
+    },
+    {
+      "medicine_name": "Amlodipine",
+      "strength": "5 mg",
+      "form": "tablet",
+      "pack_size": "30 tablets",
+      "price_ngn": 1400,
+      "availability": "out",
+      "prescription_only": true,
+      "nafdac_number": "A4-6789",
       "expiry_date": "2027-08-31"
     }
   ]

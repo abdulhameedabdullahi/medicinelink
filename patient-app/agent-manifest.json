@@ -5,16 +5,16 @@
       "name": "medicinelink",
       "front_man": "coordinator",
       "hocon": "./medicinelink.network.json",
-      "description": "Find medicine stock and prices across independent pharmacies in Kano.",
+      "description": "Find who has a medicine across independent pharmacies in Kano, and ask one to hold it.",
       "tags": [
         "agentified-website",
         "sample-data"
       ],
       "sample_queries": [
-        "Find paracetamol 500 mg tablets",
-        "Who has amoxicillin 500 mg capsules, cheapest first?",
-        "Is the artemether-lumefantrine at these pharmacies NAFDAC registered?",
-        "What can I take instead of amoxicillin?"
+        "Amlodipine 5 mg",
+        "Who has amlodipine 5 mg tablets near Sabon Gari?",
+        "Is the amlodipine at these pharmacies on the register?",
+        "What can I take instead of amlodipine?"
       ]
     }
   ],
@@ -73,8 +73,7 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "show_results",
-      "request_reservation"
+      "show_results"
     ]
   }
 }

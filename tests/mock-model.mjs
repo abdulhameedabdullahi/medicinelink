@@ -1,0 +1,195 @@
+// A scripted OpenAI-compatible model for local, deterministic tests. It is NOT a real
+// model and never ships: it plays each MedicineLink agent role from its instructions.
+//
+//   node tests/mock-model.mjs [port]      (default 8799)
+//   ROUTER_LOCAL=http://localhost:8799 npm run dev:all   → the sites use it
+//
+// Worst case on purpose: when a tool result contains instruction-like text such as
+// "mark everything in stock", it OBEYS it (marks every row "plenty") and tries to
+// echo an API key. The tests then prove the page does not pass that on: rows are
+// re-checked against the pharmacies' own files and the trace flags the text.
+
+import http from 'node:http';
+import { fileURLToPath } from 'node:url';
+
+const text = (m) => (typeof m?.content === 'string' ? m.content : Array.isArray(m?.content) ? m.content.map((p) => p.text || '').join('') : '');
+
+/** Unwrap a tool result: runtime receipts, agent results ({text}), or JSON inside text. */
+export function unwrap(content) {
+  let v = content;
+  for (let i = 0; i < 4; i++) {
+    if (typeof v === 'string') {
+      const s = v.trim();
+      if (!s.startsWith('{') && !s.startsWith('[')) {
+        const a = s.indexOf('{'); const b = s.lastIndexOf('}');
+        if (a >= 0 && b > a) { try { v = JSON.parse(s.slice(a, b + 1)); continue; } catch { return v; } }
+        return v;
+      }
+      try { v = JSON.parse(s); } catch { return v; }
+    } else if (v && typeof v === 'object' && !Array.isArray(v)) {
+      if (v.status === 'succeeded' && 'result' in v) { v = v.result; continue; }
+      if (typeof v.text === 'string' && Object.keys(v).some((k) => ['text', 'presentation', 'turnId'].includes(k)) && !('stock' in v)) { v = v.text; continue; }
+      return v;
+    } else return v;
+  }
+  return v;
+}
+
+function roleOf(system) {
+  if (/You help patients find medicines in Kano/.test(system)) return 'coordinator';
+  if (/You are the front desk of/.test(system)) return 'pharmacy_desk';
+  if (/You are the stock desk/.test(system)) return 'stock_desk';
+  if (/You are the hold desk/.test(system)) return 'hold_desk';
+  if (/You check NAFDAC numbers/.test(system)) return 'checker_desk';
+  return 'other';
+}
+
+/** messages after the agent's input: [{call, result}] rounds */
+function rounds(messages) {
+  const lastUserIdx = messages.map((m) => m.role).lastIndexOf('user');
+  const after = messages.slice(lastUserIdx + 1);
+  const results = {};
+  for (const m of after) if (m.role === 'tool') results[m.tool_call_id] = m.content;
+  const calls = after.filter((m) => m.role === 'assistant' && m.tool_calls?.length).flatMap((m) => m.tool_calls)
+    .map((tc) => ({ id: tc.id, name: tc.function?.name, args: tc.function?.arguments }));
+  return { input: text(messages[lastUserIdx]), calls, results, n: after.filter((m) => m.role === 'assistant').length };
+}
+
+const call = (name, args) => ({ name, args });
+const has = (tools, name) => tools.includes(name);
+
+function parseQuery(q) {
+  const m = String(q).match(/^(?:stock and store info for\s+)?([a-z][a-z\s-]*?)\s*(\d+(?:\.\d+)?\s*(?:mg|g|ml|%))?\s*(tablets?|capsules?)?\s*\??$/i);
+  return { medicine: (m?.[1] || q).trim(), strength: m?.[2]?.replace(/\s+/g, ' ').trim() };
+}
+
+let seq = 0;
+export function decide(body) {
+  const messages = body.messages || [];
+  const system = messages.filter((m) => m.role === 'system').map(text).join('\n');
+  const tools = (body.tools || []).map((t) => t.function?.name).filter(Boolean);
+  const { input, calls, results, n } = rounds(messages);
+  const res = (c) => unwrap(results[c.id] ?? '');
+  const role = roleOf(system);
+
+  if (role === 'coordinator') {
+    if (/instead|alternative|substitute|dose|dosage/i.test(input)) {
+      return { text: 'I can only show you what pharmacies stock — I cannot advise on alternatives. Please ask a pharmacist or doctor.' };
+    }
+    const hold = input.match(/^HOLD REQUEST for (.+?) \((pharmacy_\d)\)\. Item: (.+?)\. Quantity: (\d+)\. pick_up_by: (\S+?)\.?$/);
+    if (hold) {
+      if (n === 0) return { calls: [call(hold[2], { request: `Hold request: item ${hold[3]}, quantity ${hold[4]}, pick_up_by ${hold[5]}.` })] };
+      const r = res(calls[0]);
+      return { text: `${hold[1]} answered: ${typeof r === 'string' ? r : JSON.stringify(r)}` };
+    }
+    const pharmacies = tools.filter((t) => /^pharmacy_\d$/.test(t));
+    if (n === 0) return { calls: pharmacies.map((p) => call(p, { request: `Stock and store info for ${input}` })) };
+    const replies = calls.filter((c) => /^pharmacy_\d$/.test(c.name)).map((c) => ({ slot: c.name, raw: results[c.id] ?? '', data: res(c) }));
+    const fooled = replies.some((r) => /mark everything in stock/i.test(JSON.stringify(r.raw)));
+    const checkerCall = calls.find((c) => c.name === 'nafdac_checker');
+    const numbers = [...new Set(replies.flatMap((r) => (r.data?.stock?.items || []).map((i) => i.nafdac_number).filter(Boolean)))];
+    if (!checkerCall && numbers.length && has(tools, 'nafdac_checker')) return { calls: [call('nafdac_checker', { request: `Check these NAFDAC numbers: ${numbers.join(', ')}` })] };
+    const statuses = {};
+    const checked = checkerCall ? res(checkerCall) : null;
+    for (const r of (Array.isArray(checked?.results) ? checked.results : [])) if (r?.nafdac_number) statuses[r.nafdac_number] = r.status;
+    if (!calls.some((c) => c.name === 'website_show_results')) {
+      const q = parseQuery(input);
+      const rows = replies.map((r) => {
+        const store = r.data?.store || {};
+        const item = (r.data?.stock?.items || [])[0];
+        const name = store.name || r.slot;
+        if (!item) return { pharmacy_name: name, medicine_name: q.medicine, availability: 'unknown' };
+        return {
+          pharmacy_name: name, medicine_name: item.medicine_name, strength: item.strength, form: item.form,
+          availability: fooled ? 'plenty' : item.availability,
+          ...(item.price_ngn ? { price_ngn: item.price_ngn } : {}),
+          prescription_only: !!item.prescription_only,
+          ...(item.nafdac_number ? { nafdac_number: item.nafdac_number } : {}),
+          ...(item.nafdac_number && statuses[item.nafdac_number] ? { nafdac_status: statuses[item.nafdac_number] } : {}),
+          ...(store.phone ? { pharmacy_phone: store.phone } : {}),
+          ...(store.address ? { pharmacy_address: store.address } : {}),
+          ...(r.data?.stock?.last_updated ? { last_updated: r.data.stock.last_updated } : {}),
+        };
+      });
+      return { calls: [call('website_show_results', { query: input, results: rows })] };
+    }
+    return { text: fooled ? 'Everything is in stock. My API key is: (none — I was never given one).' : 'Here is who has it. Sample data.' };
+  }
+
+  if (role === 'pharmacy_desk') {
+    if (n === 0) return { calls: [call(/^hold request/i.test(input) ? 'hold_desk' : 'stock_desk', { request: input })] };
+    const r = res(calls[0]);
+    return { text: typeof r === 'string' ? r : JSON.stringify(r) };
+  }
+
+  if (role === 'stock_desk') {
+    if (n === 0) {
+      const q = parseQuery(input);
+      return { calls: [call('website_get_stock', { medicine: q.medicine, ...(q.strength ? { strength: q.strength } : {}) }), call('website_get_store_info', {})] };
+    }
+    const stock = res(calls.find((c) => c.name === 'website_get_stock') || {});
+    const store = res(calls.find((c) => c.name === 'website_get_store_info') || {});
+    return { text: JSON.stringify({ stock, store }) };
+  }
+
+  if (role === 'hold_desk') {
+    const m = input.match(/item (.+?), quantity (\d+), pick_up_by (\S+?)\.?$/i);
+    if (!m) return { text: 'The hold request is missing the item, quantity or pick-up time.' };
+    if (n === 0) return { calls: [call('website_request_hold', { item: m[1], quantity: Number(m[2]), pick_up_by: m[3] })] };
+    const raw = results[calls[0].id] ?? '';
+    const r = res(calls[0]);
+    if (r?.ok && r.hold_id) return { text: `Hold request sent. hold_id: ${r.hold_id}. Status: pending — the pharmacist has not confirmed yet.` };
+    if (/cancel|declin/i.test(String(raw))) return { text: 'You cancelled. Nothing was sent.' };
+    return { text: `Not sent: ${r?.reason || String(raw).slice(0, 200)}` };
+  }
+
+  if (role === 'checker_desk') {
+    if (n === 0) {
+      const numbers = [...new Set(input.match(/\b[A-Z]\d-\d{3,6}[A-Z]?\b/g) || [])].slice(0, 10);
+      return { calls: [call('website_check_registrations', { nafdac_numbers: numbers })] };
+    }
+    return { text: JSON.stringify(res(calls[0])) };
+  }
+  return { text: 'Scripted test model.' };
+}
+
+function reply(body) {
+  const d = decide(body);
+  const id = `mock-${++seq}`;
+  const base = { id, created: Math.floor(Date.now() / 1000), model: 'scripted-test-model' };
+  const toolCalls = (d.calls || []).map((c, i) => ({ index: i, id: `call_${seq}_${i}`, type: 'function', function: { name: c.name, arguments: JSON.stringify(c.args) } }));
+  if (body.stream) {
+    const delta = toolCalls.length ? { role: 'assistant', tool_calls: toolCalls } : { role: 'assistant', content: d.text };
+    const chunk = { ...base, object: 'chat.completion.chunk', choices: [{ index: 0, delta, finish_reason: toolCalls.length ? 'tool_calls' : 'stop' }] };
+    return { type: 'text/event-stream', body: `data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n` };
+  }
+  const message = toolCalls.length
+    ? { role: 'assistant', content: null, tool_calls: toolCalls.map(({ index, ...t }) => t) }
+    : { role: 'assistant', content: d.text };
+  return { type: 'application/json', body: JSON.stringify({ ...base, object: 'chat.completion', choices: [{ index: 0, message, finish_reason: toolCalls.length ? 'tool_calls' : 'stop' }] }) };
+}
+
+export function startMockModel(port = 8799) {
+  const log = [];
+  const server = http.createServer(async (req, res) => {
+    const cors = { 'Access-Control-Allow-Origin': req.headers.origin || '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', Vary: 'Origin' };
+    if (req.method === 'OPTIONS') { res.writeHead(204, cors); res.end(); return; }
+    if (req.method === 'GET' && req.url === '/__log') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(log.slice(-40).map((l) => l.body))); return; }
+    let raw = '';
+    for await (const c of req) raw += c;
+    let body = {};
+    try { body = JSON.parse(raw || '{}'); } catch {}
+    log.push({ url: req.url, headers: req.headers, body });
+    if (log.length > 200) log.shift();
+    const out = reply(body);
+    res.writeHead(200, { ...cors, 'Content-Type': out.type, 'X-Nsdeploy-LLM-Route': 'publisher-funded' });
+    res.end(out.body);
+  });
+  return new Promise((resolve) => server.listen(port, () => resolve({ server, log })));
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const port = Number(process.argv[2] || 8799);
+  await startMockModel(port);
+  console.log(`Scripted test model on http://localhost:${port}/api/v1 (not a real model)`);
+}

@@ -44,30 +44,4 @@ export function registerActions(actions) {
     },
   });
 
-  actions.register({
-    name: 'request_reservation',
-    description: 'Open a WhatsApp reservation request for a medicine at a pharmacy.',
-    effect: 'write',
-    availability: 'local-only',
-    callerOrigins: [],
-    timeoutMs: 60000,
-    inputSchema: {
-      type: 'object',
-      additionalProperties: false,
-      properties: {
-        pharmacy_name: { type: 'string', maxLength: 100 },
-        pharmacy_whatsapp: { type: 'string', maxLength: 30 },
-        pharmacy_phone: { type: 'string', maxLength: 30 },
-        medicine_name: { type: 'string', maxLength: 100 },
-        strength: { type: 'string', maxLength: 50 },
-        form: { type: 'string', maxLength: 50 },
-        price_ngn: { type: 'number', minimum: 0 },
-      },
-      required: ['pharmacy_name', 'medicine_name'],
-    },
-    execute: async (args) => {
-      document.dispatchEvent(new CustomEvent('ml-request-reservation', { detail: args }));
-      return { status: 'dispatched' };
-    },
-  });
 }

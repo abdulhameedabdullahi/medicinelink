@@ -11,6 +11,8 @@ id = "REPLACE_WITH_KV_NAMESPACE_ID"
 #   npx wrangler secret put OPENROUTER_API_KEY
 #   npx wrangler secret put OTARI_API_KEY
 #   npx wrangler secret put GROQ_API_KEY
+# Each pharmacy's Requests-screen PIN is a secret too (the hold service, src/holds.js):
+#   npx wrangler secret put PIN_PHARMACY_1     (and _2, _3)
 # Never commit a key to the repo. For `wrangler dev`, put test values in router/.dev.vars
 # (git-ignored).
 #

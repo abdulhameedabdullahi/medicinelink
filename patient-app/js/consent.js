@@ -2,6 +2,10 @@ import { addTrace } from './trace.js';
 
 // session-level consent map: origin → 'session' | 'once' | 'denied'
 const sessionConsent = new Map();
+// hosts the visitor allowed at least once this page visit (session or once). The page
+// reads only these pharmacies' public stock files to check their agents' replies.
+const granted = new Set();
+export function grantedHosts() { return new Set(granted); }
 
 let overlayEl, originEl, purposeEl, titleEl;
 let resolveConsent = null;
@@ -30,8 +34,10 @@ function resolve(decision) {
  * Returns true if granted, false if denied.
  * Session-level grants skip the prompt on subsequent calls.
  */
-export async function requestConsent(origin, purpose) {
+export async function requestConsent(origin, label, requestText = '') {
+  const purpose = label || origin;
   if (sessionConsent.get(origin) === 'session') {
+    granted.add(origin);
     addTrace({ type: 'consent-granted', origin, scope: 'session (remembered)' });
     return true;
   }
@@ -42,8 +48,12 @@ export async function requestConsent(origin, purpose) {
 
   addTrace({ type: 'consent-prompt', origin, purpose });
 
+  // Destination and nature of the request, before any contact (spec §3.2, §5).
+  titleEl.textContent = `Ask ${purpose}?`;
   originEl.textContent = origin;
-  purposeEl.textContent = purpose;
+  purposeEl.textContent = requestText
+    ? `MedicineLink will run this pharmacy's own agents in your browser and send them: “${String(requestText).slice(0, 140)}”. They never get your key or this chat.`
+    : `MedicineLink will run ${purpose}'s own agents in your browser.`;
   overlayEl.classList.remove('hidden');
 
   // trap focus inside the modal
@@ -52,6 +62,7 @@ export async function requestConsent(origin, purpose) {
 
   const decision = await new Promise(res => { resolveConsent = res; });
 
+  if (decision === 'session' || decision === 'once') granted.add(origin);
   if (decision === 'session') {
     sessionConsent.set(origin, 'session');
     addTrace({ type: 'consent-granted', origin, scope: 'session' });

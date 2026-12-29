@@ -81,7 +81,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 let server = null;
 if (!live && (only.has('partner') || only.has('site'))) {
-  server = spawn(process.execPath, [path.join(ROOT, 'dev-server.mjs')], { cwd: ROOT, stdio: 'ignore' });
+  server = spawn(process.execPath, [path.join(ROOT, 'dev-server.mjs')], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, SAME_ORIGIN_MODEL: '1' } });
   for (const s of SITES) await waitFor(`${s.local}/agent-manifest.json`);
 }
 

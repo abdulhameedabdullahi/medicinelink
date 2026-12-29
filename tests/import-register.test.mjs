@@ -80,11 +80,13 @@ test('CLI --dry-run reads a JSON file and writes nothing', () => {
 test('wording: real register names NAFDAC and the snapshot date; sample never does', () => {
   const real = { sample: false, snapshot_date: '2026-12-20' };
   assert.ok(isRealRegister(real));
-  assert.equal(registerStatusLabel(real, 'registered'), 'On the NAFDAC register (snapshot from 20 Dec 2026)');
+  assert.equal(registerStatusLabel(real, 'registered'), 'On the NAFDAC register (snapshot 20 Dec 2026)');
   assert.match(registerSourceLine(real), /Drug Check/);
   const sample = { sample: true, snapshot_date: null };
+  assert.equal(registerStatusLabel(real, 'not_found'), 'Not found on the register');
   for (const s of ['registered', 'expired', 'not_found', 'ambiguous']) {
     assert.doesNotMatch(registerStatusLabel(sample, s), /NAFDAC/);
+    assert.match(registerStatusLabel(sample, s), /^Sample register/);
   }
   for (const m of [real, sample]) {
     for (const s of ['registered', 'expired', 'not_found', 'ambiguous', 'x']) {
