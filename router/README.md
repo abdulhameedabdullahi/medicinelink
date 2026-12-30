@@ -2,7 +2,7 @@
 
 One Cloudflare Worker (`https://ml-router.medicinelink.workers.dev`, local port 8787 under `npm run dev:all`) that serves two things.
 
-**1. The model router** (`/api/v1/...`, `src/index.js`, `src/providers.js`). MedicineLink pays for the model: the browser calls the Worker, which adds the provider key on its side and fails over three OpenRouter free models → a paid OpenRouter model → Groq's free tier, in the order of `src/providers.js`. The model is always the router's own, never the one a request names. OpenRouter calls carry `provider.data_collection: "deny"`. Check each model with real keys: `node tests/browser/model-check.mjs` (report in `audit/model-check/`). It refuses any request carrying `Authorization`, `x-api-key` or `api-key`, so a visitor's key can never pass through it. Limits per IP and a daily cap per provider.
+**1. The model router** (`/api/v1/...`, `src/index.js`, `src/providers.js`). MedicineLink pays for the model: the browser calls the Worker, which adds the provider key on its side and fails over an OpenRouter free model → a paid OpenRouter model → three Groq free-tier models, in the order of `src/providers.js`. The model is always the router's own, never the one a request names. OpenRouter calls carry `provider.data_collection: "deny"`. Check each model with real keys: `node tests/browser/model-check.mjs` (report in `audit/model-check/`). It refuses any request carrying `Authorization`, `x-api-key` or `api-key`, so a visitor's key can never pass through it. Limits per IP and a daily cap per provider.
 
 **2. The hold service** (`/api/holds`, `src/holds.js`).
 

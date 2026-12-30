@@ -11,6 +11,8 @@ const OPENROUTER = {
   extraBody: { provider: { data_collection: 'deny' } },
 };
 
+const GROQ = { secret: 'GROQ_API_KEY', baseUrl: 'https://api.groq.com/openai/v1', dailyRequests: 95, dailyUsd: 0, usdPerRequest: 0 };
+
 /**
  * Providers, tried in this order on every model call. `secret` names the worker secret
  * with its key (the OpenRouter entries share one key). The model is always ours: the
@@ -23,18 +25,20 @@ const OPENROUTER = {
  * by Google AI Studio.) tests/router.test.mjs refuses one.
  */
 export const PROVIDERS = [
-  // 1. OpenRouter free models. Free models share one account-wide daily limit, so these
-  //    help when one model's host is down or busy, not when that limit is used up.
+  // 1. OpenRouter free model. Tested 30 Dec (audit/model-check/): of the free models with
+  //    tool calls, only GLM 5.3 has a host that keeps no prompts. The NVIDIA, Prime
+  //    Intellect and Particle free hosts train on prompts (refused by data_collection:
+  //    deny); Flint answers without calling tools (a silent wrong answer); ScaleDown takes
+  //    ~15 s a call. Free models share one account-wide daily limit (50 calls, or 1,000
+  //    once the account has bought $10 of credit).
   { ...OPENROUTER, id: 'OPENROUTER_FREE_1', model: 'z-ai/glm-5.3:free', dailyRequests: 1000, dailyUsd: 0, usdPerRequest: 0 },
-  { ...OPENROUTER, id: 'OPENROUTER_FREE_2', model: 'nvidia/nemotron-3-ultra-550b-a55b:free', dailyRequests: 1000, dailyUsd: 0, usdPerRequest: 0 },
-  { ...OPENROUTER, id: 'OPENROUTER_FREE_3', model: 'nvidia/nemotron-3.5-super-vl:free', dailyRequests: 1000, dailyUsd: 0, usdPerRequest: 0 },
   // 1b. A paid OpenRouter model as the last OpenRouter resort, under a daily spend cap.
   //     Estimated cost per call is deliberately high (a call is ~4k tokens in, ~300 out).
   { ...OPENROUTER, id: 'OPENROUTER_PAID', model: 'anthropic/claude-haiku-5.5', dailyRequests: 2000, dailyUsd: 2, usdPerRequest: 0.001 },
-  // 2. Groq free tier: OpenAI-compatible, tool calls, does not train on prompts.
-  //    Free-tier limits are per model and per day; the request cap stays under them.
-  {
-    id: 'GROQ', secret: 'GROQ_API_KEY', baseUrl: 'https://api.groq.com/openai/v1',
-    model: 'openai/gpt-oss-120b', dailyRequests: 900, dailyUsd: 0, usdPerRequest: 0,
-  },
+  // 2. Groq free tier: OpenAI-compatible, tool calls, does not train on prompts. Limits
+  //    are per model: 8,000 tokens a minute and 100 calls a day, so three models give
+  //    three times the room. index.js waits out a short 429 before moving on.
+  { ...GROQ, id: 'GROQ', model: 'openai/gpt-oss-120b' },
+  { ...GROQ, id: 'GROQ_2', model: 'qwen/qwen3.8-27b' },
+  { ...GROQ, id: 'GROQ_3', model: 'openai/gpt-oss-20b' },
 ];

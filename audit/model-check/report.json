@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-30T08:28:45.951Z",
+  "results": [
+    {
+      "label": "chain:groq",
+      "slots": [
+        "GROQ",
+        "GROQ_2",
+        "GROQ_3"
+      ],
+      "slot": "GROQ",
+      "model": "chain",
+      "verdict": "FAIL",
+      "why": "rows: Fatima's Chemist: missing (file: Has it); Unity Pharmacy: missing (file: Few left); Al-Hasan Pharmacy: missing (file: Not today) · 18 failed call(s): 12× HTTP 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01mb2zmseqepxrrjm5; 5× HTTP 429 Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01mb2zmseqepxrrjm5750; 1× HTTP 429 Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01mb2zmseqepxrrjm57",
+      "seconds": 30,
+      "modelCalls": 40,
+      "okCalls": 22,
+      "toolCalls": 14,
+      "mismatches": 0,
+      "served": [
+        "openai/gpt-oss-120b",
+        "qwen/qwen3.8-27b",
+        "openai/gpt-oss-20b"
+      ],
+      "rows": [
+        {
+          "name": "Fatima's Chemist, Kano",
+          "badge": "Has it"
+        },
+        {
+          "name": "Unity Pharmacy – Kano",
+          "badge": "Few left"
+        },
+        {
+          "name": "pharmacy_1",
+          "badge": "Not today"
+        }
+      ],
+      "shot": "audit\\model-check\\shots\\1798619324074.png",
+      "traceEnd": "third-party calls was reached +21.71s peer-check pharmacy_1 — not a pharmacy in links.json — row shown as not verified +21.71s peer-check Fatima's Chemist, Kano — not a pharmacy in links.json — row shown as not verified +21.71s peer-check Unity Pharmacy – Kano — not a pharmacy in links.json — row shown as not verified +21.71s peer-check pharmacy_1 — not checked (no permission or no file) — shown as reported +21.71s peer-check Fatima's Chemist, Kano — not checked (no permission or no file) — shown as reported +21.71s peer-check Unity Pharmacy – Kano — not checked (no permission or no file) — shown as reported +21.75s tool localhost:8000 · website_show_results ran 44ms +25.94s search-end done "
+    }
+  ]
+}

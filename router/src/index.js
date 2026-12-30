@@ -2,8 +2,8 @@
 //
 // The sites' manifests name this worker as llm_router.base_url with publisher_funded:
 // true, so visitors never need a key. It forwards POST /api/v1/chat/completions to the
-// first provider that is available, in order (src/providers.js): three OpenRouter free
-// models, a paid OpenRouter model, then Groq's free tier.
+// first provider that is available, in order (src/providers.js): an OpenRouter free
+// model, a paid OpenRouter model, then three Groq free-tier models.
 //
 // - Each provider's key is its own worker secret (wrangler secret put …). A provider
 //   whose secret is not set is skipped. No key is ever in this file, a log or a response.
@@ -42,7 +42,20 @@ const DEFAULTS = {
   UPSTREAM_TIMEOUT_MS: 25000, // until the provider starts answering
   MAX_BODY_BYTES: 256 * 1024,
   MAX_TOKENS: 2048,
+  RETRY_MAX_WAIT_MS: 15000, // a 429 that resets sooner than this is waited out, not skipped
+  RETRIES_ON_429: 5,
 };
+
+/** How long a 429 asks us to wait, in ms, or null when it does not say. */
+function retryAfterMs(res) {
+  const ra = res.headers.get('retry-after');
+  if (ra && /^\d+(\.\d+)?$/.test(ra.trim())) return Math.ceil(Number(ra) * 1000) + 250;
+  // Groq also says when its token window resets, e.g. "577ms", "7.66s", "1m2.5s".
+  const reset = res.headers.get('x-ratelimit-reset-tokens');
+  const m = reset && reset.match(/^(?:(\d+)m)?(?:([\d.]+)s)?(?:([\d.]+)ms)?$/);
+  if (m && (m[1] || m[2] || m[3])) return Math.ceil((Number(m[1] || 0) * 60 + Number(m[2] || 0)) * 1000 + Number(m[3] || 0)) + 250;
+  return null;
+}
 
 const REFUSED_HEADERS = ['authorization', 'x-api-key', 'api-key'];
 const RETURNED_HEADERS = ['content-type', 'cache-control'];
@@ -197,26 +210,48 @@ export default {
     waitUntil(kvAdd(env, ipKey, 1, 3600));
 
     const timeoutMs = num(env, 'UPSTREAM_TIMEOUT_MS', DEFAULTS.UPSTREAM_TIMEOUT_MS);
-    for (const p of providerConfig(env)) {
-      const reason = await unavailableReason(env, p, day);
-      if (reason) continue;
+    const maxWaitMs = num(env, 'RETRY_MAX_WAIT_MS', DEFAULTS.RETRY_MAX_WAIT_MS);
+    const maxRetries = num(env, 'RETRIES_ON_429', DEFAULTS.RETRIES_ON_429);
+    // One attempt at one provider: the answer to pass on, or null to move on. A 429 that
+    // says it resets soon (Groq's free tier: 8,000 tokens a minute) is kept for later.
+    const waiting = []; // { p, at }
+    const attempt = async (p) => {
       let res;
       try {
         res = await callProvider(env, p, payload, timeoutMs);
       } catch (err) {
         console.log(`provider ${p.id} failed: ${err?.name === 'AbortError' ? 'timeout' : 'network error'}`);
-        continue;
+        return null;
       }
-      if (!res.ok) {
-        console.log(`provider ${p.id} answered HTTP ${res.status}`);
-        try { await res.body?.cancel(); } catch { /* already closed */ }
-        continue;
-      }
+      if (res.ok) return res;
+      const wait = res.status === 429 ? retryAfterMs(res) : null;
+      if (wait !== null && wait <= maxWaitMs) waiting.push({ p, at: Date.now() + wait });
+      console.log(`provider ${p.id} answered HTTP ${res.status}${wait !== null && wait <= maxWaitMs ? `; free again in ${wait} ms` : ''}`);
+      try { await res.body?.cancel(); } catch { /* already closed */ }
+      return null;
+    };
+    const answer = (p, res) => {
       waitUntil(kvAdd(env, `prov:${p.id}:req:${day}`, 1, 2 * 86400));
       const headers = new Headers(corsHeaders(origin));
       for (const h of RETURNED_HEADERS) if (res.headers.get(h)) headers.set(h, res.headers.get(h));
       headers.set('X-Nsdeploy-LLM-Route', 'publisher-funded');
       return new Response(res.body, { status: 200, headers });
+    };
+
+    // First pass: each provider in order, moving on at once from any failure.
+    for (const p of providerConfig(env)) {
+      if (await unavailableReason(env, p, day)) continue;
+      const res = await attempt(p);
+      if (res) return answer(p, res);
+    }
+    // All failed. If some were only rate-limited for a moment, wait for the one free
+    // soonest and try it again (with jitter, so parallel calls spread out).
+    for (let round = 0; round < maxRetries && waiting.length; round++) {
+      waiting.sort((a, b) => a.at - b.at);
+      const { p, at } = waiting.shift();
+      await new Promise((r) => setTimeout(r, Math.max(0, at - Date.now()) + Math.floor(Math.random() * 1000)));
+      const res = await attempt(p);
+      if (res) return answer(p, res);
     }
     return busyResponse(origin, stream, 'all-unavailable');
   },

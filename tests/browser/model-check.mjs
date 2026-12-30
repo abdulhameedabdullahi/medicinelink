@@ -3,6 +3,7 @@
 //   node tests/browser/model-check.mjs                 the router's own chain (src/providers.js)
 //   node tests/browser/model-check.mjs --candidates    plus other free/paid candidates
 //   node tests/browser/model-check.mjs --models z-ai/glm-5.3:free,groq:openai/gpt-oss-120b
+//   node tests/browser/model-check.mjs --models chain:all,chain:groq   the whole chain, or the Groq slots, as the router runs them
 //
 // Needs real keys: OPENROUTER_API_KEY and GROQ_API_KEY in router/.dev.vars (git-ignored)
 // or in the environment.
@@ -51,6 +52,8 @@ function targets() {
     if (args.includes('--candidates')) for (const c of CANDIDATES) if (!list.includes(c)) list.push(c);
   }
   return list.map((label) => {
+    if (label === 'chain:all') return { label, slots: PROVIDERS.map((p) => p.id), slot: PROVIDERS[0].id, model: 'chain' };
+    if (label === 'chain:groq') return { label, slots: PROVIDERS.filter((p) => p.secret === 'GROQ_API_KEY').map((p) => p.id), slot: 'GROQ', model: 'chain' };
     if (label.startsWith('groq:')) return { label, slot: 'GROQ', model: label.slice(5) };
     const free = label.endsWith(':free') || label === 'openrouter/free';
     return { label, slot: free ? 'OPENROUTER_FREE_1' : 'OPENROUTER_PAID', model: label };
@@ -71,7 +74,7 @@ globalThis.fetch = async (url, init) => {
   try { res = await realFetch(url, init); } catch (err) { rec.error = err.name === 'AbortError' ? 'timeout' : err.message; throw err; }
   rec.status = res.status;
   res.clone().text().then((text) => {
-    if (!res.ok) { rec.error = text.slice(0, 300); return; }
+    if (!res.ok) { rec.error = text.slice(0, 300); if (process.env.MC_DEBUG) console.log("   upstream error:", text.slice(0, 400)); return; }
     const served = text.match(/"model"\s*:\s*"([^"]+)"/);
     if (served) rec.served = served[1];
     // Streamed: each tool call starts with an "id" inside "tool_calls"; plain JSON: count entries.
@@ -92,16 +95,17 @@ for (const port of [...SITES.map((s) => s.port), 8787]) {
 const servers = SITES.map(({ port, dir, name }) => createServer(dir, port, name));
 const fromShell = Object.fromEntries(['OPENROUTER_API_KEY', 'GROQ_API_KEY'].filter((k) => process.env[k]).map((k) => [k, process.env[k]]));
 const { server: workerServer, env, providers } = await startWorker(8787, { IP_REQUESTS_PER_HOUR: '100000', ...fromShell });
-const keyFor = { OPENROUTER_FREE_1: 'OPENROUTER_API_KEY', OPENROUTER_PAID: 'OPENROUTER_API_KEY', GROQ: 'GROQ_API_KEY' };
+const keyFor = Object.fromEntries(PROVIDERS.map((p) => [p.id, p.secret]));
 console.log(`keys found: ${providers.join(', ') || 'none'}`);
 
 /** Enable only `slot`, running `model`. */
-function onlyThis({ slot, model }) {
+function onlyThis({ slot, slots, model }) {
+  const on = slots || [slot];
   for (const p of PROVIDERS) {
-    env[`${p.id}_DAILY_REQUESTS`] = p.id === slot ? '100000' : '0';
+    env[`${p.id}_DAILY_REQUESTS`] = on.includes(p.id) ? '100000' : '0';
     delete env[`${p.id}_MODEL`];
   }
-  env[`${slot}_MODEL`] = model;
+  if (!slots) env[`${slot}_MODEL`] = model;
   env[`${slot}_DAILY_USD`] = '5';
   env.RL_KV = memoryKv();
 }
@@ -145,7 +149,7 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: proces
 try {
   for (const t of targets()) {
     console.log(`\n── ${t.label}`);
-    if (!env[keyFor[t.slot]]) {
+    if (!t.slots && !env[keyFor[t.slot]]) {
       console.log(`   SKIP: no ${keyFor[t.slot]} (router/.dev.vars or environment)`);
       results.push({ ...t, verdict: 'SKIP', why: `no ${keyFor[t.slot]}` });
       continue;
@@ -161,7 +165,7 @@ try {
     const failed = calls.filter((c) => c.status !== 200);
     const toolCalls = ok.reduce((n, c) => n + c.toolCalls, 0);
     const served = [...new Set(ok.map((c) => c.served).filter(Boolean))];
-    const foreign = t.model === 'openrouter/free' ? [] : served.filter((s) => !sameModel(s, t.model));
+    const foreign = t.model === 'openrouter/free' || t.slots ? [] : served.filter((s) => !sameModel(s, t.model));
     const byName = Object.fromEntries(run.rows.map((r) => [r.name, r.badge]));
     const rowProblems = Object.entries(EXPECTED).filter(([n, b]) => byName[n] !== b).map(([n, b]) => `${n}: ${byName[n] || 'missing'} (file: ${b})`);
     const mismatches = (run.trace.match(/model said/g) || []).length;
@@ -175,12 +179,13 @@ try {
     if (run.errors.length) why.push(`page errors: ${run.errors.slice(0, 2).join(' | ')}`);
     // Failed calls alone do not fail a model when the search still completed correctly.
     const verdict = !run.timedOut && !rowProblems.length && toolCalls > 0 && !foreign.length ? 'PASS' : 'FAIL';
-    const r = { ...t, verdict, why: why.join(' · '), seconds: Math.round((Date.now() - started) / 1000), modelCalls: calls.length, okCalls: ok.length, toolCalls, mismatches, served, rows: run.rows, shot: run.shot };
+    const r = { ...t, verdict, why: why.join(' · '), seconds: Math.round((Date.now() - started) / 1000), modelCalls: calls.length, okCalls: ok.length, toolCalls, mismatches, served, rows: run.rows, shot: run.shot, traceEnd: run.trace.replace(/\s+/g, ' ').slice(-700) };
     results.push(r);
     console.log(`   ${verdict}  ${r.seconds}s  calls ${ok.length}/${calls.length} ok  tool calls ${toolCalls}  corrected rows ${mismatches}`);
     console.log(`   rows: ${run.rows.map((x) => `${x.name}=${x.badge}`).join(' | ') || 'none'}`);
     if (r.why) console.log(`   ${r.why}`);
     if (served.length) console.log(`   answered by: ${served.join(', ')}`);
+    if (verdict === 'FAIL' && process.env.MC_DEBUG) console.log(`   trace end: ${r.traceEnd}`);
   }
 } finally {
   await browser.close();
