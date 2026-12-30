@@ -38,6 +38,7 @@ const CANDIDATES = [
   'nvidia/nemotron-3.5-lightning:free', 'prime-intellect/intellect-4:free', 'particle-ai/particle-1:free',
   'recursive/flint-v1.1:free', 'scaledown/toolcall:free',
   'anthropic/claude-haiku-5.5', 'openai/gpt-6-luna',
+  'openrouter/free',
   'groq:openai/gpt-oss-120b',
 ];
 
@@ -51,7 +52,8 @@ function targets() {
   }
   return list.map((label) => {
     if (label.startsWith('groq:')) return { label, slot: 'GROQ', model: label.slice(5) };
-    return { label, slot: label.endsWith(':free') ? 'OPENROUTER_FREE_1' : 'OPENROUTER_PAID', model: label };
+    const free = label.endsWith(':free') || label === 'openrouter/free';
+    return { label, slot: free ? 'OPENROUTER_FREE_1' : 'OPENROUTER_PAID', model: label };
   });
 }
 
@@ -159,7 +161,7 @@ try {
     const failed = calls.filter((c) => c.status !== 200);
     const toolCalls = ok.reduce((n, c) => n + c.toolCalls, 0);
     const served = [...new Set(ok.map((c) => c.served).filter(Boolean))];
-    const foreign = served.filter((s) => !sameModel(s, t.model));
+    const foreign = t.model === 'openrouter/free' ? [] : served.filter((s) => !sameModel(s, t.model));
     const byName = Object.fromEntries(run.rows.map((r) => [r.name, r.badge]));
     const rowProblems = Object.entries(EXPECTED).filter(([n, b]) => byName[n] !== b).map(([n, b]) => `${n}: ${byName[n] || 'missing'} (file: ${b})`);
     const mismatches = (run.trace.match(/model said/g) || []).length;
@@ -178,6 +180,7 @@ try {
     console.log(`   ${verdict}  ${r.seconds}s  calls ${ok.length}/${calls.length} ok  tool calls ${toolCalls}  corrected rows ${mismatches}`);
     console.log(`   rows: ${run.rows.map((x) => `${x.name}=${x.badge}`).join(' | ') || 'none'}`);
     if (r.why) console.log(`   ${r.why}`);
+    if (served.length) console.log(`   answered by: ${served.join(', ')}`);
   }
 } finally {
   await browser.close();
@@ -205,7 +208,7 @@ const md = [
   'Search "Amlodipine 5 mg" in the real patient app, one model at a time (no fallback).', '',
   '| Model | Slot | Result | Time | Model calls ok | Tool calls | Rows corrected from files | Notes |',
   '|---|---|---|---|---|---|---|---|',
-  ...results.map((r) => `| \`${r.label}\` | ${r.slot} | **${r.verdict}** | ${r.seconds ?? '–'}s | ${r.okCalls ?? '–'}/${r.modelCalls ?? '–'} | ${r.toolCalls ?? '–'} | ${r.mismatches ?? '–'} | ${(r.why || '').replace(/\|/g, '/')} |`),
+  ...results.map((r) => `| \`${r.label}\` | ${r.slot} | **${r.verdict}** | ${r.seconds ?? '–'}s | ${r.okCalls ?? '–'}/${r.modelCalls ?? '–'} | ${r.toolCalls ?? '–'} | ${r.mismatches ?? '–'} | ${[r.why, r.served?.length ? `answered by ${r.served.join(', ')}` : ''].filter(Boolean).join(' · ').replace(/\|/g, '/')} |`),
   '',
 ];
 fs.writeFileSync(path.join(OUT, 'REPORT.md'), md.join('\n'));
