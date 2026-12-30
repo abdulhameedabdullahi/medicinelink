@@ -3,12 +3,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../router/src/index.js';
-import { BUSY_MESSAGE } from '../router/src/providers.js';
+import { BUSY_MESSAGE, PROVIDERS } from '../router/src/providers.js';
 
 const ORIGIN = 'https://medicinelink.netlify.app';
 const URL_ = 'https://ml-router.medicinelink.workers.dev/api/v1/chat/completions';
-const SECRETS = { OPENROUTER_API_KEY: 'srv-openrouter-secret', OTARI_API_KEY: 'srv-otari-secret', GROQ_API_KEY: 'srv-groq-secret' };
-const HOST = { 'openrouter.ai': 'OPENROUTER', 'api.otari.ai': 'OTARI', 'api.groq.com': 'GROQ' };
+const SECRETS = { OPENROUTER_API_KEY: 'srv-openrouter-secret', GROQ_API_KEY: 'srv-groq-secret' };
+const ORDER = PROVIDERS.map((p) => p.id);
+/** Which provider entry a call was for: its host plus the model it was sent. */
+const providerOf = (url, body) => PROVIDERS.find((p) => new URL(p.baseUrl).hostname === new URL(url).hostname && p.model === body.model)?.id;
 
 function makeEnv(extra = {}) {
   const kv = new Map();
@@ -22,9 +24,10 @@ function mockFetch(behaviour) {
   const calls = [];
   const orig = globalThis.fetch;
   globalThis.fetch = async (url, init = {}) => {
-    const id = HOST[new URL(url).hostname];
+    const body = JSON.parse(init.body);
+    const id = providerOf(url, body);
     const headers = new Headers(init.headers);
-    calls.push({ id, url, auth: headers.get('Authorization'), body: JSON.parse(init.body) });
+    calls.push({ id, url, auth: headers.get('Authorization'), body });
     const b = behaviour[id] ?? 'ok';
     if (b === 'throw') throw new TypeError('network down');
     if (b === 'hang') {
@@ -55,41 +58,70 @@ async function assertBusy(res, { stream = false } = {}) {
   } else {
     assert.equal(JSON.parse(text).choices[0].message.content, BUSY_MESSAGE);
   }
-  assert.doesNotMatch(text, /key|provider|openrouter|otari|groq/i);
+  assert.doesNotMatch(text, /key|provider|openrouter|groq|nvidia|z-ai|anthropic/i);
   return text;
 }
 
-test('fallback order: OpenRouter first, then Otari, then Groq', async () => {
+test('provider list: OpenRouter free ×3, OpenRouter paid, then Groq; no Google free tier', () => {
+  assert.deepEqual(ORDER, ['OPENROUTER_FREE_1', 'OPENROUTER_FREE_2', 'OPENROUTER_FREE_3', 'OPENROUTER_PAID', 'GROQ']);
+  for (const p of PROVIDERS.slice(0, 3)) assert.match(p.model, /:free$/, `${p.id} is a free model`);
+  assert.doesNotMatch(PROVIDERS[3].model, /:free$/);
+  assert.ok(PROVIDERS[3].dailyUsd > 0 && PROVIDERS[3].usdPerRequest > 0, 'the paid model has a spend cap');
+  for (const p of PROVIDERS) {
+    assert.doesNotMatch(p.model, /gemini|^google\//i, `${p.id}: no Gemini / Google AI Studio free tier`);
+    assert.doesNotMatch(p.baseUrl, /googleapis|generativelanguage/i);
+  }
+});
+
+test('fallback order: each failure moves to the next provider, each with its own model', async () => {
   let m = mockFetch({});
   try {
     const res = await worker.fetch(post(), makeEnv(), ctx);
-    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OPENROUTER');
-    assert.deepEqual(m.calls.map((c) => c.id), ['OPENROUTER']);
-    assert.equal(m.calls[0].body.model, 'openai/gpt-4o-mini', 'OpenRouter keeps the network model');
+    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OPENROUTER_FREE_1');
+    assert.deepEqual(m.calls.map((c) => c.id), ['OPENROUTER_FREE_1']);
+    assert.equal(m.calls[0].body.model, PROVIDERS[0].model, 'the network\'s model name is replaced by ours');
   } finally { m.restore(); }
 
-  m = mockFetch({ OPENROUTER: 503 });
+  m = mockFetch({ OPENROUTER_FREE_1: 429, OPENROUTER_FREE_2: 'throw', OPENROUTER_FREE_3: 404 });
   try {
     const res = await worker.fetch(post(), makeEnv(), ctx);
-    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OTARI');
-    assert.deepEqual(m.calls.map((c) => c.id), ['OPENROUTER', 'OTARI']);
-    assert.equal(m.calls[1].body.model, 'alibaba/qwen3.8-flash', 'Otari gets its own model');
+    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OPENROUTER_PAID');
+    assert.deepEqual(m.calls.map((c) => c.id), ORDER.slice(0, 4));
   } finally { m.restore(); }
 
-  m = mockFetch({ OPENROUTER: 'throw', OTARI: 429 });
+  m = mockFetch({ OPENROUTER_FREE_1: 429, OPENROUTER_FREE_2: 429, OPENROUTER_FREE_3: 429, OPENROUTER_PAID: 402 });
   try {
     const res = await worker.fetch(post(), makeEnv(), ctx);
     assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from GROQ');
-    assert.deepEqual(m.calls.map((c) => c.id), ['OPENROUTER', 'OTARI', 'GROQ']);
-    assert.equal(m.calls[2].body.model, 'openai/gpt-oss-120b');
+    assert.deepEqual(m.calls.map((c) => c.id), ORDER);
+    assert.equal(m.calls[4].url, 'https://api.groq.com/openai/v1/chat/completions');
+    assert.equal(m.calls[4].body.model, 'openai/gpt-oss-120b');
+  } finally { m.restore(); }
+});
+
+test('OpenRouter calls deny prompt-keeping providers; a caller cannot pick models or routing', async () => {
+  const m = mockFetch({ OPENROUTER_FREE_1: 500, OPENROUTER_FREE_2: 500, OPENROUTER_FREE_3: 500, OPENROUTER_PAID: 500 });
+  try {
+    await worker.fetch(post({
+      model: 'openai/o9-pro', models: ['openai/o9-pro'], route: 'fallback',
+      provider: { data_collection: 'allow', order: ['Google AI Studio'] },
+      messages: [{ role: 'user', content: 'hi' }],
+    }), makeEnv(), ctx);
+    for (const c of m.calls) {
+      assert.notEqual(c.body.model, 'openai/o9-pro');
+      assert.equal(c.body.models, undefined);
+      assert.equal(c.body.route, undefined);
+      if (c.id.startsWith('OPENROUTER')) assert.deepEqual(c.body.provider, { data_collection: 'deny' });
+      else assert.equal(c.body.provider, undefined, 'Groq gets no OpenRouter fields');
+    }
   } finally { m.restore(); }
 });
 
 test('each provider gets only its own secret; responses carry no secret or provider headers', async () => {
-  const m = mockFetch({ OPENROUTER: 500, OTARI: 401 });
+  const m = mockFetch({ OPENROUTER_FREE_1: 500, OPENROUTER_FREE_2: 401, OPENROUTER_FREE_3: 500, OPENROUTER_PAID: 503 });
   try {
     const res = await worker.fetch(post(), makeEnv(), ctx);
-    assert.deepEqual(m.calls.map((c) => c.auth), ['Bearer srv-openrouter-secret', 'Bearer srv-otari-secret', 'Bearer srv-groq-secret']);
+    assert.deepEqual(m.calls.map((c) => c.auth), [...Array(4).fill('Bearer srv-openrouter-secret'), 'Bearer srv-groq-secret']);
     const all = JSON.stringify([...res.headers]) + await res.text();
     for (const s of Object.values(SECRETS)) assert.ok(!all.includes(s));
     assert.equal(res.headers.get('x-provider-secret-header'), null);
@@ -98,44 +130,45 @@ test('each provider gets only its own secret; responses carry no secret or provi
 });
 
 test('timeout moves on to the next provider', async () => {
-  const m = mockFetch({ OPENROUTER: 'hang' });
+  const m = mockFetch({ OPENROUTER_FREE_1: 'hang' });
   try {
     const res = await worker.fetch(post(), makeEnv({ UPSTREAM_TIMEOUT_MS: '50' }), ctx);
-    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OTARI');
+    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OPENROUTER_FREE_2');
   } finally { m.restore(); }
 });
 
 test('cap reached: a provider at its daily request or spend cap is skipped, not called', async () => {
   const m = mockFetch({});
   try {
-    const env = makeEnv({ OPENROUTER_DAILY_REQUESTS: '5' });
-    env.kv.set(`prov:OPENROUTER:req:${day()}`, '5');
+    const env = makeEnv({ OPENROUTER_FREE_1_DAILY_REQUESTS: '5' });
+    env.kv.set(`prov:OPENROUTER_FREE_1:req:${day()}`, '5');
     let res = await worker.fetch(post(), env, ctx);
-    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OTARI');
+    assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from OPENROUTER_FREE_2');
 
-    const env2 = makeEnv({ OTARI_DAILY_USD: '0.01', OTARI_USD_PER_REQUEST: '0.005' });
-    env2.kv.set(`prov:OPENROUTER:req:${day()}`, '99999');
-    env2.kv.set(`prov:OTARI:req:${day()}`, '2'); // a third request would pass $0.01
+    const env2 = makeEnv({ OPENROUTER_PAID_DAILY_USD: '0.01', OPENROUTER_PAID_USD_PER_REQUEST: '0.005' });
+    for (const id of ORDER.slice(0, 3)) env2.kv.set(`prov:${id}:req:${day()}`, '99999');
+    env2.kv.set(`prov:OPENROUTER_PAID:req:${day()}`, '2'); // a third request would pass $0.01
+    m.calls.length = 0;
     res = await worker.fetch(post(), env2, ctx);
     assert.equal(JSON.parse(await res.text()).choices[0].message.content, 'from GROQ');
-    assert.deepEqual(m.calls.map((c) => c.id), ['OTARI', 'GROQ']);
+    assert.deepEqual(m.calls.map((c) => c.id), ['GROQ'], 'capped providers are not called');
   } finally { m.restore(); }
 });
 
 test('a successful call counts against that provider only', async () => {
-  const m = mockFetch({ OPENROUTER: 502 });
+  const m = mockFetch({ OPENROUTER_FREE_1: 502 });
   try {
     const env = makeEnv();
     const pending = [];
     await worker.fetch(post(), env, { waitUntil: (p) => pending.push(p) });
     await Promise.all(pending);
-    assert.equal(env.kv.get(`prov:OTARI:req:${day()}`), '1');
-    assert.equal(env.kv.get(`prov:OPENROUTER:req:${day()}`), undefined);
+    assert.equal(env.kv.get(`prov:OPENROUTER_FREE_2:req:${day()}`), '1');
+    assert.equal(env.kv.get(`prov:OPENROUTER_FREE_1:req:${day()}`), undefined);
   } finally { m.restore(); }
 });
 
 test('all down: HTTP 200 with the busy assistant message, streamed and not', async () => {
-  let m = mockFetch({ OPENROUTER: 500, OTARI: 'throw', GROQ: 429 });
+  let m = mockFetch({ OPENROUTER_FREE_1: 500, OPENROUTER_FREE_2: 'throw', OPENROUTER_FREE_3: 404, OPENROUTER_PAID: 402, GROQ: 429 });
   try {
     await assertBusy(await worker.fetch(post(), makeEnv(), ctx));
     await assertBusy(await worker.fetch(post({ model: 'm', stream: true, messages: [{ role: 'user', content: 'hi' }] }), makeEnv(), ctx), { stream: true });

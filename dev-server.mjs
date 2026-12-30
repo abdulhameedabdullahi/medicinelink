@@ -258,7 +258,7 @@ export async function startWorker(port = WORKER_PORT, extraEnv = {}) {
   const devVars = readDevVars();
   // Local testing makes many requests from one address; production keeps the strict limit.
   const env = { HOLD_CREATES_PER_HOUR: '500', ...DEMO_PINS, ...devVars, ...extraEnv, RL_KV: memoryKv() };
-  const providers = ['OPENROUTER_API_KEY', 'OTARI_API_KEY', 'GROQ_API_KEY'].filter(k => env[k]);
+  const providers = ['OPENROUTER_API_KEY', 'GROQ_API_KEY'].filter(k => env[k]);
   const server = http.createServer(async (req, res) => {
     try {
       const chunks = [];

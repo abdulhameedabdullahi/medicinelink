@@ -2,7 +2,8 @@
 //
 // The sites' manifests name this worker as llm_router.base_url with publisher_funded:
 // true, so visitors never need a key. It forwards POST /api/v1/chat/completions to the
-// first provider that is available, in order: OpenRouter → Otari → Groq.
+// first provider that is available, in order (src/providers.js): three OpenRouter free
+// models, a paid OpenRouter model, then Groq's free tier.
 //
 // - Each provider's key is its own worker secret (wrangler secret put …). A provider
 //   whose secret is not set is skipped. No key is ever in this file, a log or a response.
@@ -114,8 +115,10 @@ function busyResponse(origin, stream, reason) {
 
 /** POST one request body to one provider; resolves once the provider starts answering. */
 async function callProvider(env, p, payload, timeoutMs) {
-  const body = { ...payload };
-  if (p.model) body.model = p.model;
+  // The model and OpenRouter routing are ours: a caller cannot pick a model, a fallback
+  // list or a provider that keeps prompts.
+  const { models, provider, route, ...rest } = payload;
+  const body = { ...rest, ...(p.extraBody || {}), model: p.model };
   const headers = new Headers({ 'Content-Type': 'application/json', Authorization: `Bearer ${env[p.secret]}` });
   for (const [k, v] of Object.entries(p.extraHeaders || {})) headers.set(k, v);
   const controller = new AbortController();

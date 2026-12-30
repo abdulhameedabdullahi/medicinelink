@@ -69,16 +69,15 @@ You type each value yourself, in `router/`: `npx wrangler secret put <NAME>`.
 
 | Secret | What it is |
 |---|---|
-| `OPENROUTER_API_KEY` | The first model provider. |
-| `OTARI_API_KEY` | The second provider, used if the first fails (optional). |
-| `GROQ_API_KEY` | The third provider (optional). |
+| `OPENROUTER_API_KEY` | OpenRouter: three free models, then a paid model as last resort (one key for all four). Put a little credit on the account: the paid model needs it, and free models allow 1,000 calls a day instead of 50 once the account has bought $10 of credit. |
+| `GROQ_API_KEY` | Groq free tier, used when every OpenRouter model fails. |
 | `PIN_PHARMACY_1` | The Requests-screen PIN for Al-Hasan Pharmacy (sample). |
 | `PIN_PHARMACY_2` | The PIN for Fatima's Chemist (sample). |
 | `PIN_PHARMACY_3` | The PIN for Unity Pharmacy (sample). |
 
 For the demo, the PINs must match `demo_pin` in each sample pharmacy's `profile.json` (482193, 593204 and 604315), because the Requests screen fills that value in for judges. If a PIN secret is missing, that pharmacy's Requests screen says the service is not set up. Holds are still accepted, but nobody can answer them.
 
-Optional variables (`[vars]` in `wrangler.toml`): daily caps per provider, models, `IP_REQUESTS_PER_HOUR`, `HOLD_CREATES_PER_HOUR` (default 10) and `PIN_FAILURES_PER_HOUR` (default 10).
+Optional variables (`[vars]` in `wrangler.toml`): daily caps per provider (`OPENROUTER_FREE_1`…`_3`, `OPENROUTER_PAID`, `GROQ`), models, `IP_REQUESTS_PER_HOUR`, `HOLD_CREATES_PER_HOUR` (default 10) and `PIN_FAILURES_PER_HOUR` (default 10).
 
 ## 3. CORS, CSP and frames
 
