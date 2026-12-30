@@ -4,7 +4,8 @@ import { REGISTER_LIMIT } from '../brand/register-wording.js';
 import { initConsent, grantedHosts } from './consent.js';
 import { BUSY_MESSAGE } from '../brand/quiet-chat.js';
 import { verifyRows, findInjection } from './verify.js';
-import { loadPeers } from './peers.js';
+
+import { loadPeers, resolvePeer } from './peers.js';
 import { initHold, pharmacistTarget } from './hold.js';
 
 const searchForm = document.getElementById('search-form');
@@ -63,7 +64,25 @@ async function fetchPharmacyFiles(rows) {
 let pendingRender = Promise.resolve();
 document.addEventListener('ml-show-results', (e) => { pendingRender = pendingRender.then(() => showResults(e.detail)).catch((err) => console.error(err)); });
 
-async function showResults({ query, results }) {
+// The fields a model-made row may set. Everything else (price, phone, address, update
+// time) comes from the pharmacy's own files in verifyRows.
+const ROW_FIELDS = ['medicine_name', 'strength', 'form', 'availability', 'nafdac_number', 'nafdac_status'];
+
+/** Each row named by its pharmacy's links.json label, whatever the model called it. */
+async function namedRows(results) {
+  const { peers } = await peersReady;
+  return results.map((row) => {
+    const out = {};
+    for (const k of ROW_FIELDS) if (row[k] !== undefined) out[k] = row[k];
+    const peer = resolvePeer(peers, row);
+    out.pharmacy_name = peer ? peer.label : String(row.pharmacy_name || row.pharmacy || 'Unknown pharmacy');
+    if (peer && row.pharmacy !== peer.slot) addTrace({ type: 'peer-check', origin: peer.origin, purpose: `model named the pharmacy "${row.pharmacy || row.pharmacy_name}" — matched to ${peer.label}` });
+    return out;
+  });
+}
+
+async function showResults({ query, results: raw }) {
+  const results = await namedRows(raw);
   const files = await fetchPharmacyFiles(results);
   const { rows, flags } = verifyRows(results, files, { from: AREAS[area] });
   for (const f of flags) {

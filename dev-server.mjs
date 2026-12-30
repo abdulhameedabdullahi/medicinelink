@@ -22,6 +22,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -253,12 +254,41 @@ export function memoryKv() {
   };
 }
 
+/**
+ * The real Workers AI binding for local runs, through wrangler's platform proxy and the
+ * developer's own `wrangler login` (no key). Only with WORKERS_AI=1, so ordinary local
+ * runs and tests never call Cloudflare. Null when wrangler is missing or not logged in.
+ */
+export async function workersAiBinding() {
+  if (process.env.WORKERS_AI !== '1') return null;
+  try {
+    const routerDir = path.join(__dirname, 'router');
+    const wrangler = createRequire(path.join(routerDir, 'package.json'))('wrangler');
+    const proxy = await wrangler.getPlatformProxy({ configPath: path.join(routerDir, 'wrangler.toml'), persist: false });
+    const ai = proxy.env.AI;
+    try {
+      await ai.run('@cf/zai-org/glm-4.7-flash', { messages: [{ role: 'user', content: 'ok' }], max_completion_tokens: 1 });
+    } catch (err) {
+      if (/not logged in|authenticat/i.test(String(err?.message))) {
+        console.log('  Workers AI: not logged in. Run: cd router && npx wrangler login');
+        await proxy.dispose();
+        return null;
+      }
+    }
+    return { ai, dispose: () => proxy.dispose() };
+  } catch (err) {
+    console.log(`  Workers AI: unavailable locally (${String(err?.message || err).slice(0, 120)})`);
+    return null;
+  }
+}
+
 export async function startWorker(port = WORKER_PORT, extraEnv = {}) {
   const { default: worker } = await import('./router/src/index.js');
   const devVars = readDevVars();
+  const wai = await workersAiBinding();
   // Local testing makes many requests from one address; production keeps the strict limit.
-  const env = { HOLD_CREATES_PER_HOUR: '500', ...DEMO_PINS, ...devVars, ...extraEnv, RL_KV: memoryKv() };
-  const providers = ['OPENROUTER_API_KEY', 'GROQ_API_KEY'].filter(k => env[k]);
+  const env = { HOLD_CREATES_PER_HOUR: '500', ...DEMO_PINS, ...devVars, ...extraEnv, RL_KV: memoryKv(), ...(wai ? { AI: wai.ai } : {}) };
+  const providers = [...['OPENROUTER_API_KEY', 'GROQ_API_KEY'].filter(k => env[k]), ...(wai ? ['Workers AI'] : [])];
   const server = http.createServer(async (req, res) => {
     try {
       const chunks = [];
@@ -279,6 +309,7 @@ export async function startWorker(port = WORKER_PORT, extraEnv = {}) {
     }
   });
   await new Promise((resolve) => server.listen(port, resolve));
+  server.on('close', () => wai?.dispose());
   return { server, env, providers };
 }
 

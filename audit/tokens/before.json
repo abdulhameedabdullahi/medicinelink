@@ -1,0 +1,294 @@
+{
+  "at": "2026-12-30T08:38:23.425Z",
+  "rows": [
+    "Fatima's Chemist=Has it",
+    "Unity Pharmacy=Few left",
+    "Al-Hasan Pharmacy=Not today"
+  ],
+  "seconds": 2.476,
+  "total": {
+    "calls": 18,
+    "promptTokens": 26275,
+    "maxTokens": 0
+  },
+  "byAgent": {
+    "coordinator": {
+      "calls": 4,
+      "promptTokens": 13533,
+      "maxTokens": 0
+    },
+    "pharmacy_desk": {
+      "calls": 6,
+      "promptTokens": 5524,
+      "maxTokens": 0
+    },
+    "stock_desk": {
+      "calls": 6,
+      "promptTokens": 4828,
+      "maxTokens": 0
+    },
+    "checker_desk": {
+      "calls": 2,
+      "promptTokens": 2390,
+      "maxTokens": 0
+    }
+  },
+  "calls": [
+    {
+      "agent": "coordinator",
+      "messages": 2,
+      "tools": [
+        "pharmacy_1",
+        "pharmacy_2",
+        "pharmacy_3",
+        "nafdac_checker",
+        "website_show_results",
+        "render_cruse"
+      ],
+      "systemTokens": 1680,
+      "messagesTokens": 1716,
+      "toolsTokens": 796,
+      "promptTokens": 2512,
+      "maxTokens": null
+    },
+    {
+      "agent": "pharmacy_desk",
+      "messages": 2,
+      "tools": [
+        "stock_desk",
+        "hold_desk",
+        "website_get_store_info"
+      ],
+      "systemTokens": 504,
+      "messagesTokens": 537,
+      "toolsTokens": 230,
+      "promptTokens": 767,
+      "maxTokens": null
+    },
+    {
+      "agent": "stock_desk",
+      "messages": 2,
+      "tools": [
+        "website_get_stock",
+        "website_get_store_info"
+      ],
+      "systemTokens": 422,
+      "messagesTokens": 455,
+      "toolsTokens": 178,
+      "promptTokens": 633,
+      "maxTokens": null
+    },
+    {
+      "agent": "pharmacy_desk",
+      "messages": 2,
+      "tools": [
+        "stock_desk",
+        "hold_desk",
+        "website_get_store_info"
+      ],
+      "systemTokens": 503,
+      "messagesTokens": 536,
+      "toolsTokens": 230,
+      "promptTokens": 766,
+      "maxTokens": null
+    },
+    {
+      "agent": "stock_desk",
+      "messages": 2,
+      "tools": [
+        "website_get_stock",
+        "website_get_store_info"
+      ],
+      "systemTokens": 422,
+      "messagesTokens": 455,
+      "toolsTokens": 178,
+      "promptTokens": 633,
+      "maxTokens": null
+    },
+    {
+      "agent": "stock_desk",
+      "messages": 5,
+      "tools": [
+        "website_get_stock",
+        "website_get_store_info"
+      ],
+      "systemTokens": 422,
+      "messagesTokens": 795,
+      "toolsTokens": 178,
+      "promptTokens": 973,
+      "maxTokens": null
+    },
+    {
+      "agent": "pharmacy_desk",
+      "messages": 4,
+      "tools": [
+        "stock_desk",
+        "hold_desk",
+        "website_get_store_info"
+      ],
+      "systemTokens": 504,
+      "messagesTokens": 840,
+      "toolsTokens": 230,
+      "promptTokens": 1070,
+      "maxTokens": null
+    },
+    {
+      "agent": "pharmacy_desk",
+      "messages": 2,
+      "tools": [
+        "stock_desk",
+        "hold_desk",
+        "website_get_store_info"
+      ],
+      "systemTokens": 503,
+      "messagesTokens": 536,
+      "toolsTokens": 230,
+      "promptTokens": 766,
+      "maxTokens": null
+    },
+    {
+      "agent": "stock_desk",
+      "messages": 2,
+      "tools": [
+        "website_get_stock",
+        "website_get_store_info"
+      ],
+      "systemTokens": 421,
+      "messagesTokens": 454,
+      "toolsTokens": 178,
+      "promptTokens": 632,
+      "maxTokens": null
+    },
+    {
+      "agent": "stock_desk",
+      "messages": 5,
+      "tools": [
+        "website_get_stock",
+        "website_get_store_info"
+      ],
+      "systemTokens": 422,
+      "messagesTokens": 805,
+      "toolsTokens": 178,
+      "promptTokens": 983,
+      "maxTokens": null
+    },
+    {
+      "agent": "pharmacy_desk",
+      "messages": 4,
+      "tools": [
+        "stock_desk",
+        "hold_desk",
+        "website_get_store_info"
+      ],
+      "systemTokens": 503,
+      "messagesTokens": 853,
+      "toolsTokens": 230,
+      "promptTokens": 1083,
+      "maxTokens": null
+    },
+    {
+      "agent": "stock_desk",
+      "messages": 5,
+      "tools": [
+        "website_get_stock",
+        "website_get_store_info"
+      ],
+      "systemTokens": 421,
+      "messagesTokens": 796,
+      "toolsTokens": 178,
+      "promptTokens": 974,
+      "maxTokens": null
+    },
+    {
+      "agent": "pharmacy_desk",
+      "messages": 4,
+      "tools": [
+        "stock_desk",
+        "hold_desk",
+        "website_get_store_info"
+      ],
+      "systemTokens": 503,
+      "messagesTokens": 842,
+      "toolsTokens": 230,
+      "promptTokens": 1072,
+      "maxTokens": null
+    },
+    {
+      "agent": "coordinator",
+      "messages": 6,
+      "tools": [
+        "pharmacy_1",
+        "pharmacy_2",
+        "pharmacy_3",
+        "nafdac_checker",
+        "website_show_results",
+        "render_cruse"
+      ],
+      "systemTokens": 1680,
+      "messagesTokens": 2619,
+      "toolsTokens": 796,
+      "promptTokens": 3415,
+      "maxTokens": null
+    },
+    {
+      "agent": "checker_desk",
+      "messages": 2,
+      "tools": [
+        "website_check_registrations",
+        "render_cruse"
+      ],
+      "systemTokens": 798,
+      "messagesTokens": 833,
+      "toolsTokens": 276,
+      "promptTokens": 1109,
+      "maxTokens": null
+    },
+    {
+      "agent": "checker_desk",
+      "messages": 4,
+      "tools": [
+        "website_check_registrations",
+        "render_cruse"
+      ],
+      "systemTokens": 798,
+      "messagesTokens": 1005,
+      "toolsTokens": 276,
+      "promptTokens": 1281,
+      "maxTokens": null
+    },
+    {
+      "agent": "coordinator",
+      "messages": 8,
+      "tools": [
+        "pharmacy_1",
+        "pharmacy_2",
+        "pharmacy_3",
+        "nafdac_checker",
+        "website_show_results",
+        "render_cruse"
+      ],
+      "systemTokens": 1680,
+      "messagesTokens": 2804,
+      "toolsTokens": 796,
+      "promptTokens": 3600,
+      "maxTokens": null
+    },
+    {
+      "agent": "coordinator",
+      "messages": 10,
+      "tools": [
+        "pharmacy_1",
+        "pharmacy_2",
+        "pharmacy_3",
+        "nafdac_checker",
+        "website_show_results",
+        "render_cruse"
+      ],
+      "systemTokens": 1680,
+      "messagesTokens": 3210,
+      "toolsTokens": 796,
+      "promptTokens": 4006,
+      "maxTokens": null
+    }
+  ]
+}

@@ -20,9 +20,9 @@ export const HOLD_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   properties: {
-    item: { type: 'string', minLength: 2, maxLength: 120, description: 'The medicine exactly as this pharmacy lists it, with strength and form, e.g. "Amlodipine 5 mg tablet".' },
+    item: { type: 'string', minLength: 2, maxLength: 120, description: 'Medicine with strength and form, e.g. "Amlodipine 5 mg tablet".' },
     quantity: { type: 'integer', minimum: 1, maximum: 20, description: 'Number of packs.' },
-    pick_up_by: { type: 'string', minLength: 16, maxLength: 40, description: 'When the visitor will pick it up: an ISO 8601 date-time with offset, e.g. 2026-12-29T18:00:00+01:00, exactly as given.' },
+    pick_up_by: { type: 'string', minLength: 16, maxLength: 40, description: 'ISO 8601 date-time, exactly as given.' },
   },
   required: ['item', 'quantity', 'pick_up_by'],
 };
@@ -32,10 +32,8 @@ export const HOLD_SCHEMA = {
 export const HOLD_SLY_DATA = { reads: ['hold_first_name', 'hold_whatsapp'] };
 
 export const HOLD_DESCRIPTION =
-  'Ask this pharmacy to hold one medicine for the visitor until their pick-up time. ' +
-  'The pharmacist answers Yes or No on their Requests screen; nothing is held, paid or ' +
-  'reserved until they say Yes. Sends only: item, quantity, pick-up time, and the first name ' +
-  '(and WhatsApp number, if given) typed in the MedicineLink form. Deleted after 24 hours. Sample data.';
+  'Ask this pharmacy to hold one medicine until pick-up. The pharmacist answers later; nothing is held until they say Yes. ' +
+  "The visitor's first name travels separately. Sample data.";
 
 const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9.%]+/g, ' ').trim();
 

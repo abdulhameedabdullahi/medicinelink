@@ -5,12 +5,12 @@ Key: everything else runs, and the result can still PASS, but it won't confirm t
 Page check: try 1 of up to 3.
 Page check: opening the page, with no key.
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from checker_desk (2 tools); the check's script answered: call website_check_registrations {"nafdac_numbers":[]}.
-Page check:   model request 2 from checker_desk (2 tools); the check's script answered: its final text.
+Page check:   model request 1 from checker_desk (1 tool); the check's script answered: call website_check_registrations {"nafdac_numbers":[]}.
+Page check:   model request 2 from checker_desk (1 tool); the check's script answered: its final text.
 Page check: turn A ended: the page finished.
 Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
-Page check:   model request 3 from checker_desk (2 tools); the check's script answered: call website_check_registrations {"nafdac_numbers":[]}.
-Page check:   model request 4 from checker_desk (2 tools); the check's script answered: its final text.
+Page check:   model request 3 from checker_desk (1 tool); the check's script answered: call website_check_registrations {"nafdac_numbers":[]}.
+Page check:   model request 4 from checker_desk (1 tool); the check's script answered: its final text.
 Page check: turn B ended: the page showed the answer.
 Page check: the real request, visit 1 of up to 3.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).

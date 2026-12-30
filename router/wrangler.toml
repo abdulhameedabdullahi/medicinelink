@@ -6,6 +6,10 @@ compatibility_date = "2024-01-01"
 binding = "RL_KV"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"
 
+# Cloudflare Workers AI (a model provider; no key: the account's free neurons).
+[ai]
+binding = "AI"
+
 # Provider keys are worker secrets, one per provider, tried in this order
 # (a provider whose secret is not set is skipped):
 #   npx wrangler secret put OPENROUTER_API_KEY   (1 free model, then 1 paid model)

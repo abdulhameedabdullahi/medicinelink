@@ -2,9 +2,12 @@ import { requestConsent } from './js/consent.js';
 import { byokBootOptions } from './js/judge-key.js';
 import { quietChat } from './brand/quiet-chat.js';
 import { actionWindowPrompt } from './js/hold.js';
+import { paceModelCalls } from './js/pace.js';
 
 if (typeof window !== 'undefined') {
   quietChat(document);
+  // Space out model calls so a search stays under free tiers' per-minute token limits.
+  paceModelCalls(window);
   const { boot } = await import('./runtime/index.js');
   const { reviewActions, setActionWindowPrompt } = await import('./runtime/action-transport.js');
   const result = await boot('#agent-app', {

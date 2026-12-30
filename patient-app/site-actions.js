@@ -1,7 +1,7 @@
 export function registerActions(actions) {
   actions.register({
     name: 'show_results',
-    description: 'Display medicine search results in the pharmacy comparison table.',
+    description: 'Show the search results. Price, contact details and update time come from each pharmacy\'s own files.',
     effect: 'read',
     availability: 'local-only',
     callerOrigins: [],
@@ -13,26 +13,21 @@ export function registerActions(actions) {
         query: { type: 'string', maxLength: 300 },
         results: {
           type: 'array',
-          maxItems: 20,
+          maxItems: 9,
           items: {
             type: 'object',
             additionalProperties: false,
             properties: {
+              pharmacy: { type: 'string', maxLength: 100, description: 'The pharmacy tool that answered, exactly: pharmacy_1, pharmacy_2 or pharmacy_3.' },
               pharmacy_name: { type: 'string', maxLength: 100 },
               medicine_name: { type: 'string', maxLength: 100 },
               strength: { type: 'string', maxLength: 50 },
               form: { type: 'string', maxLength: 50 },
               availability: { type: 'string', enum: ['plenty', 'few', 'out', 'unknown'] },
-              price_ngn: { type: 'number', minimum: 0 },
-              prescription_only: { type: 'boolean' },
               nafdac_number: { type: 'string', maxLength: 50 },
-              pharmacy_phone: { type: 'string', maxLength: 30 },
-              pharmacy_whatsapp: { type: 'string', maxLength: 30 },
-              pharmacy_address: { type: 'string', maxLength: 200 },
-              last_updated: { type: 'string', maxLength: 40 },
               nafdac_status: { type: 'string', enum: ['registered', 'not_found', 'ambiguous', 'expired'] },
             },
-            required: ['pharmacy_name', 'medicine_name', 'availability'],
+            required: ['medicine_name', 'availability'],
           },
         },
       },

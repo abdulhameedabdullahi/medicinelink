@@ -123,7 +123,7 @@ npm run dev:all
 | 8006 | Pharmacy Kit landing page |
 | 8787 | Worker: model router and hold service |
 
-For a real model, put a provider key in `router/.dev.vars` (git-ignored), for example `OPENROUTER_API_KEY=...`. Without a key, use the scripted test model:
+For a real model, put a provider key in `router/.dev.vars` (git-ignored), for example `GROQ_API_KEY=...`; for Workers AI run `npx wrangler login` in `router/` and start with `WORKERS_AI=1`. Without a key, use the scripted test model:
 
 ```
 node tests/mock-model.mjs 8799
@@ -187,3 +187,4 @@ The whole project was built during the challenge window. The first commit is dat
 - **29 Dec:** the hold flow from start to finish: two agents per pharmacy (`stock_desk` and `hold_desk`); confirmation before the write; the hold service with 24-hour deletion, rate limits and PINs; the pharmacist's Requests screen; the persona switch; a home page focused on refills; results with availability first; checks against each pharmacy's own file; a malicious fixture pharmacy with injection tests; and SECURITY.md, DEPLOY.md and this README.
 - **29 Dec (later):** the real NAFDAC register snapshot (10,831 products, 16 July 2026) replaces the sample register; sample pharmacy stock now uses real registration numbers; all demo addresses and phone numbers are clearly fictional.
 - **30 Dec:** router providers are now an OpenRouter free model (GLM 5.3), a paid OpenRouter model (Claude Haiku 5.5), then three Groq free-tier models (Otari dropped; no Gemini free tier). A short 429 moves on to the next provider and is retried only when all are busy. Live check: no model passed a full search on free tiers alone (audit/model-check/REPORT.md); the paid slot needs OpenRouter credit. OpenRouter calls deny hosts that keep prompts, and the router always picks the model. `tests/browser/model-check.mjs` checks each model on a real search.
+- **30 Dec (free tiers):** provider order is now Groq → Cloudflare Workers AI (GLM 4.7 Flash, gpt-oss-120b; `env.AI`, no key) → OpenRouter free → OpenRouter paid only while credit exists. A search costs about half the model input it did (12 calls / ~12.4k tokens instead of 18 / ~26.3k, `audit/tokens/`): each pharmacy is one agent whose `get_stock` returns a small structured answer, instructions are shorter, unused CRUSE widgets are gone, the router caps max_tokens at 1,024, and the page spaces model calls to stay under per-minute limits within the 90 s budget. Rows name pharmacies by tool id (`pharmacy_1`), and the page maps renamed names back to the right pharmacy.

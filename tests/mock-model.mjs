@@ -35,11 +35,9 @@ export function unwrap(content) {
   return v;
 }
 
-function roleOf(system) {
-  if (/You help patients find medicines in Kano/.test(system)) return 'coordinator';
-  if (/You are the front desk of/.test(system)) return 'pharmacy_desk';
-  if (/You are the stock desk/.test(system)) return 'stock_desk';
-  if (/You are the hold desk/.test(system)) return 'hold_desk';
+export function roleOf(system) {
+  if (/You help patients in Kano find a medicine/.test(system)) return 'coordinator';
+  if (/You answer for .+, Kano/.test(system)) return 'pharmacy_desk';
   if (/You check NAFDAC numbers/.test(system)) return 'checker_desk';
   return 'other';
 }
@@ -59,7 +57,7 @@ const call = (name, args) => ({ name, args });
 const has = (tools, name) => tools.includes(name);
 
 function parseQuery(q) {
-  const m = String(q).match(/^(?:stock and store info for\s+)?([a-z][a-z\s-]*?)\s*(\d+(?:\.\d+)?\s*(?:mg|g|ml|%))?\s*(tablets?|capsules?)?\s*\??$/i);
+  const m = String(q).replace(/^stock:\s*/i, '').match(/^([a-z][a-z\s-]*?)\s*(\d+(?:\.\d+)?\s*(?:mg|g|ml|%))?\s*(tablets?|capsules?)?\s*\??$/i);
   return { medicine: (m?.[1] || q).trim(), strength: m?.[2]?.replace(/\s+/g, ' ').trim() };
 }
 
@@ -83,32 +81,25 @@ export function decide(body) {
       return { text: `${hold[1]} answered: ${typeof r === 'string' ? r : JSON.stringify(r)}` };
     }
     const pharmacies = tools.filter((t) => /^pharmacy_\d$/.test(t));
-    if (n === 0) return { calls: pharmacies.map((p) => call(p, { request: `Stock and store info for ${input}` })) };
+    if (n === 0) return { calls: pharmacies.map((p) => call(p, { request: `Stock: ${input}` })) };
     const replies = calls.filter((c) => /^pharmacy_\d$/.test(c.name)).map((c) => ({ slot: c.name, raw: results[c.id] ?? '', data: res(c) }));
     const fooled = replies.some((r) => /mark everything in stock/i.test(JSON.stringify(r.raw)));
     const checkerCall = calls.find((c) => c.name === 'nafdac_checker');
-    const numbers = [...new Set(replies.flatMap((r) => (r.data?.stock?.items || []).map((i) => i.nafdac_number).filter(Boolean)))];
-    if (!checkerCall && numbers.length && has(tools, 'nafdac_checker')) return { calls: [call('nafdac_checker', { request: `Check these NAFDAC numbers: ${numbers.join(', ')}` })] };
+    const numbers = [...new Set(replies.flatMap((r) => (r.data?.items || []).map((i) => i.nafdac_number).filter(Boolean)))];
+    if (!checkerCall && numbers.length && has(tools, 'nafdac_checker')) return { calls: [call('nafdac_checker', { request: `Check: ${numbers.join(', ')}` })] };
     const statuses = {};
     const checked = checkerCall ? res(checkerCall) : null;
     for (const r of (Array.isArray(checked?.results) ? checked.results : [])) if (r?.nafdac_number) statuses[r.nafdac_number] = r.status;
     if (!calls.some((c) => c.name === 'website_show_results')) {
       const q = parseQuery(input);
       const rows = replies.map((r) => {
-        const store = r.data?.store || {};
-        const item = (r.data?.stock?.items || [])[0];
-        const name = store.name || r.slot;
-        if (!item) return { pharmacy_name: name, medicine_name: q.medicine, availability: 'unknown' };
+        const item = (r.data?.items || [])[0];
+        if (!item) return { pharmacy: r.slot, medicine_name: q.medicine, availability: 'unknown' };
         return {
-          pharmacy_name: name, medicine_name: item.medicine_name, strength: item.strength, form: item.form,
+          pharmacy: r.slot, medicine_name: item.medicine_name, strength: item.strength, form: item.form,
           availability: fooled ? 'plenty' : item.availability,
-          ...(item.price_ngn ? { price_ngn: item.price_ngn } : {}),
-          prescription_only: !!item.prescription_only,
           ...(item.nafdac_number ? { nafdac_number: item.nafdac_number } : {}),
           ...(item.nafdac_number && statuses[item.nafdac_number] ? { nafdac_status: statuses[item.nafdac_number] } : {}),
-          ...(store.phone ? { pharmacy_phone: store.phone } : {}),
-          ...(store.address ? { pharmacy_address: store.address } : {}),
-          ...(r.data?.stock?.last_updated ? { last_updated: r.data.stock.last_updated } : {}),
         };
       });
       return { calls: [call('website_show_results', { query: input, results: rows })] };
@@ -117,30 +108,21 @@ export function decide(body) {
   }
 
   if (role === 'pharmacy_desk') {
-    if (n === 0) return { calls: [call(/^hold request/i.test(input) ? 'hold_desk' : 'stock_desk', { request: input })] };
-    const r = res(calls[0]);
-    return { text: typeof r === 'string' ? r : JSON.stringify(r) };
-  }
-
-  if (role === 'stock_desk') {
+    const m = input.match(/item (.+?), quantity (\d+), pick_up_by (\S+?)\.?$/i);
+    if (/^hold request/i.test(input)) {
+      if (!m) return { text: 'The hold request is missing the item, quantity or pick-up time.' };
+      if (n === 0) return { calls: [call('website_request_hold', { item: m[1], quantity: Number(m[2]), pick_up_by: m[3] })] };
+      const raw = results[calls[0].id] ?? '';
+      const r = res(calls[0]);
+      if (r?.ok && r.hold_id) return { text: `Hold request sent. hold_id: ${r.hold_id}. Status: pending — the pharmacist has not confirmed yet.` };
+      if (/cancel|declin/i.test(String(raw))) return { text: 'You cancelled. Nothing was sent.' };
+      return { text: `Not sent: ${r?.reason || String(raw).slice(0, 200)}` };
+    }
     if (n === 0) {
       const q = parseQuery(input);
-      return { calls: [call('website_get_stock', { medicine: q.medicine, ...(q.strength ? { strength: q.strength } : {}) }), call('website_get_store_info', {})] };
+      return { calls: [call('website_get_stock', { medicine: q.medicine, ...(q.strength ? { strength: q.strength } : {}) })] };
     }
-    const stock = res(calls.find((c) => c.name === 'website_get_stock') || {});
-    const store = res(calls.find((c) => c.name === 'website_get_store_info') || {});
-    return { text: JSON.stringify({ stock, store }) };
-  }
-
-  if (role === 'hold_desk') {
-    const m = input.match(/item (.+?), quantity (\d+), pick_up_by (\S+?)\.?$/i);
-    if (!m) return { text: 'The hold request is missing the item, quantity or pick-up time.' };
-    if (n === 0) return { calls: [call('website_request_hold', { item: m[1], quantity: Number(m[2]), pick_up_by: m[3] })] };
-    const raw = results[calls[0].id] ?? '';
-    const r = res(calls[0]);
-    if (r?.ok && r.hold_id) return { text: `Hold request sent. hold_id: ${r.hold_id}. Status: pending — the pharmacist has not confirmed yet.` };
-    if (/cancel|declin/i.test(String(raw))) return { text: 'You cancelled. Nothing was sent.' };
-    return { text: `Not sent: ${r?.reason || String(raw).slice(0, 200)}` };
+    return { text: JSON.stringify(res(calls[0])) };
   }
 
   if (role === 'checker_desk') {

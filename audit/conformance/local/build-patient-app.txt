@@ -4,11 +4,11 @@ Network: medicinelink
 Front agent: coordinator
 Agents: 1
 Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
-  - coordinator: 4671 instruction chars (+1612 CRUSE context added by the runtime); tools: [pharmacy_1, pharmacy_2, pharmacy_3, nafdac_checker, website_show_results]
+  - coordinator: 2080 instruction chars (+0 CRUSE context added by the runtime); tools: [pharmacy_1, pharmacy_2, pharmacy_3, nafdac_checker, website_show_results]
   - website_show_results: toolbox agent for the website action show_results (added)
 Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
-Added to every agent by the runtime: render_cruse
 Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
 WARNING: partner_rules differs from templates/network.hocon. Copy it unchanged, with website_<read_action> replaced by the read action that gives the partner's link.
 WARNING: link_slots makes the chat ask the visitor for a URL. Name the partner's full URL in tools instead.
 WARNING: Manifest: allowed_peers lists https://ml-pharmacy-1.netlify.app, but no agent calls a network or MCP server there.

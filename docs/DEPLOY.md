@@ -69,15 +69,17 @@ You type each value yourself, in `router/`: `npx wrangler secret put <NAME>`.
 
 | Secret | What it is |
 |---|---|
-| `OPENROUTER_API_KEY` | OpenRouter: a free model, then a paid model as last resort (one key for both). Put a little credit on the account: the paid model needs it, and free models allow 1,000 calls a day instead of 50 once the account has bought $10 of credit. |
-| `GROQ_API_KEY` | Groq free tier (three models), used when OpenRouter fails. Its free limit is 8,000 tokens a minute per model, too little for a whole search on its own: see `audit/model-check/REPORT.md`. |
+| `GROQ_API_KEY` | Groq free tier, tried first (three models). Free limits: 8,000 tokens a minute and about 100 calls a day per model. |
+| `OPENROUTER_API_KEY` | OpenRouter free model, after Workers AI. The paid OpenRouter model is used only while the account has credit (checked hourly); with $0 credit it is skipped. Free models allow 50 calls a day per account (1,000 once $10 of credit has been bought). |
+
+Workers AI needs no secret: the `[ai]` binding in `wrangler.toml` gives the Worker `env.AI`, on the account you deploy with (free: 10,000 neurons a day, reset 00:00 UTC). Provider order: Groq → Workers AI → OpenRouter free → OpenRouter paid (credit only). Results per provider: `audit/model-check/REPORT.md`.
 | `PIN_PHARMACY_1` | The Requests-screen PIN for Al-Hasan Pharmacy (sample). |
 | `PIN_PHARMACY_2` | The PIN for Fatima's Chemist (sample). |
 | `PIN_PHARMACY_3` | The PIN for Unity Pharmacy (sample). |
 
 For the demo, the PINs must match `demo_pin` in each sample pharmacy's `profile.json` (482193, 593204 and 604315), because the Requests screen fills that value in for judges. If a PIN secret is missing, that pharmacy's Requests screen says the service is not set up. Holds are still accepted, but nobody can answer them.
 
-Optional variables (`[vars]` in `wrangler.toml`): daily caps per provider (`OPENROUTER_FREE_1`, `OPENROUTER_PAID`, `GROQ`, `GROQ_2`, `GROQ_3`), `RETRY_MAX_WAIT_MS`, `RETRIES_ON_429`, models, `IP_REQUESTS_PER_HOUR`, `HOLD_CREATES_PER_HOUR` (default 10) and `PIN_FAILURES_PER_HOUR` (default 10).
+Optional variables (`[vars]` in `wrangler.toml`): daily caps per provider (`GROQ`, `GROQ_2`, `GROQ_3`, `WORKERS_AI`, `WORKERS_AI_2`, `OPENROUTER_FREE_1`, `OPENROUTER_PAID`, as `<ID>_DAILY_REQUESTS`), `RETRY_MAX_WAIT_MS`, `RETRIES_ON_429`, models, `IP_REQUESTS_PER_HOUR`, `HOLD_CREATES_PER_HOUR` (default 10) and `PIN_FAILURES_PER_HOUR` (default 10).
 
 ## 3. CORS, CSP and frames
 

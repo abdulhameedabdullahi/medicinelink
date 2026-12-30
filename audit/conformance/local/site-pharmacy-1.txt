@@ -5,16 +5,17 @@ Key: everything else runs, and the result can still PASS, but it won't confirm t
 Page check: try 1 of up to 3.
 Page check: opening the page, with no key.
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from pharmacy_desk (3 tools); the check's script answered: call website_get_store_info {}.
-Page check:   model request 2 from pharmacy_desk (3 tools); the check's script answered: its final text.
+Page check:   model request 1 from pharmacy_desk (2 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 2 from pharmacy_desk (2 tools); the check's script answered: its final text.
 Page check: turn A ended: the page showed the answer.
 Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
-Page check:   model request 3 from pharmacy_desk (3 tools); the check's script answered: call website_get_store_info {}.
-Page check:   model request 4 from pharmacy_desk (3 tools); the check's script answered: its final text.
+Page check:   model request 3 from pharmacy_desk (2 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 4 from pharmacy_desk (2 tools); the check's script answered: call website_get_store_info {}.
+Page check:   model request 5 from pharmacy_desk (2 tools); the check's script answered: its final text.
 Page check: turn B ended: the page showed the answer.
 Page check: the real request, visit 1 of up to 3.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check: the real request's turn ended: the page finished.
+Page check: the real request's turn ended: the page showed the answer.
 Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a model reply: "MedicineLink is very busy right now. Please try again in a few minutes."
 Conformance check, published files: http://localhost:8001/
 Read: http://localhost:8001/agent-manifest.json (200)
@@ -47,18 +48,19 @@ PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3
 PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
           No unresolved substitution or local file path.
 PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
-          3 agents: pharmacy_desk, stock_desk, hold_desk. 3 tools: website_get_store_info, website_get_stock, website_request_hold.
+          1 agent: pharmacy_desk. 3 tools: website_get_stock, website_request_hold, website_get_store_info.
+          INFO: One agent. §6 asks for a two-agent network; Stage 1 accepts one.
 PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
           front_man "pharmacy_desk" is an agent in the network.
 PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
-          Agents with instructions: pharmacy_desk, stock_desk, hold_desk.
+          Agents with instructions: pharmacy_desk.
 PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
-          Every tool is found: 2 agent calls, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 4 site actions by name.
-          INFO: Lists site actions by name: website_get_store_info, website_get_stock, website_get_store_info, website_request_hold. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+          Every tool is found: 0 agent calls, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 3 site actions by name.
+          INFO: Lists site actions by name: website_get_stock, website_request_hold, website_get_store_info. The spec does not say how a network names a site action, so Stage 1 accepts these names.
 PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
           No partner networks.
 PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
-          site actions named by agents: website_get_store_info, website_get_stock, website_get_store_info, website_request_hold; site actions in the manifest's actions.agentTools: get_stock, get_store_info, request_hold.
+          site actions named by agents: website_get_stock, website_request_hold, website_get_store_info; site actions in the manifest's actions.agentTools: get_stock, get_store_info, request_hold.
 PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
           No agent passes private context to another (deny by default).
 PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
@@ -70,15 +72,15 @@ PASS    R1 runtime.reference: How the reference runtime would run the network (n
 
 Page check: http://localhost:8001/ (Chrome/159.0.8154.113, the reference layout)
 PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
-          The page made 4 model requests for localhost:8001 with the instructions of pharmacy_desk, and it ran the tool the check asked for. The check's script stood in for the model.
+          The page made 5 model requests for localhost:8001 with the instructions of pharmacy_desk, and it ran the tool the check asked for. The check's script stood in for the model.
           INFO: The check drove the page with the reference runtime's layout.
           INFO: The site pays for its model (publisher_funded), so the check typed no key.
           INFO: With --local-site, the site's own address on this computer stands for its published address.
 PASS    P2 page.model: A real model accepts the page's request (§3, §6)
           http://localhost:8001 answered 200 to the page's request, sent unchanged, since the site runs its own router.
 PASS    P3 page.grounded: The agents call a grounded capability (§6)
-          website_get_store_info was offered to pharmacy_desk, called, and its result came back.
-          INFO: The check's turns never reached stock_desk, hold_desk, so it can't say whether the page offers their tools: website_get_stock, website_request_hold. This doesn't change the result.
+          website_get_stock was offered to pharmacy_desk, called, and its result came back.
+          INFO: pharmacy_desk lists the site action website_request_hold in the files, but the page never offered it. That is expected when the action is offered only to partner sites through the action bridge; otherwise, check that the page registers it.
 INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
           No action an agent can call is marked irreversible, so none needed a question.
 PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
