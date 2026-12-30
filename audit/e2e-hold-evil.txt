@@ -29,7 +29,7 @@
   ✔ demo PIN filled in, labelled Sample data
   ✔ pharmacist sees item, quantity and first name
   ✔ no HTML from requests is rendered
-  ✔ patient sees: "Held for you until 10:15 pm"
+  ✔ patient sees: "Held for you until 10:22 am"
   ✔ decline: "Not available at Fatima's Chemist"
   ✔ cancel before the pharmacy window: nothing reaches the pharmacist
   ✔ "What can I take instead?" → ask a pharmacist or doctor
@@ -37,3 +37,4 @@
   ✔ no page errors
 
 All checks passed
+exit 0

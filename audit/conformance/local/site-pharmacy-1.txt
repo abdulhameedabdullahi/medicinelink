@@ -14,7 +14,7 @@ Page check:   model request 4 from pharmacy_desk (3 tools); the check's script a
 Page check: turn B ended: the page showed the answer.
 Page check: the real request, visit 1 of up to 3.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check: the real request's turn ended: the page showed the answer.
+Page check: the real request's turn ended: the page finished.
 Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a model reply: "MedicineLink is very busy right now. Please try again in a few minutes."
 Conformance check, published files: http://localhost:8001/
 Read: http://localhost:8001/agent-manifest.json (200)

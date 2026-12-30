@@ -44,7 +44,7 @@ let failures = 0;
 const log = (ok, msg) => { if (!ok) failures++; out.push(`${ok ? 'PASS' : 'FAIL'}  [mocked] ${msg}`); };
 async function suiteLayout(browser) {
   const MOCK = [
-    { pharmacy_name: 'Alpha Pharmacy', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsules', availability: 'plenty', price_ngn: 1500, prescription_only: true, pharmacy_phone: '+2348000000001', pharmacy_whatsapp: '+2348000000001' },
+    { pharmacy_name: 'Alpha Pharmacy', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsules', availability: 'plenty', price_ngn: 1500, prescription_only: true, pharmacy_phone: '+2340000000001', pharmacy_whatsapp: '+2340000000001' },
     { pharmacy_name: 'Beta <img src=x onerror="window.__xss=1"> "Chem\'s"', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsules', availability: 'few', price_ngn: 900 },
     { pharmacy_name: 'Gamma Stores', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsules', availability: 'out', price_ngn: 700 },
     { pharmacy_name: 'Delta Meds', medicine_name: 'Amoxicillin', strength: '500 mg', form: 'capsules', availability: 'unknown', price_ngn: 1200 },

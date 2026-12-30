@@ -1,35 +1,4 @@
 
-── viewport 390px
-  ✔ home headline is about the refill
-  ✔ one example chip: Amlodipine 5 mg
-  ✔ no map, Check a pack or tiles on the home page
-    badges: Has it | Few left | Not today
-  ✔ availability first: Has it, then Few left, then Not today
-  ✔ every row: "Stock updated … by the pharmacy"
-  ✔ every row has an Ask to hold button
-  ✔ Not today rows cannot be held
-  ✔ never says verified/genuine
-  ✔ register badge: "On the NAFDAC register (snapshot …)", no "Sample register"
-  ✔ rows are labelled Sample data
-  ✔ Ask to hold opens a short form
-  ✔ no phone number field unless WhatsApp is ticked
-  ✔ HTML in the first name is refused in the form
-  ✔ before the write: the page says the pharmacy's own site will ask to confirm
-  ✔ runtime confirmation on the pharmacy's origin (http://localhost:8002)
-  ✔ the first name is not in the tool arguments (private context)
-  ✔ "Waiting for Fatima's Chemist to confirm…"
-  ✔ the first name never appears in a model request
-  ✔ View as: Pharmacist offers the pharmacy you asked first
-  ✔ demo PIN filled in, labelled Sample data
-  ✔ pharmacist sees item, quantity and first name
-  ✔ no HTML from requests is rendered
-  ✔ patient sees: "Held for you until 10:14 pm"
-  ✔ decline: "Not available at Fatima's Chemist — try Unity Pharmacy"
-  ✔ cancel before the pharmacy window: nothing reaches the pharmacist
-  ✔ "What can I take instead?" → ask a pharmacist or doctor
-  ✔ trace drawer opens in AGENT mode
-  ✔ no page errors
-
 ── viewport 1440px
   ✔ home headline is about the refill
   ✔ one example chip: Amlodipine 5 mg
@@ -54,7 +23,7 @@
   ✔ demo PIN filled in, labelled Sample data
   ✔ pharmacist sees item, quantity and first name
   ✔ no HTML from requests is rendered
-  ✔ patient sees: "Held for you until 10:15 pm"
+  ✔ patient sees: "Held for you until 10:22 am"
   ✔ decline: "Not available at Fatima's Chemist — try Unity Pharmacy"
   ✔ cancel before the pharmacy window: nothing reaches the pharmacist
   ✔ "What can I take instead?" → ask a pharmacist or doctor
@@ -62,3 +31,4 @@
   ✔ no page errors
 
 All checks passed
+exit 0
