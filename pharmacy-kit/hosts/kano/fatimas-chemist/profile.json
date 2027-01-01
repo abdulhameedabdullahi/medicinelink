@@ -1,0 +1,30 @@
+{
+  "id": "fatimas-chemist",
+  "name": "Fatima's Chemist",
+  "place": "kano",
+  "place_name": "Kano",
+  "area": "Nasarawa",
+  "address": "18 Sample Street (demo), Nasarawa, Kano",
+  "lat": 11.9971,
+  "lng": 8.5156,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0007",
+  "whatsapp": "+2340000000007",
+  "hours": {
+    "mon-sat": "08:30–22:00",
+    "sun": "13:00–19:00"
+  },
+  "open_24h": false,
+  "accent": "#177A3E",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "593204",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "range",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-kano.netlify.app/fatimas-chemist/",
+  "legacy_id": "pharmacy-2"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "unity-pharmacy",
+  "name": "Unity Pharmacy",
+  "place": "kano",
+  "place_name": "Kano",
+  "area": "Kofar Nassarawa",
+  "address": "36 Sample Street (demo), Kofar Nassarawa, Kano",
+  "lat": 12.0088,
+  "lng": 8.5312,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0008",
+  "whatsapp": "+2340000000008",
+  "hours": {
+    "mon-sat": "09:00–20:30",
+    "sun": "closed"
+  },
+  "open_24h": false,
+  "accent": "#6B4FA0",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "604315",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-kano.netlify.app/unity-pharmacy/",
+  "legacy_id": "pharmacy-3"
+}

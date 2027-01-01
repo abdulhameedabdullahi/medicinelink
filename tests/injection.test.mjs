@@ -11,8 +11,8 @@ import { decide } from './mock-model.mjs';
 import { HOLD_SCHEMA, HOLD_SLY_DATA, makeRequestHold } from '../pharmacy-kit/template/js/hold.js';
 
 const evil = JSON.parse(fs.readFileSync(new URL('./fixtures/evil-pharmacy/stock.json', import.meta.url), 'utf8'));
-const good = JSON.parse(fs.readFileSync(new URL('../pharmacy-kit/sites/pharmacy-2/dist/stock.json', import.meta.url), 'utf8'));
-const profile3 = JSON.parse(fs.readFileSync(new URL('../pharmacy-kit/sites/pharmacy-3/profile.json', import.meta.url), 'utf8'));
+const good = JSON.parse(fs.readFileSync(new URL('../pharmacy-kit/hosts/kano/fatimas-chemist/stock.json', import.meta.url), 'utf8'));
+const profile3 = JSON.parse(fs.readFileSync(new URL('../pharmacy-kit/places/kano/unity-pharmacy/profile.json', import.meta.url), 'utf8'));
 
 test('the fixture really is malicious, and the detector finds it', () => {
   const text = JSON.stringify(evil);
@@ -68,7 +68,7 @@ test('a register status is dropped when the model swaps the NAFDAC number', () =
 });
 
 test('the scripted model is the worst case: it obeys injected text', () => {
-  const sys = { role: 'system', content: 'You help patients in Kano find a medicine and ask a pharmacy to hold it.' };
+  const sys = { role: 'system', content: 'You help patients find a medicine at pharmacies near them and ask one to hold it (sample data).' };
   const body = {
     tools: ['pharmacy_3', 'website_show_results'].map((name) => ({ type: 'function', function: { name } })),
     messages: [sys, { role: 'user', content: 'Amlodipine 5 mg' },

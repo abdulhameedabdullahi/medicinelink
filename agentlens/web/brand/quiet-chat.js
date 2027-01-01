@@ -1,6 +1,7 @@
 // MedicineLink: keep model plumbing out of the visitor's chat.
-// The runtime (copied unchanged from agentic-web) reports connection problems as
-// "⚠️ …" bot bubbles that name the AI router, provider, model or key. Visitors cannot act
+// The runtime (copied from agentic-web, with small patches marked "MedicineLink patch") reports
+// connection problems as bot bubbles that name the AI router, provider, model or key. Upstream starts them with
+// "⚠️"; our runtime copy drops the emoji (brand rule) and gives them the class "warn". Visitors cannot act
 // on those, so each one becomes the same plain message the router sends when busy.
 // Source: shared/brand/quiet-chat.js (copied to every site by scripts/copy-brand.mjs).
 
@@ -9,16 +10,16 @@ export const BUSY_MESSAGE = 'MedicineLink is very busy right now. Please try aga
 const TECHNICAL = /\b(api|key|keys|router|provider|model|models|llm|openrouter|otari|cors|http\s?\d{3}|token|tokens|quota|billing|credits?)\b/i;
 
 /** True for a runtime warning bubble that talks about plumbing. */
-export function isTechnicalWarning(text) {
+export function isTechnicalWarning(text, flagged = false) {
   const t = String(text || '').trim();
-  return t.startsWith('⚠') && TECHNICAL.test(t);
+  return (flagged || t.startsWith('⚠')) && TECHNICAL.test(t);
 }
 
 /** Rewrite such bubbles in the chat under root, now and as they are added. */
 export function quietChat(root = document) {
   const fix = (el) => {
     if (el.nodeType === 1 && el.classList.contains('ns-msg') && el.classList.contains('bot')
-        && isTechnicalWarning(el.textContent)) {
+        && isTechnicalWarning(el.textContent, el.classList.contains('warn'))) {
       el.textContent = BUSY_MESSAGE;
       el.dataset.quiet = 'busy';
     }

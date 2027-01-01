@@ -1,0 +1,29 @@
+{
+  "id": "gwarinpa-hillside-pharmacy",
+  "name": "Gwarinpa Hillside Pharmacy",
+  "place": "abuja",
+  "place_name": "Abuja (FCT)",
+  "area": "Gwarinpa",
+  "address": "32 Sample Street (demo), Gwarinpa, Abuja",
+  "lat": 9.1086,
+  "lng": 7.4087,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0004",
+  "whatsapp": "+2340000000004",
+  "hours": {
+    "mon-sat": "09:00–20:30",
+    "sun": "closed"
+  },
+  "open_24h": false,
+  "accent": "#0F766E",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "363804",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "range",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-abuja.netlify.app/gwarinpa-hillside-pharmacy/"
+}

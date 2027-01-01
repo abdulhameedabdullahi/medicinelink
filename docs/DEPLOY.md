@@ -1,30 +1,36 @@
 # Deploying MedicineLink
 
-This file has no keys or secrets in it. Six static sites go on Netlify, and one Cloudflare Worker serves both the model router and the hold service.
+This file has no keys or secrets in it. Seven static sites go on Netlify (the patient app, four pharmacy hosting sites, the checker and AgentLens), and one Cloudflare Worker serves the model router, the hold service and the pharmacists' published stock.
 
 The production addresses are already set in every manifest, bridge, CSP and allow-list. Deploying means creating the hosts under exactly these names. The local dev server (`dev-server.mjs`) maps them to `localhost` when you work locally.
 
 ## 1. The sites
 
-| Netlify site name | Address | Folder to publish |
+| Netlify site name (proposed) | Address | Folder to publish |
 |---|---|---|
 | `medicinelink` | https://medicinelink.netlify.app | `patient-app` |
-| `ml-pharmacy-1` | https://ml-pharmacy-1.netlify.app | `pharmacy-kit/sites/pharmacy-1/dist` |
-| `ml-pharmacy-2` | https://ml-pharmacy-2.netlify.app | `pharmacy-kit/sites/pharmacy-2/dist` |
-| `ml-pharmacy-3` | https://ml-pharmacy-3.netlify.app | `pharmacy-kit/sites/pharmacy-3/dist` |
+| `ml-pharmacies-abuja` | https://ml-pharmacies-abuja.netlify.app | `pharmacy-kit/hosts/abuja` |
+| `ml-pharmacies-kano` | https://ml-pharmacies-kano.netlify.app | `pharmacy-kit/hosts/kano` |
+| `ml-pharmacies-kaduna` | https://ml-pharmacies-kaduna.netlify.app | `pharmacy-kit/hosts/kaduna` |
+| `ml-pharmacies-lagos` | https://ml-pharmacies-lagos.netlify.app | `pharmacy-kit/hosts/lagos` |
 | `ml-checker` | https://ml-checker.netlify.app | `checker` |
 | `ml-agentlens` | https://ml-agentlens.netlify.app | `agentlens/web` |
+
+Each pharmacy hosting site serves five pharmacies at their own base paths (`/fatimas-chemist/` …), each with its own `agent-manifest.json` and network. The five share one `runtime/`, `brand/` and `data/` folder at the site root; the site's `_redirects` serves `/<slug>/runtime/*` from there.
+
+The old addresses `ml-pharmacy-1`, `-2` and `-3` were never deployed. If you want them anyway, `pharmacy-kit/redirects/ml-pharmacy-{1,2,3}/` are ready-made sites that send every path to the pharmacy's new address (Al-Hasan, Fatima's Chemist, Unity) with a 301.
 
 Run this right before deploying, so each pharmacy's "Stock updated …" time is recent:
 
 ```
+node scripts/generate-demo-pharmacies.mjs --check
 npm run build:pharmacies
 ```
 
 Then deploy each folder. No `netlify.toml` sets `publish`, so deploy the folder directly:
 
 ```
-netlify deploy --prod --dir pharmacy-kit/sites/pharmacy-1/dist --site ml-pharmacy-1
+netlify deploy --prod --dir pharmacy-kit/hosts/kano --site ml-pharmacies-kano
 ```
 
 Never deploy `tests/` (the malicious fixture pharmacy lives there) or `router/.dev.vars`.
@@ -35,7 +41,7 @@ It must answer at `https://ml-router.medicinelink.workers.dev`. That needs your 
 
 - `llm_router.base_url` in every `agent-manifest.json` (for the pharmacies, change `pharmacy-kit/template/` and rebuild);
 - `holds_api` in `patient-app/config.json` and `pharmacy-kit/template/config.json`;
-- the `connect-src` in `patient-app/netlify.toml`, `checker/netlify.toml` and `pharmacy-kit/template/netlify.toml`;
+- the `connect-src` in `patient-app/netlify.toml`, `checker/netlify.toml` and the hosting sites' `netlify.toml` (written by `pharmacy-kit/build.js`);
 - the `--own-origin` list in `package.json`;
 - `LIVE_TO_LOCAL` in `dev-server.mjs`.
 
@@ -73,13 +79,36 @@ You type each value yourself, in `router/`: `npx wrangler secret put <NAME>`.
 | `OPENROUTER_API_KEY` | OpenRouter free model, after Workers AI. The paid OpenRouter model is used only while the account has credit (checked hourly); with $0 credit it is skipped. Free models allow 50 calls a day per account (1,000 once $10 of credit has been bought). |
 
 Workers AI needs no secret: the `[ai]` binding in `wrangler.toml` gives the Worker `env.AI`, on the account you deploy with (free: 10,000 neurons a day, reset 00:00 UTC). Provider order: Groq → Workers AI → OpenRouter free → OpenRouter paid (credit only). Results per provider: `audit/model-check/REPORT.md`.
-| `PIN_PHARMACY_1` | The Requests-screen PIN for Al-Hasan Pharmacy (sample). |
-| `PIN_PHARMACY_2` | The PIN for Fatima's Chemist (sample). |
-| `PIN_PHARMACY_3` | The PIN for Unity Pharmacy (sample). |
 
-For the demo, the PINs must match `demo_pin` in each sample pharmacy's `profile.json` (482193, 593204 and 604315), because the Requests screen fills that value in for judges. If a PIN secret is missing, that pharmacy's Requests screen says the service is not set up. Holds are still accepted, but nobody can answer them.
 
-Optional variables (`[vars]` in `wrangler.toml`): daily caps per provider (`GROQ`, `GROQ_2`, `GROQ_3`, `WORKERS_AI`, `WORKERS_AI_2`, `OPENROUTER_FREE_1`, `OPENROUTER_PAID`, as `<ID>_DAILY_REQUESTS`), `RETRY_MAX_WAIT_MS`, `RETRIES_ON_429`, models, `IP_REQUESTS_PER_HOUR`, `HOLD_CREATES_PER_HOUR` (default 10) and `PIN_FAILURES_PER_HOUR` (default 10).
+**Pharmacy PINs.** One secret per pharmacy (20). For the demo each must match `demo_pin` in that pharmacy's `profile.json`, because its dashboard fills that value in for judges. The PIN is the real gate: five pharmacies share each hosting site's origin, so the origin alone does not say which pharmacy is asking.
+
+| Secret | Pharmacy | Demo value |
+|---|---|---|
+| `PIN_WUSE_CORNER_PHARMACY` | Wuse Corner Pharmacy, Abuja (FCT) (sample) | 961336 |
+| `PIN_GARKI_DAYBREAK_PHARMACY` | Garki Daybreak Pharmacy, Abuja (FCT) (sample) | 882780 |
+| `PIN_MAITAMA_LANTERN_CHEMIST` | Maitama Lantern Chemist, Abuja (FCT) (sample) | 722805 |
+| `PIN_GWARINPA_HILLSIDE_PHARMACY` | Gwarinpa Hillside Pharmacy, Abuja (FCT) (sample) | 363804 |
+| `PIN_KUBWA_KINDRED_CHEMIST` | Kubwa Kindred Chemist, Abuja (FCT) (sample) | 333624 |
+| `PIN_AL_HASAN_PHARMACY` | Al-Hasan Pharmacy, Kano (sample) | 482193 |
+| `PIN_FATIMAS_CHEMIST` | Fatima's Chemist, Kano (sample) | 593204 |
+| `PIN_UNITY_PHARMACY` | Unity Pharmacy, Kano (sample) | 604315 |
+| `PIN_TARAUNI_CARE_CHEMIST` | Tarauni Care Chemist, Kano (sample) | 377508 |
+| `PIN_GYADI_GYADI_FAMILY_PHARMACY` | Gyadi-Gyadi Family Pharmacy, Kano (sample) | 591456 |
+| `PIN_BARNAWA_MERCY_CHEMIST` | Barnawa Mercy Chemist, Kaduna (sample) | 542617 |
+| `PIN_MALALI_RIVERSIDE_PHARMACY` | Malali Riverside Pharmacy, Kaduna (sample) | 462906 |
+| `PIN_KAWO_JUNCTION_PHARMACY` | Kawo Junction Pharmacy, Kaduna (sample) | 246583 |
+| `PIN_UNGWAN_RIMI_NEIGHBOURHOOD_CHEMIST` | Ungwan Rimi Neighbourhood Chemist, Kaduna (sample) | 771772 |
+| `PIN_SABON_TASHA_DAWN_PHARMACY` | Sabon Tasha Dawn Pharmacy, Kaduna (sample) | 163354 |
+| `PIN_YABA_LAGOON_PHARMACY` | Yaba Lagoon Pharmacy, Lagos (sample) | 446408 |
+| `PIN_IKEJA_CROSSROADS_CHEMIST` | Ikeja Crossroads Chemist, Lagos (sample) | 240480 |
+| `PIN_SURULERE_PALMVIEW_PHARMACY` | Surulere Palmview Pharmacy, Lagos (sample) | 457399 |
+| `PIN_LEKKI_SEABREEZE_PHARMACY` | Lekki Seabreeze Pharmacy, Lagos (sample) | 970397 |
+| `PIN_IKORODU_MARKET_CHEMIST` | Ikorodu Market Chemist, Lagos (sample) | 942312 |
+
+If a PIN secret is missing, that pharmacy's dashboard says the service is not set up. Holds are still accepted, but nobody can answer them or publish stock. The old `PIN_PHARMACY_1/2/3` secrets are no longer read and can be deleted.
+
+Optional variables (`[vars]` in `wrangler.toml`): daily caps per provider (`GROQ`, `GROQ_3`, `WORKERS_AI`, `WORKERS_AI_2`, `OPENROUTER_FREE_1`, `OPENROUTER_PAID`, as `<ID>_DAILY_REQUESTS`), `RETRY_MAX_WAIT_MS`, `RETRIES_ON_429`, models, `IP_REQUESTS_PER_HOUR`, `HOLD_CREATES_PER_HOUR` (default 10) and `PIN_FAILURES_PER_HOUR` (default 10).
 
 ## 3. CORS, CSP and frames
 

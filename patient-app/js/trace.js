@@ -118,7 +118,7 @@ function buildBody(entry) {
     case 'search-end':    return `done`;
     case 'tool':          return `${esc(entry.origin)} · ${esc(entry.agent)} ran`;
     case 'tool-error':    return `${esc(entry.origin)} · ${esc(entry.agent)} failed`;
-    case 'injection-flag': return `⚠ ${esc(entry.origin)} — ${esc(entry.purpose)}`;
+    case 'injection-flag': return `Flagged: ${esc(entry.origin)} — ${esc(entry.purpose)}`;
     default:
       if (entry.purpose || entry.origin) return `${esc(entry.origin || '')}${entry.purpose ? ` — ${esc(entry.purpose)}` : ''}${entry.error ? `: ${esc(entry.error)}` : ''}`;
       return esc(JSON.stringify({ ...entry, ts: undefined, offset: undefined }));

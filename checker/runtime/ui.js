@@ -349,8 +349,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const canConnectOtari = OtariConnect.isAvailable();
   const connectNames = [canConnectOtari && "Connect with Otari (US or EU)", canConnect && "Connect with OpenRouter"].filter(Boolean).join(" or ");
   const setupMessage = connectNames
-    ? `To start, connect an AI provider. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, select ${connectNames}. Or choose a provider, create a key on its site, paste it into the API key field and select Save and start. Your key is saved in this browser.`
-    : `To start, add an AI provider key. In ⚙ ${AI_MODEL_SETTINGS_LABEL}, choose a provider, create a key on its site, and paste it into the API key field. Then select Save and start. Your key is saved in this browser.`;
+    ? `To start, connect an AI provider. In ${AI_MODEL_SETTINGS_LABEL}, select ${connectNames}. Or choose a provider, create a key on its site, paste it into the API key field and select Save and start. Your key is saved in this browser.`
+    : `To start, add an AI provider key. In ${AI_MODEL_SETTINGS_LABEL}, choose a provider, create a key on its site, and paste it into the API key field. Then select Save and start. Your key is saved in this browser.`;
   const chatSlot = root.querySelector('[data-ns-slot="chat"]');
   const agentsSlot = root.querySelector('[data-ns-slot="agents"]');
   const activitySlot = root.querySelector('[data-ns-slot="activity"]');
@@ -417,7 +417,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     </div>`;
   const settingsHtml = `
     <details class="ns-settings"${needsByok ? " open" : ""}>
-      <summary>⚙ ${AI_MODEL_SETTINGS_LABEL}</summary>
+      <summary>${AI_MODEL_SETTINGS_LABEL}</summary>
       ${settingsBodyHtml}
     </details>`;
 
@@ -426,12 +426,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       ${theme.logo ? `<img class="ns-logo" src="${escapeHtml(theme.logo)}" alt="logo">` : ""}
       <div class="ns-title">${escapeHtml(manifest?.brand || net?.name || "neuro-san-web")}</div>
       ${engine.mockLLM
-        ? `<div class="ns-llmbadge mock" title="The default router is a deterministic mock — it ignores the model name. Add a real key + router in ⚙ settings.">⚠ MOCK LLM — no real model</div>`
+        ? `<div class="ns-llmbadge mock" title="The default router is a deterministic mock — it ignores the model name. Add a real key + router in settings.">MOCK LLM — no real model</div>`
         : needsByok
           ? `<div class="ns-llmbadge error" title="${escapeHtml(setupMessage)}">API key required</div>`
         : `<div class="ns-llmbadge pending" title="Configured router: ${escapeHtml(engine.top?.llm?.baseUrl || "")}. It will be verified by the first response.">LLM configured — awaiting verification</div>`}
       <div class="ns-breadcrumb" id="ns-breadcrumb">${escapeHtml(location.host)}</div>
-      <button class="ns-devtoggle" id="ns-devtoggle" title="Show the technical execution trace">⚙ Developer</button>
+      <button class="ns-devtoggle" id="ns-devtoggle" title="Show the technical execution trace">Developer</button>
     </div>`;
   const chatHtml = `
     <div class="ns-chat">
@@ -447,7 +447,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     </div>`;
   const agentsHtml = `
     <aside class="ns-agents">
-      <h3>Agents working for you</h3>
+      <h3>Who is answering</h3>
       <div class="ns-status" id="ns-status" hidden><span class="ns-spin"></span><span id="ns-status-text">Ready when you are.</span></div>
       <div id="ns-anodes"></div>
     </aside>`;
@@ -559,7 +559,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
               badge.title = `A model call from ${ev.origin || "a linked network"} reached the mock router.`;
             } else {
               badge.className = "ns-llmbadge mock";
-              badge.textContent = "⚠ MOCK LLM — no real model";
+              badge.textContent = "MOCK LLM — no real model";
               badge.title = "The endpoint returned the nsDeploy mock model.";
             }
           } else if (routingViolation) {
@@ -680,7 +680,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       requestAnimationFrame(() => { msgs.scrollTop = msgs.scrollHeight; });
     } catch (err) {
       turnStatusController.clear();
-      addBubble(msgs, "bot", "⚠️ " + err.message);
+      addBubble(msgs, "bot warn", err.message); // MedicineLink patch: no emoji; class marks a plumbing warning
     } finally {
       turnStatusController.clear();
       if (activeTurnStream === stream) activeTurnStream = null;
@@ -718,7 +718,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   });
 
   // Developer mode: the technical execution trace is hidden by default. Reveal it
-  // with the ⚙ Developer toggle or ?dev=1; the choice persists in this browser.
+  // with the Developer toggle or ?dev=1; the choice persists in this browser.
   const devToggle = root.querySelector("#ns-devtoggle");
   const store = (() => { try { return window.localStorage; } catch { return null; } })();
   let devOn = new URLSearchParams(location.search).get("dev") === "1" || store?.getItem("nsweb-dev") === "1";
@@ -786,8 +786,8 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   // --- "Agents working for you" map (consumer transparency) ----------------
   const splitBrand = (brand) => {
     const ch = Array.from(brand || "");
-    if (ch[0] && ch[0].codePointAt(0) > 0x2000) return { icon: ch[0], label: ch.slice(1).join("").trim() };
-    return { icon: "🧭", label: brand || "" };
+    if (ch[0] && ch[0].codePointAt(0) > 0x2000) return { icon: "", label: ch.slice(1).join("").trim() }; // MedicineLink patch: no emoji
+    return { icon: "", label: brand || "" };
   };
   const localHost = location.host;
   const nodeMeta = new Map(); // host -> {label, role, icon, kind, origin, address}
@@ -798,7 +798,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   const networkNameOf = (u) => u.pathname.split("/").filter(Boolean).pop() || u.host;
   {
     const b = splitBrand(manifest?.brand || net?.name);
-    nodeMeta.set(localHost, { label: b.label || net?.name, role: "your concierge", icon: b.icon, kind: "local" });
+    nodeMeta.set(localHost, { label: b.label || net?.name, role: "this site's assistant", icon: b.icon, kind: "local" });
   }
   const frontSpec = net?.getAgentSpec(net.findFrontMan());
   for (const ref of frontSpec?.tools || []) {
@@ -808,10 +808,10 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         const u = new URL(ref);
         // The same name the consent card uses: this page's link_labels, else the network's.
         const label = net.linkLabels?.[ref] || networkNameOf(u);
-        if (!nodeMeta.has(u.host)) nodeMeta.set(u.host, { label: label, role: "partner network", icon: "🏢", kind: "remote", origin: u.origin, address: addressOf(u) });
+        if (!nodeMeta.has(u.host)) nodeMeta.set(u.host, { label: label, role: "partner network", icon: "", kind: "remote", origin: u.origin, address: addressOf(u) });
       } else if (c.kind === "mcp") {
         const u = new URL(typeof ref === "string" ? ref : ref.url);
-        if (!nodeMeta.has(u.host)) nodeMeta.set(u.host, { label: "Destination service", role: "hosted MCP server", icon: "🌐", kind: "mcp", origin: u.origin, address: addressOf(u) });
+        if (!nodeMeta.has(u.host)) nodeMeta.set(u.host, { label: "Destination service", role: "hosted MCP server", icon: "", kind: "mcp", origin: u.origin, address: addressOf(u) });
       }
     } catch {}
   }
@@ -831,7 +831,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       meta = {
         label: b.label || display,
         role: "partner network",
-        icon: b.icon || "🏢",
+        icon: b.icon || "",
         kind: "remote",
         origin: host.startsWith("http") ? host : `http://${host}`,
         address: address,
@@ -946,7 +946,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       if (!host) { input.setCustomValidity("Enter a complete http:// or https:// URL."); input.reportValidity(); return; }
       input.setCustomValidity("");
       if (!nodeMeta.has(host)) {
-        nodeMeta.set(host, { label: host, role: "linked partner network", icon: "🏢", kind: "remote", origin: new URL(target).origin });
+        nodeMeta.set(host, { label: host, role: "linked partner network", icon: "", kind: "remote", origin: new URL(target).origin });
         renderANodes();
       }
       form.innerHTML = trustedHtml(`<div class="ns-consent-done">Linked to ${escapeHtml(host)}. Validating…</div>`);
@@ -974,7 +974,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     const el = document.createElement("div");
     el.className = "ns-msg bot ns-consent";
     el.innerHTML = trustedHtml(
-      `<div class="ns-consent-title">🔗 Contact <b>${escapeHtml(info.peerLabel)}</b> on your behalf?</div>` +
+      `<div class="ns-consent-title">Contact <b>${escapeHtml(info.peerLabel)}</b> on your behalf?</div>` +
       `<div class="ns-consent-sub">${escapeHtml(info.peerOrigin)}${tokens ? " · est. " + escapeHtml(tokens) + escapeHtml(cost) : ""}</div>` +
       (info.requestText ? `<div class="ns-consent-req">“${escapeHtml(info.requestText.slice(0, 140))}”</div>` : "") +
       `<div class="ns-consent-actions">` +
@@ -988,7 +988,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       b.addEventListener("click", () => {
         const d = b.dataset.d;
         el.querySelector(".ns-consent-actions").outerHTML =
-          trustedHtml(`<div class="ns-consent-done">${d === "decline" ? "✕ Declined" : "✓ Allowed"}</div>`);
+          trustedHtml(`<div class="ns-consent-done">${d === "decline" ? "Declined" : "Allowed"}</div>`);
         statusEl.classList.add("busy");
         statusText.textContent = d === "decline" ? "Skipping that partner…" : `Contacting ${info.peerLabel}…`;
         resolve(d);
@@ -1022,7 +1022,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       el.querySelector(".ns-consent-actions")?.replaceWith(done);
     };
     const stop = () => {
-      finish("✕ Cancelled");
+      finish("Cancelled"); // MedicineLink patch: no emoji
       statusEl.classList.add("busy");
       reject(new Error("Action window cancelled; action not started."));
     };
@@ -1034,7 +1034,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         return;
       }
       signal?.removeEventListener("abort", stop);
-      finish(`✓ Opened ${label}`);
+      finish(`Opened ${label}`); // MedicineLink patch: no emoji
       statusEl.classList.add("busy");
       statusText.textContent = `Waiting for ${label}…`;
       resolve(popup);
@@ -1244,7 +1244,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     const hasKey = keyEl.value.trim().length > 0;
     if (hasKey && isMockRouter(routerEl.value.trim())) {
       hintEl.className = "ns-hint warn";
-      hintEl.textContent = `⚠ This router is the MOCK (ignores your key). It will be switched to the real proxy ${byokRouter || ""} when you save.`;
+      hintEl.textContent = `This router is the MOCK (ignores your key). It will be switched to the real proxy ${byokRouter || ""} when you save.`;
     } else if (isMockRouter(routerEl.value.trim())) {
       hintEl.className = "ns-hint";
       hintEl.textContent = `Mock router (no key needed). To use a real LLM, enter a key — it will route via ${byokRouter || "the proxy"}.`;
@@ -1337,7 +1337,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       setProfileHint(message, "warn");
       root.querySelector(".ns-settings").open = true;
       (key ? root.querySelector("#ns-apply") : keyEl).focus();
-      addBubble(msgs, "bot", `⚠️ ${message}`);
+      addBubble(msgs, "bot warn", message); // MedicineLink patch: no emoji; class marks a plumbing warning
       return false;
     }
     if (lacksModel(requireActiveKey, router, key, model)) {
@@ -1350,7 +1350,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       root.querySelector(".ns-settings").open = true;
       if (unapplied) root.querySelector("#ns-apply").focus();
       else focusModelField();
-      addBubble(msgs, "bot", `⚠️ ${message}`);
+      addBubble(msgs, "bot warn", message); // MedicineLink patch: no emoji; class marks a plumbing warning
       return false;
     }
     if (!model) return true;
@@ -1480,7 +1480,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   if (connect) {
     const connected = connect.status === "connected";
     setProfileHint(connect.message, connected ? "" : "warn");
-    addBubble(msgs, "bot", connected ? connect.message : `⚠️ ${connect.message}`);
+    addBubble(msgs, connected ? "bot" : "bot warn", connect.message); // MedicineLink patch: no emoji; class marks a plumbing warning
     if (!connected) root.querySelector(".ns-settings").open = true;
   }
 
@@ -1799,13 +1799,13 @@ function renderNodes(el, net, activeAgents, activeOrigins = new Set()) {
       if (kind === "agent" && isAgent(ref)) {
         kids.push(`<li>${rendered.has(ref) ? box("leaf", "↩", ref, { title: "defined above" }) : node(ref)}</li>`);
       } else if (kind === "mcp") {
-        const h = hostOfRef(ref); kids.push(`<li>${box("leaf", "🌐", h, { active: activeOrigins.has(h) })}</li>`);
+        const h = hostOfRef(ref); kids.push(`<li>${box("leaf", "", h, { active: activeOrigins.has(h) })}</li>`);
       } else if (kind === "remote") {
-        const h = hostOfRef(ref); kids.push(`<li>${box("leaf", "🏢", h, { active: activeOrigins.has(h) })}</li>`);
+        const h = hostOfRef(ref); kids.push(`<li>${box("leaf", "", h, { active: activeOrigins.has(h) })}</li>`);
       } else if (kind === "link") {
-        kids.push(`<li>${box("leaf", "🔗", ref, { title: "pending agent-network link" })}</li>`);
+        kids.push(`<li>${box("leaf", "", ref, { title: "pending agent-network link" })}</li>`);
       } else if (kind === "coded" || kind === "toolbox") {
-        kids.push(`<li>${box("leaf", "⚙", typeof ref === "string" ? ref : (ref.url || "tool"))}</li>`);
+        kids.push(`<li>${box("leaf", "", typeof ref === "string" ? ref : (ref.url || "tool"))}</li>`);
       }
     }
     const self = box("agent" + (name === front ? " root" : ""), "", name,
@@ -1869,7 +1869,7 @@ function addRow(rows, ev, marker) {
 function updateRow(rows, ev) {
   const existing = ev.id ? rows.querySelector(`[data-id="${ev.id}"]`) : null;
   if (!existing) {
-    addRow(rows, ev, "✓");
+    addRow(rows, ev, "OK"); // MedicineLink patch: no emoji
     return;
   }
   if (ev.status === "error") existing.classList.add("status-error");

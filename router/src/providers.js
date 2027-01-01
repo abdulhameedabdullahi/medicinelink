@@ -34,7 +34,8 @@ const OPENROUTER = {
 export const PROVIDERS = [
   // 1. Groq free tier. gpt-oss reasons less at "low", which saves tokens and time.
   { ...GROQ, id: 'GROQ', model: 'openai/gpt-oss-120b', extraBody: { reasoning_effort: 'low' } },
-  { ...GROQ, id: 'GROQ_2', model: 'qwen/qwen3.8-27b' },
+  //    (GROQ_2, qwen3.8-27b, was removed 31 Dec: in the chat check it skipped the tool on 4
+  //    of 11 questions and dropped "Showing results for", audit/chat-check/REPORT.md.)
   { ...GROQ, id: 'GROQ_3', model: 'openai/gpt-oss-20b', extraBody: { reasoning_effort: 'low' } },
   // 2. Workers AI. GLM 4.7 Flash: 5,500 neurons per million input tokens, 36,400 per
   //    million output. gpt-oss-120b: 31,818 and 68,182.

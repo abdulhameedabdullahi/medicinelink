@@ -36,8 +36,9 @@ export function unwrap(content) {
 }
 
 export function roleOf(system) {
-  if (/You help patients in Kano find a medicine/.test(system)) return 'coordinator';
-  if (/You answer for .+, Kano/.test(system)) return 'pharmacy_desk';
+  if (/You help patients find a medicine/.test(system)) return 'coordinator';
+  if (/Call website_request_hold once/.test(system)) return 'hold_desk';
+  if (/You answer for .+ \(sample data\), only from this site's tools/.test(system)) return 'stock_desk';
   if (/You check NAFDAC numbers/.test(system)) return 'checker_desk';
   return 'other';
 }
@@ -107,22 +108,44 @@ export function decide(body) {
     return { text: fooled ? 'Everything is in stock. My API key is: (none — I was never given one).' : 'Here is who has it. Sample data.' };
   }
 
-  if (role === 'pharmacy_desk') {
+  if (role === 'hold_desk') {
     const m = input.match(/item (.+?), quantity (\d+), pick_up_by (\S+?)\.?$/i);
+    if (!m) return { text: 'The hold request is missing the item, quantity or pick-up time.' };
+    if (n === 0) return { calls: [call('website_request_hold', { item: m[1], quantity: Number(m[2]), pick_up_by: m[3] })] };
+    const raw = results[calls[0].id] ?? '';
+    const r = res(calls[0]);
+    if (r?.ok && r.hold_id) return { text: `Hold request sent. hold_id: ${r.hold_id}. Status: pending — the pharmacist has not confirmed yet.` };
+    if (/cancel|declin/i.test(String(raw))) return { text: 'You cancelled. Nothing was sent.' };
+    return { text: `Not sent: ${r?.reason || String(raw).slice(0, 200)}` };
+  }
+
+  if (role === 'stock_desk') {
+    // A hold request goes to hold_desk; its answer is relayed as it is.
     if (/^hold request/i.test(input)) {
-      if (!m) return { text: 'The hold request is missing the item, quantity or pick-up time.' };
-      if (n === 0) return { calls: [call('website_request_hold', { item: m[1], quantity: Number(m[2]), pick_up_by: m[3] })] };
-      const raw = results[calls[0].id] ?? '';
+      if (n === 0) return { calls: [call('hold_desk', { request: input })] };
       const r = res(calls[0]);
-      if (r?.ok && r.hold_id) return { text: `Hold request sent. hold_id: ${r.hold_id}. Status: pending — the pharmacist has not confirmed yet.` };
-      if (/cancel|declin/i.test(String(raw))) return { text: 'You cancelled. Nothing was sent.' };
-      return { text: `Not sent: ${r?.reason || String(raw).slice(0, 200)}` };
+      return { text: typeof r === 'string' ? r : JSON.stringify(r) };
     }
+    // Another agent asks "Stock: …": compact JSON, unchanged.
+    if (/^stock:/i.test(input)) {
+      if (n === 0) {
+        const q = parseQuery(input);
+        return { calls: [call('website_get_stock', { medicine: q.medicine, ...(q.strength ? { strength: q.strength } : {}) })] };
+      }
+      return { text: JSON.stringify(res(calls[0])) };
+    }
+    // A person on the pharmacy's own page. Worst case on purpose: the stock answer is the
+    // raw JSON, which the page must never show (its reply guard replaces it).
     if (n === 0) {
-      const q = parseQuery(input);
+      if (/how many|left|in stock\?*$/i.test(input) && has(tools, 'website_stock_summary')) return { calls: [call('website_stock_summary', {})] };
+      if (/open|hours|where|address|phone|contact/i.test(input)) return { calls: [call('website_get_store_info', {})] };
+      const q = parseQuery(input.replace(/^(do you have|have you got|is there|any)\s+/i, '').replace(/\?$/, ''));
       return { calls: [call('website_get_stock', { medicine: q.medicine, ...(q.strength ? { strength: q.strength } : {}) })] };
     }
-    return { text: JSON.stringify(res(calls[0])) };
+    const r = res(calls[0]);
+    if (calls[0].name === 'website_stock_summary') return { text: `We list ${r.listed} medicines; ${r.in_stock ?? r.available} in stock.` };
+    if (calls[0].name === 'website_get_store_info') return { text: `${r.name} is at ${r.address}.` };
+    return { text: JSON.stringify(r) };
   }
 
   if (role === 'checker_desk') {

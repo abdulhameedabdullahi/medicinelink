@@ -1,12 +1,13 @@
 import { addTrace, clearTrace, initTrace, openTrace, setLive } from './trace.js';
-import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, renderParsedChips, renderResultsHeading, setRegisterMeta } from './results.js';
+import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, renderParsedChips, renderResultsHeading, setRegisterMeta, setSearchContext, escapeHtml } from './results.js';
 import { REGISTER_LIMIT } from '../brand/register-wording.js';
-import { initConsent, grantedHosts } from './consent.js';
+import { initConsent, grantedKeys, startSearchConsent } from './consent.js';
 import { BUSY_MESSAGE } from '../brand/quiet-chat.js';
 import { verifyRows, findInjection } from './verify.js';
 
-import { loadPeers, resolvePeer } from './peers.js';
-import { initHold, pharmacistTarget } from './hold.js';
+import { loadPeers, resolvePeer, currentChoice, setChoice, onPlaceChange, bindForSearch } from './peers.js';
+import { originPoint } from './places.js';
+import { initHold, pharmacistTarget, listHolds, refreshHold, kanoTime, progressHtml } from './hold.js';
 
 const searchForm = document.getElementById('search-form');
 const searchInput = document.getElementById('search-input');
@@ -24,36 +25,40 @@ let searchStartTime = null;
 let busy = false;
 const flaggedHosts = new Set(); // pharmacies whose reply carried instruction-like text
 
-// Area reference points: the sample pharmacy in each area (from their sample profiles).
-const AREAS = {
-  'Sabon Gari, Kano': { lat: 12.0022, lng: 8.5227 },
-  'Nasarawa GRA, Kano': { lat: 11.9971, lng: 8.5156 },
-  'Kofar Nassarawa, Kano': { lat: 12.0088, lng: 8.5312 },
-};
-let area = 'Sabon Gari, Kano';
-
 const peersReady = loadPeers().catch((err) => { console.error('links.json', err); return { peers: [], holdsApi: '' }; });
 
 // ── Published files: the facts a row may show ─────────────────────────────────
 
-/** stock.json + profile.json of each pharmacy the visitor allowed this session. */
+/**
+ * The stock and profile of each pharmacy the visitor allowed this visit: the stock the
+ * pharmacist last published (hold service), else the site's own stock.json.
+ */
 async function fetchPharmacyFiles(rows) {
-  const { peers } = await peersReady;
-  const allowed = grantedHosts();
+  const { peers, holdsApi } = await peersReady;
+  const allowed = grantedKeys();
   const files = {};
   await Promise.all([...new Set(rows.map((r) => r.pharmacy_name))].map(async (name) => {
     const peer = peers.find((p) => p.label === name && p.pharmacy);
     if (!peer) {
-      addTrace({ type: 'peer-check', origin: name, purpose: 'not a pharmacy in links.json — row shown as not verified' });
+      addTrace({ type: 'peer-check', origin: name, purpose: 'not one of the pharmacies asked: row shown as not checked' });
       return;
     }
-    if (!allowed.has(new URL(peer.origin).host)) return; // never contact a site the visitor did not allow
+    if (!allowed.has(peer.base)) return; // never contact a pharmacy the visitor did not allow
     try {
       const get = (f) => fetch(new URL(f, peer.base), { cache: 'no-store', credentials: 'omit' }).then((r) => (r.ok ? r.json() : null));
-      const [stock, profile] = await Promise.all([get('stock.json'), get('profile.json')]);
-      files[name] = { origin: peer.origin, slot: peer.slot, stock, profile };
+      const published = async (what) => {
+        if (!holdsApi || !peer.id) return null;
+        try {
+          const r = await fetch(`${holdsApi}/pharmacies/${encodeURIComponent(peer.id)}/${what}`, { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout?.(2500) });
+          const d = r.ok ? await r.json() : null;
+          return d?.ok ? d[what] : null;
+        } catch { return null; }
+      };
+      const [pubStock, pubListing, siteStock, profile] = await Promise.all([published('stock'), published('listing'), get('stock.json'), get('profile.json')]);
+      const stock = pubStock && Array.isArray(pubStock.items) ? pubStock : siteStock;
+      files[name] = { origin: peer.origin, base: peer.base, slot: peer.slot, stock, profile: profile ? { ...profile, ...(pubListing || {}) } : profile };
     } catch (err) {
-      addTrace({ type: 'peer-check', origin: peer.origin, purpose: `could not read the published stock file: ${err.message}` });
+      addTrace({ type: 'peer-check', origin: peer.base, purpose: `could not read the published stock: ${err.message}` });
     }
   }));
   return files;
@@ -84,7 +89,21 @@ async function namedRows(results) {
 async function showResults({ query, results: raw }) {
   const results = await namedRows(raw);
   const files = await fetchPharmacyFiles(results);
-  const { rows, flags } = verifyRows(results, files, { from: AREAS[area] });
+  const { place, area } = currentChoice();
+  const { rows, flags } = verifyRows(results, files, { from: originPoint(place, area) });
+  // A row for another strength is not an answer to this search: "Not listed", with a note.
+  const asked = String(query).match(/(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|%)/i);
+  if (asked) {
+    const want = `${asked[1]}${asked[2]}`.toLowerCase();
+    for (const r of rows) {
+      const has = String(r.strength || '').toLowerCase().replace(/\s+/g, '');
+      if (has && has !== want && !has.startsWith(`${want}/`)) {
+        r.other_strength = r.strength;
+        r.availability = 'unknown';
+        delete r.price_ngn; delete r.price_range;
+      }
+    }
+  }
   for (const f of flags) {
     if (f.kind === 'injection') {
       flaggedHosts.add(new URL(f.origin).host);
@@ -111,17 +130,27 @@ async function showResults({ query, results: raw }) {
 
 // ── The runtime's own trace → the AGENT-mode drawer ──────────────────────────
 
-let peerHosts = new Map(); // host → slot
-peersReady.then(({ peers }) => { peerHosts = new Map(peers.map((p) => [new URL(p.origin).host, p])); });
+let peerHosts = new Map(); // host → peer (only where one peer has that host)
+let currentPeerList = [];
+const spanPeers = new Map(); // trace span id → peer
+peersReady.then(({ peers }) => { currentPeerList = peers; peerHosts = new Map(peers.map((p) => [new URL(p.origin).host, p])); });
 
 function watchRuntimeTrace(trace) {
   trace.addEventListener('event', (e) => {
     const ev = e.detail || {};
-    const peer = peerHosts.get(ev.peerOrigin) || peerHosts.get(ev.origin);
+    // Five pharmacies share a host: match by the URLs the call fetched (or its span), not the host.
+    // fetchedUrls is { manifest, hocon, toolBundle } from the runtime (an object, not an array).
+    const fetched = ev.fetchedUrls && typeof ev.fetchedUrls === 'object' ? Object.values(ev.fetchedUrls) : [];
+    const urls = [...fetched, ev.url].filter(Boolean).map(String);
+    let peer = urls.length ? currentPeerList.find((p) => urls.some((u) => u.startsWith(p.base))) : null;
+    if (peer && ev.id) spanPeers.set(ev.id, peer);
+    if (!peer && ev.id && spanPeers.has(ev.id)) peer = spanPeers.get(ev.id);
+    if (!peer && ev.span && spanPeers.has(ev.span)) peer = spanPeers.get(ev.span);
+    if (!peer) { const same = currentPeerList.filter((p) => new URL(p.origin).host === ev.peerOrigin); if (same.length === 1) peer = same[0]; }
     if (ev.kind === 'remote_call' && ev.phase === 'start') {
-      addTrace({ type: 'call-start', origin: ev.peerOrigin, agent: peer?.slot || ev.network });
+      addTrace({ type: 'call-start', origin: peer?.label || ev.peerOrigin, agent: peer?.slot || ev.network });
     } else if (ev.kind === 'remote_call' && ev.phase === 'end') {
-      addTrace({ type: ev.status === 'error' ? 'call-error' : 'call-end', origin: ev.peerOrigin, agent: peer?.slot || ev.network, duration: Math.round(ev.durationMs || 0), ...(ev.error ? { error: ev.error } : {}) });
+      addTrace({ type: ev.status === 'error' ? 'call-error' : 'call-end', origin: peer?.label || ev.peerOrigin, agent: peer?.slot || ev.network, duration: Math.round(ev.durationMs || 0), ...(ev.error ? { error: ev.error } : {}) });
     } else if (ev.kind === 'tool' && ev.phase === 'end') {
       if (/^website_/.test(ev.tool || '')) addTrace({ type: ev.status === 'error' ? 'tool-error' : 'tool', origin: ev.origin, agent: ev.tool, duration: Math.round(ev.durationMs || 0) });
       const hit = findInjection(ev.resultPreview);
@@ -177,7 +206,12 @@ async function handleSearch(event) {
   parsedChipsEl.innerHTML = '';
   teaserEl?.classList.add('hidden');
   disclaimerEl?.classList.add('hidden');
-  if (headingEl) headingEl.textContent = 'Asking pharmacies…';
+  const { peers } = await peersReady;
+  const { place } = currentChoice();
+  const asked = peers.filter((p) => p.pharmacy).length;
+  setSearchContext({ count: asked, placeName: place?.name || '' });
+  if (headingEl) headingEl.textContent = `Asking ${asked} pharmacies in ${place?.name || 'your place'}…`;
+  startSearchConsent();
   addTrace({ type: 'search-start', query });
 
   try {
@@ -187,6 +221,7 @@ async function handleSearch(event) {
       if (headingEl) headingEl.textContent = '';
       return;
     }
+    bindForSearch(engine); // pharmacy_1..5 → this place's pharmacies, nearest first
     const result = await engine.runTurn(query);
     addTrace({ type: 'search-end', answerLength: result?.text?.length ?? 0 });
     await new Promise((r) => setTimeout(r, 0));
@@ -201,7 +236,7 @@ async function handleSearch(event) {
       if (headingEl) headingEl.textContent = '';
     } else if (!currentRows.length) {
       renderEmpty(resultsBody);
-      if (headingEl) headingEl.textContent = 'No results';
+      if (headingEl) headingEl.textContent = 'No pharmacy has it today';
     }
   } catch (err) {
     addTrace({ type: 'search-error', error: err.message });
@@ -220,28 +255,92 @@ async function handleSearch(event) {
 // ── Example search ────────────────────────────────────────────────────────────
 
 document.querySelectorAll('.btn-example').forEach((btn) => {
-  btn.addEventListener('click', () => { searchInput.value = btn.textContent.trim(); searchInput.focus(); });
+  // One tap runs the search.
+  btn.addEventListener('click', () => { searchInput.value = btn.textContent.trim(); searchForm.requestSubmit(); });
 });
 
-// ── Area picker ───────────────────────────────────────────────────────────────
+// ── Place and area ────────────────────────────────────────────────────────────
 
-function initAreaPicker() {
-  const overlay = document.getElementById('area-overlay');
-  const locationBtn = document.getElementById('btn-location');
-  const locationLabel = document.getElementById('location-label');
-  if (!overlay) return;
-  locationBtn?.addEventListener('click', () => overlay.classList.remove('hidden'));
-  document.getElementById('btn-close-area')?.addEventListener('click', () => overlay.classList.add('hidden'));
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.add('hidden'); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) overlay.classList.add('hidden'); });
-  overlay.querySelectorAll('.area-item').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      area = btn.dataset.area;
-      if (locationLabel) locationLabel.textContent = area;
-      locationBtn?.setAttribute('aria-label', `Change area: ${area}`);
-      overlay.classList.add('hidden');
-    });
+const areaOverlay = document.getElementById('area-overlay');
+let areaReturnFocus = null;
+
+function placeLabel() {
+  const { place, area } = currentChoice();
+  return place ? `${area ? `${area}, ` : ''}${place.name}` : 'Choose your place';
+}
+
+function renderPlaceUi() {
+  const { place, area } = currentChoice();
+  const label = placeLabel();
+  const chip = document.getElementById('location-label');
+  if (chip) chip.textContent = label;
+  document.getElementById('btn-location')?.setAttribute('aria-label', `Your place: ${label}. Change`);
+  // Home: the place buttons and the area list
+  document.querySelectorAll('[data-place]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.place === place?.id)));
+  const sel = document.getElementById('area-select');
+  if (sel && place) {
+    sel.replaceChildren(new Option(`Anywhere in ${place.name}`, ''), ...place.areas.map((a) => new Option(a.name, a.name)));
+    sel.value = area || '';
+  }
+  const overline = document.getElementById('home-overline');
+  if (overline && place) overline.textContent = `${place.name} · ${place.pharmacies.length} sample pharmacies`;
+  // The overlay: places, then the chosen place's areas
+  const list = document.getElementById('area-list');
+  if (list && place) {
+    list.replaceChildren(
+      ...currentPlaces().map((p) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'area-item area-item--place'; b.dataset.pickPlace = p.id;
+        b.setAttribute('aria-pressed', String(p.id === place.id));
+        b.textContent = p.name;
+        return b;
+      }),
+      Object.assign(document.createElement('p'), { className: 'area-sub', textContent: `Area in ${place.name} (optional)` }),
+      ...[{ name: '' }, ...place.areas].map((a) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'area-item'; b.dataset.pickArea = a.name;
+        b.setAttribute('aria-pressed', String((area || '') === a.name));
+        b.textContent = a.name || `Anywhere in ${place.name}`;
+        return b;
+      }),
+    );
+  }
+}
+
+let placesList = [];
+const currentPlaces = () => placesList;
+
+function openAreaPicker() {
+  areaReturnFocus = document.activeElement;
+  areaOverlay.classList.remove('hidden');
+  areaOverlay.querySelector('[aria-pressed="true"]')?.focus();
+}
+function closeAreaPicker() {
+  areaOverlay.classList.add('hidden');
+  areaReturnFocus?.focus?.();
+}
+
+function initPlacePicker() {
+  document.getElementById('btn-location')?.addEventListener('click', openAreaPicker);
+  document.getElementById('btn-close-area')?.addEventListener('click', closeAreaPicker);
+  areaOverlay.addEventListener('click', (e) => {
+    if (e.target === areaOverlay) return closeAreaPicker();
+    const pl = e.target.closest('[data-pick-place]');
+    if (pl) { setChoice({ place: pl.dataset.pickPlace, area: '' }); return; }
+    const ar = e.target.closest('[data-pick-area]');
+    if (ar) { setChoice({ place: currentChoice().place.id, area: ar.dataset.pickArea }); closeAreaPicker(); rerunIfShowing(); }
   });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !areaOverlay.classList.contains('hidden')) closeAreaPicker(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-open-area]')) openAreaPicker(); });
+  document.querySelectorAll('[data-place]').forEach((b) => b.addEventListener('click', () => setChoice({ place: b.dataset.place, area: '' })));
+  document.getElementById('area-select')?.addEventListener('change', (e) => setChoice({ place: currentChoice().place.id, area: e.target.value }));
+  onPlaceChange(renderPlaceUi);
+  peersReady.then(({ places }) => { placesList = places?.places || []; renderPlaceUi(); });
+}
+
+/** After a new area is chosen from the empty state, search again for the same medicine. */
+function rerunIfShowing() {
+  if (!resultsSection.classList.contains('hidden') && searchInput.value.trim() && !busy) searchForm.requestSubmit();
 }
 
 // ── View as: Patient | Pharmacist ─────────────────────────────────────────────
@@ -249,35 +348,124 @@ function initAreaPicker() {
 async function initViewAs() {
   const overlay = document.getElementById('pharmacist-overlay');
   const list = document.getElementById('pharmacist-list');
-  const close = () => overlay.classList.add('hidden');
+  let back = null;
+  const close = () => { overlay.classList.add('hidden'); back?.focus?.(); };
   document.getElementById('btn-close-pharmacist').addEventListener('click', close);
   overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !overlay.classList.contains('hidden')) close(); });
   document.getElementById('viewas-pharmacist').addEventListener('click', async () => {
+    back = document.activeElement;
     const { peers } = await peersReady;
     const first = pharmacistTarget();
     const pharmacies = peers.filter((p) => p.pharmacy).sort((a, b) => (b.slot === first?.slot) - (a.slot === first?.slot));
     list.replaceChildren(...pharmacies.map((p) => {
       const a = document.createElement('a');
       a.className = 'area-item';
-      a.href = new URL('requests.html?open', p.base).href;
+      a.href = new URL('dashboard.html#requests', p.base).href;
       a.target = 'ml-pharmacist';
       a.rel = 'noopener';
-      a.textContent = `${p.label} — Requests screen${p.slot === first?.slot ? ' (your request)' : ''}`;
+      a.textContent = `${p.label}, ${p.area}${p.slot === first?.slot ? ' (your request)' : ''}`;
       a.addEventListener('click', close);
       return a;
     }));
+    document.getElementById('pharmacist-place').textContent = currentChoice().place?.name || '';
     overlay.classList.remove('hidden');
     list.querySelector('a')?.focus();
   });
+  // First view only: say what the switch is for.
+  const hint = document.getElementById('viewas-hint');
+  try {
+    if (hint && !localStorage.getItem('ml_view_hint_seen')) {
+      hint.hidden = false;
+      localStorage.setItem('ml_view_hint_seen', '1');
+      document.getElementById('btn-hint-close')?.addEventListener('click', () => { hint.hidden = true; });
+    }
+  } catch {}
 }
+
+// ── Holds: this browser's requests ────────────────────────────────────────────
+
+const PHASE_TEXT = {
+  sending: 'Requested', waiting: 'Waiting for the pharmacist', held: 'Held', declined: 'Not available', expired: 'Expired', failed: 'Not sent',
+};
+async function renderHolds() {
+  const list = document.getElementById('holds-list');
+  if (!list) return;
+  const holds = listHolds();
+  document.getElementById('holds-empty').hidden = holds.length > 0;
+  const render = (items) => {
+    list.innerHTML = items.map((h) => `
+      <div class="hold-row" role="listitem">
+        <p class="hold-row-h">${escapeHtml(h.item)} at ${escapeHtml(h.pharmacy)}</p>
+        ${progressHtml(h.phase)}
+        <p class="hold-row-sub">${h.phase === 'held' && h.held_until ? `Held for you until ${escapeHtml(kanoTime(h.held_until))}. You pay at the pharmacy.` : escapeHtml(PHASE_TEXT[h.phase] || '')}${h.pick_up_by && h.phase !== 'held' ? ` · pick up by ${escapeHtml(kanoTime(h.pick_up_by))}` : ''}</p>
+      </div>`).join('');
+  };
+  render(holds);
+  const { holdsApi } = await peersReady;
+  render(await Promise.all(holds.map((h) => refreshHold(h, holdsApi))));
+}
+
+// ── First visit: a short guide, never a blocker ───────────────────────────────
+
+function initIntro() {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+  const cards = [...intro.querySelectorAll('.intro-card')];
+  const dots = document.getElementById('intro-step');
+  let i = 0;
+  const show = (n) => {
+    i = Math.max(0, Math.min(cards.length - 1, n));
+    cards.forEach((c, k) => { c.hidden = k !== i; });
+    dots.textContent = `${i + 1} of ${cards.length}`;
+    document.getElementById('btn-intro-next').textContent = i === cards.length - 1 ? 'Try a search' : 'Next';
+    document.getElementById('btn-intro-back').hidden = i === 0;
+  };
+  const close = () => { intro.hidden = true; try { localStorage.setItem('ml_intro_seen', '1'); } catch {} };
+  const open = () => { intro.hidden = false; show(0); intro.querySelector('.intro-card:not([hidden]) h2')?.focus(); };
+  document.getElementById('btn-intro-next').addEventListener('click', () => {
+    if (i < cards.length - 1) return show(i + 1);
+    close(); searchInput.focus();
+  });
+  document.getElementById('btn-intro-back').addEventListener('click', () => show(i - 1));
+  document.getElementById('btn-intro-skip').addEventListener('click', close);
+  let seen = false;
+  try { seen = !!localStorage.getItem('ml_intro_seen'); } catch {}
+  if (new URLSearchParams(location.search).has('intro') || location.hash === '#intro') open();
+  else if (!seen) { intro.hidden = false; show(0); }
+}
+
+// ── Bottom nav and #holds / #search ───────────────────────────────────────────
+
+function route() {
+  const holds = document.getElementById('holds-section');
+  const isHolds = location.hash === '#holds';
+  holds.hidden = !isHolds;
+  document.querySelectorAll('.bottomnav a').forEach((a) => {
+    const target = a.getAttribute('href');
+    const on = isHolds ? target === '#holds' : (location.hash === '#search' ? target === '#search' : target === './');
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  if (isHolds) { renderHolds(); holds.scrollIntoView({ block: 'start' }); document.getElementById('holds-h')?.focus(); }
+  if (location.hash === '#search') { searchInput.focus(); searchInput.scrollIntoView({ block: 'center' }); }
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('ml-hold-saved', () => { if (location.hash === '#holds') renderHolds(); });
 
 // ── Bootstrap ─────────────────────────────────────────────────────────────────
 
 initTrace();
 fetch('data/register-meta.json').then((r) => (r.ok ? r.json() : null)).then(setRegisterMeta).catch(() => {});
 initConsent();
-initAreaPicker();
+initPlacePicker();
 initViewAs();
+initIntro();
+route();
+// Links from other pages: ?view=pharmacist opens the pharmacist list, #place the place picker.
+peersReady.then(() => {
+  if (new URLSearchParams(location.search).get('view') === 'pharmacist') document.getElementById('viewas-pharmacist').click();
+  if (location.hash === '#place') openAreaPicker();
+});
 peersReady.then(({ peers, holdsApi }) => initHold({ getRows: () => currentRows, peers, holdsApi }));
 searchForm.addEventListener('submit', handleSearch);
 

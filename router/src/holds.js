@@ -13,6 +13,10 @@
 //   GET  /api/holds/:id                   status (patient app or that pharmacy)
 //   GET  /api/pharmacies/:pid/holds       list, needs X-ML-Pin (that pharmacy's origin)
 //   POST /api/holds/:id/decision          hold | decline, needs X-ML-Pin
+//   /api/pharmacies/:pid/stock|listing    published stock and listing (src/published.js)
+
+import { PHARMACIES } from './pharmacies.gen.js';
+import { handlePublished } from './published.js';
 
 export const HOLD_TTL_SECONDS = 24 * 3600;
 const MAX_BODY_BYTES = 2048;
@@ -23,18 +27,15 @@ export const HOLD_DEFAULTS = {
   PIN_FAILURES_PER_HOUR: 10, // per visitor IP, any pharmacy
 };
 
-// Each pharmacy's own origins. A pharmacy site can file holds only for itself, and only
-// its own origin may read its list or answer. Live first, then the local dev ports.
-export const PHARMACY_ORIGINS = {
-  'pharmacy-1': ['https://ml-pharmacy-1.netlify.app', 'http://localhost:8001', 'http://127.0.0.1:8001'],
-  'pharmacy-2': ['https://ml-pharmacy-2.netlify.app', 'http://localhost:8002', 'http://127.0.0.1:8002'],
-  'pharmacy-3': ['https://ml-pharmacy-3.netlify.app', 'http://localhost:8003', 'http://127.0.0.1:8003'],
-};
+// Each pharmacy's own origins (pharmacies.gen.js, from the demo directory). Five demo
+// pharmacies share one hosting site per place, each at its own base path, so an origin
+// names a site, not one pharmacy: the PIN is what proves which pharmacy is asking.
+export const PHARMACY_ORIGINS = Object.fromEntries(Object.entries(PHARMACIES).map(([id, p]) => [id, p.origins]));
 // The patient app may only read a hold's status, by its unguessable id.
 export const PATIENT_ORIGINS = ['https://medicinelink.netlify.app', 'http://localhost:8000', 'http://127.0.0.1:8000'];
 
 const ID_RE = /^h_[A-Za-z0-9_-]{22}$/;
-const PID_RE = /^pharmacy-[1-9][0-9]?$/;
+const PID_RE = /^[a-z0-9]+(?:-[a-z0-9]+){0,6}$/;
 // Letters (any script), spaces, hyphen, apostrophe, full stop. No <, >, &, quotes, digits.
 const NAME_RE = /^[\p{L}][\p{L}\p{M} .'’-]{0,39}$/u;
 // A medicine as the stock file names it: letters, digits, spaces and . , % ( ) + / -
@@ -44,18 +45,21 @@ export function isHoldPath(pathname) {
   return /^\/api\/(holds|pharmacies)(\/|$)/.test(pathname);
 }
 
-function pharmacyOfOrigin(origin) {
-  for (const [pid, origins] of Object.entries(PHARMACY_ORIGINS)) if (origins.includes(origin)) return pid;
-  return null;
+/** Whether `origin` serves pharmacy `pid`'s own site. */
+export function isPharmacyOrigin(origin, pid) {
+  return !!PHARMACY_ORIGINS[pid]?.includes(origin);
+}
+function isAnyPharmacyOrigin(origin) {
+  return Object.values(PHARMACY_ORIGINS).some((origins) => origins.includes(origin));
 }
 function knownOrigin(origin) {
-  return PATIENT_ORIGINS.includes(origin) || pharmacyOfOrigin(origin) !== null;
+  return PATIENT_ORIGINS.includes(origin) || isAnyPharmacyOrigin(origin);
 }
 
 function cors(origin) {
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, X-ML-Pin',
     'Access-Control-Max-Age': '600',
     Vary: 'Origin',
@@ -94,7 +98,7 @@ async function pinMatches(given, expected) {
   for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
   return diff === 0;
 }
-export const pinSecretName = (pid) => `PIN_${pid.toUpperCase().replace(/-/g, '_')}`;
+export const pinSecretName = (pid) => PHARMACIES[pid]?.pin_secret || `PIN_${pid.toUpperCase().replace(/-/g, '_')}`;
 
 async function kvJson(env, key) {
   const raw = await env.RL_KV.get(key);
@@ -197,8 +201,7 @@ export async function handleHolds(request, env) {
 
   // POST /api/holds — only from the pharmacy's own site (its action bridge window).
   if (path === '/api/holds' && request.method === 'POST') {
-    const from = pharmacyOfOrigin(origin);
-    if (!from) return fail(origin, 403, 'wrong_origin', 'Hold requests are sent from the pharmacy\'s own site.');
+    if (!isAnyPharmacyOrigin(origin)) return fail(origin, 403, 'wrong_origin', 'Hold requests are sent from the pharmacy\'s own site.');
     const rateKey = `holdrate:${ip}:${hourSlot(now)}`;
     if ((await counter(env, rateKey)) >= num(env, 'HOLD_CREATES_PER_HOUR')) {
       return fail(origin, 429, 'rate_limited', 'Too many hold requests from this connection. Try again later.');
@@ -207,7 +210,8 @@ export async function handleHolds(request, env) {
     if (error) return fail(origin, status || 400, 'invalid', error);
     const { value, error: invalid } = validateCreate(body, now);
     if (invalid) return fail(origin, 400, 'invalid', invalid);
-    if (value.pharmacy_id !== from) return fail(origin, 403, 'wrong_origin', 'A pharmacy can only receive holds for itself.');
+    if (!isPharmacyOrigin(origin, value.pharmacy_id)) return fail(origin, 403, 'wrong_origin', 'A pharmacy can only receive holds for itself.');
+    const from = value.pharmacy_id;
     const idx = await pruneIndex(env, from, now);
     if (idx.length >= MAX_PENDING_PER_PHARMACY) return fail(origin, 503, 'pharmacy_busy', 'This pharmacy has too many open requests. Please call them.');
     await bump(env, rateKey);
@@ -229,8 +233,7 @@ export async function handleHolds(request, env) {
   if (m && request.method === 'GET') {
     const hold = await loadHold(env, m[1], now);
     if (!hold) return fail(origin, 404, 'not_found', 'No such request, or it has expired.');
-    const from = pharmacyOfOrigin(origin);
-    if (from && from !== hold.pharmacy_id) return fail(origin, 404, 'not_found', 'No such request, or it has expired.');
+    if (!PATIENT_ORIGINS.includes(origin) && !isPharmacyOrigin(origin, hold.pharmacy_id)) return fail(origin, 404, 'not_found', 'No such request, or it has expired.');
     return json(origin, 200, { ok: true, ...publicView(hold) });
   }
 
@@ -239,7 +242,7 @@ export async function handleHolds(request, env) {
   if (m && request.method === 'GET') {
     const pid = m[1];
     if (!PID_RE.test(pid) || !PHARMACY_ORIGINS[pid]) return fail(origin, 404, 'not_found', 'Unknown pharmacy.');
-    if (pharmacyOfOrigin(origin) !== pid) return fail(origin, 403, 'wrong_origin', 'Open this list on the pharmacy\'s own site.');
+    if (!isPharmacyOrigin(origin, pid)) return fail(origin, 403, 'wrong_origin', 'Open this list on the pharmacy\'s own site.');
     const pin = await checkPin(env, request, pid, ip, now);
     if (pin !== 'ok') return pinFailure(origin, pin);
     const idx = await pruneIndex(env, pid, now);
@@ -254,7 +257,7 @@ export async function handleHolds(request, env) {
   if (m && request.method === 'POST') {
     const hold = await loadHold(env, m[1], now);
     if (!hold) return fail(origin, 404, 'not_found', 'No such request, or it has expired.');
-    if (pharmacyOfOrigin(origin) !== hold.pharmacy_id) return fail(origin, 403, 'wrong_origin', 'Answer on the pharmacy\'s own site.');
+    if (!isPharmacyOrigin(origin, hold.pharmacy_id)) return fail(origin, 403, 'wrong_origin', 'Answer on the pharmacy\'s own site.');
     const pin = await checkPin(env, request, hold.pharmacy_id, ip, now);
     if (pin !== 'ok') return pinFailure(origin, pin);
     const { body, error, status } = await readJsonBody(request);
@@ -281,6 +284,13 @@ export async function handleHolds(request, env) {
     console.log(`hold ${hold.status}`);
     return json(origin, 200, { ok: true, ...publicView(hold) });
   }
+
+  // /api/pharmacies/:pid/stock and /listing — what the pharmacist publishes.
+  const published = await handlePublished(request, env, {
+    origin, path, now, ip, json, fail, checkPin, pinFailure, isPharmacyOrigin,
+    knownPharmacy: (pid) => PID_RE.test(pid) && !!PHARMACY_ORIGINS[pid],
+  });
+  if (published) return published;
 
   return fail(origin, 404, 'not_found', 'Not found.');
 }

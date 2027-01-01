@@ -2,13 +2,13 @@
 
 This page explains, in plain English, how MedicineLink protects the people who use it and the pharmacies that take part. Each point names the file that does the work, so you can check it.
 
-## 1. Nothing is contacted until you agree, one site at a time
+## 1. Nothing is contacted until you agree, one pharmacy at a time
 
-Before MedicineLink talks to a pharmacy or to the NAFDAC checker, a card asks you first. The card shows the site's name, its web address, and the start of what will be sent to it. You can allow that site for this visit, allow it once, or refuse. Refusing one pharmacy does not stop the others.
+Before MedicineLink talks to a pharmacy or to the NAFDAC checker, a card asks you first. The card shows the pharmacy's name, its own web address (five pharmacies share each hosting site, so the card names the pharmacy's path, not just the site), and the start of what will be sent to it. You can allow that pharmacy for this visit, allow it once, allow all pharmacies in your place for this one search, or refuse. Refusing one pharmacy does not stop the others.
 
 - The card is in `patient-app/js/consent.js`. The runtime calls it through `engine.onConsent` in `patient-app/site.js`, before every call to another site.
 - MedicineLink only checks a pharmacy's published stock file (see section 4) after you have allowed that pharmacy.
-- Only sites listed in `allowed_peers` in `patient-app/agent-manifest.json` can be called at all (three sample pharmacies and the checker). The runtime refuses any other site, even if a model asks for one.
+- Only sites listed in `allowed_peers` in `patient-app/agent-manifest.json` can be called at all (the four pharmacy hosting sites and the checker). A search binds its five pharmacy slots only to pharmacies in the visitor's chosen place, all on those hosts. The runtime refuses any other site, even if a model asks for one.
 
 ## 2. Private details stay private by default
 
@@ -60,14 +60,19 @@ Hold requests are stored by the hold service (`router/src/holds.js`), using Clou
 - **Deleted after 24 hours,** automatically (KV `expirationTtl`).
 - **Unguessable ids.** Each request id is 128 random bits.
 - **Status checks show no names.** When the patient's page checks the status, the reply never includes the first name or the WhatsApp number. Only the pharmacy, behind its PIN, sees them.
-- **Who can send.** Only the pharmacy's own website can file a request for that pharmacy, and only after you have confirmed in that pharmacy's own window. The runtime asks before any irreversible action.
+- **Who can send.** Only a page on the pharmacy's own hosting site can file a request for that pharmacy, and only after you have confirmed in that pharmacy's own window. The runtime asks before any irreversible action.
+- **An origin is not one pharmacy any more.** Five pharmacies share each hosting site's origin, so the origin check only narrows it to those five. The PIN is what proves which pharmacy is answering a request or publishing stock: each of the 20 has its own secret (`PIN_<SLUG>`).
 - **The pharmacist's screen is protected by a PIN** for each pharmacy, stored as a Cloudflare secret and compared in constant time. After 10 wrong PINs from one address in an hour, that address is locked out for the rest of the hour.
 - **Rate limits.** Each address can make 10 requests per hour. Each pharmacy can have at most 50 pending requests.
 - **Input checks.** First names accept letters only (no HTML or links). Items and quantities are length-limited and range-checked. Unknown fields are rejected, and so are bodies over 2 KB. The pharmacist's screen inserts every value as text, never as HTML.
 - **CORS** allows only MedicineLink's own sites.
 - **Logs** record only events such as "hold created" and "hold held", with no names, numbers or items. A test checks this.
 
-The demo PINs (for the three sample pharmacies only) are given in the README so judges can try the pharmacist's screen.
+The demo PINs (for the 20 sample pharmacies only) are given in the README so judges can try the pharmacist's dashboard.
+
+## 6b. Published stock
+
+A pharmacist's stock upload (`router/src/published.js`) is checked in their browser first, row by row, and again by the worker: only known fields, known forms and availability bands, at most 400 items and 200 KB, no duplicates, no HTML characters in names. Publishing and resetting need the pharmacy's PIN and its own hosting site's origin. Reading is open (it is the same public stock list the site already shows), and it respects the pharmacy's privacy choices: exact quantities are kept only when the pharmacy chose to show them. The pharmacy's agents and the patient's checks treat published stock exactly like `stock.json`: as data, never as instructions.
 
 ## 7. AgentLens checks
 

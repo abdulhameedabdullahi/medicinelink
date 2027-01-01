@@ -1,0 +1,29 @@
+{
+  "id": "ikeja-crossroads-chemist",
+  "name": "Ikeja Crossroads Chemist",
+  "place": "lagos",
+  "place_name": "Lagos",
+  "area": "Ikeja",
+  "address": "12 Sample Street (demo), Ikeja, Lagos",
+  "lat": 6.6018,
+  "lng": 3.3515,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0017",
+  "whatsapp": "+2340000000017",
+  "hours": {
+    "mon-sat": "24 hours",
+    "sun": "24 hours"
+  },
+  "open_24h": true,
+  "accent": "#9A3412",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "240480",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/"
+}

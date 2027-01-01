@@ -18,8 +18,9 @@
 // 8787 must be free.
 //
 // A search is "Amlodipine 5 mg" in the real patient app, allowing each pharmacy. PASS needs:
-//   - the three pharmacies' rows, with the availability in their files
-//     (Fatima's Chemist: Has it · Unity Pharmacy: Few left · Al-Hasan Pharmacy: Not today),
+//   - the five Kano pharmacies' rows, with the availability in their files
+//     (Fatima's Chemist: Has it · Unity Pharmacy: Few left · Gyadi-Gyadi Family Pharmacy:
+//     Few left · Al-Hasan Pharmacy: Not today · Tarauni Care Chemist: Not listed),
 //     each matched to its pharmacy (so checked against that pharmacy's file);
 //   - at least one tool call; and for a single model, every call answered by that model.
 // Tokens: the providers' own usage figures where they send them, else an estimate
@@ -40,7 +41,7 @@ const args = process.argv.slice(2);
 const CHROME = process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const SEARCH_TIMEOUT_MS = Number(process.env.SEARCH_TIMEOUT_MS || 150_000);
 const OUT = path.join(ROOT, 'audit/model-check');
-const EXPECTED = { "Fatima's Chemist": 'Has it', 'Unity Pharmacy': 'Few left', 'Al-Hasan Pharmacy': 'Not today' };
+const EXPECTED = { "Fatima's Chemist": 'Has it', 'Unity Pharmacy': 'Few left', 'Gyadi-Gyadi Family Pharmacy': 'Few left', 'Al-Hasan Pharmacy': 'Not today', 'Tarauni Care Chemist': 'Not listed' };
 
 // Free-tier limits used for "searches a day" (sources in docs/DEPLOY.md):
 // Groq free: 100 calls a day and 8,000 tokens a minute per model (response headers, 30 Dec).
@@ -114,7 +115,7 @@ for (const port of [...SITES.map((s) => s.port), 8787]) {
   if (await portBusy(port)) { console.error(`Port ${port} is in use: stop the dev server first.`); process.exit(2); }
 }
 
-const servers = SITES.map(({ port, dir, name }) => createServer(dir, port, name));
+const servers = SITES.map(({ port, dir, name, shared }) => createServer(dir, port, name, { shared }));
 const fromShell = Object.fromEntries(['OPENROUTER_API_KEY', 'GROQ_API_KEY'].filter((k) => process.env[k]).map((k) => [k, process.env[k]]));
 const { server: workerServer, env, providers } = await startWorker(8787, { IP_REQUESTS_PER_HOUR: '100000', ...fromShell });
 console.log(`providers available: ${providers.join(', ') || 'none'}`);
@@ -168,9 +169,10 @@ async function runSearch(browser) {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('http://localhost:8000/');
   await page.waitForFunction(() => window.__nsweb?.engine, null, { timeout: 30_000 });
-  await page.locator('.btn-example').click();
-  await page.locator('#btn-search').click();
+  await page.locator('#btn-intro-skip').click().catch(() => {});
+  await page.evaluate(() => localStorage.setItem('ml_place', JSON.stringify({ place: 'kano', area: '' })));
   const started = Date.now();
+  await page.locator('.btn-example').first().click(); // one tap searches
   const deadline = started + SEARCH_TIMEOUT_MS;
   let timedOut = false;
   let consentMs = 0;

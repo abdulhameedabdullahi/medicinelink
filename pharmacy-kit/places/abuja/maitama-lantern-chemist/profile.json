@@ -1,0 +1,29 @@
+{
+  "id": "maitama-lantern-chemist",
+  "name": "Maitama Lantern Chemist",
+  "place": "abuja",
+  "place_name": "Abuja (FCT)",
+  "area": "Maitama",
+  "address": "21 Sample Street (demo), Maitama, Abuja",
+  "lat": 9.0882,
+  "lng": 7.4934,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0003",
+  "whatsapp": "+2340000000003",
+  "hours": {
+    "mon-sat": "08:30–22:00",
+    "sun": "13:00–19:00"
+  },
+  "open_24h": false,
+  "accent": "#6B4FA0",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "722805",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "categories"
+  },
+  "base_url": "https://ml-pharmacies-abuja.netlify.app/maitama-lantern-chemist/"
+}

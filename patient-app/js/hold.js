@@ -12,7 +12,7 @@
 import { addTrace } from './trace.js';
 import { escapeHtml } from './results.js';
 
-export const TZ = 'Africa/Lagos'; // Kano time, UTC+1
+export const TZ = 'Africa/Lagos'; // Nigeria (WAT, UTC+1): the same in every place
 const POLL_MS = 4000;
 const STORE_KEY = 'ml_active_hold';
 
@@ -204,7 +204,50 @@ async function poll() {
   pollTimer = setTimeout(poll, POLL_MS);
 }
 
-function save() { try { sessionStorage.setItem(STORE_KEY, JSON.stringify(active)); } catch {} }
+const HOLDS_KEY = 'ml_holds'; // this browser's recent requests, for the Holds view
+function save() {
+  try {
+    sessionStorage.setItem(STORE_KEY, JSON.stringify(active));
+    if (active?.hold_id) {
+      const list = listHolds().filter((h) => h.hold_id !== active.hold_id);
+      const { hold_id, pharmacy, item, quantity, pick_up_by, held_until, phase, address, prescription_only, sent_at } = active;
+      list.unshift({ hold_id, pharmacy, item, quantity, pick_up_by, held_until, phase, address, prescription_only, created: sent_at || new Date().toISOString() });
+      localStorage.setItem(HOLDS_KEY, JSON.stringify(list.slice(0, 10)));
+      window.dispatchEvent(new Event('ml-hold-saved'));
+    }
+  } catch {}
+}
+
+/** Recent requests made in this browser (newest first). Stored only here. */
+export function listHolds() {
+  try { const v = JSON.parse(localStorage.getItem(HOLDS_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch { return []; }
+}
+
+/** Refresh one stored request's status from the hold service (by its id only). */
+export async function refreshHold(h, holdsApi = ctx?.holdsApi) {
+  if (!holdsApi || !h?.hold_id || ['declined', 'expired'].includes(h.phase)) return h;
+  try {
+    const res = await fetch(`${holdsApi}/holds/${encodeURIComponent(h.hold_id)}`, { cache: 'no-store', credentials: 'omit' });
+    const next = res.status === 404 ? { ...h, phase: 'expired' }
+      : await res.json().then((d) => (d.status === 'held' ? { ...h, phase: 'held', held_until: d.held_until } : d.status === 'declined' ? { ...h, phase: 'declined' } : h));
+    const list = listHolds().map((x) => (x.hold_id === h.hold_id ? next : x));
+    localStorage.setItem(HOLDS_KEY, JSON.stringify(list));
+    return next;
+  } catch { return h; }
+}
+
+/** The three steps of a request, and which one it is at. */
+export function progressSteps(phase) {
+  const end = phase === 'declined' ? 'Not available' : phase === 'expired' ? 'Expired' : 'Held';
+  const at = { sending: 0, waiting: 1, held: 2, declined: 2, expired: 2 }[phase] ?? 0;
+  const bad = phase === 'declined' || phase === 'expired';
+  return [['Requested', 0], ['Waiting for pharmacist', 1], [end, 2]].map(([label, i]) => ({
+    label, state: i < at ? 'done' : i === at ? (bad ? 'no' : (phase === 'held' ? 'done' : 'now')) : 'todo',
+  }));
+}
+export function progressHtml(phase) {
+  return `<ol class="hold-steps" aria-label="Request progress">${progressSteps(phase).map((s) => `<li class="hold-step is-${s.state}"${s.state === 'now' ? ' aria-current="step"' : ''}>${escapeHtml(s.label)}</li>`).join('')}</ol>`;
+}
 
 // ── The status card ─────────────────────────────────────────────────────────
 
@@ -224,21 +267,25 @@ export function show(state) {
   if (state.phase === 'sending') {
     html = `<div class="hold-spinner" aria-hidden="true"></div>
       <div><p class="hold-h">Sending your request to ${p}…</p>
-      <p class="hold-sub">${item}. ${p}'s own site will open so you can check and confirm it.</p></div>`;
+      <p class="hold-sub">${item}. ${p}'s own site will open so you can check and confirm it.</p>
+      <p class="hold-next"><b>Next:</b> check the details in the window that opens and press Confirm.</p></div>`;
   } else if (state.phase === 'waiting') {
     html = `<div class="hold-spinner" aria-hidden="true"></div>
       <div><p class="hold-h">Waiting for ${p} to confirm…</p>
       <p class="hold-sub">${item} · pick up by ${escapeHtml(kanoTime(state.pick_up_by))}. The pharmacist will answer Yes or No. You can keep this page open.</p>
+      <p class="hold-next"><b>Next:</b> wait here. Don't go yet: nothing is held until the pharmacist says yes.</p>
       <p class="hold-sub hold-demo">Demo: use <b>View as: Pharmacist</b> at the top to answer it. <span class="pill pill--neutral">Sample data</span></p></div>`;
   } else if (state.phase === 'held') {
-    html = `<div class="hold-icon hold-icon--ok" aria-hidden="true">✓</div>
+    html = `<div class="hold-icon hold-icon--ok" aria-hidden="true"><svg width="20" height="20"><use href="#i-check"/></svg></div>
       <div><p class="hold-h">Held for you until ${escapeHtml(kanoTime(state.held_until))}</p>
-      <p class="hold-sub">${p} confirmed: ${item}.${state.address ? ` Address: ${escapeHtml(state.address)}.` : ''}${state.prescription_only ? ' Bring the prescription.' : ''} You pay at the pharmacy.</p></div>`;
+      <p class="hold-sub">${p} confirmed: ${item}.${state.address ? ` Address: ${escapeHtml(state.address)}.` : ''}</p>
+      <p class="hold-next"><b>Next:</b> go before ${escapeHtml(kanoTime(state.held_until))}.${state.prescription_only ? ' Bring your prescription.' : ''} You pay at the pharmacy.</p></div>`;
   } else if (state.phase === 'declined') {
     const next = nextPharmacy();
     html = `<div class="hold-icon hold-icon--no" aria-hidden="true">!</div>
       <div><p class="hold-h">Not available at ${p}${next ? ` — try ${escapeHtml(next.pharmacy_name)}` : ''}</p>
       <p class="hold-sub">${p} could not hold it.${next ? '' : ' No other pharmacy in your results has it today.'}</p>
+      <p class="hold-next"><b>Next:</b> ${next ? 'ask the next pharmacy below.' : 'try another area, or call a pharmacy.'}</p>
       ${next ? `<button type="button" class="btn btn--primary btn--sm" id="btn-hold-next">Ask ${escapeHtml(next.pharmacy_name)} to hold it</button>` : ''}</div>`;
   } else if (state.phase === 'expired') {
     html = `<div class="hold-icon hold-icon--no" aria-hidden="true">!</div><div><p class="hold-h">This request has expired</p><p class="hold-sub">Requests are deleted after 24 hours.</p></div>`;
@@ -247,8 +294,8 @@ export function show(state) {
       <div><p class="hold-h">Request not sent</p><p class="hold-sub">${escapeHtml(state.reason || 'Nothing was held.')}</p>
       <button type="button" class="btn-trace-link">Details</button></div>`;
   }
-  panel.innerHTML = `<div class="hold-panel-in">${html}</div>
-    ${['held', 'declined', 'failed', 'expired'].includes(state.phase) ? '<button type="button" class="hold-dismiss" id="btn-hold-dismiss" aria-label="Dismiss">×</button>' : ''}`;
+  panel.innerHTML = `${['failed'].includes(state.phase) ? '' : progressHtml(state.phase)}<div class="hold-panel-in">${html}</div>
+    ${['held', 'declined', 'failed', 'expired'].includes(state.phase) ? '<button type="button" class="hold-dismiss" id="btn-hold-dismiss" aria-label="Dismiss"><svg width="16" height="16" aria-hidden="true"><use href="#i-x"/></svg></button>' : ''}`;
   $('btn-hold-next')?.addEventListener('click', () => openForm(nextPharmacy()));
   $('btn-hold-dismiss')?.addEventListener('click', () => { active = null; sessionStorage.removeItem(STORE_KEY); show(null); });
   if (['held', 'declined'].includes(state.phase)) panel.focus?.({ preventScroll: true });

@@ -22,6 +22,9 @@ if (typeof window !== 'undefined') {
   // Before it opens, say so in plain words; the window itself then asks to confirm.
   setActionWindowPrompt(actionWindowPrompt);
   // The runtime wants "allow" | "always" | "decline"; anything else counts as "decline".
-  result.engine.onConsent = async (info) =>
-    (await requestConsent(info.peerOrigin, info.peerLabel, info.requestText)) ? 'allow' : 'decline';
+  // Consent is per pharmacy (five share a hosting site), so it is never "always" for a host.
+  result.engine.onConsent = async (info) => ((await requestConsent(info)) ? 'allow' : 'decline');
+  // Five pharmacies and the checker in one search: room for six partner calls, paced
+  // model calls, and a longer deadline than the runtime's 90 s default.
+  result.engine.limits = { maxRemoteCalls: 6, maxAgentCalls: 40, deadlineMs: 240_000 };
 }

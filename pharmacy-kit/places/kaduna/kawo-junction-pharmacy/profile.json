@@ -1,0 +1,29 @@
+{
+  "id": "kawo-junction-pharmacy",
+  "name": "Kawo Junction Pharmacy",
+  "place": "kaduna",
+  "place_name": "Kaduna",
+  "area": "Kawo",
+  "address": "31 Sample Street (demo), Kawo, Kaduna",
+  "lat": 10.588,
+  "lng": 7.4469,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0013",
+  "whatsapp": "+2340000000013",
+  "hours": {
+    "mon-sat": "24 hours",
+    "sun": "24 hours"
+  },
+  "open_24h": true,
+  "accent": "#9A3412",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "246583",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "range",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/"
+}

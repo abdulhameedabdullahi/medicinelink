@@ -4,6 +4,9 @@ if (typeof window !== 'undefined') {
   try {
     const { quietChat } = await import('./brand/quiet-chat.js');
     quietChat(document);
+    // A model call that never answers must not hold the reply forever.
+    const { limitModelCalls } = await import('./brand/model-timeout.js');
+    limitModelCalls(window);
     const { boot } = await import('./runtime/index.js');
     await boot('#agent-app', {
       originUrl: new URL('./', import.meta.url).href,

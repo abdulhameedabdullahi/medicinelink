@@ -1,0 +1,29 @@
+{
+  "id": "garki-daybreak-pharmacy",
+  "name": "Garki Daybreak Pharmacy",
+  "place": "abuja",
+  "place_name": "Abuja (FCT)",
+  "area": "Garki",
+  "address": "9 Sample Street (demo), Garki, Abuja",
+  "lat": 9.0333,
+  "lng": 7.4833,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0002",
+  "whatsapp": "+2340000000002",
+  "hours": {
+    "mon-sat": "24 hours",
+    "sun": "24 hours"
+  },
+  "open_24h": true,
+  "accent": "#9A3412",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "882780",
+  "privacy": {
+    "show_quantity": true,
+    "show_price": "exact",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-abuja.netlify.app/garki-daybreak-pharmacy/"
+}

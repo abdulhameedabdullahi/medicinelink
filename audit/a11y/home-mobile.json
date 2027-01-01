@@ -1,0 +1,15 @@
+{
+  "score": 96,
+  "failing": [
+    {
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "items": [
+        "<span class=\"intro-step\" id=\"intro-step\" aria-live=\"polite\">",
+        "<b>",
+        "<b>",
+        "<b>"
+      ]
+    }
+  ]
+}

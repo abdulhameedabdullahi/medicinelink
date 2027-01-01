@@ -1,0 +1,77 @@
+{
+  "brand": "Kawo Junction Pharmacy Assistant",
+  "networks": [
+    {
+      "name": "pharmacy",
+      "front_man": "stock_desk",
+      "hocon": "./pharmacy.network.json",
+      "description": "Check medicine stock and prices at Kawo Junction Pharmacy, Kaduna, and ask the pharmacy to hold a medicine.",
+      "tags": [
+        "agentified-website",
+        "sample-data"
+      ],
+      "sample_queries": [
+        "Do you have amlodipine 5 mg tablets?",
+        "How many medicines do you have?",
+        "When do you open on Sunday?",
+        "Hold 2 packs of amlodipine 5 mg for me until 5 pm."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://ml-router.medicinelink.workers.dev/api/v1",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. MedicineLink calls this network through the bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pharmacy",
+    "front_man": "stock_desk",
+    "available": false,
+    "reason": "Static bundle."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pharmacy",
+        "front_man": "stock_desk",
+        "aliases": [
+          "pharmacy",
+          "stock_desk"
+        ],
+        "url": "pharmacy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_stock",
+      "stock_summary",
+      "get_store_info",
+      "request_hold"
+    ]
+  }
+}

@@ -42,6 +42,6 @@
 .viewas { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); flex-wrap: wrap; }
 .viewas--bar { margin-bottom: 16px; }
 .viewas-label { font-size: 13px; color: var(--ink-2); padding: 0 6px; }
-.viewas-opt { font: 600 14px/1 inherit; padding: 8px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; }
+.viewas-opt { font-family: inherit; font-weight: 600; font-size: 14px; line-height: 1; padding: 8px 12px; border-radius: 999px; color: var(--ink); text-decoration: none; }
 .viewas-opt[aria-current="true"] { background: var(--ink); color: #fff; }
 a.viewas-opt:hover { background: var(--line); }

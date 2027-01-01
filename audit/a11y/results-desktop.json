@@ -1,0 +1,30 @@
+{
+  "score": 97,
+  "failing": [
+    {
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "items": [
+        "<b>",
+        "<b>",
+        "<b>",
+        "<span class=\"stock-badge stock-badge--neutral\">",
+        "<span class=\"pill pill--ok\">",
+        "<span class=\"pill pill--neutral\">",
+        "<span class=\"stock-badge stock-badge--neutral\">",
+        "<span class=\"pill pill--ok\">"
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "items": [
+        "<button type=\"button\" class=\"btn-hold\" data-index=\"0\" aria-label=\"Ask Fatima's Chemist to hold Amlodipine 5 mg tablet\">",
+        "<button type=\"button\" class=\"btn-hold\" data-index=\"1\" aria-label=\"Ask Gyadi-Gyadi Family Pharmacy to hold Amlodipine 5 mg tablet\">",
+        "<button type=\"button\" class=\"btn-hold\" data-index=\"2\" aria-label=\"Ask Unity Pharmacy to hold Amlodipine 5 mg tablet\">",
+        "<button type=\"button\" class=\"btn-hold\" data-index=\"3\" disabled=\"\" aria-label=\"Ask Al-Hasan Pharmacy to hold Amlodipine 5 mg tablet\">",
+        "<button type=\"button\" class=\"btn-hold\" data-index=\"4\" disabled=\"\" aria-label=\"Ask Tarauni Care Chemist to hold Amlodipine 10 mg tablet\">"
+      ]
+    }
+  ]
+}

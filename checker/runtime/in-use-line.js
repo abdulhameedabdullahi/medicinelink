@@ -1,4 +1,4 @@
-// in-use-line.js — the "In use" line at the top of ⚙ AI model settings.
+// in-use-line.js — the "In use" line at the top of AI model settings.
 // Added by agentic-web. See README.md in this folder.
 //
 // The line names the provider, model and key the chat uses now, for any provider. It is

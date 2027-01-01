@@ -82,3 +82,25 @@ test('get_stock answers small: matched items, exact pharmacy name and contacts, 
   assert.equal(stockAnswer(stock, profile, { medicine: 'Insulin' }).found, false);
   assert.equal(searchItems(stock.items, 'amlodipine', null, 'tablets').length, 2, 'plural form still matches');
 });
+
+test('paced model calls are cut off after callTimeoutMs; other requests are untouched', async () => {
+  const { paceModelCalls } = await import('../patient-app/js/pace.js');
+  const seen = [];
+  const target = {
+    fetch: (input, init = {}) => new Promise((resolve, reject) => {
+      seen.push({ input, signal: init.signal });
+      if (!init.signal) return resolve('plain');
+      init.signal.addEventListener('abort', () => reject(init.signal.reason), { once: true });
+    }),
+  };
+  paceModelCalls(target, { gapMs: 0, callTimeoutMs: 50 });
+  assert.equal(await target.fetch('https://x.test/profile.json'), 'plain');
+  const t0 = Date.now();
+  await assert.rejects(target.fetch('https://x.test/v1/chat/completions', { method: 'POST', body: '{}' }), (e) => e.name === 'TimeoutError');
+  assert.ok(Date.now() - t0 < 2000);
+  // the caller's own abort still works
+  const c = new AbortController();
+  const p = target.fetch('https://x.test/v1/chat/completions', { method: 'POST', body: '{}', signal: c.signal });
+  setTimeout(() => c.abort(new DOMException('stop', 'AbortError')), 5);
+  await assert.rejects(p, (e) => e.name === 'AbortError');
+});

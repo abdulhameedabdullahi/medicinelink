@@ -1,0 +1,33 @@
+$ node skills/agentify-website/scripts/check_partner.mjs http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy --origin http://localhost:8000
+
+Partner network: http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy
+Caller origin: http://localhost:8000
+Read: http://localhost:8012/gyadi-gyadi-family-pharmacy/agent-manifest.json (200)
+Read: http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy.network.json (200)
+Read: http://localhost:8012/gyadi-gyadi-family-pharmacy/links.json (200)
+Read: http://localhost:8012/gyadi-gyadi-family-pharmacy/bridge/action-bridge.html (200)
+Read: http://localhost:8012/gyadi-gyadi-family-pharmacy/runtime/action-bridge.js (200)
+Read: http://localhost:8012/gyadi-gyadi-family-pharmacy/bridge/agent-manifest.json (200)
+Read: http://localhost:8012/gyadi-gyadi-family-pharmacy/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads http://localhost:8012/gyadi-gyadi-family-pharmacy/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You answer for Gyadi-Gyadi Family Pharmacy, Kano (sample data), only from this site's tools."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - stock_desk (front agent): model openai/gpt-4o-mini, max_steps 4
+      website action get_stock, if the partner's bridge shares it with this site
+      website action stock_summary, if the partner's bridge shares it with this site
+      website action get_store_info, if the partner's bridge shares it with this site
+  - hold_desk: model openai/gpt-4o-mini, max_steps 4
+      website action request_hold, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "http://localhost:8012"
+  tools of the calling agent: "http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy"
+  link_labels in the .hocon: "http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy": "Gyadi-Gyadi Family Pharmacy Assistant" (suggested; write your own)
+  Tool name the model sees: gyadi_gyadi_family_pharmacy_pharmacy
+
+OK: http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy can be called from http://localhost:8000.
+
+EXIT 0

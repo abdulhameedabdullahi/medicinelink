@@ -1,0 +1,30 @@
+{
+  "id": "al-hasan-pharmacy",
+  "name": "Al-Hasan Pharmacy",
+  "place": "kano",
+  "place_name": "Kano",
+  "area": "Sabon Gari",
+  "address": "12 Sample Street (demo), Sabon Gari, Kano",
+  "lat": 12.0022,
+  "lng": 8.5227,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0006",
+  "whatsapp": "+2340000000006",
+  "hours": {
+    "mon-sat": "07:30–20:00",
+    "sun": "closed"
+  },
+  "open_24h": false,
+  "accent": "#1F5FBF",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "482193",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-kano.netlify.app/al-hasan-pharmacy/",
+  "legacy_id": "pharmacy-1"
+}

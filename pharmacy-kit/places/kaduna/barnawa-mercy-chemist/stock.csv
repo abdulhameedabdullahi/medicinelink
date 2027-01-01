@@ -1,0 +1,64 @@
+medicine_name,brand,strength,form,pack_size,price_ngn,quantity,nafdac_number,prescription_only,expiry_date
+Albendazole,Arteben-Albendazole,400 mg,capsule,21 capsules,550,5,A11-100821,no,2028-07-28
+Amlodipine,Aminocure,5 mg,tablet,30 tablets,1850,25,A11-100718,yes,2028-08-28
+Amoxicillin,Acimox,125 mg/5 mL,suspension,100 mL,2200,97,A11-0155,yes,2027-03-28
+Amoxicillin + Clavulanic Acid,Sugam,200 mg / 28.5 mg,suspension,100 mL,2850,137,B4-2494,yes,2028-08-28
+Amoxicillin + Clavulanic Acid,Greclav,500 mg / 125 mg,tablet,30 tablets,2850,24,B4-3680,yes,2028-12-28
+Amoxicillin + Clavulanic Acid,Mediclav,875 mg / 125 mg,tablet,30 tablets,2850,20,B4-6927,yes,2028-05-28
+Artemether + Lumefantrine,Kisitherm 80,80 mg / 480 mg,tablet,30 tablets,2450,0,A11-100671,no,2027-04-28
+Artesunate + Amodiaquine,ASAQ GPSC,25 mg / 67.5 mg,tablet,30 tablets,2700,0,A4-6250,no,2028-06-28
+Ascorbic Acid,Ascorvit,100 mg,tablet,30 tablets,750,11,04-5918,no,2028-05-28
+Aspirin,Kisiprim,75 mg,tablet,30 tablets,450,9,A11-100899,no,2027-07-28
+Atenolol,Eden,50 mg,tablet,30 tablets,1150,114,B4-6760,yes,2027-03-28
+Atorvastatin,Synermed,10 mg,tablet,30 tablets,3050,45,B4-6966,yes,2027-02-28
+Azithromycin,Nomethromax,250 mg,tablet,30 tablets,3950,67,B4-7858,yes,2028-11-28
+Bisoprolol Fumarate,Corbis,10 mg,tablet,30 tablets,2700,0,A4-4671,yes,2028-10-28
+Candesartan Cilexetil,,16 mg,tablet,30 tablets,3300,83,B4-5707,yes,2028-09-28
+Cefuroxime,Roxirite,250 mg,tablet,30 tablets,5600,19,C4-0404,yes,2028-09-28
+Cefuroxime,Zurox,500 mg,tablet,30 tablets,5300,25,B4-6723,yes,2028-07-28
+Cetirizine,Axcel,0.1 mg,syrup,100 mL,550,4,B4-8515,no,2027-04-28
+Chlorphenamine Maleate,Piriton,4 mg,tablet,30 tablets,500,76,04-0252,no,2027-05-28
+Ciprofloxacin,Evans,500 mg,tablet,30 tablets,2250,28,B4-6438,yes,2027-08-28
+Clopidogrel,,75 mg,tablet,30 tablets,3850,10,B4-0194,yes,2027-12-28
+Clotrimazole + Ichthammol,Repnotan,5 mg / 2 mg,cream,30 g,1100,67,A4-100338,no,2028-04-28
+Diclofenac Sodium,Zolterotec-75,75 mg,tablet,30 tablets,950,86,A4-101215,yes,2028-10-28
+Doxycycline,,100 mg,capsule,21 capsules,1600,95,04-8548,yes,2027-02-28
+Ferrous Sulfate,Xential Sulphate,200 mg,tablet,30 tablets,700,83,A11-100669,no,2027-08-28
+Fluconazole,Proconazole,200 mg,tablet,30 tablets,1750,1,B4-1218,yes,2028-04-28
+Folic Acid + Vitamin B12,RGI B12,5 mg / 5 mcg,tablet,30 tablets,400,49,A4-2658,no,2027-11-28
+Glibenclamide,Mecure's,5 mg,tablet,30 tablets,950,7,A11-100897,yes,2028-12-28
+Gliclazide,Diabend,80 mg,tablet,30 tablets,1600,64,B4-1670,yes,2028-07-28
+Hydrochlorothiazide,Emzor,25 mg,tablet,30 tablets,1050,6,A11-0946,yes,2028-02-28
+Hydrocortisone,1%,1%,cream,30 g,1150,89,A4-101043,no,2027-09-28
+Ibuprofen,Ibupkris-200,200 mg,tablet,30 tablets,750,31,A4-8718,no,2027-07-28
+Ibuprofen,Avrofen,400 mg,capsule,21 capsules,800,115,A4-8337,no,2028-02-28
+Levocetirizine Dihydrochloride,Histolat,5 mg,tablet,30 tablets,950,147,A11-100022,no,2028-03-28
+Lisinopril,,5 mg,tablet,30 tablets,2100,87,A11-100187,yes,2027-12-28
+Lisinopril,EGMP,10 mg,tablet,30 tablets,2150,133,A11-100757,yes,2028-03-28
+Loperamide Hydrochloride,Koyotil,2 mg,capsule,21 capsules,600,119,A4-9177,no,2027-05-28
+Loratadine,Nectadine,10 mg,tablet,30 tablets,800,96,A4-7933,no,2028-04-28
+Losartan Potassium,Multichris,50 mg,tablet,30 tablets,2100,91,B4-8652,yes,2027-12-28
+Losartan Potassium,,100 mg,tablet,30 tablets,2150,94,A4-100076,yes,2027-04-28
+Losartan Potassium + Hydrochlorothiazide,Lorzide,50 mg / 12.5 mg,tablet,30 tablets,2750,3,B4-7995,yes,2027-12-28
+Mebendazole,Mebox,100 mg,tablet,30 tablets,600,131,A4-7734,no,2027-11-28
+Metformin Hydrochloride,Diabetmin,500 mg,tablet,30 tablets,1100,71,04-0810,yes,2028-03-28
+Metformin Hydrochloride + Linagliptin,Linajen-M,1000 mg / 2.5 mg,tablet,30 tablets,1400,148,A4-100158,yes,2027-04-28
+Metformin Hydrochloride + Vildagliptin,Vildamet,50 mg / 500 mg,tablet,30 tablets,1050,70,A4-100471,yes,2028-06-28
+Methyldopa,Bondomet,250 mg,tablet,30 tablets,1800,114,04-8442,yes,2027-02-28
+Metronidazole,Ausgyl,400 mg,tablet,30 tablets,850,24,A11-1289,yes,2027-10-28
+Nifedipine,Nifecure,20 mg,tablet,30 tablets,1100,136,A4-8543,yes,2028-03-28
+Nifedipine,M B,30 mg,tablet,30 tablets,1400,0,04-7946,yes,2027-11-28
+Omeprazole,Omeflux,20 mg,capsule,21 capsules,1400,93,A4-0048,no,2027-05-28
+Ondansetron,Onsett,4 mg,tablet,30 tablets,1950,117,B4-3107,yes,2028-10-28
+Ondansetron,Onsett,8 mg,tablet,30 tablets,2150,78,B4-3108,yes,2028-06-28
+Paracetamol,Paragol-500,500 mg,tablet,30 tablets,500,129,A11-100860,no,2027-01-28
+Paracetamol + Caffeine,Krishat Parakris Extra,500 mg / 30 mg,tablet,30 tablets,550,137,A4-9420,no,2028-06-28
+Prednisolone,,5 mg,tablet,30 tablets,1050,22,B4-9059,yes,2028-10-28
+Salbutamol + Theophylline,,2 mg / 100 mg,tablet,30 tablets,1100,48,C4-1857,yes,2028-07-28
+Simvastatin,Simvofix,20 mg,tablet,30 tablets,1900,144,B4-1523,yes,2028-07-28
+Tamsulosin Hydrochloride,Fiflo,400 mcg,capsule,21 capsules,4300,102,A4-100550,yes,2027-09-28
+Telmisartan + Hydrochlorothiazide,Telduret 80,80 mg / 12.5 mg,tablet,30 tablets,2850,71,B4-6335,yes,2027-06-28
+Valsartan + Hydrochlorothiazide,Co-Diovan,320 mg / 25 mg,tablet,30 tablets,4650,2,B4-1426,yes,2028-02-28
+Vitamin B Complex,Becovit,30 mg,syrup,100 mL,650,60,A11-0793,no,2027-12-28
+Zinc,Biozink,20 mg,tablet,30 tablets,650,137,A11-100525,no,2028-03-28
+Zinc Oxide,Freshborn,15.25%,cream,30 g,700,10,A4-101261,no,2027-03-28

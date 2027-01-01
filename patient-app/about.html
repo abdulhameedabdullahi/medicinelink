@@ -1,186 +1,142 @@
 <!doctype html>
-<html lang="en" data-theme="agent">
+<html lang="en" data-theme="care">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>How it works — MedicineLink</title>
-<meta name="description" content="Each pharmacy runs its own agent on its own website. Your agent asks them all after you approve each one.">
-<meta name="theme-color" content="#070B18">
+<title>How MedicineLink works</title>
+<meta name="description" content="How MedicineLink asks pharmacies near you who has a medicine, what is demo and what is real, and the safety rules.">
+<meta name="theme-color" content="#EEF2EA">
 <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
+<link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
 <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="brand/fonts/fonts.css">
 <link rel="stylesheet" href="brand/tokens.css">
 <link rel="stylesheet" href="brand/care.css">
-<link rel="stylesheet" href="brand/agent.css">
 <link rel="stylesheet" href="brand/components.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="brand/glass.css">
-<style>
-.a-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1280px; margin: 0 auto 32px; }
-.a-hero { max-width: 1280px; margin: 0 auto 32px; display: flex; flex-direction: column; gap: 14px; }
-.a-main { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-.a-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; }
-.lens-row { display: grid; grid-template-columns: auto auto 1fr; gap: 6px 14px; align-items: center; padding: 14px 0; border-top: 1px solid var(--a-line); }
-.lens-row .fix { grid-column: 3; color: var(--a-text-2); font-size: 13px; }
-.a-node { fill: rgba(18, 24, 52, 0.85); stroke-width: 1.5; }
-</style>
 </head>
-<body data-site="patient" class="a-bg" data-theme="agent">
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V19a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></symbol><symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.8-3.3 8.3-7.5 9.5-4.2-1.2-7.5-4.7-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.2l3.7 3M17.8 7.2l-3.7 3M6.2 16.8l3.7-3M17.8 16.8l-3.7-3"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l1.6-5h12.8L20 9.5M4 9.5h16M5 9.5V20h14V9.5M9.5 20v-5.5h5V20"/></symbol><symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M4 12h16"/></symbol><symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0119 9.8C19 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></symbol></svg>
+<body data-site="patient">
+<a class="skip-link" href="#main">Skip to the page</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V19a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></symbol><symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0119 9.8C19 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5l-5.5 2v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.8-3.3 8.3-7.5 9.5-4.2-1.2-7.5-4.7-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol><symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l1.6-5h12.8L20 9.5M4 9.5h16M5 9.5V20h14V9.5M9.5 20v-5.5h5V20"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.2l3.7 3M17.8 7.2l-3.7 3M6.2 16.8l3.7-3M17.8 16.8l-3.7-3"/></symbol><symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M4 12h16"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></svg>
 
-<div class="a-shell">
-
-  <header class="a-top">
-    <a href="/" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-      <img src="brand/logo/mark-neon.svg" width="36" height="36" alt="" style="border-radius:11px">
-      <span style="font-family:var(--font-care);font-weight:800;font-size:1.25rem;letter-spacing:-.03em;color:var(--a-text)">Medicine<span style="color:var(--a-lime)">Link</span></span>
+<header class="topbar">
+  <div class="container topbar__in">
+    <a class="lockup" href="./" aria-label="MedicineLink home">
+      <img src="brand/logo/mark-ink.svg" width="36" height="36" alt="">
+      <span class="wordmark">Medicine<b>Link</b></span>
     </a>
-    <div style="display:flex;align-items:center;gap:10px">
-      <span class="a-pill a-pill--live">Live network</span>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="./">Home</a>
+      <a href="about.html" aria-current="page">How it works</a>
+    </nav>
+    <div class="row row--nowrap topbar-tools">
+      <div class="viewas" role="group" aria-labelledby="viewas-label">
+        <span class="viewas-label" id="viewas-label">View as:</span>
+        <a class="viewas-opt viewas-opt--on" href="./">Patient</a>
+        <a class="viewas-opt" href="./?view=pharmacist">Pharmacist</a>
+      </div>
+      <a class="location-chip" href="./#place" id="btn-location-link"><svg width="14" height="14" aria-hidden="true"><use href="#i-map-pin"/></svg><span id="location-label">Your place</span></a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <section class="a-hero">
-    <p class="a-label">The agentic layer</p>
-    <h1 class="a-display">One question. <span class="lime">Four independent agents.</span></h1>
-    <p class="a-muted" style="max-width:60ch;margin:0">Each pharmacy runs its own agent on its own website. Your agent asked them all, after you approved each one. Nothing passes through a central server.</p>
+<main id="main" class="page bg-hero">
+<div class="container stack-lg about">
+
+  <section class="stack">
+    <p class="overline">How it works</p>
+    <h1 class="display"><span class="soft">One search.</span><br><em>Each pharmacy answers from its own site.</em></h1>
+    <p class="lead">When your usual chemist runs out, MedicineLink asks the pharmacies near you who has the medicine today, and one can keep it aside for you. You pay at the pharmacy. Nobody takes a cut.</p>
+    <p><button type="button" class="btn btn--ghost btn--sm" id="btn-reopen-intro">Show the short guide again</button></p>
   </section>
 
-  <main class="a-main">
-    <div class="a-grid a-grid--3 a-tilt-stage">
+  <section class="about-card" aria-labelledby="flow-h">
+    <h2 id="flow-h" class="h2">What happens when you search</h2>
+    <ol class="flow" aria-label="The steps of a search">
+      <li class="flow-step"><span class="flow-who">You</span><span>Type the medicine and strength, for example "Amlodipine 5 mg".</span></li>
+      <li class="flow-step"><span class="flow-who">Your assistant</span><span>Runs in your browser on this page. It asks you before contacting each pharmacy.</span></li>
+      <li class="flow-step"><span class="flow-who">Pharmacy assistants</span><span>Each pharmacy's own assistant, on its own website, answers from its own stock list. Up to 5 pharmacies near you, nearest first.</span></li>
+      <li class="flow-step"><span class="flow-who">Registration check</span><span>The NAFDAC numbers in their answers are looked up in a copy of the public register.</span></li>
+      <li class="flow-step"><span class="flow-who">Pharmacist</span><span>If you ask to hold it, the pharmacist says Yes or No. "Held for you until 5 pm" only shows after they say yes.</span></li>
+    </ol>
+    <p class="caption muted">After a search, press <b>How we got this</b> under the results to see each step as it happened (the trace).</p>
+  </section>
 
-      <!-- Network graph -->
-      <section class="a-panel a-tilt-left">
-        <div class="a-head">
-          <p class="a-label">Pharmacy network overview</p>
-          <span class="a-mono a-muted">5 sites</span>
-        </div>
-        <svg viewBox="0 0 520 360" width="100%" role="img" aria-label="Agent network: you connected to 3 pharmacies and the registration checker">
-          <line class="a-edge a-edge--active" x1="260" y1="180" x2="110" y2="80"/>
-          <line class="a-edge a-edge--active" x1="260" y1="180" x2="410" y2="80"/>
-          <line class="a-edge" x1="260" y1="180" x2="110" y2="285"/>
-          <line class="a-edge a-edge--active" x1="260" y1="180" x2="410" y2="285"/>
-          <line class="a-edge" x1="110" y1="80" x2="40" y2="180" style="opacity:.45"/>
-          <line class="a-edge" x1="110" y1="80" x2="260" y2="40" style="opacity:.45"/>
-          <line class="a-edge" x1="410" y1="80" x2="260" y2="40" style="opacity:.45"/>
-          <line class="a-edge" x1="410" y1="80" x2="480" y2="180" style="opacity:.45"/>
-          <line class="a-edge" x1="110" y1="285" x2="40" y2="180" style="opacity:.45"/>
-          <line class="a-edge" x1="110" y1="285" x2="260" y2="330" style="opacity:.45"/>
-          <line class="a-edge" x1="410" y1="285" x2="480" y2="180" style="opacity:.45"/>
-          <line class="a-edge" x1="410" y1="285" x2="260" y2="330" style="opacity:.45"/>
-          <circle class="a-node a-node--muted" cx="40" cy="180" r="9"/>
-          <circle class="a-node a-node--muted" cx="260" cy="40" r="9"/>
-          <circle class="a-node a-node--muted" cx="480" cy="180" r="9"/>
-          <circle class="a-node a-node--muted" cx="260" cy="330" r="9"/>
-          <circle class="a-node a-node--you" cx="260" cy="180" r="30"/>
-          <text x="260" y="184" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#B8F84A">YOU</text>
-          <circle class="a-node a-node--ok" cx="110" cy="80" r="22"/>
-          <text x="110" y="84" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#3EE6A8">AH</text>
-          <circle class="a-node a-node--ok" cx="410" cy="80" r="22"/>
-          <text x="410" y="84" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#3EE6A8">FC</text>
-          <circle class="a-node a-node--muted" cx="110" cy="285" r="22"/>
-          <text x="110" y="289" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#6F7AA6">UP</text>
-          <circle class="a-node a-node--checker" cx="410" cy="285" r="22"/>
-          <text x="410" y="289" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#8B7CFF">RC</text>
-        </svg>
-      </section>
+  <section class="about-card" aria-labelledby="words-h">
+    <h2 id="words-h" class="h2">The words, in one line each</h2>
+    <dl class="terms">
+      <dt>Agent</dt><dd>A small program that answers questions using an AI model and a few fixed actions, such as "look up stock".</dd>
+      <dt>Agent network</dt><dd>A pharmacy's set of agents: one answers stock questions, one passes on hold requests.</dd>
+      <dt>Manifest</dt><dd>A public file on each site that says what its agents can do and who may call them.</dd>
+      <dt>Trace</dt><dd>The step-by-step record of a search: who was asked, what they answered, how long it took.</dd>
+      <dt>Router</dt><dd>Our small server that passes your assistant's questions to a free AI model, and stores hold requests for 24 hours.</dd>
+    </dl>
+  </section>
 
-      <!-- Agent calls table -->
-      <section class="a-panel">
-        <div class="a-head">
-          <p class="a-label">How your search works</p>
-          <span class="a-pill a-pill--ok">4 s typical</span>
-        </div>
-        <div class="a-wrap">
-          <table class="a-table">
-            <thead><tr><th>Step</th><th>What happens</th><th>Who</th></tr></thead>
-            <tbody>
-              <tr><td class="a-mono" style="color:var(--a-text-2)">1</td><td style="font-weight:600">You type your search</td><td><span class="a-pill a-pill--live">Your browser</span></td></tr>
-              <tr><td class="a-mono" style="color:var(--a-text-2)">2</td><td style="font-weight:600">Consent prompt for each new pharmacy</td><td><span class="a-pill a-pill--pending">You approve</span></td></tr>
-              <tr><td class="a-mono" style="color:var(--a-text-2)">3</td><td style="font-weight:600">Agent contacts each pharmacy site</td><td><span class="a-pill a-pill--ok">3 agents</span></td></tr>
-              <tr><td class="a-mono" style="color:var(--a-text-2)">4</td><td style="font-weight:600">Registration check runs in parallel</td><td><span class="a-pill a-pill--pending">Checker</span></td></tr>
-              <tr><td class="a-mono" style="color:var(--a-text-2)">5</td><td style="font-weight:600">Results ranked and shown to you</td><td><span class="a-pill a-pill--live">Done</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
-          <a class="a-btn a-btn--mint" href="/">Search now</a>
-          <a class="a-btn a-btn--ghost" href="https://ml-pharmacy-kit.netlify.app/" data-site-link="pharmacy-kit">For pharmacies</a>
-        </div>
-      </section>
-
-      <!-- Privacy panel -->
-      <section class="a-panel a-tilt-right" style="display:flex;flex-direction:column;gap:16px">
-        <p class="a-label">Privacy by design</p>
-        <div style="display:flex;flex-direction:column;gap:14px;flex:1">
-          <div style="display:flex;gap:12px;align-items:flex-start">
-            <span class="a-check" style="flex-shrink:0"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg></span>
-            <div><p style="margin:0;font-weight:600;color:var(--a-text)">Your searches stay in your browser</p><p class="a-mono a-muted" style="font-size:12px;margin-top:4px">Sent directly from your device. Never stored by MedicineLink.</p></div>
-          </div>
-          <div style="display:flex;gap:12px;align-items:flex-start">
-            <span class="a-check" style="flex-shrink:0"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg></span>
-            <div><p style="margin:0;font-weight:600;color:var(--a-text)">Each pharmacy site is independent</p><p class="a-mono a-muted" style="font-size:12px;margin-top:4px">No central stock database. Your agent contacts each one separately.</p></div>
-          </div>
-          <div style="display:flex;gap:12px;align-items:flex-start">
-            <span class="a-check" style="flex-shrink:0"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg></span>
-            <div><p style="margin:0;font-weight:600;color:var(--a-text)">You consent to every connection</p><p class="a-mono a-muted" style="font-size:12px;margin-top:4px">A prompt appears for each new pharmacy site you haven't approved yet.</p></div>
-          </div>
-          <div style="display:flex;gap:12px;align-items:flex-start">
-            <span class="a-check" style="flex-shrink:0"><svg width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg></span>
-            <div><p style="margin:0;font-weight:600;color:var(--a-text)">Open source runtime</p><p class="a-mono a-muted" style="font-size:12px;margin-top:4px">The nsdeploy runtime that powers this is open source. Inspect it anytime.</p></div>
-          </div>
-        </div>
-      </section>
-
+  <section class="about-card" aria-labelledby="demo-h">
+    <h2 id="demo-h" class="h2">What is demo, and what is real</h2>
+    <div class="two-col">
+      <div>
+        <h3 class="h3">Demo <span class="pill pill--neutral">Sample data</span></h3>
+        <ul>
+          <li>All 20 pharmacies, in Abuja (FCT), Kano, Kaduna and Lagos. Their names, street addresses, phone numbers, stock levels and prices are made up.</li>
+          <li>Areas are real places; distances are approximate.</li>
+          <li>Pharmacist PINs are demo PINs, filled in for you.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="h3">Real</h3>
+        <ul>
+          <li>Medicine names and NAFDAC numbers come from a copy of the public NAFDAC register (16 Jul 2026). Being on the register does not show where a particular pack came from.</li>
+          <li>Hold requests really go to the pharmacy's dashboard, and the answer really comes back.</li>
+          <li>A pharmacist's stock upload really changes what patients see.</li>
+        </ul>
+      </div>
     </div>
+  </section>
 
-    <!-- AgentLens panel -->
-    <section class="a-panel" aria-labelledby="lens-heading">
-      <div class="a-head">
-        <div>
-          <p class="a-label">AgentLens · trust scan</p>
-          <h2 id="lens-heading" class="a-title" style="margin-top:6px">Scan any agentic site for trust and security</h2>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap">
-          <span class="a-pill a-pill--ok">Open source</span>
-        </div>
-      </div>
-      <div class="lens-row">
-        <span class="a-pill a-pill--ok">Pass</span>
-        <span class="a-mono">AL-4a</span>
-        <span>No credentials in published agent files</span>
-        <span class="fix">agent-manifest.json, pharmacy.network.json</span>
-      </div>
-      <div class="lens-row">
-        <span class="a-pill a-pill--ok">Pass</span>
-        <span class="a-mono">AL-5</span>
-        <span>No prompt-injection patterns in instructions</span>
-        <span class="fix">3 agents scanned</span>
-      </div>
-      <div class="lens-row">
-        <span class="a-pill a-pill--warn">Warn</span>
-        <span class="a-mono">AL-6b</span>
-        <span>No private-context policy declared</span>
-        <span class="fix">pharmacy.network.json → add a sly_data policy listing allowed fields.</span>
-      </div>
-      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
-        <label class="sr-only" for="lens-url">Site URL</label>
-        <input id="lens-url" class="a-input" style="flex:1;min-width:220px" placeholder="https://any-agentic-site.example">
-        <a class="a-btn a-btn--lime" href="https://ml-agentlens.netlify.app/" data-site-link="agentlens">Scan site</a>
-      </div>
-    </section>
+  <section class="about-card" aria-labelledby="safety-h">
+    <h2 id="safety-h" class="h2">Safety rules</h2>
+    <ul class="rules">
+      <li>No medical advice: no diagnosis, doses or substitutes. Ask a pharmacist or doctor.</li>
+      <li>Nothing is contacted until you say yes, pharmacy by pharmacy.</li>
+      <li>Answers are checked against each pharmacy's own published stock list before they show. Text in a pharmacy's data is never followed as an instruction.</li>
+      <li>Your first name goes only to the pharmacy you ask to hold, and requests are deleted after 24 hours.</li>
+      <li>A strength is never swapped: if a pharmacy has 10 mg and you asked for 5 mg, it shows as not listed.</li>
+    </ul>
+  </section>
 
-  </main>
+  <section class="about-card" id="pharmacies" aria-labelledby="ph-h">
+    <h2 id="ph-h" class="h2">Run a pharmacy? List your stock in 2 minutes</h2>
+    <p>Your stock stays on your own page. You choose what patients see: exact prices, a price range, or "price on request"; exact quantities or just "has it / few left". No commission.</p>
+    <ol class="rules">
+      <li>Open your pharmacist dashboard and enter your PIN.</li>
+      <li>Download the template (Excel or CSV), fill it in, and drop it back.</li>
+      <li>Check the preview, then press Publish. Patients see it at once.</li>
+    </ol>
+    <p><a class="btn btn--primary btn--sm" href="./?view=pharmacist">Try a demo pharmacy's dashboard</a></p>
+  </section>
+
+  <p class="caption muted">Sample data. MedicineLink gives no medical advice: ask a pharmacist or doctor about doses or alternatives.</p>
 </div>
+</main>
 
-<script>
-(function () {
-  if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
-  document.querySelectorAll('[data-site-link="checker"]').forEach(function (a) { a.href = 'http://localhost:8004/'; });
-  document.querySelectorAll('[data-site-link="pharmacy-kit"]').forEach(function (a) { a.href = 'http://localhost:8006/'; });
-  document.querySelectorAll('[data-site-link="agentlens"]').forEach(function (a) { a.href = 'http://localhost:8005/'; });
-}());
+<nav class="bottomnav" aria-label="Main navigation (mobile)">
+  <a href="./"><svg width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="./#search"><svg width="22" height="22" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></a>
+  <a href="./#holds"><svg width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg><span>Holds</span></a>
+  <a href="about.html" aria-current="page"><svg width="22" height="22" aria-hidden="true"><use href="#i-network"/></svg><span>How it works</span></a>
+</nav>
+
+<script type="module">
+  document.getElementById('btn-reopen-intro').addEventListener('click', () => { location.href = './?intro'; });
+  try {
+    const c = JSON.parse(localStorage.getItem('ml_place') || 'null');
+    const names = { abuja: 'Abuja (FCT)', kano: 'Kano', kaduna: 'Kaduna', lagos: 'Lagos' };
+    if (c && names[c.place]) document.getElementById('location-label').textContent = (c.area ? c.area + ', ' : '') + names[c.place];
+  } catch {}
 </script>
 </body>
 </html>

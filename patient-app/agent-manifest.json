@@ -5,15 +5,15 @@
       "name": "medicinelink",
       "front_man": "coordinator",
       "hocon": "./medicinelink.network.json",
-      "description": "Find who has a medicine across independent pharmacies in Kano, and ask one to hold it.",
+      "description": "Find who has a medicine across independent pharmacies in Abuja (FCT), Kano, Kaduna and Lagos, and ask one to hold it.",
       "tags": [
         "agentified-website",
         "sample-data"
       ],
       "sample_queries": [
         "Amlodipine 5 mg",
-        "Who has amlodipine 5 mg tablets near Sabon Gari?",
-        "Is the amlodipine at these pharmacies on the register?",
+        "Losartan 50 mg",
+        "Paracetamol 500 mg",
         "What can I take instead of amlodipine?"
       ]
     }
@@ -25,15 +25,43 @@
     "byok_router": "https://openrouter.ai/api/v1"
   },
   "allowed_peers": [
-    "https://ml-pharmacy-1.netlify.app",
-    "https://ml-pharmacy-2.netlify.app",
-    "https://ml-pharmacy-3.netlify.app",
+    "https://ml-pharmacies-abuja.netlify.app",
+    "https://ml-pharmacies-kano.netlify.app",
+    "https://ml-pharmacies-kaduna.netlify.app",
+    "https://ml-pharmacies-lagos.netlify.app",
     "https://ml-checker.netlify.app"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls the MedicineLink pharmacies and the NAFDAC checker in allowed_peers, each after the visitor agrees."
+    "note": "Calls the five MedicineLink demo pharmacies in the visitor's chosen place (each at its own base path on its place's hosting site) and the NAFDAC checker, each after the visitor agrees.",
+    "partners": [
+      {
+        "origin": "https://ml-pharmacies-abuja.netlify.app",
+        "name": "MedicineLink demo pharmacies in Abuja (FCT)",
+        "description": "Five sample pharmacies in Abuja (FCT), each at its own base path with its own agent-manifest.json and stock: Wuse Corner Pharmacy, Garki Daybreak Pharmacy, Maitama Lantern Chemist, Gwarinpa Hillside Pharmacy, Kubwa Kindred Chemist."
+      },
+      {
+        "origin": "https://ml-pharmacies-kano.netlify.app",
+        "name": "MedicineLink demo pharmacies in Kano",
+        "description": "Five sample pharmacies in Kano, each at its own base path with its own agent-manifest.json and stock: Al-Hasan Pharmacy, Fatima's Chemist, Unity Pharmacy, Tarauni Care Chemist, Gyadi-Gyadi Family Pharmacy."
+      },
+      {
+        "origin": "https://ml-pharmacies-kaduna.netlify.app",
+        "name": "MedicineLink demo pharmacies in Kaduna",
+        "description": "Five sample pharmacies in Kaduna, each at its own base path with its own agent-manifest.json and stock: Barnawa Mercy Chemist, Malali Riverside Pharmacy, Kawo Junction Pharmacy, Ungwan Rimi Neighbourhood Chemist, Sabon Tasha Dawn Pharmacy."
+      },
+      {
+        "origin": "https://ml-pharmacies-lagos.netlify.app",
+        "name": "MedicineLink demo pharmacies in Lagos",
+        "description": "Five sample pharmacies in Lagos, each at its own base path with its own agent-manifest.json and stock: Yaba Lagoon Pharmacy, Ikeja Crossroads Chemist, Surulere Palmview Pharmacy, Lekki Seabreeze Pharmacy, Ikorodu Market Chemist."
+      },
+      {
+        "origin": "https://ml-checker.netlify.app",
+        "name": "NAFDAC Checker",
+        "description": "Looks up NAFDAC registration numbers in a snapshot of the public register (16 Jul 2026)."
+      }
+    ]
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

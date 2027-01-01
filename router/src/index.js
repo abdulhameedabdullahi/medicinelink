@@ -19,24 +19,19 @@
 import { BUSY_MESSAGE, PROVIDERS } from './providers.js';
 import { callWorkersAi } from './workers-ai.js';
 import { handleHolds, isHoldPath } from './holds.js';
+import { PHARMACIES } from './pharmacies.gen.js';
 
+// MedicineLink's own sites: the patient app, the checker, AgentLens, and the four
+// pharmacy hosting sites (pharmacies.gen.js), live and local.
 const ALLOWED_ORIGINS = new Set([
   'https://medicinelink.netlify.app',
-  'https://ml-pharmacy-1.netlify.app',
-  'https://ml-pharmacy-2.netlify.app',
-  'https://ml-pharmacy-3.netlify.app',
   'https://ml-checker.netlify.app',
   'https://ml-agentlens.netlify.app',
   'http://localhost:8000',
-  'http://localhost:8001',
-  'http://localhost:8002',
-  'http://localhost:8003',
   'http://localhost:8004',
   'http://127.0.0.1:8000',
-  'http://127.0.0.1:8001',
-  'http://127.0.0.1:8002',
-  'http://127.0.0.1:8003',
   'http://127.0.0.1:8004',
+  ...Object.values(PHARMACIES).flatMap((p) => p.origins),
 ]);
 
 const DEFAULTS = {

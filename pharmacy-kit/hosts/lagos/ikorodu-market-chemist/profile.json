@@ -1,0 +1,29 @@
+{
+  "id": "ikorodu-market-chemist",
+  "name": "Ikorodu Market Chemist",
+  "place": "lagos",
+  "place_name": "Lagos",
+  "area": "Ikorodu",
+  "address": "4 Sample Street (demo), Ikorodu, Lagos",
+  "lat": 6.6194,
+  "lng": 3.5105,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0020",
+  "whatsapp": "+2340000000020",
+  "hours": {
+    "mon-sat": "09:00–20:30",
+    "sun": "closed"
+  },
+  "open_24h": false,
+  "accent": "#6B4FA0",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "942312",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "range",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-lagos.netlify.app/ikorodu-market-chemist/"
+}

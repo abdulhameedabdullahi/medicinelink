@@ -1,9 +1,18 @@
 
 ── viewport 1440px (evil fixture as pharmacy 3)
   ✔ home headline is about the refill
-  ✔ one example chip: Amlodipine 5 mg
+  ✔ example chips: Amlodipine 5 mg, Losartan 50 mg, Paracetamol 500 mg
   ✔ no map, Check a pack or tiles on the home page
-    badges: Has it | Not today | Not today
+  ✔ first visit: the short guide shows
+  ✔ three-step "How it works" strip
+  ✔ pharmacy entry: "Run a pharmacy? List your stock in 2 minutes"
+  ✔ place picker: Abuja (FCT), Kano, Kaduna, Lagos
+  ✔ the guide can be skipped
+  ✔ the place is remembered in this browser
+  ✔ "Asked 5 pharmacies in Kano"
+  ✔ consent asked per pharmacy, with its own address (Ask Gyadi-Gyadi Family Pharmacy? http://localhost:8012/gyadi-gyadi-family-pharmacy/)
+  ✔ five rows, one per pharmacy asked
+    badges: Has it | Few left | Not today | Not today | Not listed
   ✔ availability first: Has it, then Few left, then Not today
   ✔ every row: "Stock updated … by the pharmacy"
   ✔ every row has an Ask to hold button
@@ -21,20 +30,30 @@
   ✔ no phone number field unless WhatsApp is ticked
   ✔ HTML in the first name is refused in the form
   ✔ before the write: the page says the pharmacy's own site will ask to confirm
-  ✔ runtime confirmation on the pharmacy's origin (http://localhost:8002)
+  ✔ runtime confirmation on the pharmacy's origin (http://localhost:8012)
   ✔ the first name is not in the tool arguments (private context)
   ✔ "Waiting for Fatima's Chemist to confirm…"
+  ✔ progress: Requested → Waiting for pharmacist → Held
+  ✔ progress is at "Waiting for pharmacist"
   ✔ the first name never appears in a model request
-  ✔ View as: Pharmacist offers the pharmacy you asked first
+  ✔ View as: Pharmacist offers the dashboard of the pharmacy you asked first
   ✔ demo PIN filled in, labelled Sample data
-  ✔ pharmacist sees item, quantity and first name
+  ✔ pharmacist sees item, quantity and first name (Amlodipine (Aminocure) 5 mg tablet × 1Musa will pick up by 11:58 pm todayHeld until(optional, Nigeria time)Yes, hold itN)
   ✔ no HTML from requests is rendered
-  ✔ patient sees: "Held for you until 10:22 am"
-  ✔ decline: "Not available at Fatima's Chemist"
+  ✔ the Requests tab shows a counter badge
+  ✔ patient sees: "Held for you until 11:58 pm"
+  ✔ held: says what to do next (prescription, pay at the pharmacy)
+  ✔ Holds view lists the request as held
+  ✔ decline: "Not available at Fatima's Chemist — try Gyadi-Gyadi Family Pharmacy"
+  ✔ progress ends at "Not available"
   ✔ cancel before the pharmacy window: nothing reaches the pharmacist
   ✔ "What can I take instead?" → ask a pharmacist or doctor
+  ✔ upload checked row by row: "55 medicines ready to publish"
+  ✔ preview of what patients will see
+  ✔ Publish: "Last updated: just now"
+  ✔ after publishing, the patient sees Fatima's Chemist: Not today
+  ✔ reset to the original demo stock
   ✔ trace drawer opens in AGENT mode
   ✔ no page errors
 
 All checks passed
-exit 0

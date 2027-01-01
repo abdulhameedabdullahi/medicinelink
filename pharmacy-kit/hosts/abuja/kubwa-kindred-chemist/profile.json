@@ -1,0 +1,29 @@
+{
+  "id": "kubwa-kindred-chemist",
+  "name": "Kubwa Kindred Chemist",
+  "place": "abuja",
+  "place_name": "Abuja (FCT)",
+  "area": "Kubwa",
+  "address": "16 Sample Street (demo), Kubwa, Abuja",
+  "lat": 9.155,
+  "lng": 7.322,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0005",
+  "whatsapp": "+2340000000005",
+  "hours": {
+    "mon-sat": "08:00–21:00",
+    "sun": "12:00–18:00"
+  },
+  "open_24h": false,
+  "accent": "#9D174D",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "333624",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "hidden",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-abuja.netlify.app/kubwa-kindred-chemist/"
+}

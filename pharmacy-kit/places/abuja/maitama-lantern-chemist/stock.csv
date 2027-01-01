@@ -1,0 +1,48 @@
+medicine_name,brand,strength,form,pack_size,price_ngn,quantity,nafdac_number,prescription_only,expiry_date
+Albendazole,Hukzole,400 mg,tablet,30 tablets,550,135,B4-7488,no,2028-07-28
+Amlodipine,Aminocure,5 mg,tablet,30 tablets,1350,0,A11-100718,yes,2028-03-28
+Amlodipine + Telmisartan,Twynsta 40,5 mg / 40 mg,tablet,30 tablets,1350,50,04-8186,yes,2028-04-28
+Amoxicillin + Clavulanic Acid,Augmentin,500 mg / 125 mg,tablet,30 tablets,3450,136,04-1928,yes,2028-09-28
+Amoxicillin + Clavulanic Acid,Augmentin,875 mg / 125 mg,tablet,30 tablets,2450,24,04-8655,yes,2027-05-28
+Artemether + Lumefantrine,Lumartem 20,20 mg / 120 mg,tablet,30 tablets,2900,67,A4-4845,no,2027-09-28
+Artesunate + Amodiaquine,+,25 mg / 67.5 mg,tablet,30 tablets,2900,0,A4-100885,no,2028-09-28
+Ascorbic Acid,Vadivit-C,500 mg,tablet,30 tablets,650,32,A11-100749,no,2028-12-28
+Aspirin,Kisiprim,75 mg,tablet,30 tablets,500,144,A11-100899,no,2028-10-28
+Atenolol + Chlortalidone,Tenoret + Chlorthalidone,50 mg / 12.5 mg,tablet,30 tablets,1350,47,04-2001,yes,2027-06-28
+Atorvastatin,Lifeback,10 mg,tablet,30 tablets,3200,8,B4-6457,yes,2028-08-28
+Azithromycin,Azuma,500 mg,tablet,30 tablets,3250,0,B4-4451,yes,2027-11-28
+Bisoprolol Fumarate,Concor,10 mg,tablet,30 tablets,2400,24,B4-5412,yes,2027-10-28
+Cefuroxime,BellBag,500 mg,tablet,30 tablets,4700,126,C4-1858,yes,2028-01-28
+Cetirizine,Axcel,0.1 mg,syrup,100 mL,650,3,B4-8515,no,2028-11-28
+Chlorphenamine Maleate,Stactifed,4 mg,tablet,30 tablets,400,42,B4-6883,no,2027-11-28
+Clopidogrel,Clop,75 mg,tablet,30 tablets,3300,116,A4-101973,yes,2027-12-28
+Clotrimazole + Gentamicin,Clanosten,1% / 0.1%,cream,30 g,850,44,B4-2122,no,2027-08-28
+Doxycycline,Unicure,100 mg,capsule,21 capsules,1800,7,B4-4424,yes,2027-09-28
+Ferrous Sulfate,MeCure's Blood Tone,200 mg,tablet,30 tablets,700,0,04-9611,no,2027-02-28
+Fluconazole,Nkoyo,150 mg,tablet,30 tablets,1600,135,A4-100088,yes,2027-05-28
+Folic Acid + Vitamin B12,MeCure's,5 mg / 5 mcg,tablet,30 tablets,400,115,A11-100539,no,2027-09-28
+Glibenclamide,Hypo G,5 mg,tablet,30 tablets,1000,111,B4-6476,yes,2027-10-28
+Gliclazide,Diabend,80 mg,tablet,30 tablets,2100,1,B4-1670,yes,2028-12-28
+Hydrochlorothiazide,Donyhydro-25,25 mg,tablet,30 tablets,1100,113,A4-8215,yes,2027-02-28
+Hydrocortisone,1%,1%,cream,30 g,1000,111,A4-101043,no,2028-06-28
+Ibuprofen + Menthol,Avrofen,5% / 3%,cream,30 g,600,7,B4-3735,no,2027-12-28
+Lisinopril,Rinosil,5 mg,tablet,30 tablets,2150,0,B4-6421,yes,2027-08-28
+Lisinopril,Leypril-10,10 mg,tablet,30 tablets,2200,27,A4-100964,yes,2028-01-28
+Loperamide Hydrochloride,Krishat,2 mg,capsule,21 capsules,600,115,A11-100159,no,2028-06-28
+Losartan Potassium,Zartan-25,25 mg,tablet,30 tablets,2450,44,A4-8381,yes,2028-03-28
+Losartan Potassium,Presartan-50,50 mg,tablet,30 tablets,2200,62,A4-1671,yes,2027-07-28
+Mebendazole,,100 mg,tablet,30 tablets,550,70,A11-100341,no,2027-01-28
+Metformin Hydrochloride,Diamet,500 mg,tablet,30 tablets,1400,15,04-7945,yes,2027-03-28
+Metformin Hydrochloride + Glibenclamide,Glucovance,500 mg / 5 mg,tablet,30 tablets,1150,20,04-7702,yes,2028-05-28
+Methyldopa,Almet,250 mg,tablet,30 tablets,1700,0,B4-2761,yes,2027-02-28
+Metronidazole,Emgyl,400 mg,tablet,30 tablets,800,1,04-7953,yes,2028-08-28
+Nifedipine,Adalat LA,30 mg,tablet,30 tablets,1550,4,A4-2374,yes,2028-11-28
+Omeprazole,Omisyn,20 mg,capsule,21 capsules,1450,21,B4-6798,no,2027-02-28
+Ondansetron,Zofdan,4 mg,tablet,30 tablets,1600,101,A4-101296,yes,2027-11-28
+Prednisolone,Peridox,5 mg,tablet,30 tablets,1050,137,B4-1732,yes,2027-07-28
+Salbutamol + Theophylline,Lancernol,2 mg / 120 mg,tablet,30 tablets,1250,1,B4-1167,yes,2027-01-28
+Simvastatin,Simvofix,20 mg,tablet,30 tablets,2250,13,B4-1523,yes,2027-11-28
+Tamsulosin Hydrochloride,Strimax,0.4 mg,capsule,21 capsules,4750,127,A4-100356,yes,2028-11-28
+Telmisartan + Amlodipine,Cilzec-A 40+10,40 mg / 10 mg,tablet,30 tablets,2850,0,A4-101535,yes,2027-09-28
+Valsartan + Hydrochlorothiazide,Valsartil,160 mg / 25 mg,tablet,30 tablets,3500,113,B4-8686,yes,2027-12-28
+Zinc,Alben Sulphate,50 mg,tablet,30 tablets,850,0,A11-0048,no,2028-03-28

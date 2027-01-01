@@ -2,26 +2,19 @@
 // Every value from a request is placed with textContent, never as HTML.
 // The PIN stays in this page's memory only and goes only to the hold service.
 
-const TZ = 'Africa/Lagos'; // Kano time (UTC+1, no daylight saving)
+const TZ = 'Africa/Lagos'; // Nigeria time (WAT, UTC+1, no daylight saving): the same in every place
 const POLL_MS = 5000;
 
 const $ = (id) => document.getElementById(id);
-const form = $('pin-form');
-const pinInput = $('pin-input');
-const pinError = $('pin-error');
-const wrap = $('rq-list-wrap');
-const pendingList = $('pending-list');
-const doneList = $('done-list');
-const pendingEmpty = $('pending-empty');
-const countEl = $('pending-count');
-const liveEl = $('rq-live');
 
 let api = '';
 let pharmacyId = '';
 let pharmacyName = '';
-let pin = '';
+let getPin = () => '';
+let onCount = () => {};
 let timer = null;
 let seen = new Set();
+let pendingList, doneList, pendingEmpty, doneEmpty, liveEl;
 
 export function timeText(iso) {
   return new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ }).replace(/\s/g, ' ');
@@ -56,7 +49,7 @@ async function apiFetch(path, init = {}) {
     ...init,
     credentials: 'omit',
     cache: 'no-store',
-    headers: { ...(init.body ? { 'Content-Type': 'application/json' } : {}), 'X-ML-Pin': pin, ...(init.headers || {}) },
+    headers: { ...(init.body ? { 'Content-Type': 'application/json' } : {}), 'X-ML-Pin': getPin(), ...(init.headers || {}) },
   });
   const data = await res.json().catch(() => ({}));
   return { res, data };
@@ -83,7 +76,7 @@ function pendingCard(h) {
     el('p', { class: 'rq-who' }, el('b', { text: h.first_name }), ` will pick up by ${timeText(h.pick_up_by)} ${dayText(h.pick_up_by)}`),
     el('div', { class: 'rq-until' },
       el('label', { for: untilId, text: 'Held until' }), until,
-      el('span', { id: `${untilId}-hint`, class: 'rq-note', text: '(optional, Kano time)' })),
+      el('span', { id: `${untilId}-hint`, class: 'rq-note', text: '(optional, Nigeria time)' })),
     el('div', { class: 'rq-actions' }, yes, no),
     msg);
   const decide = async (decision) => {
@@ -119,10 +112,7 @@ async function refresh() {
   const { res, data } = await apiFetch(`/pharmacies/${encodeURIComponent(pharmacyId)}/holds`);
   if (!res.ok) {
     stop();
-    wrap.hidden = true;
-    pinError.textContent = data.message || `Could not open requests (${res.status}).`;
-    pinError.hidden = false;
-    return false;
+    return { ok: false, status: res.status, message: data.message || `Could not open requests (${res.status}).` };
   }
   const holds = data.holds || [];
   const pending = holds.filter((h) => h.status === 'pending');
@@ -133,46 +123,25 @@ async function refresh() {
   pendingList.replaceChildren(...pending.map((h) => (keep && h.hold_id === focusedId ? keep : pendingCard(h))));
   doneList.replaceChildren(...done.map(doneCard));
   pending.forEach((h) => seen.add(h.hold_id));
-  countEl.textContent = String(pending.length);
   pendingEmpty.hidden = pending.length > 0;
-  document.title = `${pending.length ? `(${pending.length}) ` : ''}Hold requests — ${pharmacyName}`;
+  if (doneEmpty) doneEmpty.hidden = done.length > 0;
+  onCount(pending.length);
   liveEl.textContent = `Updated ${timeText(new Date().toISOString())}`;
-  return true;
+  return { ok: true };
 }
 
 function stop() { clearInterval(timer); timer = null; }
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  pin = pinInput.value.trim();
-  pinError.hidden = true;
+/**
+ * Start the Requests list. Returns { ok } or { ok: false, status, message } (wrong PIN…).
+ * opts: { api, pharmacyId, pharmacyName, getPin, onCount }
+ */
+export async function startRequests(opts) {
+  ({ api, pharmacyId, pharmacyName, getPin, onCount = () => {} } = opts);
+  pendingList = $('pending-list'); doneList = $('done-list');
+  pendingEmpty = $('pending-empty'); doneEmpty = $('done-empty'); liveEl = $('rq-live');
   seen = new Set();
-  if (await refresh()) {
-    wrap.hidden = false;
-    stop();
-    timer = setInterval(refresh, POLL_MS);
-  }
-});
-
-// Locally, the patient app is http://localhost:8000.
-if (['localhost', '127.0.0.1'].includes(location.hostname)) {
-  document.querySelectorAll('[data-site-link="patient"]').forEach((a) => { a.href = 'http://localhost:8000/'; });
+  const first = await refresh();
+  if (first.ok) { stop(); timer = setInterval(refresh, POLL_MS); }
+  return first;
 }
-
-async function init() {
-  const [profile, config, stock] = await Promise.all(['profile.json', 'config.json', 'stock.json'].map((f) => fetch(f, { cache: 'no-store' }).then((r) => r.json())));
-  api = config.holds_api;
-  pharmacyId = stock.pharmacy_id || profile.id;
-  pharmacyName = profile.name;
-  // The three MedicineLink demo pharmacies publish a demo PIN for judges. A real
-  // pharmacy's profile has no demo_pin, and its PIN is only in the worker's secrets.
-  if (profile.demo === true && profile.demo_pin) {
-    pinInput.value = profile.demo_pin;
-    $('pin-note').hidden = false;
-    if (new URLSearchParams(location.search).has('open')) form.requestSubmit();
-  }
-}
-init().catch((err) => {
-  pinError.textContent = `Could not load this pharmacy's settings: ${err.message}`;
-  pinError.hidden = false;
-});

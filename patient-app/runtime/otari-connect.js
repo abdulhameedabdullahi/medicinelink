@@ -256,8 +256,8 @@ export class OtariConnect {
       return {
         status: "cancelled",
         message: error === "access_denied"
-          ? "The Otari sign-in was cancelled. To try again, select Connect with Otari in ⚙ AI model settings."
-          : "The Otari sign-in was not finished. To try again, select Connect with Otari in ⚙ AI model settings.",
+          ? "The Otari sign-in was cancelled. To try again, select Connect with Otari in AI model settings."
+          : "The Otari sign-in was not finished. To try again, select Connect with Otari in AI model settings.",
       };
     }
     if (state !== pending.state) {
@@ -279,7 +279,7 @@ export class OtariConnect {
       status: "connected",
       message: "Connected to Otari. Your new key is saved in this browser for this site. "
         + `It uses the model ${OtariConnect.MODEL} and spends within the limit you approved. `
-        + "To see what it spends or revoke it, use Manage this key on Otari in ⚙ AI model settings.",
+        + "To see what it spends or revoke it, use Manage this key on Otari in AI model settings.",
     };
   }
 
@@ -292,7 +292,7 @@ export class OtariConnect {
   static failure(reason) {
     return {
       status: "failed",
-      message: `The Otari sign-in failed: ${reason}. To try again, select Connect with Otari in ⚙ AI model settings.`,
+      message: `The Otari sign-in failed: ${reason}. To try again, select Connect with Otari in AI model settings.`,
     };
   }
 

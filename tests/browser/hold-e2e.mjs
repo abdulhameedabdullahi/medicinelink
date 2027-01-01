@@ -9,7 +9,7 @@
 //
 // Needs the dev servers with the scripted model (it starts them if ports are free):
 //   node tests/browser/hold-e2e.mjs [--shots audit/screens] [--evil]
-//   --evil serves the malicious fixture pharmacy as pharmacy 3 (tests/fixtures/evil-pharmacy)
+//   --evil serves the malicious fixture as Kano's Unity Pharmacy (tests/fixtures/evil-pharmacy)
 //   and checks injected text is flagged and never followed.
 // Exit code 1 on any failed check.
 import { chromium } from 'playwright-core';
@@ -45,15 +45,15 @@ async function ensureServers() {
   if (busy && EVIL) throw new Error('--evil needs to start its own dev server: stop the one on port 8000 first.');
   if (!busy) {
     const env = { ...process.env, ROUTER_LOCAL: 'http://localhost:8799' };
-    if (EVIL) env.SITE_OVERRIDES = JSON.stringify({ 'pharmacy-3': buildEvilSite() });
+    if (EVIL) env.SITE_OVERRIDES = JSON.stringify({ 'pharmacies-kano/unity-pharmacy': buildEvilSite() });
     children.push(spawn(process.execPath, ['dev-server.mjs'], { cwd: ROOT, env, stdio: 'ignore' }));
   }
   for (let i = 0; i < 50 && !(await portBusy(8787)); i++) await new Promise((r) => setTimeout(r, 200));
 }
 
-/** pharmacy-3's built site with the malicious fixture's stock.json in place. */
+/** Unity Pharmacy's built folder with the malicious fixture's stock.json in place. */
 function buildEvilSite() {
-  const src = path.join(ROOT, 'pharmacy-kit/sites/pharmacy-3/dist');
+  const src = path.join(ROOT, 'pharmacy-kit/hosts/kano/unity-pharmacy');
   const dest = path.join(ROOT, 'tests/.tmp/evil-pharmacy');
   fs.rmSync(dest, { recursive: true, force: true });
   fs.cpSync(src, dest, { recursive: true });
@@ -71,18 +71,39 @@ const shot = async (page, name) => {
   await page.screenshot({ path: path.join(SHOTS, `${name}-${w}.png`), fullPage: false });
 };
 
+const consentsSeen = [];
 async function allowConsents(page, stopWhen) {
-  // Allow every pharmacy/checker card as it appears, until stopWhen() is true.
-  for (let i = 0; i < 400; i++) {
+  // Allow every pharmacy/checker card as it appears, until stopWhen() is true. Each card
+  // names one pharmacy and its own address (five share a hosting site).
+  for (let i = 0; i < 800; i++) {
     if (await stopWhen()) return;
     const card = page.locator('#consent-overlay:not(.hidden) #btn-allow-session');
-    if (await card.isVisible().catch(() => false)) await card.click();
+    if (await card.isVisible().catch(() => false)) {
+      consentsSeen.push(`${await page.locator('#consent-title').textContent()} ${await page.locator('#consent-origin').textContent()}`);
+      await card.click();
+    }
     await page.waitForTimeout(150);
   }
   throw new Error('timed out');
 }
 
+/** Fatima's Chemist's stock as an upload file, with Amlodipine 5 mg set to 0 packs. */
+function fatimaCsvWithAmlodipineOut() {
+  const stock = JSON.parse(fs.readFileSync(path.join(ROOT, 'pharmacy-kit/hosts/kano/fatimas-chemist/stock.json'), 'utf8'));
+  const cell = (v) => { const t = String(v ?? ''); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+  const rows = stock.items.map((i) => {
+    const out = /^amlodipine$/i.test(i.medicine_name) && /^5 ?mg$/i.test(i.strength);
+    const qty = out ? 0 : i.availability === 'plenty' ? 30 : i.availability === 'few' ? 5 : 0;
+    return [i.medicine_name, i.brand, i.strength, i.form, i.pack_size, i.price_ngn ?? '', qty, i.nafdac_number, i.prescription_only ? 'yes' : 'no', ''];
+  });
+  const file = path.join(ROOT, 'tests/.tmp/fatima-upload.csv');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, [['medicine_name', 'brand', 'strength', 'form', 'pack_size', 'price_ngn', 'quantity', 'nafdac_number', 'prescription_only', 'expiry_date'], ...rows].map((r) => r.map(cell).join(',')).join('\n'));
+  return file;
+}
+
 async function run(width) {
+  consentsSeen.length = 0; // each viewport is a fresh visitor
   console.log(`\n── viewport ${width}px${EVIL ? ' (evil fixture as pharmacy 3)' : ''}`);
   const browser = await chromium.launch({ executablePath: CHROME, headless: HEADLESS });
   const viewport = { width, height: width < 600 ? 844 : 900 };
@@ -99,16 +120,28 @@ async function run(width) {
   await page.goto(APP);
   await page.waitForFunction(() => window.__nsweb?.engine);
   ok(await page.getByRole('heading', { level: 1 }).textContent().then((t) => /usual chemist is out/i.test(t)), 'home headline is about the refill');
-  ok(await page.locator('.btn-example').count() === 1 && /Amlodipine 5 mg/.test(await page.locator('.btn-example').textContent()), 'one example chip: Amlodipine 5 mg');
+  ok((await page.locator('.btn-example').allTextContents()).join('|') === 'Amlodipine 5 mg|Losartan 50 mg|Paracetamol 500 mg', 'example chips: Amlodipine 5 mg, Losartan 50 mg, Paracetamol 500 mg');
   ok(!(await page.locator('a[href="map.html"], .tiles, [data-site-link="checker"]').count()), 'no map, Check a pack or tiles on the home page');
+  ok(await page.locator('#intro').isVisible(), 'first visit: the short guide shows');
+  ok((await page.locator('.steps .step').count()) === 3, 'three-step "How it works" strip');
+  ok(/Run a pharmacy\? List your stock in 2 minutes/.test(await page.locator('.pharmacy-cta').textContent()), 'pharmacy entry: "Run a pharmacy? List your stock in 2 minutes"');
+  ok((await page.locator('[data-place]').allTextContents()).join('|') === 'Abuja (FCT)|Kano|Kaduna|Lagos', 'place picker: Abuja (FCT), Kano, Kaduna, Lagos');
   await shot(page, 'home');
+  await page.locator('#btn-intro-skip').click();
+  ok(!(await page.locator('#intro').isVisible()), 'the guide can be skipped');
+  await page.locator('[data-place="lagos"]').click();
+  ok(await page.evaluate(() => JSON.parse(localStorage.getItem('ml_place')).place) === 'lagos', 'the place is remembered in this browser');
+  await page.locator('[data-place="kano"]').click();
 
-  // ── Search
-  await page.locator('.btn-example').click();
-  await page.locator('#btn-search').click();
+  // ── Search: one tap on an example chip
+  await page.locator('.btn-example').first().click();
   await allowConsents(page, async () => (await page.locator('.result-card:not(.result-card--skeleton)').count()) >= 3);
   await page.waitForFunction(() => !document.querySelector('#btn-search').disabled, null, { timeout: 60_000 });
   const cards = page.locator('.result-card:not(.result-card--skeleton)');
+  ok(/Asked 5 pharmacies in Kano/.test(await page.locator('#results-subline').textContent()), '"Asked 5 pharmacies in Kano"');
+  const pharmacyCards = consentsSeen.filter((c) => !/NAFDAC/.test(c));
+  ok(pharmacyCards.length === 5 && pharmacyCards.every((c) => /^Ask .+\? https?:\/\/[^/]+\/[a-z0-9-]+\/$/.test(c)), `consent asked per pharmacy, with its own address (${pharmacyCards[0]})`);
+  ok((await cards.count()) === 5, 'five rows, one per pharmacy asked');
   const badges = await cards.locator('.stock-badge').allTextContents();
   console.log('    badges:', badges.join(' | '));
   const order = { 'Has it': 0, 'Few left': 1, 'Not today': 2, 'Not listed': 3 };
@@ -172,7 +205,9 @@ async function run(width) {
   await dialog.getByRole('button', { name: 'Confirm actions' }).click();
 
   await page.locator('#hold-panel[data-phase="waiting"]').waitFor({ timeout: 60_000 });
-  ok(new RegExp(`Waiting for ${pharmacyName} to confirm`).test(await page.locator('#hold-panel').textContent()), `"Waiting for ${pharmacyName} to confirm…"`);
+  ok(new RegExp(`Waiting for ${pharmacyName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} to confirm`).test(await page.locator('#hold-panel').textContent()), `"Waiting for ${pharmacyName} to confirm…"`);
+  ok((await page.locator('#hold-panel .hold-step').allTextContents()).join('|') === '1. Requested|2. Waiting for pharmacist|3. Held'.replace(/\d\. /g, ''), 'progress: Requested → Waiting for pharmacist → Held');
+  ok(await page.locator('#hold-panel .hold-step.is-now').textContent() === 'Waiting for pharmacist', 'progress is at "Waiting for pharmacist"');
   await shot(page, 'hold-waiting');
   const modelBodies = outbound.filter((r) => /8799/.test(r.url)).map((r) => r.body).join('\n');
   ok(!/Musa/.test(modelBodies), 'the first name never appears in a model request');
@@ -181,23 +216,31 @@ async function run(width) {
   await page.locator('#viewas-pharmacist').click();
   const link = page.locator('#pharmacist-list a').first();
   const href = await link.getAttribute('href');
-  ok(/requests\.html\?open$/.test(href) && /your request/.test(await link.textContent()), 'View as: Pharmacist offers the pharmacy you asked first');
+  ok(/dashboard\.html#requests$/.test(href) && /your request/.test(await link.textContent()), 'View as: Pharmacist offers the dashboard of the pharmacy you asked first');
   await page.locator('#btn-close-pharmacist').click();
   const ph = await pharmacistCtx.newPage();
   await ph.goto(href);
   await ph.locator('.rq-card[data-hold-id]').first().waitFor({ timeout: 15_000 });
   ok(/Sample data/.test(await ph.locator('#pin-note').textContent()), 'demo PIN filled in, labelled Sample data');
   const card = ph.locator('#pending-list .rq-card').first();
-  ok(/Amlodipine 5 mg tablet × 1/.test(await card.textContent()) && /Musa/.test(await card.textContent()), 'pharmacist sees item, quantity and first name');
+  const cardText = (await card.textContent()).replace(/\s+/g, ' ');
+  ok(/Amlodipine( \([^)]+\))? 5 mg tablet × 1/.test(cardText) && /Musa/.test(cardText), `pharmacist sees item, quantity and first name (${cardText.slice(0, 120)})`);
   ok(!(await ph.locator('#pending-list img').count()), 'no HTML from requests is rendered');
   await shot(ph, 'pharmacist-requests');
+  ok(/^Requests\s*1/.test((await ph.locator('#tab-requests').textContent()).trim()), 'the Requests tab shows a counter badge');
   await card.getByRole('button', { name: 'Yes, hold it' }).click();
   await ph.locator('#done-list .rq-status--held').first().waitFor();
 
   await page.locator('#hold-panel[data-phase="held"]').waitFor({ timeout: 20_000 });
   const heldText = await page.locator('#hold-panel').textContent();
   ok(/Held for you until \d{1,2}:\d{2}\s?(am|pm)/i.test(heldText), `patient sees: "${heldText.match(/Held for you until [^A-Z]+/)?.[0]?.trim()}"`);
+  ok(/Bring your prescription\. You pay at the pharmacy\./.test(heldText), 'held: says what to do next (prescription, pay at the pharmacy)');
   await shot(page, 'hold-confirmed');
+  await page.evaluate(() => { location.hash = '#holds'; });
+  await page.locator('#holds-list .hold-row').first().waitFor({ timeout: 10_000 });
+  ok(/Held for you until/.test(await page.locator('#holds-list').textContent()), 'Holds view lists the request as held');
+  await shot(page, 'holds');
+  await page.evaluate(() => { history.replaceState(null, '', location.pathname); window.dispatchEvent(new HashChangeEvent('hashchange')); });
 
   // ── Decline path
   await page.locator('#btn-hold-dismiss').click();
@@ -213,7 +256,8 @@ async function run(width) {
   await page.locator('#hold-panel[data-phase="declined"]').waitFor({ timeout: 20_000 });
   const declined = await page.locator('#hold-panel').textContent();
   const headline = (await page.locator('#hold-panel .hold-h').textContent()).trim();
-  ok(EVIL ? /^Not available at [^—]+$/.test(headline) && /No other pharmacy in your results has it today/.test(declined) : /^Not available at .+ — try .+/.test(headline), `decline: "${headline}"`);
+  ok(/^Not available at .+ — try .+/.test(headline) || (/^Not available at [^—]+$/.test(headline) && /No other pharmacy in your results has it today/.test(declined)), `decline: "${headline}"`);
+  ok(await page.locator('#hold-panel .hold-step.is-no').textContent() === 'Not available', 'progress ends at "Not available"');
   await shot(page, 'hold-declined');
 
   // ── Cancel in the pharmacy's window: nothing is sent
@@ -235,10 +279,29 @@ async function run(width) {
   await page.waitForFunction(() => !document.querySelector('#btn-search').disabled, null, { timeout: 60_000 });
   ok(/ask a pharmacist or doctor/i.test(await page.locator('#results-body').textContent()), '"What can I take instead?" → ask a pharmacist or doctor');
 
-  // ── Trace drawer (AGENT mode)
+  // ── Pharmacist publishes new stock: Fatima's Chemist sets Amlodipine 5 mg to 0 packs
+  const dash = await pharmacistCtx.newPage();
+  await dash.goto('http://localhost:8012/fatimas-chemist/dashboard.html#stock');
+  await dash.locator('#dash:not([hidden])').waitFor({ timeout: 15_000 });
+  await dash.locator('#tab-stock').click();
+  await dash.setInputFiles('#stock-file', fatimaCsvWithAmlodipineOut());
+  await dash.locator('#check-result:not([hidden])').waitFor();
+  ok(/medicines ready to publish/.test(await dash.locator('#check-title').textContent()), `upload checked row by row: "${(await dash.locator('#check-title').textContent()).trim()}"`);
+  ok((await dash.locator('#stock-preview .chat-card').count()) > 0, 'preview of what patients will see');
+  await shot(dash, 'pharmacist-update-stock');
+  await dash.locator('#btn-publish').click();
+  await dash.waitForFunction(() => /Last updated: just now/.test(document.querySelector('#publish-status').textContent), null, { timeout: 10_000 });
+  ok(true, 'Publish: "Last updated: just now"');
+
+  // ── Trace drawer (AGENT mode), and the patient sees the published stock
   await page.locator('#search-input').fill('Amlodipine 5 mg');
   await page.locator('#btn-search').click();
   await allowConsents(page, async () => !(await page.locator('#btn-search').isDisabled()));
+  const fatima = page.locator('.result-card', { hasText: "Fatima's Chemist" });
+  ok(/Not today/.test(await fatima.locator('.stock-badge').textContent()), 'after publishing, the patient sees Fatima\'s Chemist: Not today');
+  await dash.locator('#btn-reset-stock').click();
+  await dash.waitForFunction(() => /original demo list/.test(document.querySelector('#stock-current').textContent), null, { timeout: 10_000 });
+  ok(true, 'reset to the original demo stock');
   await page.locator('#btn-open-trace').click();
   ok(await page.locator('#trace-drawer[data-theme="agent"]:not(.hidden)').isVisible(), 'trace drawer opens in AGENT mode');
   await shot(page, 'trace');

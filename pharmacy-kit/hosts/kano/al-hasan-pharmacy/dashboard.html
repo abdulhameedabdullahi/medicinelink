@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="care">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Pharmacist dashboard — Al-Hasan Pharmacy</title>
+  <meta name="theme-color" content="#EEF2EA">
+  <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="brand/fonts/fonts.css">
+  <link rel="stylesheet" href="brand/tokens.css">
+  <link rel="stylesheet" href="brand/care.css">
+  <link rel="stylesheet" href="brand/components.css">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="brand/glass.css">
+  <link rel="stylesheet" href="css/requests.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <style>:root { --ph-accent: #1F5FBF; --color-accent: #1F5FBF; --ml-accent: #1F5FBF; }</style>
+</head>
+<body data-site="pharmacy" data-view="pharmacist">
+  <a class="skip-link" href="#dash-main">Skip to the dashboard</a>
+  <header class="topbar" role="banner">
+    <div class="container topbar__in">
+      <a class="lockup" href="./" aria-label="Al-Hasan Pharmacy public page">
+        <img src="brand/logo/mark-small.svg" width="28" height="28" alt="" aria-hidden="true">
+        <span class="wordmark">Al-Hasan Pharmacy</span>
+      </a>
+      <div class="viewas" role="group" aria-labelledby="viewas-label">
+        <span class="viewas-label" id="viewas-label">View as:</span>
+        <a class="viewas-opt" href="https://medicinelink.netlify.app/" data-site-link="patient">Patient</a>
+        <a class="viewas-opt" href="dashboard.html" aria-current="page">Pharmacist</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container dash" id="dash-main">
+    <div class="dash-head">
+      <h1>Pharmacist dashboard</h1>
+      <p class="text-muted">Al-Hasan Pharmacy · Sabon Gari, Kano <span class="ml-sample-tag">Sample data</span></p>
+    </div>
+
+    <form id="pin-form" class="rq-pin" autocomplete="off">
+      <label for="pin-input" class="rq-label">Pharmacy PIN</label>
+      <div class="rq-pin-row">
+        <input id="pin-input" class="rq-input" type="password" inputmode="numeric" maxlength="12" required aria-describedby="pin-note pin-help">
+        <button class="btn btn--primary btn--pill" type="submit">Open dashboard</button>
+      </div>
+      <p id="pin-help" class="rq-note">Your PIN keeps requests and your stock list private to this pharmacy.</p>
+      <p id="pin-note" class="rq-note" hidden>Demo pharmacy: the demo PIN is filled in for you. <span class="ml-sample-tag">Sample data</span></p>
+      <p id="pin-error" class="rq-error" role="alert" hidden></p>
+    </form>
+
+    <div id="dash" hidden>
+      <div class="dash-tabs" role="tablist" aria-label="Dashboard">
+        <button type="button" role="tab" id="tab-requests" aria-controls="panel-requests" aria-selected="true">Requests <span id="pending-count" class="rq-count" aria-label="waiting">0</span></button>
+        <button type="button" role="tab" id="tab-stock" aria-controls="panel-stock" aria-selected="false" tabindex="-1">Update stock</button>
+        <button type="button" role="tab" id="tab-listing" aria-controls="panel-listing" aria-selected="false" tabindex="-1">My listing</button>
+      </div>
+
+      <!-- Requests -->
+      <section id="panel-requests" role="tabpanel" aria-labelledby="tab-requests" tabindex="0" class="dash-panel">
+        <details class="dash-help"><summary>How this works</summary>
+          <p>Patients ask you to keep a medicine aside until they pick it up. Say <b>Yes, hold it</b> only after you have put it aside; you can change the time it is held until. Say <b>No</b> if you cannot. The patient sees your answer in a few seconds. Requests and names are deleted after 24 hours.</p>
+        </details>
+        <div class="rq-bar">
+          <h2 id="pending-h">Waiting for you</h2>
+          <span id="rq-live" class="rq-live" aria-live="polite">Checking every few seconds</span>
+        </div>
+        <div id="pending-list" class="rq-list" aria-live="polite" aria-labelledby="pending-h"></div>
+        <p id="pending-empty" class="dash-empty">No requests waiting. New ones appear here by themselves.</p>
+        <h2 class="rq-done-h">Answered today</h2>
+        <div id="done-list" class="rq-list rq-list--done"></div>
+        <p id="done-empty" class="dash-empty">Nothing answered yet today.</p>
+      </section>
+
+      <!-- Update stock -->
+      <section id="panel-stock" role="tabpanel" aria-labelledby="tab-stock" tabindex="0" class="dash-panel" hidden>
+        <details class="dash-help"><summary>How this works</summary>
+          <p>1. Download the template, or your current list. 2. Fill it in with Excel or Google Sheets: one row per medicine. 3. Upload it here: each row is checked straight away. 4. Look at the preview of what patients will see, then press <b>Publish</b>. Patients and your assistant use the new list at once. Patients never see your exact quantities unless you choose to show them.</p>
+        </details>
+        <p class="dash-status" id="stock-current" aria-live="polite"></p>
+        <div class="dash-row">
+          <a class="btn btn--ghost btn--sm" href="templates/stock-template.xlsx" download>Download template (Excel)</a>
+          <a class="btn btn--ghost btn--sm" href="templates/stock-template.csv" download>Download template (CSV)</a>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-download-current">Download my current list</button>
+        </div>
+
+        <div class="dash-drop" id="drop-zone">
+          <p class="dash-drop-title">Drop your stock file here</p>
+          <p class="rq-note">Excel (.xlsx) or CSV, up to 300 medicines</p>
+          <label class="btn btn--primary btn--sm dash-file">Choose file<input id="stock-file" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+        </div>
+
+        <fieldset class="dash-privacy">
+          <legend>What patients see</legend>
+          <div class="dash-choice"><span class="form-label" id="price-l">Prices</span>
+            <label><input type="radio" name="show_price" value="exact"> Exact price</label>
+            <label><input type="radio" name="show_price" value="range"> A price range (for example ₦1,000–2,000)</label>
+            <label><input type="radio" name="show_price" value="hidden"> Hidden ("Price on request")</label>
+          </div>
+          <div class="dash-choice"><span class="form-label">Quantities</span>
+            <label><input type="radio" name="show_quantity" value="false"> Bands only: Has it, Few left (10 or fewer), Not today</label>
+            <label><input type="radio" name="show_quantity" value="true"> Exact number of packs</label>
+          </div>
+        </fieldset>
+
+        <div id="check-result" hidden>
+          <h2 id="check-title" class="h3"></h2>
+          <ul id="check-errors" class="dash-errors" aria-live="polite"></ul>
+          <h3 class="h4">Preview: what patients will see</h3>
+          <div id="stock-preview" class="dash-preview"></div>
+          <div class="dash-row">
+            <button type="button" class="btn btn--primary" id="btn-publish" disabled>Publish</button>
+            <span id="publish-status" class="dash-status" role="status"></span>
+          </div>
+        </div>
+        <p class="dash-empty" id="stock-empty">No file chosen yet. Your current list stays live until you publish a new one.</p>
+        <p><button type="button" class="linkbtn" id="btn-reset-stock">Go back to the original demo stock</button></p>
+      </section>
+
+      <!-- My listing -->
+      <section id="panel-listing" role="tabpanel" aria-labelledby="tab-listing" tabindex="0" class="dash-panel" hidden>
+        <details class="dash-help"><summary>How this works</summary>
+          <p>These details show on your public page and in MedicineLink results. Change your hours, phone, WhatsApp or colour, check the preview, then press <b>Save listing</b>. Your name and area are set when you join; ask MedicineLink to change them.</p>
+        </details>
+        <form id="listing-form" class="dash-form" novalidate>
+          <div class="form-group"><span class="form-label">Name</span><p class="dash-fixed">Al-Hasan Pharmacy</p></div>
+          <div class="form-group"><span class="form-label">Area</span><p class="dash-fixed">Sabon Gari, Kano</p></div>
+          <label class="hold-check"><input type="checkbox" id="l-24h"> Open 24 hours</label>
+          <div class="form-group"><label class="form-label" for="l-week">Monday to Saturday</label><input class="form-input" id="l-week" placeholder="08:00–20:00" maxlength="11"></div>
+          <div class="form-group"><label class="form-label" for="l-sun">Sunday</label><input class="form-input" id="l-sun" placeholder="closed or 12:00–18:00" maxlength="11"></div>
+          <div class="form-group"><label class="form-label" for="l-phone">Phone</label><input class="form-input" id="l-phone" type="tel" maxlength="20"></div>
+          <div class="form-group"><label class="form-label" for="l-wa">WhatsApp</label><input class="form-input" id="l-wa" type="tel" maxlength="20"></div>
+          <div class="form-group"><label class="form-label" for="l-accent">Colour</label><input class="dash-color" id="l-accent" type="color"> <span id="l-contrast" class="rq-note" aria-live="polite"></span></div>
+          <p id="listing-error" class="rq-error" role="alert" hidden></p>
+          <div class="dash-row"><button class="btn btn--primary" type="submit">Save listing</button><span id="listing-status" class="dash-status" role="status"></span></div>
+        </form>
+        <h3 class="h4">Preview of your public page</h3>
+        <div class="dash-listing-preview" id="listing-preview" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/persona.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * Runs the Open Agentic Web Challenge checks on every MedicineLink agent site.
+ * Runs the Open Agentic Web Challenge checks on every MedicineLink agent site:
+ * the patient app, the checker and the 20 demo pharmacies.
  *
  *   node scripts/conformance.mjs            # local: starts dev-server.mjs, checks localhost
  *   node scripts/conformance.mjs --live     # the deployed https sites
  *   node scripts/conformance.mjs --only build,partner   # skip the slow page check
+ *   node scripts/conformance.mjs --all-pharmacies       # page check on all 20 pharmacies, not 1 per place
  *
  * Needs the cognizant-ai-labs/agentic-web repo: ../agentic-web, or AGENTIC_WEB=<path>.
  * Writes each run's full output to audit/conformance/<local|live>/ and prints a summary.
@@ -23,15 +25,18 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const AW = path.resolve(process.env.AGENTIC_WEB || path.join(ROOT, '..', 'agentic-web'));
 
+// The patient app, the checker, and the 20 demo pharmacies (each at its own base path on
+// its place's hosting site, with its own manifest and network). The slow page check runs on
+// the first pharmacy of each place unless --all-pharmacies is given.
+const DIRECTORY = JSON.parse(fs.readFileSync(path.join(ROOT, 'pharmacy-kit', 'places', 'places.json'), 'utf8'));
+const PHARMACY_SITES = DIRECTORY.places.flatMap((place) => place.pharmacies.map((p, i) => ({
+  id: `${place.id}-${p.id}`, dir: `pharmacy-kit/hosts/${place.id}/${p.id}`, hocon: 'pharmacy.hocon', network: 'pharmacy',
+  local: `${place.local.replace(/\/$/, '')}/${p.id}`, live: `${place.host}/${p.id}`, pharmacy: true, firstOfPlace: i === 0,
+})));
 const SITES = [
   { id: 'patient-app', dir: 'patient-app', hocon: 'medicinelink.hocon', network: 'medicinelink',
     local: 'http://localhost:8000', live: 'https://medicinelink.netlify.app' },
-  { id: 'pharmacy-1', dir: 'pharmacy-kit/sites/pharmacy-1/dist', hocon: 'pharmacy.hocon', network: 'pharmacy',
-    local: 'http://localhost:8001', live: 'https://ml-pharmacy-1.netlify.app' },
-  { id: 'pharmacy-2', dir: 'pharmacy-kit/sites/pharmacy-2/dist', hocon: 'pharmacy.hocon', network: 'pharmacy',
-    local: 'http://localhost:8002', live: 'https://ml-pharmacy-2.netlify.app' },
-  { id: 'pharmacy-3', dir: 'pharmacy-kit/sites/pharmacy-3/dist', hocon: 'pharmacy.hocon', network: 'pharmacy',
-    local: 'http://localhost:8003', live: 'https://ml-pharmacy-3.netlify.app' },
+  ...PHARMACY_SITES,
   { id: 'checker', dir: 'checker', hocon: 'nafdac_checker.hocon', network: 'nafdac_checker',
     local: 'http://localhost:8004', live: 'https://ml-checker.netlify.app' },
 ];
@@ -40,6 +45,7 @@ const args = process.argv.slice(2);
 const live = args.includes('--live');
 const onlyArg = args.indexOf('--only');
 const only = new Set(onlyArg >= 0 ? args[onlyArg + 1].split(',') : ['build', 'partner', 'site']);
+const allPharmacies = args.includes('--all-pharmacies');
 const mode = live ? 'live' : 'local';
 const outDir = path.join(ROOT, 'audit', 'conformance', mode);
 
@@ -101,6 +107,8 @@ try {
       await job(`build-${s.id}`, process.execPath, [
         'skills/agentify-website/scripts/build_network.mjs', hocon,
         '--manifest', path.join(ROOT, s.dir, 'agent-manifest.json'), '--check',
+        // A pharmacy uses its hosting site's shared runtime/ (one folder up).
+        ...(s.pharmacy ? ['--runtime', path.join(ROOT, path.dirname(s.dir), 'runtime')] : []),
       ]);
     }
   }
@@ -114,7 +122,7 @@ try {
   }
   if (only.has('site')) {
     // One at a time: each run starts its own Chrome and its own scripted model.
-    for (const s of SITES) {
+    for (const s of SITES.filter((x) => !x.pharmacy || x.firstOfPlace || allPharmacies)) {
       await job(`site-${s.id}`, process.execPath, [
         'conformance/check_site.mjs', `${s[mode]}/`, ...(live ? [] : ['--local-site']),
       ]);

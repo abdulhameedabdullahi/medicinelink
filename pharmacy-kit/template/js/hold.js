@@ -2,11 +2,12 @@
 // bridge/bridge-actions.js (MedicineLink calling this pharmacy). It runs on this
 // pharmacy's own origin, after the runtime has shown the visitor what will be sent.
 //
-// It checks the item against this pharmacy's own stock file, then files the request
+// It checks the item against this pharmacy's latest stock list, then files the request
 // with the MedicineLink worker. It never invents a value: every field comes from the
 // visitor's request, and the result says plainly that the pharmacist has not answered yet.
 
-let stockCache = null;
+import { loadStock } from './stock-actions.js';
+
 let profileCache = null;
 let configCache = null;
 
@@ -59,7 +60,8 @@ export function makeRequestHold(base) {
   return async ({ item, quantity, pick_up_by }, context = {}) => {
     const first_name = context.slyData?.hold_first_name;
     const whatsapp = context.slyData?.hold_whatsapp;
-    stockCache ||= await loadJson('stock.json', base);
+    // The latest stock: what the pharmacist published, else the site's stock.json.
+    const stockCache = await loadStock(base);
     profileCache ||= await loadJson('profile.json', base);
     configCache ||= await loadJson('config.json', base);
     if (typeof first_name !== 'string' || !first_name.trim()) {
@@ -81,7 +83,7 @@ export function makeRequestHold(base) {
         headers: { 'Content-Type': 'application/json' },
         credentials: 'omit',
         body: JSON.stringify({
-          pharmacy_id: stockCache.pharmacy_id,
+          pharmacy_id: profileCache.id || stockCache.pharmacy_id,
           item: itemLabel(match),
           quantity,
           first_name,

@@ -41,9 +41,11 @@ jobs:
       - name: Pharmacy builds are up to date
         working-directory: medicinelink
         run: |
-          node pharmacy-kit/build.js --out "$RUNNER_TEMP/fresh"
-          for i in 1 2 3; do
-            node scripts/diff-dist.mjs "$RUNNER_TEMP/fresh/pharmacy-$i" "pharmacy-kit/sites/pharmacy-$i/dist"
+          node scripts/generate-demo-pharmacies.mjs --check
+          STOCK_BUILD_TIME="$(node -e "console.log(require('./pharmacy-kit/hosts/kano/fatimas-chemist/stock.json').last_updated)")" \
+            node pharmacy-kit/build.js --out "$RUNNER_TEMP/fresh"
+          for p in abuja kano kaduna lagos; do
+            node scripts/diff-dist.mjs "$RUNNER_TEMP/fresh/$p" "pharmacy-kit/hosts/$p"
           done
       # build_network.mjs --check, check_partner.mjs, then check_site.mjs --local-site
       # on all five agent sites. Uses the runner's Google Chrome (installed from .deb,

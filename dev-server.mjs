@@ -10,9 +10,10 @@
  *
  * Ports:
  *   8000  patient-app
- *   8001  pharmacy-1
- *   8002  pharmacy-2
- *   8003  pharmacy-3
+ *   8011  pharmacies-abuja   (5 demo pharmacies, each at /<slug>/)
+ *   8012  pharmacies-kano
+ *   8013  pharmacies-kaduna
+ *   8014  pharmacies-lagos
  *   8004  checker
  *   8005  agentlens/web
  *   8006  pharmacy-kit (landing page)
@@ -26,22 +27,20 @@ import { createRequire } from 'node:module';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// The four pharmacy hosting sites, from the demo directory (pharmacy-kit/places).
+const PLACES = JSON.parse(fs.readFileSync(path.join(__dirname, 'pharmacy-kit', 'places', 'places.json'), 'utf8')).places;
+const HOSTS = PLACES.map((p) => ({ port: Number(new URL(p.local).port), dir: `pharmacy-kit/hosts/${p.id}`, name: `pharmacies-${p.id}`, live: p.host, shared: true }));
+
 const SITES = [
   { port: 8000, dir: 'patient-app',                                name: 'patient-app' },
-  { port: 8001, dir: 'pharmacy-kit/sites/pharmacy-1/dist',         name: 'pharmacy-1'  },
-  { port: 8002, dir: 'pharmacy-kit/sites/pharmacy-2/dist',         name: 'pharmacy-2'  },
-  { port: 8003, dir: 'pharmacy-kit/sites/pharmacy-3/dist',         name: 'pharmacy-3'  },
+  ...HOSTS,
   { port: 8004, dir: 'checker',                                     name: 'checker'     },
   { port: 8005, dir: 'agentlens/web',                              name: 'agentlens'   },
   { port: 8006, dir: 'pharmacy-kit',                               name: 'pharmacy-kit' },
 ];
 
-// Pharmacy origins that the patient-app is allowed to load.
-const PHARMACY_ORIGINS = [
-  'http://localhost:8001',
-  'http://localhost:8002',
-  'http://localhost:8003',
-];
+// A host's pharmacies share its runtime/, brand/ and data/ (Netlify: _redirects, 200).
+const SHARED_RE = /^\/[^/]+\/(runtime|brand|data)\/(.*)$/;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -60,17 +59,11 @@ function isBridgePath(urlPath) {
   return urlPath.startsWith('/bridge/');
 }
 
+// The same files, at the site root or at a pharmacy's base path (/<slug>/…).
+const CORS_FILES = new Set(['agent-manifest.json', 'pharmacy.network.json', 'medicinelink.network.json', 'nafdac_checker.network.json', 'stock.json', 'profile.json', 'links.json', 'config.json']);
 function isCorsPath(urlPath) {
-  return (
-    urlPath === '/agent-manifest.json' ||
-    urlPath === '/pharmacy.network.json' ||
-    urlPath === '/medicinelink.network.json' ||
-    urlPath === '/nafdac_checker.network.json' ||
-    urlPath === '/stock.json' ||
-    urlPath === '/profile.json' ||
-    urlPath === '/links.json' ||
-    isBridgePath(urlPath)
-  );
+  const parts = urlPath.split('/').filter(Boolean);
+  return (parts.length <= 2 && CORS_FILES.has(parts[parts.length - 1])) || isBridgePath(urlPath) || /^\/[^/]+\/bridge\//.test(urlPath);
 }
 
 function corsHeaders() {
@@ -88,9 +81,7 @@ const WORKER_LOCAL = `http://localhost:${WORKER_PORT}`;
 const MODEL_LOCAL = (process.env.ROUTER_LOCAL || WORKER_LOCAL).replace(/\/$/, '');
 const LIVE_TO_LOCAL = [
   ['https://medicinelink.netlify.app', 'http://localhost:8000'],
-  ['https://ml-pharmacy-1.netlify.app', 'http://localhost:8001'],
-  ['https://ml-pharmacy-2.netlify.app', 'http://localhost:8002'],
-  ['https://ml-pharmacy-3.netlify.app', 'http://localhost:8003'],
+  ...HOSTS.map((h) => [h.live, `http://localhost:${h.port}`]),
   ['https://ml-checker.netlify.app', 'http://localhost:8004'],
   // Model calls go to the in-process worker, or to ROUTER_LOCAL when set.
   ['https://ml-router.medicinelink.workers.dev/api/v1', `${MODEL_LOCAL}/api/v1`],
@@ -148,7 +139,7 @@ function proxyModel(req, res) {
   req.pipe(up);
 }
 
-function createServer(siteDir, port, name) {
+function createServer(siteDir, port, name, { shared = false, pharmacyOverrides = {} } = {}) {
   const root = path.resolve(__dirname, siteDir);
 
   const server = http.createServer((req, res) => {
@@ -163,10 +154,18 @@ function createServer(siteDir, port, name) {
     // Directory → index.html
     if (urlPath.endsWith('/')) urlPath += 'index.html';
 
-    const filePath = path.join(root, urlPath);
+    // A pharmacy served from another folder (the browser tests' malicious fixture).
+    let base = root;
+    const fullPath = urlPath;
+    const slug = urlPath.split('/')[1];
+    if (pharmacyOverrides[slug]) { base = path.resolve(pharmacyOverrides[slug]); urlPath = urlPath.slice(slug.length + 1) || '/index.html'; }
+    let filePath = path.join(base, urlPath);
+    // /<slug>/runtime/… → /runtime/… (the host's shared copy), as _redirects does on Netlify.
+    const m = shared && fullPath.match(SHARED_RE);
+    if (m && !fs.existsSync(filePath)) filePath = path.join(root, m[1], m[2]);
 
     // Prevent path traversal outside root
-    if (!filePath.startsWith(root + path.sep) && filePath !== root) {
+    if ((!filePath.startsWith(root + path.sep) && filePath !== root) && (!filePath.startsWith(base + path.sep))) {
       res.writeHead(403);
       res.end('Forbidden');
       return;
@@ -188,7 +187,10 @@ function createServer(siteDir, port, name) {
 
     fs.readFile(filePath, (err, data) => {
       if (err) {
-        if (err.code === 'ENOENT' && path.extname(urlPath)) {
+        if (err.code === 'ENOENT' && shared && fs.existsSync(path.join(root, '404.html')) && !path.extname(urlPath).match(/\.(json|js|css)$/)) {
+          res.writeHead(404, { ...baseHeaders(), 'Content-Type': 'text/html; charset=utf-8' });
+          res.end(fs.readFileSync(path.join(root, '404.html')));
+        } else if (err.code === 'ENOENT' && path.extname(urlPath)) {
           // A missing file (e.g. /links.json) is a 404, as on Netlify, which has no
           // SPA redirect. Answering with index.html made agents read HTML as JSON.
           res.writeHead(404, { ...baseHeaders(), 'Content-Type': 'text/plain; charset=utf-8' });
@@ -230,9 +232,12 @@ function createServer(siteDir, port, name) {
 // The same code Cloudflare runs (router/src/index.js), with an in-memory KV that
 // honours expirationTtl. Restarting the dev server clears all holds.
 
-// Demo PINs of the three sample pharmacies, as documented in the README for judges.
-// router/.dev.vars may set others (and the production worker uses its own secrets).
-export const DEMO_PINS = { PIN_PHARMACY_1: '482193', PIN_PHARMACY_2: '593204', PIN_PHARMACY_3: '604315' };
+// Demo PINs of the 20 sample pharmacies (their profile.json demo_pin), as the README
+// documents for judges. router/.dev.vars may set others; production uses worker secrets.
+export const DEMO_PINS = Object.fromEntries(PLACES.flatMap((place) => place.pharmacies.map((p) => {
+  const profile = JSON.parse(fs.readFileSync(path.join(__dirname, 'pharmacy-kit', 'places', place.id, p.id, 'profile.json'), 'utf8'));
+  return [`PIN_${p.id.toUpperCase().replace(/-/g, '_')}`, profile.demo_pin];
+})));
 
 function readDevVars() {
   const file = path.join(__dirname, 'router', '.dev.vars');
@@ -316,10 +321,14 @@ export async function startWorker(port = WORKER_PORT, extraEnv = {}) {
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   console.log('\nMedicineLink dev servers starting…\n');
-  // SITE_OVERRIDES='{"pharmacy-3":"<dir>"}' serves another folder for a site (the
-  // browser tests use it for the malicious fixture pharmacy).
+  // SITE_OVERRIDES='{"pharmacies-kano/unity-pharmacy":"<dir>"}' serves another folder for
+  // one pharmacy (the browser tests use it for the malicious fixture pharmacy), or
+  // '{"<site name>":"<dir>"}' for a whole site.
   const overrides = process.env.SITE_OVERRIDES ? JSON.parse(process.env.SITE_OVERRIDES) : {};
-  SITES.forEach(({ port, dir, name }) => createServer(overrides[name] || dir, port, name));
+  SITES.forEach(({ port, dir, name, shared }) => {
+    const pharmacyOverrides = Object.fromEntries(Object.entries(overrides).filter(([k]) => k.startsWith(`${name}/`)).map(([k, v]) => [k.slice(name.length + 1), v]));
+    createServer(overrides[name] || dir, port, name, { shared, pharmacyOverrides });
+  });
   const { providers } = await startWorker();
   console.log(`  ${'worker'.padEnd(14)} → ${WORKER_LOCAL}  (holds + model route; providers with a key in router/.dev.vars: ${providers.join(', ') || 'none'})`);
   if (process.env.ROUTER_LOCAL) console.log(`  model calls    → ${MODEL_LOCAL} (ROUTER_LOCAL)`);

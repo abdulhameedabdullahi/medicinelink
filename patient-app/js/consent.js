@@ -1,87 +1,114 @@
 import { addTrace } from './trace.js';
+import { loadPeers, currentChoice } from './peers.js';
 
-// session-level consent map: origin → 'session' | 'once' | 'denied'
-const sessionConsent = new Map();
-// hosts the visitor allowed at least once this page visit (session or once). The page
-// reads only these pharmacies' public stock files to check their agents' replies.
-const granted = new Set();
-export function grantedHosts() { return new Set(granted); }
+// Consent is asked per pharmacy (name and web address), not per host: five pharmacies
+// share one hosting site. Keys: a pharmacy's base URL, or the checker's origin.
+//   remembered: key → 'session' | 'denied'   (this page visit)
+//   searchAll:  the place id the visitor allowed in full "for this search"
+const remembered = new Map();
+const granted = new Set(); // keys the visitor allowed at least once this visit
+let searchAll = null;
 
-let overlayEl, originEl, purposeEl, titleEl;
+/** The keys (pharmacy base URLs, checker origin) the visitor allowed this visit. */
+export function grantedKeys() { return new Set(granted); }
+
+/** Call at the start of each search: "allow all … for this search" lasts one search. */
+export function startSearchConsent() { searchAll = null; }
+
+let overlayEl, originEl, purposeEl, titleEl, avatarEl, allBtn;
 let resolveConsent = null;
+let lastFocus = null;
 
 export function initConsent() {
   overlayEl = document.getElementById('consent-overlay');
   originEl = document.getElementById('consent-origin');
   purposeEl = document.getElementById('consent-purpose');
   titleEl = document.getElementById('consent-title');
-
+  avatarEl = document.getElementById('consent-avatar');
+  allBtn = document.getElementById('btn-allow-all');
   document.getElementById('btn-allow-session').addEventListener('click', () => resolve('session'));
   document.getElementById('btn-allow-once').addEventListener('click', () => resolve('once'));
   document.getElementById('btn-deny').addEventListener('click', () => resolve('denied'));
+  allBtn?.addEventListener('click', () => resolve('all'));
+  overlayEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { e.preventDefault(); resolve('denied'); }
+    if (e.key !== 'Tab') return;
+    const items = [...overlayEl.querySelectorAll('button:not([hidden])')];
+    const i = items.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+    else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+  });
 }
 
 function resolve(decision) {
   overlayEl.classList.add('hidden');
-  if (resolveConsent) {
-    resolveConsent(decision);
-    resolveConsent = null;
-  }
+  lastFocus?.focus?.();
+  if (resolveConsent) { resolveConsent(decision); resolveConsent = null; }
 }
 
+const initials = (name) => String(name).replace(/\(demo\)/i, '').split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || 'PH';
+
 /**
- * Request consent for an origin before making a cross-origin agent call.
- * Returns true if granted, false if denied.
- * Session-level grants skip the prompt on subsequent calls.
+ * Ask before a call to a partner. info is the runtime's consent info: peerLabel is the
+ * slot (pharmacy_1…, nafdac_checker), peerOrigin its host. Returns true if allowed.
  */
-export async function requestConsent(origin, label, requestText = '') {
-  const purpose = label || origin;
-  if (sessionConsent.get(origin) === 'session') {
-    granted.add(origin);
-    addTrace({ type: 'consent-granted', origin, scope: 'session (remembered)' });
+export async function requestConsent(info) {
+  const { peers } = await loadPeers();
+  const peer = peers.find((p) => p.slot === info.peerLabel) || null;
+  const key = peer ? (peer.pharmacy ? peer.base : peer.origin) : info.peerOrigin;
+  const name = peer?.label || info.peerLabel || info.peerOrigin;
+  const where = peer?.pharmacy ? peer.base : (peer?.origin || info.peerOrigin);
+  const place = currentChoice().place;
+
+  if (peer?.pharmacy && searchAll && searchAll === peer.place) {
+    granted.add(key);
+    addTrace({ type: 'consent-granted', origin: name, scope: `all pharmacies in ${peer.placeName}, this search` });
     return true;
   }
-  if (sessionConsent.get(origin) === 'denied') {
-    addTrace({ type: 'consent-denied', origin });
+  if (remembered.get(key) === 'session') {
+    granted.add(key);
+    addTrace({ type: 'consent-granted', origin: name, scope: 'this visit (remembered)' });
+    return true;
+  }
+  if (remembered.get(key) === 'denied') {
+    addTrace({ type: 'consent-denied', origin: name });
     return false;
   }
 
-  addTrace({ type: 'consent-prompt', origin, purpose });
-
-  // Destination and nature of the request, before any contact (spec §3.2, §5).
-  titleEl.textContent = `Ask ${purpose}?`;
-  originEl.textContent = origin;
-  purposeEl.textContent = requestText
-    ? `MedicineLink will run this pharmacy's own agents in your browser and send them: “${String(requestText).slice(0, 140)}”. They never get your key or this chat.`
-    : `MedicineLink will run ${purpose}'s own agents in your browser.`;
+  addTrace({ type: 'consent-prompt', origin: name, purpose: where });
+  // Who, where, and what is sent, before any contact (spec §3.2, §5).
+  titleEl.textContent = `Ask ${name}?`;
+  originEl.textContent = where;
+  if (avatarEl) avatarEl.textContent = peer?.pharmacy ? initials(name) : 'NC';
+  const sent = info.requestText ? `“${String(info.requestText).slice(0, 140)}”` : 'your search';
+  purposeEl.textContent = peer?.pharmacy
+    ? `MedicineLink will run this pharmacy's own assistant in your browser and send it ${sent}. It never gets this chat or any key.`
+    : `MedicineLink will ask the NAFDAC Checker to look up registration numbers: ${sent}.`;
+  if (allBtn) {
+    allBtn.hidden = !peer?.pharmacy;
+    allBtn.textContent = `Allow all pharmacies in ${peer?.placeName || place?.name || 'this place'} for this search`;
+  }
+  lastFocus = document.activeElement;
   overlayEl.classList.remove('hidden');
+  overlayEl.querySelector('.btn')?.focus();
 
-  // trap focus inside the modal
-  const firstBtn = overlayEl.querySelector('.btn');
-  if (firstBtn) firstBtn.focus();
-
-  const decision = await new Promise(res => { resolveConsent = res; });
-
-  if (decision === 'session' || decision === 'once') granted.add(origin);
-  if (decision === 'session') {
-    sessionConsent.set(origin, 'session');
-    addTrace({ type: 'consent-granted', origin, scope: 'session' });
-    return true;
+  const decision = await new Promise((res) => { resolveConsent = res; });
+  if (decision === 'denied') {
+    remembered.set(key, 'denied');
+    addTrace({ type: 'consent-denied', origin: name });
+    return false;
   }
-  if (decision === 'once') {
-    addTrace({ type: 'consent-granted', origin, scope: 'once' });
-    return true;
+  granted.add(key);
+  if (decision === 'all') {
+    searchAll = peer.place;
+    addTrace({ type: 'consent-granted', origin: name, scope: `all pharmacies in ${peer.placeName}, this search` });
+  } else if (decision === 'session') {
+    remembered.set(key, 'session');
+    addTrace({ type: 'consent-granted', origin: name, scope: 'this visit' });
+  } else {
+    addTrace({ type: 'consent-granted', origin: name, scope: 'once' });
   }
-
-  sessionConsent.set(origin, 'denied');
-  addTrace({ type: 'consent-denied', origin });
-  return false;
+  return true;
 }
 
-export function hasConsent(origin) {
-  return sessionConsent.get(origin) === 'session';
-}
-
-export function clearConsent() {
-  sessionConsent.clear();
-}
+export function clearConsent() { remembered.clear(); searchAll = null; }

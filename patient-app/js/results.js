@@ -98,13 +98,23 @@ export function renderResultsHeading(found, total, headingEl, sublineEl) {
   headingEl.textContent = found > 0
     ? `${found} of ${total} ${total !== 1 ? 'pharmacies' : 'pharmacy'} ${found !== 1 ? 'have' : 'has'} it`
     : 'No pharmacy has it today';
-  if (sublineEl) sublineEl.textContent = 'Who has it first, then nearest, then cheapest';
+  if (sublineEl) sublineEl.textContent = `Asked ${emptyContext.count} ${emptyContext.count === 1 ? 'pharmacy' : 'pharmacies'}${emptyContext.placeName ? ` in ${emptyContext.placeName}` : ''}. Who has it first, then nearest, then cheapest.`;
 }
 
+let emptyContext = { count: 5, placeName: '' };
+/** How many pharmacies were asked, and where, for the empty state and the "Asked" line. */
+export function setSearchContext(ctx) { emptyContext = { ...emptyContext, ...ctx }; }
+
 function emptyBlock() {
+  const n = emptyContext.count;
   return '<div class="state-block state-block--empty" role="listitem">' +
-    'No pharmacy has reported this product yet. Try a different spelling.</div>';
+    `<p class="state-h">None of the ${n} ${n === 1 ? 'pharmacy' : 'pharmacies'} near you has it today. Try another area.</p>` +
+    '<p class="state-sub">Or check the spelling, or try the strength on its own, for example "Amlodipine 5 mg".</p>' +
+    '<button type="button" class="btn btn--primary btn--sm" data-open-area>Choose another area</button></div>';
 }
+
+const telHref = (n) => `tel:${String(n || '').replace(/[^\d+]/g, '')}`;
+const waHref = (n) => `https://wa.me/${String(n || '').replace(/\D/g, '')}`;
 
 function errorBlock() {
   return '<div class="state-block state-block--error" role="listitem">Some pharmacies did not respond.</div>';
@@ -128,6 +138,7 @@ function productLabel(r) {
 
 export function priceText(r) {
   if (r.price_policy === 'hidden') return 'Price on request';
+  if (r.price_range) return r.price_range;
   if (r.price_ngn != null && r.price_ngn !== '' && isFinite(Number(r.price_ngn))) {
     return NAIRA + Number(r.price_ngn).toLocaleString('en-NG');
   }
@@ -165,6 +176,7 @@ export function buildCard(r, index = 0) {
     r.prescription_only ? '<span class="pill pill--rx">Prescription needed</span>' : '',
     r.demo !== false ? pill('Sample data', 'neutral') : '',
     r.flagged ? pill('Reply had instructions — ignored', 'warn') : '',
+    r.other_strength ? pill(`Has ${r.other_strength} instead: ask a pharmacist before changing strength`, 'neutral') : '',
   ].filter(Boolean).join('');
 
   return `
@@ -187,6 +199,12 @@ export function buildCard(r, index = 0) {
           <button type="button" class="btn-hold" data-index="${index}" ${canHold ? '' : 'disabled'}
             aria-label="Ask ${escapeHtml(name)} to hold ${escapeHtml(product)}">${canHold ? 'Ask to hold' : 'Not available today'}</button>
         </div>
+        <div class="card-secondary">
+          ${r.pharmacy_phone ? `<a class="card-link" href="${escapeHtml(telHref(r.pharmacy_phone))}" aria-label="Call ${escapeHtml(name)}">Call</a>` : ''}
+          ${r.pharmacy_whatsapp ? `<a class="card-link" href="${escapeHtml(waHref(r.pharmacy_whatsapp))}" target="_blank" rel="noopener" aria-label="WhatsApp ${escapeHtml(name)}">WhatsApp</a>` : ''}
+          ${r.pharmacy_base ? `<a class="card-link" href="${escapeHtml(r.pharmacy_base)}" target="_blank" rel="noopener" aria-label="Details: ${escapeHtml(name)}'s own page">Details</a>` : ''}
+        </div>
+        ${r.pharmacy_phone ? '<p class="card-demo-note">Sample numbers: they do not ring anyone.</p>' : ''}
       </div>
     </div>`;
 }

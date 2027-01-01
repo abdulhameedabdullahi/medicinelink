@@ -8,8 +8,12 @@
 //     so their first calls would otherwise all start at once), and
 //   - room in a one-minute token budget (estimated from the request's size).
 // No call waits longer than maxWaitMs, so a search still fits the runtime's 90 seconds.
+//
+// Each model call also gets a time limit (callTimeoutMs; see brand/model-timeout.js).
 
-export const PACE = { gapMs: 1500, tokensPerMinute: 14000, maxWaitMs: 8000 };
+import { limitModelCalls, MODEL_CALL_TIMEOUT_MS } from '../brand/model-timeout.js';
+
+export const PACE = { gapMs: 1500, tokensPerMinute: 14000, maxWaitMs: 8000, callTimeoutMs: MODEL_CALL_TIMEOUT_MS };
 
 const estimateTokens = (body) => Math.ceil(String(body || '').length / 4) + 300; // + a short answer
 
@@ -47,16 +51,12 @@ export function createPacer({ gapMs = PACE.gapMs, tokensPerMinute = PACE.tokensP
   };
 }
 
-/** Wrap fetch so every chat-completions POST waits its turn. Returns the pacer. */
-export function paceModelCalls(target = globalThis, options) {
+/** Wrap fetch so every chat-completions POST waits its turn and has a time limit. Returns the pacer. */
+export function paceModelCalls(target = globalThis, options = {}) {
   const pacer = createPacer(options);
-  const original = target.fetch.bind(target);
-  target.fetch = async (input, init = {}) => {
-    const url = typeof input === 'string' ? input : input?.url || String(input);
-    if (/\/chat\/completions(?:$|\?)/.test(url) && String(init.method || 'GET').toUpperCase() === 'POST') {
-      await pacer.acquire(estimateTokens(init.body));
-    }
-    return original(input, init);
-  };
+  limitModelCalls(target, {
+    timeoutMs: options.callTimeoutMs ?? PACE.callTimeoutMs,
+    before: (init) => pacer.acquire(estimateTokens(init.body)),
+  });
   return pacer;
 }

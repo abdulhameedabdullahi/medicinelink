@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T08:28:45.951Z",
+  "at": "2026-12-31T08:17:27.743Z",
   "results": [
     {
       "label": "chain:groq",
@@ -10,34 +10,42 @@
       ],
       "slot": "GROQ",
       "model": "chain",
-      "verdict": "FAIL",
-      "why": "rows: Fatima's Chemist: missing (file: Has it); Unity Pharmacy: missing (file: Few left); Al-Hasan Pharmacy: missing (file: Not today) · 18 failed call(s): 12× HTTP 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01mb2zmseqepxrrjm5; 5× HTTP 429 Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01mb2zmseqepxrrjm5750; 1× HTTP 429 Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01mb2zmseqepxrrjm57",
-      "seconds": 30,
-      "modelCalls": 40,
-      "okCalls": 22,
-      "toolCalls": 14,
+      "verdict": "PASS",
+      "why": "1 failed call(s): 1× groq 429 Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01mb2zmseqepxrrjm5",
+      "seconds": 48.246,
+      "modelCalls": 15,
+      "okCalls": 14,
+      "byProvider": {
+        "groq": 14
+      },
+      "toolCalls": 9,
+      "tokensIn": 16276,
+      "tokensOut": 132,
+      "tokensReported": false,
       "mismatches": 0,
       "served": [
         "openai/gpt-oss-120b",
-        "qwen/qwen3.8-27b",
-        "openai/gpt-oss-20b"
+        "qwen/qwen3.8-27b"
       ],
+      "perDay": {
+        "groq": 21
+      },
       "rows": [
         {
-          "name": "Fatima's Chemist, Kano",
+          "name": "Fatima's Chemist",
           "badge": "Has it"
         },
         {
-          "name": "Unity Pharmacy – Kano",
+          "name": "Unity Pharmacy",
           "badge": "Few left"
         },
         {
-          "name": "pharmacy_1",
+          "name": "Al-Hasan Pharmacy",
           "badge": "Not today"
         }
       ],
-      "shot": "audit\\model-check\\shots\\1798619324074.png",
-      "traceEnd": "third-party calls was reached +21.71s peer-check pharmacy_1 — not a pharmacy in links.json — row shown as not verified +21.71s peer-check Fatima's Chemist, Kano — not a pharmacy in links.json — row shown as not verified +21.71s peer-check Unity Pharmacy – Kano — not a pharmacy in links.json — row shown as not verified +21.71s peer-check pharmacy_1 — not checked (no permission or no file) — shown as reported +21.71s peer-check Fatima's Chemist, Kano — not checked (no permission or no file) — shown as reported +21.71s peer-check Unity Pharmacy – Kano — not checked (no permission or no file) — shown as reported +21.75s tool localhost:8000 · website_show_results ran 44ms +25.94s search-end done "
+      "shot": "audit\\model-check\\shots\\1798705046168.png",
+      "traceEnd": "art localhost:8003 → pharmacy_3 { \"type\": \"call-start\", \"origin\": \"localhost:8003\", \"agent\": \"pharmacy_3\" } +16.72s tool localhost:8003 · website_get_stock ran 76ms +25.89s call-end localhost:8003 ← pharmacy_3 (11205ms) 11205ms { \"type\": \"call-end\", \"origin\": \"localhost:8003\", \"agent\": \"pharmacy_3\", \"duration\": 11205 } +35.12s tool localhost:8000 · website_show_results ran 3ms +35.14s peer-check http://localhost:8001 — checked against Al-Hasan Pharmacy's published stock file +35.14s peer-check http://localhost:8002 — checked against Fatima's Chemist's published stock file +35.14s peer-check http://localhost:8003 — checked against Unity Pharmacy's published stock file +48.33s search-end done "
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "score": 96,
+  "failing": [
+    {
+      "id": "link-name",
+      "title": "Links do not have a discernible name",
+      "items": [
+        "<a class=\"location-chip\" href=\"./#place\" id=\"btn-location-link\">"
+      ]
+    }
+  ]
+}

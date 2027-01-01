@@ -1,0 +1,29 @@
+{
+  "id": "gyadi-gyadi-family-pharmacy",
+  "name": "Gyadi-Gyadi Family Pharmacy",
+  "place": "kano",
+  "place_name": "Kano",
+  "area": "Gyadi-Gyadi",
+  "address": "15 Sample Street (demo), Gyadi-Gyadi, Kano",
+  "lat": 11.975,
+  "lng": 8.53,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0010",
+  "whatsapp": "+2340000000010",
+  "hours": {
+    "mon-sat": "07:30–20:00",
+    "sun": "closed"
+  },
+  "open_24h": false,
+  "accent": "#0F766E",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "591456",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "categories"
+  },
+  "base_url": "https://ml-pharmacies-kano.netlify.app/gyadi-gyadi-family-pharmacy/"
+}

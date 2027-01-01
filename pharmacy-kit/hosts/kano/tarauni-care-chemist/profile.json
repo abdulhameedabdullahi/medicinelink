@@ -1,0 +1,29 @@
+{
+  "id": "tarauni-care-chemist",
+  "name": "Tarauni Care Chemist",
+  "place": "kano",
+  "place_name": "Kano",
+  "area": "Tarauni",
+  "address": "9 Sample Street (demo), Tarauni, Kano",
+  "lat": 11.965,
+  "lng": 8.555,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0009",
+  "whatsapp": "+2340000000009",
+  "hours": {
+    "mon-sat": "24 hours",
+    "sun": "24 hours"
+  },
+  "open_24h": true,
+  "accent": "#9A3412",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "377508",
+  "privacy": {
+    "show_quantity": true,
+    "show_price": "exact",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-kano.netlify.app/tarauni-care-chemist/"
+}

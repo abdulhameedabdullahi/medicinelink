@@ -86,6 +86,7 @@ export function verifyRows(rows, files, { from } = {}) {
     r.verified = true;
     r.pharmacy_slot = file.slot;
     r.origin = file.origin;
+    if (file.base) r.pharmacy_base = file.base;
     if (file.profile) {
       r.demo = file.profile.demo === true;
       r.pharmacy_address = file.profile.address || r.pharmacy_address;
@@ -112,6 +113,8 @@ export function verifyRows(rows, files, { from } = {}) {
       medicine_name: item.medicine_name,
       strength: item.strength || '',
       form: item.form || '',
+      price_range: item.price_policy === 'range' && typeof item.price_range === 'string' ? item.price_range : undefined,
+      price_policy: item.price_policy,
     };
     if (row.availability !== facts.availability) {
       flags.push({ kind: 'mismatch', origin: file.origin, pharmacy: row.pharmacy_name, said: row.availability, file: facts.availability });
@@ -123,6 +126,8 @@ export function verifyRows(rows, files, { from } = {}) {
     if (row.nafdac_number && row.nafdac_number !== facts.nafdac_number) delete r.nafdac_status;
     Object.assign(r, facts);
     if (facts.price_ngn === undefined) delete r.price_ngn;
+    if (facts.price_range === undefined) delete r.price_range;
+    if (facts.price_policy === undefined) delete r.price_policy;
     if (!facts.nafdac_number) { delete r.nafdac_number; delete r.nafdac_status; }
     return r;
   });

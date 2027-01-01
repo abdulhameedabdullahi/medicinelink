@@ -3,13 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{{PHARMACY_NAME}}</title>
-  <meta name="description" content="{{PHARMACY_NAME}} — {{PHARMACY_ADDRESS}}">
-  <meta name="theme-color" content="#177A3E">
-  {{ACCENT_OVERRIDE}}
+  <title>{{PHARMACY_NAME}} — {{PHARMACY_AREA}}, {{PLACE_NAME}} (sample pharmacy)</title>
+  <meta name="description" content="{{PHARMACY_NAME}}, {{PHARMACY_ADDRESS}}. Ask about medicine stock and ask us to hold one. Sample data.">
+  <meta name="theme-color" content="#EEF2EA">
   <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
-  <link rel="icon" href="brand/logo/favicon-16.png" sizes="16x16">
   <link rel="apple-touch-icon" href="brand/logo/apple-touch-icon.png">
   <link rel="stylesheet" href="brand/fonts/fonts.css">
   <link rel="stylesheet" href="brand/tokens.css">
@@ -19,86 +17,103 @@
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="brand/glass.css">
+  <link rel="stylesheet" href="css/chat.css">
   {{BRAND_OVERRIDE}}
 </head>
 <body data-site="pharmacy">
-
+  <a class="skip-link" href="#assistant">Skip to the assistant</a>
   <header class="topbar" role="banner">
     <div class="container topbar__in">
-      <a class="lockup" href="/">
+      <a class="lockup" href="./" aria-label="{{PHARMACY_NAME}} home">
         <img src="brand/logo/mark-small.svg" width="28" height="28" alt="" aria-hidden="true">
         <span class="wordmark">{{PHARMACY_NAME}}</span>
       </a>
       <nav class="sitenav" aria-label="Page sections">
-        <a href="#stock" class="sitenav__opt">Stock</a>
-        <a href="#contact" class="sitenav__opt">Contact</a>
-        <a href="#assistant" id="nav-assistant">Ask our assistant</a>
+        <a href="#assistant">Ask us</a>
+        <a href="#stock">Stock</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <div class="viewas" role="group" aria-labelledby="viewas-label">
+        <span class="viewas-label" id="viewas-label">View as:</span>
+        <a class="viewas-opt" href="./" aria-current="page">Patient</a>
+        <a class="viewas-opt" href="dashboard.html" data-view="pharmacist">Pharmacist</a>
+      </div>
     </div>
+    <p class="viewas-hint container" id="viewas-hint" hidden>Pharmacists: switch here to see hold requests and update stock. <button type="button" class="linkbtn" id="viewas-hint-close">Got it</button></p>
   </header>
 
   <main>
     <section class="hero-section">
       <div class="container">
+        <p class="overline">{{PHARMACY_AREA}}, {{PLACE_NAME}} · <span class="ml-sample-tag">Sample data</span></p>
         <h1>{{PHARMACY_NAME}}</h1>
         <p class="hero-address text-muted">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1C5.24 1 3 3.24 3 6c0 4.25 5 9 5 9s5-4.75 5-9c0-2.76-2.24-5-5-5zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="currentColor"/></svg>
-          {{PHARMACY_ADDRESS}}
+          <span id="hero-address">{{PHARMACY_ADDRESS}}</span>
         </p>
-        <p class="hero-hours">Mon–Sat {{PHARMACY_HOURS_MON_SAT}} &middot; Sun {{PHARMACY_HOURS_SUN}}</p>
+        <p class="hero-hours" id="hero-hours">Mon–Sat {{PHARMACY_HOURS_MON_SAT}} &middot; Sun {{PHARMACY_HOURS_SUN}}</p>
         <div class="hero-actions">
-          <a href="tel:{{PHARMACY_PHONE}}" class="btn btn--primary btn--pill">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 1h3l1.5 3.5-1.75 1.75A10.5 10.5 0 0 0 10.75 10L12.5 8.25 16 9.75V13c0 1.1-.9 2-2 2C6.5 15 1 9.5 1 3c0-1.1.9-2 2-2z" fill="currentColor"/></svg>
-            Call
-          </a>
-          <a href="https://wa.me/{{PHARMACY_WHATSAPP}}" class="btn btn--primary btn--pill" target="_blank" rel="noopener">
-            WhatsApp
-          </a>
-          <a id="map-link" href="#" class="btn btn--ghost btn--pill" target="_blank" rel="noopener">
-            Map
-          </a>
+          <a href="tel:{{PHARMACY_PHONE}}" class="btn btn--primary btn--pill" id="hero-call">Call</a>
+          <a href="https://wa.me/{{PHARMACY_WHATSAPP}}" class="btn btn--ghost btn--pill" id="hero-wa" target="_blank" rel="noopener">WhatsApp</a>
+          <a id="map-link" href="#" class="btn btn--ghost btn--pill" target="_blank" rel="noopener">Map (approx.)</a>
         </div>
       </div>
     </section>
 
-    <section id="stock" class="stock-section">
+    <section id="assistant" class="assistant-section" aria-labelledby="assistant-h">
       <div class="container">
-        <h2>What we stock</h2>
-        <p class="section-note">{{STOCK_ITEM_COUNT}} products &middot; <span class="ml-sample-tag">Sample data</span></p>
+        <h2 id="assistant-h">Ask {{PHARMACY_NAME}}</h2>
+        <p class="section-note">Answers come only from this pharmacy's own stock list. No medical advice. <span class="ml-sample-tag">Sample data</span></p>
+        <div class="chat" id="chat">
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation with {{PHARMACY_NAME}}">
+            <div class="chat-msg chat-msg--bot"><p class="chat-text">Hello. Ask whether we have a medicine, how many medicines we list, or when we open. I can also ask the pharmacist to hold one for you.</p></div>
+          </div>
+          <div class="chat-suggest" aria-label="Example questions">
+            <button type="button" class="btn-example">Do you have amlodipine 5 mg?</button>
+            <button type="button" class="btn-example">How many medicines do you have?</button>
+            <button type="button" class="btn-example">When do you open?</button>
+          </div>
+          <form id="chat-form" class="chat-form" autocomplete="off">
+            <label class="visually-hidden" for="chat-input">Your question for {{PHARMACY_NAME}}</label>
+            <input id="chat-input" class="chat-input" type="text" maxlength="200" data-agent-check="input" placeholder="e.g. Do you have paracetamol?" enterkeyhint="send">
+            <button id="chat-send" class="btn btn--primary" type="submit" data-agent-check="send">Ask</button>
+          </form>
+          <p id="assistant-status" class="chat-status" role="status"></p>
+        </div>
+        <div id="agent-app" hidden></div>
+      </div>
+    </section>
+
+    <section id="stock" class="stock-section" aria-labelledby="stock-h">
+      <div class="container">
+        <h2 id="stock-h">What we stock</h2>
+        <p class="section-note"><span id="stock-count">{{STOCK_ITEM_COUNT}}</span> medicines &middot; <span id="stock-updated"></span> <span class="ml-sample-tag">Sample data</span></p>
         <div class="stock-search" id="stock-search-wrap">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
           <label for="stock-search" class="visually-hidden">Search this pharmacy's stock</label>
           <input type="search" id="stock-search" placeholder="Search medicines" autocomplete="off">
         </div>
         <div id="stock-grid" class="stock-grid">
-          <!-- filled by app.js from stock.json -->
+          <!-- filled by app.js from the latest stock list -->
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact-section">
+    <section id="contact" class="contact-section" aria-labelledby="contact-h">
       <div class="container">
-        <h2>Contact &amp; hours</h2>
+        <h2 id="contact-h">Contact &amp; hours</h2>
         <dl class="contact-dl">
           <dt>Address</dt>
           <dd>{{PHARMACY_ADDRESS}}</dd>
           <dt>Phone</dt>
-          <dd><a href="tel:{{PHARMACY_PHONE}}">{{PHARMACY_PHONE}}</a></dd>
+          <dd><a href="tel:{{PHARMACY_PHONE}}" id="contact-phone">{{PHARMACY_PHONE}}</a></dd>
           <dt>WhatsApp</dt>
-          <dd><a href="https://wa.me/{{PHARMACY_WHATSAPP}}" target="_blank" rel="noopener">{{PHARMACY_WHATSAPP}}</a></dd>
+          <dd><a href="https://wa.me/{{PHARMACY_WHATSAPP}}" id="contact-wa" target="_blank" rel="noopener">{{PHARMACY_WHATSAPP}}</a></dd>
           <dt>Mon–Sat</dt>
-          <dd>{{PHARMACY_HOURS_MON_SAT}}</dd>
+          <dd id="contact-hours-week">{{PHARMACY_HOURS_MON_SAT}}</dd>
           <dt>Sunday</dt>
-          <dd>{{PHARMACY_HOURS_SUN}}</dd>
+          <dd id="contact-hours-sun">{{PHARMACY_HOURS_SUN}}</dd>
         </dl>
-      </div>
-    </section>
-
-    <section id="assistant" class="assistant-section" hidden>
-      <div class="container">
-        <h2>Ask our assistant</h2>
-        <p class="section-note">Check if we have a specific medicine, or ask us to hold one for you. This assistant only knows this pharmacy's stock. It gives no medical advice.</p>
-        <div id="agent-app"></div>
       </div>
     </section>
   </main>
@@ -107,41 +122,28 @@
     <div class="container">
       <div class="footer-kit-line">
         <img src="brand/logo/mark-small.svg" width="14" height="16" alt="" aria-hidden="true">
-        <span>Pharmacy Kit by <a href="https://medicinelink.netlify.app/" data-site-link="patient">MedicineLink</a></span>
+        <span>Find this and other pharmacies on <a href="https://medicinelink.netlify.app/" data-site-link="patient">MedicineLink</a></span>
       </div>
-      <nav class="footer-owner-nav" aria-label="Pharmacy owner tools">
-        <a href="requests.html" class="footer-owner-link">Hold requests (pharmacist)</a>
-        <a href="upload-stock.html" class="footer-owner-link">Upload your stock list</a>
+      <nav class="footer-owner-nav" aria-label="For the pharmacist">
+        <a href="dashboard.html" class="footer-owner-link">Pharmacist dashboard: requests, stock, listing</a>
       </nav>
-      <p class="footer-note footer-sample">Sample data for demonstration</p>
-      <p class="footer-note">This pharmacy manages and publishes its own stock data. Availability shown was correct at the last site update.</p>
-      <p class="footer-note">You decide what you publish. Your data stays on your own site.</p>
+      <p class="footer-note footer-sample">A demo pharmacy: its name, address, phone, stock and prices are sample data.</p>
+      <p class="footer-note">This pharmacy publishes its own stock list. Availability was correct when the list was last updated.</p>
     </div>
   </footer>
 
   <script type="module">
     const LAT = {{PHARMACY_LAT}};
     const LNG = {{PHARMACY_LNG}};
-    const ID  = '{{PHARMACY_ID}}';
-
     if (LAT && LNG) {
-      document.getElementById('map-link').href =
-        `https://www.google.com/maps/search/?api=1&query=${LAT},${LNG}`;
+      document.getElementById('map-link').href = `https://www.openstreetmap.org/?mlat=${LAT}&mlon=${LNG}#map=15/${LAT}/${LNG}`;
     } else {
       document.getElementById('map-link').remove();
     }
-
-    fetch('./profile.json').then(r => r.json()).then(profile => {
-      if (profile.assistant === true) {
-        document.getElementById('assistant').removeAttribute('hidden');
-      } else {
-        document.getElementById('nav-assistant')?.remove();
-      }
-    }).catch(() => {
-      document.getElementById('nav-assistant')?.remove();
-    });
   </script>
+  <script type="module" src="js/persona.js"></script>
   <script type="module" src="site.js"></script>
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/chat.js"></script>
 </body>
 </html>

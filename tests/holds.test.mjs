@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import worker from '../router/src/index.js';
 import { HOLD_TTL_SECONDS, newHoldId } from '../router/src/holds.js';
 
-const PH1 = 'https://ml-pharmacy-1.netlify.app';
-const PH2 = 'https://ml-pharmacy-2.netlify.app';
+const PH1 = 'https://ml-pharmacies-kano.netlify.app'; // Al-Hasan Pharmacy's host
+const PH2 = 'https://ml-pharmacies-lagos.netlify.app'; // another place's host
 const PATIENT = 'https://medicinelink.netlify.app';
 const BASE = 'https://ml-router.medicinelink.workers.dev';
 const PIN1 = '482193';
@@ -15,7 +15,7 @@ const PIN1 = '482193';
 function makeEnv(extra = {}) {
   const kv = new Map();
   return {
-    PIN_PHARMACY_1: PIN1, PIN_PHARMACY_2: '593204', ...extra, kv,
+    PIN_AL_HASAN_PHARMACY: PIN1, PIN_YABA_LAGOON_PHARMACY: '593204', ...extra, kv,
     RL_KV: {
       get: async (k) => { const e = kv.get(k); if (!e) return null; if (e.exp && e.exp <= Date.now()) { kv.delete(k); return null; } return e.v; },
       put: async (k, v, opts = {}) => { kv.set(k, { v: String(v), exp: opts.expirationTtl ? Date.now() + opts.expirationTtl * 1000 : null }); },
@@ -32,7 +32,7 @@ function req(method, path, { origin = PH1, body, pin, ip = '203.0.113.5', header
 }
 const call = (env, ...a) => worker.fetch(req(...a), env, ctx);
 const inHours = (h) => new Date(Date.now() + h * 3600_000).toISOString();
-const good = (over = {}) => ({ pharmacy_id: 'pharmacy-1', item: 'Amlodipine 5 mg tablet', quantity: 1, first_name: 'Musa', pick_up_by: inHours(3), ...over });
+const good = (over = {}) => ({ pharmacy_id: 'al-hasan-pharmacy', item: 'Amlodipine 5 mg tablet', quantity: 1, first_name: 'Musa', pick_up_by: inHours(3), ...over });
 
 async function create(env, over = {}, opts = {}) {
   const res = await call(env, 'POST', '/api/holds', { body: good(over), ...opts });
@@ -70,18 +70,18 @@ test('status: patient app reads it by id; unknown id is 404', async () => {
   assert.equal(s.whatsapp, undefined);
   const unknown = await call(env, 'GET', `/api/holds/${newHoldId()}`, { origin: PATIENT });
   assert.equal(unknown.status, 404);
-  const malformed = await call(env, 'GET', '/api/holds/..%2F..%2Fidx:pharmacy-1', { origin: PATIENT });
+  const malformed = await call(env, 'GET', '/api/holds/..%2F..%2Fidx:al-hasan-pharmacy', { origin: PATIENT });
   assert.equal(malformed.status, 404);
 });
 
 test('list needs the right PIN on the pharmacy origin; shows name for the pharmacist', async () => {
   const env = makeEnv();
   const { data } = await create(env, { whatsapp: '+234 000 000 0009' });
-  assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds')).status, 401);
-  assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: '000000' })).status, 401);
-  assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: PIN1, origin: PATIENT })).status, 403);
-  assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: PIN1, origin: PH2 })).status, 403);
-  const res = await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: PIN1 });
+  assert.equal((await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds')).status, 401);
+  assert.equal((await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: '000000' })).status, 401);
+  assert.equal((await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: PIN1, origin: PATIENT })).status, 403);
+  assert.equal((await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: PIN1, origin: PH2 })).status, 403);
+  const res = await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: PIN1 });
   assert.equal(res.status, 200);
   const list = await res.json();
   assert.equal(list.holds.length, 1);
@@ -139,7 +139,7 @@ test('expiry: gone after 24 hours, from status and list', async (t) => {
   const later = realNow() + HOLD_TTL_SECONDS * 1000 + 1000;
   Date.now = () => later;
   assert.equal((await call(env, 'GET', `/api/holds/${data.hold_id}`, { origin: PATIENT })).status, 404);
-  const list = await (await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: PIN1 })).json();
+  const list = await (await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: PIN1 })).json();
   assert.equal(list.holds.length, 0);
   assert.equal((await call(env, 'POST', `/api/holds/${data.hold_id}/decision`, { pin: PIN1, body: { decision: 'hold' } })).status, 404);
 });
@@ -155,13 +155,13 @@ test('rate limit: 10 creates per IP per hour, other IPs unaffected', async () =>
 
 test('PIN guessing is locked after 10 failures per IP per hour', async () => {
   const env = makeEnv();
-  for (let i = 0; i < 10; i++) assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: `${i}` })).status, 401);
-  assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: PIN1 })).status, 429);
+  for (let i = 0; i < 10; i++) assert.equal((await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: `${i}` })).status, 401);
+  assert.equal((await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: PIN1 })).status, 429);
 });
 
 test('a pharmacy with no PIN secret cannot be read', async () => {
-  const env = makeEnv({ PIN_PHARMACY_1: '' });
-  assert.equal((await call(env, 'GET', '/api/pharmacies/pharmacy-1/holds', { pin: '' })).status, 503);
+  const env = makeEnv({ PIN_AL_HASAN_PHARMACY: '' });
+  assert.equal((await call(env, 'GET', '/api/pharmacies/al-hasan-pharmacy/holds', { pin: '' })).status, 503);
 });
 
 test('create: only from that pharmacy\'s own origin', async () => {

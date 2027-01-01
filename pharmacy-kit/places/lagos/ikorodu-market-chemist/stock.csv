@@ -1,0 +1,49 @@
+medicine_name,brand,strength,form,pack_size,price_ngn,quantity,nafdac_number,prescription_only,expiry_date
+Albendazole,Tacizol,100 mg/5 mL,suspension,100 mL,650,7,B4-7344,no,2027-12-28
+Amlodipine,Aminocure,5 mg,tablet,30 tablets,1400,0,A11-100718,yes,2028-03-28
+Amoxicillin,Gimbamox,500 mg,capsule,21 capsules,2600,29,B4-2000,yes,2028-06-28
+Amoxicillin + Clavulanic Acid,Moxikind-Cv no smpc,250 mg / 125 mg,tablet,30 tablets,3150,149,B4-1672,yes,2027-09-28
+Artemether + Lumefantrine,Iykontem,20 mg / 120 mg,tablet,30 tablets,2550,6,B4-8971,no,2028-11-28
+Artesunate + Amodiaquine,Apmod,50 mg / 135 mg,tablet,30 tablets,3300,13,B4-1011,no,2028-08-28
+Ascorbic Acid,Dr. Jessy with Acerola Rosehips,1000 mg,tablet,30 tablets,750,79,A11-100561,no,2027-04-28
+Aspirin,Kisiprim,75 mg,tablet,30 tablets,550,41,A11-100899,no,2028-09-28
+Atenolol,Multichris,100 mg,tablet,30 tablets,1300,0,B4-7530,yes,2027-05-28
+Atorvastatin,Lipitor,40 mg,tablet,30 tablets,2850,15,04-3158,yes,2028-04-28
+Azithromycin,Zithrolin,200 mg/5 mL,suspension,100 mL,3000,59,B4-2437,yes,2028-05-28
+Bisoprolol Fumarate,,2.5 mg,tablet,30 tablets,2650,141,B4-7692,yes,2028-09-28
+Candesartan Cilexetil + Hydrochlorothiazide,Atacand,16 mg / 12.5 mg,tablet,30 tablets,3100,1,A4-1470,yes,2027-06-28
+Cefuroxime,Zinnat,250 mg,tablet,30 tablets,5050,68,04-0433,yes,2028-01-28
+Ciprofloxacin,Galcipro,500 mg,tablet,30 tablets,2700,43,A4-0327,yes,2028-10-28
+Clopidogrel,Torplatt-75,75 mg,tablet,30 tablets,3500,48,B4-5041,yes,2027-11-28
+Clotrimazole + Gentamicin,Everdestiny Sulphate strength format,10mg / 1mg,cream,30 g,1000,136,A4-100361,no,2027-08-28
+Diclofenac Sodium,Gebedol,50 mg / 500 mg,tablet,30 tablets,1100,106,A4-7064,yes,2027-02-28
+Doxycycline,Aldox,100 mg,capsule,21 capsules,1450,43,B4-5289,yes,2028-01-28
+Ferrous Sulfate,Alben Sulphate,200 mg,tablet,30 tablets,700,1,A11-0047,no,2027-11-28
+Fluconazole,Diflucan,50 mg,capsule,21 capsules,1800,1,04-1426,yes,2027-08-28
+Folic Acid + Vitamin B12,Dr. Meyer's + B12,5 mg / 5 mcg,tablet,30 tablets,300,0,04-1953,no,2028-03-28
+Glibenclamide,Glanil,5 mg,tablet,30 tablets,1050,76,04-2450,yes,2027-01-28
+Gliclazide,Glycinorm-80,80 mg,tablet,30 tablets,1550,41,A4-0761,yes,2027-06-28
+Hydrochlorothiazide,Esinil-25,25 mg,tablet,30 tablets,1050,128,B4-5347,yes,2028-11-28
+Ibuprofen,Rexifen,100 mg/5 mL,suspension,100 mL,700,18,A4-3273,no,2028-12-28
+Levocetirizine Dihydrochloride,,2.5 mg/5 mL,syrup,100 mL,600,34,C4-0067,no,2028-11-28
+Lisinopril,Pocco,5 mg,tablet,30 tablets,1650,108,B4-1649,yes,2027-12-28
+Loperamide Hydrochloride,Slp-Diazip,2 mg,capsule,21 capsules,500,46,B4-0217,no,2027-03-28
+Loratadine,MeCure's,10 mg,tablet,30 tablets,700,9,A11-100931,no,2028-12-28
+Losartan Potassium,,25 mg,tablet,30 tablets,2100,17,C4-1800,yes,2027-04-28
+Losartan Potassium,,50 mg,tablet,30 tablets,2100,43,C4-1798,yes,2027-02-28
+Mebendazole,,100 mg,tablet,30 tablets,500,35,A11-100341,no,2028-11-28
+Metformin Hydrochloride + Glimepiride,Co-Mepiryl,500 mg / 2 mg,tablet,30 tablets,1100,24,A4-2825,yes,2027-09-28
+Metformin Hydrochloride + Saxagliptin,Kombiglyze-XR,1000 mg / 5 mg,tablet,30 tablets,1200,65,A4-9645,yes,2028-08-28
+Methyldopa,Almet,250 mg,tablet,30 tablets,1900,68,B4-2761,yes,2027-06-28
+Metronidazole + Clotrimazole,Regozole Vaginal,500 mg / 100 mg,tablet,30 tablets,850,16,C4-1853,yes,2027-09-28
+Nifedipine,Nifecure,20 mg,tablet,30 tablets,1400,0,A4-8543,yes,2028-03-28
+Omeprazole,Guprazole,20 mg,capsule,21 capsules,1250,7,B4-0880,no,2027-10-28
+Ondansetron,Onsett,8 mg,tablet,30 tablets,1600,0,B4-3108,yes,2028-03-28
+Paracetamol,Bioramol,500 mg,tablet,30 tablets,500,2,A4-6611,no,2027-03-28
+Prednisolone,,1 mg,tablet,30 tablets,1050,100,B4-7318,yes,2028-08-28
+Simvastatin,Simvofix,20 mg,tablet,30 tablets,2350,22,B4-1523,yes,2027-02-28
+Tamsulosin Hydrochloride,Glomaxtra- dosage form,400 mcg,tablet,30 tablets,4100,5,C4-0175,yes,2027-08-28
+Telmisartan + Amlodipine,Cilzec-A 80+10,80 mg / 10 mg,tablet,30 tablets,3500,0,A4-101533,yes,2027-01-28
+Valsartan,,160 mg,tablet,30 tablets,3700,0,A4-100792,yes,2027-03-28
+Vitamin B12 + Haemoglobin,Vamis of Heamoglobin,16%,syrup,100 mL,650,3,04-3816,no,2028-02-28
+Zinc,Emzor Paediatric Sulphate,20 mg,tablet,30 tablets,700,71,04-8512,no,2028-01-28

@@ -3,10 +3,10 @@
   "exports": [
     {
       "network": "pharmacy",
-      "front_man": "pharmacy_desk",
+      "front_man": "stock_desk",
       "aliases": [
         "pharmacy",
-        "pharmacy_desk"
+        "stock_desk"
       ],
       "url": "pharmacy"
     }

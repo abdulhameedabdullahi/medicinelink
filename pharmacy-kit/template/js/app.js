@@ -5,7 +5,11 @@ const STOCK = {
   unknown: { label: 'Not reported', tone: 'neutral' },
 };
 
+import { loadStock, loadProfile } from './stock-actions.js';
+import { ageText } from './chat-core.js';
+
 let allItems = [];
+const BASE = new URL('../', import.meta.url);
 
 async function loadAndRenderStock() {
   const grid = document.getElementById('stock-grid');
@@ -13,9 +17,13 @@ async function loadAndRenderStock() {
   const searchWrap = document.getElementById('stock-search-wrap');
   const search = document.getElementById('stock-search');
   try {
-    const r = await fetch('./stock.json');
-    if (!r.ok) throw new Error(`stock.json returned ${r.status}`);
-    const data = await r.json();
+    // The list the pharmacist last published, else this site's stock.json.
+    const data = await loadStock(BASE);
+    const count = document.getElementById('stock-count');
+    if (count) count.textContent = String((data.items || []).length);
+    const updated = document.getElementById('stock-updated');
+    const age = ageText(data.last_updated);
+    if (updated && age) updated.textContent = `Updated ${age} ·`;
     allItems = Array.isArray(data.items) ? data.items : [];
     const privacy = data.privacy || {};
     if (privacy.listing === 'categories') {
@@ -82,7 +90,7 @@ function buildStockCard(item) {
   const key = STOCK[item.availability] ? item.availability : 'unknown';
   const strengthForm = [item.strength, item.form].filter(Boolean).map(esc).join(' ');
   card.innerHTML = `
-    <div class="stock-card-name">${esc(item.medicine_name)}${item.brand ? ` <small>(${esc(item.brand)})</small>` : ''}</div>
+    <h3 class="stock-card-name">${esc(item.medicine_name)}${item.brand ? ` <small>(${esc(item.brand)})</small>` : ''}</h3>
     ${strengthForm ? `<div class="stock-card-strength">${strengthForm}</div>` : ''}
     <div class="stock-card-pills">
       <span class="pill pill--${stock.tone} stock-pill stock-${key}">${esc(stock.label)}</span>
@@ -104,9 +112,24 @@ function priceText(item) {
 
 loadAndRenderStock();
 
-if (['localhost', '127.0.0.1'].includes(location.hostname)) {
-  document.querySelectorAll('[data-site-link="patient"]').forEach((a) => { a.href = 'http://localhost:8000/'; });
-}
+// Listing details the pharmacist published (hours, phone, colour) replace the built-in ones.
+loadProfile(BASE).then((p) => {
+  if (!p.listing_published) return;
+  const set = (id, text) => { const n = document.getElementById(id); if (n && text) n.textContent = text; };
+  const hours = p.open_24h ? 'Open 24 hours' : `Mon–Sat ${p.hours?.['mon-sat'] || ''} · Sun ${p.hours?.sun || ''}`;
+  set('hero-hours', hours);
+  set('contact-hours-week', p.hours?.['mon-sat']);
+  set('contact-hours-sun', p.hours?.sun);
+  set('contact-phone', p.phone);
+  set('contact-wa', p.whatsapp);
+  for (const id of ['hero-call', 'contact-phone']) { const a = document.getElementById(id); if (a && p.phone) a.href = `tel:${p.phone.replace(/\s/g, '')}`; }
+  for (const id of ['hero-wa', 'contact-wa']) { const a = document.getElementById(id); if (a && p.whatsapp) a.href = `https://wa.me/${p.whatsapp.replace(/\D/g, '')}`; }
+  if (/^#[0-9a-f]{6}$/i.test(p.accent || '')) {
+    document.documentElement.style.setProperty('--ph-accent', p.accent);
+    document.documentElement.style.setProperty('--color-accent', p.accent);
+    document.documentElement.style.setProperty('--ml-accent', p.accent);
+  }
+}).catch(() => {});
 
 function esc(s) {
   return String(s ?? '')

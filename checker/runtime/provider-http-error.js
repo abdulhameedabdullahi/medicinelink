@@ -104,13 +104,13 @@ export class ProviderHttpError extends Error {
    */
   static whatToDo(status) {
     if (status === 401) {
-      return "Check the key in ⚙ AI model settings.";
+      return "Check the key in AI model settings.";
     }
     if (status === 403) {
-      return "Check the key and the model in ⚙ AI model settings.";
+      return "Check the key and the model in AI model settings.";
     }
     if (status === 429) {
-      return "Wait a minute and try again, or choose another provider in ⚙ AI model settings.";
+      return "Wait a minute and try again, or choose another provider in AI model settings.";
     }
     if (status >= 500) {
       return "Try again in a moment.";

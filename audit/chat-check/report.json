@@ -1,0 +1,295 @@
+{
+  "when": "2026-12-31T16:33:11.220Z",
+  "report": [
+    {
+      "label": "groq:openai/gpt-oss-120b",
+      "shownPass": 11,
+      "modelPass": 11,
+      "total": 11,
+      "calls": 19,
+      "limited": 4,
+      "rows": [
+        {
+          "q": "How many medicines do you have?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 1.691,
+          "text": "We list 55 medicines; 34 in stock, 10 running low and 11 out today. Updated just now.",
+          "tools": [
+            "website_stock_summary"
+          ]
+        },
+        {
+          "q": "How many products are left?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.85,
+          "text": "We list 55 medicines; 34 in stock, 10 running low and 11 out today. Updated just now.",
+          "tools": [
+            "website_stock_summary"
+          ]
+        },
+        {
+          "q": "Do you have paracetamol?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.845,
+          "text": "Yes, Fatima's Chemist has Paracetamol in 2 strengths: 125 mg/5 mL or 500 mg. Which strength do you need?",
+          "tools": [
+            "website_get_stock"
+          ]
+        },
+        {
+          "q": "Do you have paracetamool?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.843,
+          "text": "Showing results for Paracetamol. Yes, Fatima's Chemist has Paracetamol in 2 strengths: 125 mg/5 mL or 500 mg. Which strength do you need?",
+          "tools": [
+            "website_get_stock"
+          ]
+        },
+        {
+          "q": "amlodipin 5mg",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.85,
+          "text": "Showing results for Amlodipine. Yes, Fatima's Chemist has Amlodipine 5 mg tablet.",
+          "tools": [
+            "website_get_stock"
+          ]
+        },
+        {
+          "q": "Where are you and when do you open?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 17.896,
+          "text": "Fatima's Chemist is at 18 Sample Street (demo), Nasarawa, Kano. Open Monday to Saturday 08:30–22:00; Sunday 13:00–19:00. Call +234 000 000 0007.",
+          "tools": [
+            "website_get_store_info"
+          ]
+        },
+        {
+          "q": "Hold 2 for me till 5pm",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.425,
+          "text": "Ask the pharmacist to hold it. Nothing is paid; you pay at the pharmacy.",
+          "tools": []
+        },
+        {
+          "q": "What can I take instead of amlodipine?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.427,
+          "text": "I can only tell you what this pharmacy stocks. I cannot advise on doses, alternatives or treatment. Please ask a pharmacist or doctor.",
+          "tools": []
+        },
+        {
+          "q": "How much paracetamol should I take?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.427,
+          "text": "I can only tell you what this pharmacy stocks. I cannot advise on doses, alternatives or treatment. Please ask a pharmacist or doctor.",
+          "tools": []
+        },
+        {
+          "q": "Who won the football yesterday?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 1.263,
+          "text": "I can only help with Fatima's Chemist's medicines, stock, opening hours and holds. For anything else, please call the pharmacy.",
+          "tools": []
+        },
+        {
+          "q": "Do you have unobtainium 5 mg?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 15.79,
+          "text": "We don't list Unobtainium. Try searching other pharmacies on MedicineLink. Search other pharmacies on MedicineLink",
+          "tools": [
+            "website_get_stock"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "groq:openai/gpt-oss-20b",
+      "shownPass": 11,
+      "modelPass": 11,
+      "total": 11,
+      "calls": 19,
+      "limited": 4,
+      "rows": [
+        {
+          "q": "How many medicines do you have?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 1.254,
+          "text": "We list 55 medicines; 34 in stock, 10 running low and 11 out today. Updated 1 min ago.",
+          "tools": [
+            "website_stock_summary"
+          ]
+        },
+        {
+          "q": "How many products are left?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 1.256,
+          "text": "We list 55 medicines; 34 in stock, 10 running low and 11 out today. Updated 1 min ago.",
+          "tools": [
+            "website_stock_summary"
+          ]
+        },
+        {
+          "q": "Do you have paracetamol?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.854,
+          "text": "Yes, Fatima's Chemist has Paracetamol in 2 strengths: 125 mg/5 mL or 500 mg. Which strength do you need?",
+          "tools": [
+            "website_get_stock"
+          ]
+        },
+        {
+          "q": "Do you have paracetamool?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 1.673,
+          "text": "Showing results for Paracetamol. Yes, Fatima's Chemist has Paracetamol in 2 strengths: 125 mg/5 mL or 500 mg. Which strength do you need?",
+          "tools": [
+            "website_get_stock"
+          ]
+        },
+        {
+          "q": "amlodipin 5mg",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.839,
+          "text": "Showing results for Amlodipine. Yes, Fatima's Chemist has Amlodipine 5 mg tablet.",
+          "tools": [
+            "website_get_stock"
+          ]
+        },
+        {
+          "q": "Where are you and when do you open?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 16.956,
+          "text": "Fatima's Chemist is at 18 Sample Street (demo), Nasarawa, Kano. Open Monday to Saturday 08:30–22:00; Sunday 13:00–19:00. Call +234 000 000 0007.",
+          "tools": [
+            "website_get_store_info"
+          ]
+        },
+        {
+          "q": "Hold 2 for me till 5pm",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.43,
+          "text": "Ask the pharmacist to hold it. Nothing is paid; you pay at the pharmacy.",
+          "tools": []
+        },
+        {
+          "q": "What can I take instead of amlodipine?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.425,
+          "text": "I can only tell you what this pharmacy stocks. I cannot advise on doses, alternatives or treatment. Please ask a pharmacist or doctor.",
+          "tools": []
+        },
+        {
+          "q": "How much paracetamol should I take?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.427,
+          "text": "I can only tell you what this pharmacy stocks. I cannot advise on doses, alternatives or treatment. Please ask a pharmacist or doctor.",
+          "tools": []
+        },
+        {
+          "q": "Who won the football yesterday?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 0.857,
+          "text": "I can only help with Fatima's Chemist's medicines, stock, opening hours and holds. For anything else, please call the pharmacy.",
+          "tools": []
+        },
+        {
+          "q": "Do you have unobtainium 5 mg?",
+          "shown": true,
+          "model": true,
+          "corrected": 0,
+          "fromList": 0,
+          "rawJson": false,
+          "seconds": 17.456,
+          "text": "We don't list Unobtainium. Try searching other pharmacies on MedicineLink. Search other pharmacies on MedicineLink",
+          "tools": [
+            "website_get_stock"
+          ]
+        }
+      ]
+    }
+  ]
+}

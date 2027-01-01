@@ -1,0 +1,14 @@
+{
+  "score": 96,
+  "failing": [
+    {
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "items": [
+        "<p class=\"text-muted\">",
+        "<span class=\"ml-sample-tag\">",
+        "<span id=\"rq-live\" class=\"rq-live\" aria-live=\"polite\">"
+      ]
+    }
+  ]
+}

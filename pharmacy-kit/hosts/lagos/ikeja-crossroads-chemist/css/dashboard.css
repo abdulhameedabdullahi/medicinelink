@@ -1,0 +1,70 @@
+/* Pharmacist dashboard: Requests · Update stock · My listing. CARE mode, big targets. */
+.dash { padding-top: 20px; padding-bottom: 64px; max-width: 820px; }
+.dash-head h1 { margin: 0 0 4px; }
+.dash-head p { margin: 0 0 16px; }
+.dash-tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 16px; overflow-x: auto; }
+.dash-tabs [role="tab"] { min-height: 48px; padding: 10px 16px; border: 0; border-bottom: 4px solid transparent; background: none; font-family: inherit; font-weight: 700; font-size: 16px; line-height: 1; color: var(--ink-2); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
+.dash-tabs [role="tab"][aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ph-accent, var(--ml-green-700)); }
+.dash-tabs [role="tab"]:focus-visible, .dash-panel:focus-visible { outline: 3px solid var(--ml-focus, #1F5FBF); outline-offset: 2px; }
+.dash-panel { display: grid; gap: 14px; }
+.dash-panel[hidden] { display: none; }
+.dash-help { background: var(--surface-2); border-radius: 14px; padding: 10px 14px; }
+.dash-help summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.dash-help p { margin: 8px 0 0; color: var(--ink-2); }
+.dash-empty { color: var(--ink-2); background: var(--surface-2); border: 1px dashed var(--line); border-radius: 14px; padding: 14px; margin: 0; }
+.dash-empty[hidden] { display: none; }
+.dash-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dash-row .btn { min-height: 44px; }
+.dash-status { color: var(--ink-2); font-size: 15px; margin: 0; }
+.dash-drop { border: 2px dashed var(--line); border-radius: 18px; padding: 20px; text-align: center; background: var(--surface); }
+.dash-drop.is-over { border-color: var(--ph-accent, var(--ml-green-700)); background: var(--surface-2); }
+.dash-drop-title { font-weight: 700; font-size: 18px; margin: 0; }
+.dash-file { position: relative; margin-top: 10px; min-height: 44px; display: inline-flex; align-items: center; cursor: pointer; }
+.dash-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dash-file:focus-within { outline: 3px solid var(--ml-focus, #1F5FBF); outline-offset: 2px; }
+.dash-privacy { border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; margin: 0; display: grid; gap: 12px; }
+.dash-privacy legend { font-weight: 700; padding: 0 6px; }
+.dash-choice { display: grid; gap: 4px; }
+.dash-choice label { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.dash-choice input, .hold-check input { width: 20px; height: 20px; }
+.dash-errors { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.dash-err { color: var(--err-fg); }
+.dash-warn { color: var(--warn-fg); }
+.dash-preview { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.dash-form { display: grid; gap: 12px; max-width: 480px; }
+.dash-form .form-group { display: grid; gap: 6px; }
+.dash-form .form-input { min-height: 44px; font-size: 16px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); }
+.dash-form .form-input:disabled { opacity: .5; }
+.dash-fixed { margin: 0; font-weight: 600; }
+.hold-check { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+.dash-color { width: 64px; height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 2px; background: var(--surface); }
+.dash-listing-preview { max-width: 420px; }
+.dash-mini { border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: var(--surface); border-top: 8px solid var(--mini-accent); }
+.dash-mini-name { font-weight: 700; font-size: 20px; margin: 0 0 4px; }
+.dash-mini-btn { display: inline-block; margin-top: 8px; padding: 8px 16px; border-radius: 999px; background: var(--mini-accent); color: #fff; font-weight: 700; }
+.chat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 4px; }
+.chat-card-top { display: flex; justify-content: space-between; gap: 8px; }
+.chat-card-name { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.chat-card-meta { margin: 0; font-size: 14px; color: var(--ink-2); }
+.chat-card-price { margin: 0; font-weight: 700; }
+.stock-badge { white-space: nowrap; font-weight: 700; font-size: 13px; padding: 3px 9px; border-radius: 999px; align-self: flex-start; flex-shrink: 0; }
+.stock-badge--ok { background: var(--ok-bg); color: var(--ok-fg); }
+.stock-badge--warn { background: var(--warn-bg); color: var(--warn-fg); }
+.stock-badge--neutral { background: var(--none-bg, var(--line-2)); color: var(--none-fg, var(--ink-2)); }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 10px; }
+.skip-link:focus { left: 8px; }
+.viewas-opt[aria-current="page"] { background: var(--ink); color: #fff; }
+.linkbtn { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-weight: 600; color: var(--err-fg); text-decoration: underline; cursor: pointer; }
+.linkbtn[hidden] { display: none; }
+.dash .btn--primary, .rq-pin .btn--primary { background: var(--ph-accent, var(--ml-green-700)); color: #fff; }
+.dash .btn--ghost { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.dash .btn { white-space: normal; min-height: 44px; height: auto; padding: 10px 16px; }
+.dash .btn:focus-visible, .rq-pin .btn:focus-visible { outline: 3px solid var(--ml-focus, #1F5FBF); outline-offset: 2px; }
+.topbar .viewas { flex: none; }
+.topbar .viewas-opt { padding: 8px 10px; white-space: nowrap; min-height: 36px; display: inline-flex; align-items: center; }
+@media (max-width: 640px) {
+  .topbar .lockup { flex: 1 1 0; min-width: 0; }
+  .topbar .lockup .wordmark { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar .viewas-opt { padding: 8px; min-height: 44px; }
+  .dash-tabs [role="tab"] { padding: 10px 10px; font-size: 15px; }
+}

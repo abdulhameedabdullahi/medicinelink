@@ -3,18 +3,18 @@
   "networks": [
     {
       "name": "pharmacy",
-      "front_man": "pharmacy_desk",
+      "front_man": "stock_desk",
       "hocon": "./pharmacy.network.json",
-      "description": "Check medicine stock and prices at {{PHARMACY_NAME}}, Kano, and ask the pharmacy to hold a medicine.",
+      "description": "Check medicine stock and prices at {{PHARMACY_NAME}}, {{PLACE_NAME}}, and ask the pharmacy to hold a medicine.",
       "tags": [
         "agentified-website",
         "sample-data"
       ],
       "sample_queries": [
-        "Do you have amlodipine 5 mg tablets in stock?",
-        "How much is amoxicillin 500 mg capsules?",
-        "What time do you open on Sunday?",
-        "Please hold 1 pack of amlodipine 5 mg tablets until 6 pm today."
+        "Do you have amlodipine 5 mg tablets?",
+        "How many medicines do you have?",
+        "When do you open on Sunday?",
+        "Hold 2 packs of amlodipine 5 mg for me until 5 pm."
       ]
     }
   ],
@@ -33,7 +33,7 @@
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
     "network": "pharmacy",
-    "front_man": "pharmacy_desk",
+    "front_man": "stock_desk",
     "available": false,
     "reason": "Static bundle."
   },
@@ -42,10 +42,10 @@
     "exports": [
       {
         "network": "pharmacy",
-        "front_man": "pharmacy_desk",
+        "front_man": "stock_desk",
         "aliases": [
           "pharmacy",
-          "pharmacy_desk"
+          "stock_desk"
         ],
         "url": "pharmacy"
       }
@@ -69,6 +69,7 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_stock",
+      "stock_summary",
       "get_store_info",
       "request_hold"
     ]

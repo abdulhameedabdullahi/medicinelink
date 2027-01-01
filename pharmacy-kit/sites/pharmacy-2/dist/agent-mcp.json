@@ -1,7 +1,0 @@
-{
-  "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "pharmacy",
-  "front_man": "pharmacy_desk",
-  "available": false,
-  "reason": "Static bundle."
-}

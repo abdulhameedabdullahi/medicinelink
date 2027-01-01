@@ -1,0 +1,29 @@
+{
+  "id": "malali-riverside-pharmacy",
+  "name": "Malali Riverside Pharmacy",
+  "place": "kaduna",
+  "place_name": "Kaduna",
+  "area": "Malali",
+  "address": "35 Sample Street (demo), Malali, Kaduna",
+  "lat": 10.5545,
+  "lng": 7.452,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0012",
+  "whatsapp": "+2340000000012",
+  "hours": {
+    "mon-sat": "09:00–20:30",
+    "sun": "closed"
+  },
+  "open_24h": false,
+  "accent": "#1F5FBF",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "462906",
+  "privacy": {
+    "show_quantity": false,
+    "show_price": "exact",
+    "listing": "categories"
+  },
+  "base_url": "https://ml-pharmacies-kaduna.netlify.app/malali-riverside-pharmacy/"
+}

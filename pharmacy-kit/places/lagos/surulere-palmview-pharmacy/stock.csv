@@ -1,0 +1,50 @@
+medicine_name,brand,strength,form,pack_size,price_ngn,quantity,nafdac_number,prescription_only,expiry_date
+Albendazole,Tacizol,100 mg/5 mL,suspension,100 mL,500,128,B4-7344,no,2028-04-28
+Amlodipine,Aminocure,5 mg,tablet,30 tablets,1600,9,A11-100718,yes,2027-08-28
+Amlodipine,Hollyvas,10 mg,tablet,30 tablets,1800,75,A4-6588,yes,2028-08-28
+Amoxicillin,Monamox,500 mg,capsule,21 capsules,3100,150,C4-0680,yes,2028-05-28
+Artemether + Lumefantrine,BG Mal-560,80 mg / 480 mg,tablet,30 tablets,2600,89,A4-3751,no,2028-08-28
+Artesunate + Amodiaquine,Apmod,25 mg / 67.5 mg,tablet,30 tablets,3250,135,B4-1010,no,2027-07-28
+Ascorbic Acid,Em-Vit-C,100 mg,tablet,30 tablets,600,139,04-4053,no,2027-05-28
+Aspirin,Kisiprim,75 mg,tablet,30 tablets,550,37,A11-100899,no,2027-02-28
+Atenolol,,100 mg,tablet,30 tablets,1250,69,B4-8161,yes,2028-12-28
+Atorvastatin,Astin,10 mg,tablet,30 tablets,3200,20,B4-7898,yes,2027-10-28
+Bisoprolol Fumarate,Concor,10 mg,tablet,30 tablets,3000,0,B4-5412,yes,2027-01-28
+Candesartan Cilexetil + Hydrochlorothiazide,Necsartan,16 mg / 12.5 mg,tablet,30 tablets,3950,108,A4-9507,yes,2028-08-28
+Cefuroxime,BellBag,500 mg,tablet,30 tablets,5000,0,C4-1858,yes,2027-04-28
+Cetirizine,Axcel,0.1 mg,syrup,100 mL,600,133,B4-8515,no,2027-11-28
+Chlorphenamine Maleate,Rapifed,4 mg,tablet,30 tablets,500,62,A11-100343,no,2027-03-28
+Ciprofloxacin,Mic-Cine,500 mg,tablet,30 tablets,1900,3,B4-2017,yes,2027-07-28
+Clopidogrel,"Pladox duplicate, different product",75 mg,tablet,30 tablets,3800,56,A4-5967,yes,2027-09-28
+Clotrimazole,Vaginal Inserts,100 mg,tablet,30 tablets,1100,59,A4-5868,no,2027-06-28
+Diclofenac Sodium,Diclosuit,50 mg,tablet,30 tablets,750,46,B4-6742,yes,2028-08-28
+Doxycycline,Dxtdoxy,100 mg,capsule,21 capsules,1350,138,A4-6351,yes,2027-06-28
+Esomeprazole,Stulcer,20 mg,tablet,30 tablets,1350,29,B4-8183,no,2028-10-28
+Ferrous Sulfate,Alben Sulphate,200 mg,tablet,30 tablets,750,22,A11-0047,no,2027-09-28
+Fluconazole,,150 mg,capsule,21 capsules,1400,125,B4-9976,yes,2028-10-28
+Folic Acid,Alben,5 mg,tablet,30 tablets,350,146,A11-100567,no,2028-03-28
+Glibenclamide,Glanil,5 mg,tablet,30 tablets,900,2,04-2450,yes,2028-05-28
+Gliclazide,Diamicron,60 mg,tablet,30 tablets,2200,110,A4-7426,yes,2028-01-28
+Hydrochlorothiazide,Emzor,25 mg,tablet,30 tablets,1050,46,A11-0946,yes,2028-07-28
+Ibuprofen,RGI,400 mg,tablet,30 tablets,850,0,A4-0059,no,2027-09-28
+Lisinopril,Eden Lisnopril,5 mg,tablet,30 tablets,1550,75,B4-6803,yes,2027-01-28
+Lisinopril,Pocco,10 mg,tablet,30 tablets,1750,5,B4-1650,yes,2028-04-28
+Loperamide Hydrochloride,Lopramax,2 mg,capsule,21 capsules,600,0,B4-7560,no,2028-09-28
+Loratadine + Pseudoephedrine HCl,Nosdrine,5 mg/5 mL / 15 mg/5 mL,syrup,100 mL,850,68,A11-100672,no,2028-12-28
+Losartan Potassium,Zartan-25,25 mg,tablet,30 tablets,2550,64,A4-8381,yes,2028-12-28
+Losartan Potassium,Ladfield,50 mg,tablet,30 tablets,2050,66,A4-101370,yes,2027-12-28
+Mebendazole,MeCure's,100 mg,tablet,30 tablets,500,134,A11-0714,no,2027-12-28
+Metformin Hydrochloride,Biophage,500 mg,tablet,30 tablets,1400,137,A4-6597,yes,2027-09-28
+Metformin Hydrochloride + Vildagliptin,Vildishal M,500 mg / 50 mg,tablet,30 tablets,1200,142,A4-100767,yes,2028-01-28
+Methyldopa,Almet,250 mg,tablet,30 tablets,1700,81,B4-2761,yes,2027-08-28
+Nifedipine,M B,20 mg,tablet,30 tablets,1400,28,04-7943,yes,2027-03-28
+Ondansetron,Onsett,4 mg,tablet,30 tablets,2250,2,B4-3107,yes,2027-07-28
+Paracetamol,Emcap,500 mg,tablet,30 tablets,550,79,04-0261,no,2027-02-28
+Prednisolone,Prednisam,5 mg,tablet,30 tablets,900,6,04-0270,yes,2028-09-28
+Salbutamol + Theophylline,Asmavard-F,2 mg / 100 mg,tablet,30 tablets,1100,8,04-6246,yes,2027-07-28
+Simvastatin,Simvofix,20 mg,tablet,30 tablets,1700,60,B4-1523,yes,2028-05-28
+Tamsulosin Hydrochloride,Strimax,0.4 mg,capsule,21 capsules,3750,18,A4-100356,yes,2028-04-28
+Telmisartan + Hydrochlorothiazide,+,80 mg / 12.5 mg,tablet,30 tablets,3800,145,A4-100610,yes,2028-05-28
+Valsartan,,80 mg,tablet,30 tablets,3850,0,A4-100919,yes,2028-08-28
+Vitamin B12 + Haemoglobin,Vamis of Heamoglobin,16%,syrup,100 mL,750,3,04-3816,no,2028-01-28
+Zinc Oxide,15.2%,15.2%,cream,30 g,600,12,A4-100589,no,2028-02-28

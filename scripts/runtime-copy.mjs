@@ -67,10 +67,11 @@ export function checkRuntime(dest, source = SOURCE) {
 
 function knownCopies() {
   const list = [];
-  const sites = path.join(ROOT, 'pharmacy-kit', 'sites');
-  if (fs.existsSync(sites)) {
-    for (const e of fs.readdirSync(sites, { withFileTypes: true })) {
-      const d = path.join(sites, e.name, 'dist', 'runtime');
+  // Each pharmacy hosting site has one runtime, shared by its five pharmacies.
+  const hosts = path.join(ROOT, 'pharmacy-kit', 'hosts');
+  if (fs.existsSync(hosts)) {
+    for (const e of fs.readdirSync(hosts, { withFileTypes: true })) {
+      const d = path.join(hosts, e.name, 'runtime');
       if (e.isDirectory() && fs.existsSync(d)) list.push(d);
     }
   }

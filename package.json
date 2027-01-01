@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Find medicines near you — a network of agentic websites for Kano, Nigeria",
+  "description": "Find medicines near you \u2014 a network of agentic websites for Kano, Nigeria",
   "workspaces": [
     "pharmacy-kit",
     "agentlens"
@@ -12,7 +12,7 @@
     "build": "npm run build --workspaces --if-present",
     "build:pharmacies": "npm run build --workspace=pharmacy-kit",
     "dev:all": "node dev-server.mjs",
-    "agentlens:ci": "node agentlens/src/cli.js --ci --own-origin https://medicinelink.netlify.app --own-origin https://ml-pharmacy-1.netlify.app --own-origin https://ml-pharmacy-2.netlify.app --own-origin https://ml-pharmacy-3.netlify.app --own-origin https://ml-checker.netlify.app --own-origin https://ml-agentlens.netlify.app --own-origin https://ml-router.medicinelink.workers.dev patient-app checker pharmacy-kit/sites/pharmacy-1/dist pharmacy-kit/sites/pharmacy-2/dist pharmacy-kit/sites/pharmacy-3/dist",
+    "agentlens:ci": "node agentlens/src/cli.js --ci --own-origin https://medicinelink.netlify.app --own-origin https://ml-pharmacies-abuja.netlify.app --own-origin https://ml-pharmacies-kano.netlify.app --own-origin https://ml-pharmacies-kaduna.netlify.app --own-origin https://ml-pharmacies-lagos.netlify.app --own-origin https://ml-checker.netlify.app --own-origin https://ml-agentlens.netlify.app --own-origin https://ml-router.medicinelink.workers.dev patient-app checker pharmacy-kit/hosts/abuja/wuse-corner-pharmacy pharmacy-kit/hosts/kano/fatimas-chemist pharmacy-kit/hosts/kaduna/barnawa-mercy-chemist pharmacy-kit/hosts/lagos/yaba-lagoon-pharmacy",
     "test": "node --test \"tests/**/*.test.mjs\"",
     "test:browser": "node tests/browser/cards.mjs",
     "build:brand": "node scripts/copy-brand.mjs",

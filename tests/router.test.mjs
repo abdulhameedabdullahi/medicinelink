@@ -215,10 +215,10 @@ test('429 that resets soon: move on first; wait only when every provider is busy
   } finally { m.restore(); }
 
   // All fail; one Groq model was only rate-limited for 50 ms: it is tried again and answers.
-  m = mockFetch({ ...Object.fromEntries(ORDER.map((id) => [id, 500])), GROQ_2: [soon(50), 'ok'] });
+  m = mockFetch({ ...Object.fromEntries(ORDER.map((id) => [id, 500])), GROQ_3: [soon(50), 'ok'] });
   try {
-    assert.equal(await contentOf(await worker.fetch(post(), makeEnv(), ctx)), 'from GROQ_2');
-    assert.deepEqual(m.calls.map((c) => c.id), [...ORDER, 'GROQ_2']);
+    assert.equal(await contentOf(await worker.fetch(post(), makeEnv(), ctx)), 'from GROQ_3');
+    assert.deepEqual(m.calls.map((c) => c.id), [...ORDER, 'GROQ_3']);
   } finally { m.restore(); }
 
   // A long reset (over RETRY_MAX_WAIT_MS) is not waited for: the busy message.

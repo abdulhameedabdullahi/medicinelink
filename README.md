@@ -4,9 +4,9 @@
 
 > A man refilling his father's blood-pressure medicine, the week his usual chemist runs out, can't find who has it without calling around, because pharmacies won't list stock on platforms that take a cut and expose prices to competitors.
 
-MedicineLink is for that man, and for pharmacies in Kano, Nigeria that want to be found without giving their stock list to a marketplace. Each pharmacy keeps its own small website with its own agent. The patient's browser asks each one directly, with the patient's consent. The job is finished when the pharmacist taps **Yes, hold it** and the patient sees **"Held for you until 6:00 pm"**.
+MedicineLink is for that man, and for independent pharmacies in Nigeria that want to be found without giving their stock list to a marketplace. Each pharmacy keeps its own small website with its own agents. The patient's browser asks the pharmacies near them directly, one by one, with the patient's consent. The job is finished when the pharmacist taps **Yes, hold it** and the patient sees **"Held for you until 5:00 pm"**.
 
-All pharmacies, stock, prices, addresses and phone numbers in this repository are **sample data**. Registration badges come from a real snapshot of the NAFDAC public register (collected via Drug Check, 16 July 2026).
+The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos, five in each. All pharmacies, street addresses, phone numbers, stock levels and prices are **sample data**, made up and labelled as such. The areas are real places. Medicine names and registration numbers come from a real snapshot of the NAFDAC public register (16 July 2026).
 
 ---
 
@@ -15,66 +15,99 @@ All pharmacies, stock, prices, addresses and phone numbers in this repository ar
 | | Live address (placeholder until deploy) |
 |---|---|
 | Patient app | https://medicinelink.netlify.app |
-| Al-Hasan Pharmacy (sample) | https://ml-pharmacy-1.netlify.app |
-| Fatima's Chemist (sample) | https://ml-pharmacy-2.netlify.app |
-| Unity Pharmacy (sample) | https://ml-pharmacy-3.netlify.app |
+| Pharmacies in Abuja (FCT) | https://ml-pharmacies-abuja.netlify.app |
+| Pharmacies in Kano | https://ml-pharmacies-kano.netlify.app |
+| Pharmacies in Kaduna | https://ml-pharmacies-kaduna.netlify.app |
+| Pharmacies in Lagos | https://ml-pharmacies-lagos.netlify.app |
 | NAFDAC register checker | https://ml-checker.netlify.app |
 | AgentLens (site inspector) | https://ml-agentlens.netlify.app |
 
-1. Open the patient app and tap the example **Amlodipine 5 mg**, then **Search**.
-2. Allow each pharmacy when asked. Nothing is sent to a site until you allow it.
-3. Results come in order: **Has it**, then **Few left**, then **Not today**. Tap **Ask to hold** on a pharmacy that has it.
-4. Enter a first name, how many packs and a pick-up time. The pharmacy's own site opens and asks you to confirm.
-5. Switch **View as: Pharmacist** in the header, open that pharmacy's Requests screen and tap **Yes, hold it**.
-6. Back in the patient view: **"Held for you until …"**.
+**As a patient**
+
+1. Open the patient app. A short guide shows on the first visit (skip it, or read the three cards).
+2. Pick your place (Kano is chosen first) and, if you like, your area.
+3. Tap the example **Amlodipine 5 mg**. One tap searches.
+4. Allow each pharmacy when asked: each card names one pharmacy and its own web address. "Allow all pharmacies in Kano for this search" saves taps. Nothing is sent to a pharmacy until you allow it.
+5. Results say **"Asked 5 pharmacies in Kano"**, in order: **Has it**, **Few left**, **Not today**. Tap **Ask to hold** on one that has it.
+6. Enter a first name, how many packs and a pick-up time. The pharmacy's own site opens and asks you to confirm.
+7. The progress shows **Requested → Waiting for pharmacist**. Now be the pharmacist (below), then come back: **"Held for you until …"**.
+
+**As a pharmacist**
+
+1. Switch **View as: Pharmacist** in the header and pick the pharmacy (the one you asked is first). Its dashboard opens in a new tab with the demo PIN filled in.
+2. **Requests**: tap **Yes, hold it** (change the time if you want) or **No**.
+3. **Update stock**: download the Excel or CSV template, change a quantity, drop the file back, check the preview, press **Publish**. The patient's next search uses the new list. **Go back to the original demo stock** undoes it.
+4. **My listing**: change hours, phone or colour and see the preview.
+5. On the pharmacy's own page, ask its assistant: "How many medicines do you have?", "Do you have paracetamool?", "When do you open?", "Hold 2 for me till 5pm".
 
 ### For judges
 
-- **Persona switch.** "View as: Patient | Pharmacist" is in the patient-app header and clearly labelled. Pharmacist view opens the Requests screen of a demo pharmacy in a new tab, like a second phone.
-- **Demo PINs** (sample pharmacies only; already filled in on the Requests screen and labelled "Sample data"):
+- **Persona switch.** "View as: Patient | Pharmacist" is in the header of every page, labelled, with a one-line hint on the first visit.
+- **Demo PINs** (sample pharmacies only; already filled in on each dashboard and labelled "Sample data"):
 
-  | Pharmacy | PIN |
-  |---|---|
-  | Al-Hasan Pharmacy | 482193 |
-  | Fatima's Chemist | 593204 |
-  | Unity Pharmacy | 604315 |
+  | Place | Pharmacy | Area | PIN |
+  |---|---|---|---|
+  | Abuja (FCT) | Wuse Corner Pharmacy | Wuse | `961336` |
+  | Abuja (FCT) | Garki Daybreak Pharmacy (24 hours) | Garki | `882780` |
+  | Abuja (FCT) | Maitama Lantern Chemist | Maitama | `722805` |
+  | Abuja (FCT) | Gwarinpa Hillside Pharmacy | Gwarinpa | `363804` |
+  | Abuja (FCT) | Kubwa Kindred Chemist | Kubwa | `333624` |
+  | Kano | Al-Hasan Pharmacy | Sabon Gari | `482193` |
+  | Kano | Fatima's Chemist | Nasarawa | `593204` |
+  | Kano | Unity Pharmacy | Kofar Nassarawa | `604315` |
+  | Kano | Tarauni Care Chemist (24 hours) | Tarauni | `377508` |
+  | Kano | Gyadi-Gyadi Family Pharmacy | Gyadi-Gyadi | `591456` |
+  | Kaduna | Barnawa Mercy Chemist | Barnawa | `542617` |
+  | Kaduna | Malali Riverside Pharmacy | Malali | `462906` |
+  | Kaduna | Kawo Junction Pharmacy (24 hours) | Kawo | `246583` |
+  | Kaduna | Ungwan Rimi Neighbourhood Chemist | Ungwan Rimi | `771772` |
+  | Kaduna | Sabon Tasha Dawn Pharmacy | Sabon Tasha | `163354` |
+  | Lagos | Yaba Lagoon Pharmacy | Yaba | `446408` |
+  | Lagos | Ikeja Crossroads Chemist (24 hours) | Ikeja | `240480` |
+  | Lagos | Surulere Palmview Pharmacy | Surulere | `457399` |
+  | Lagos | Lekki Seabreeze Pharmacy | Lekki | `970397` |
+  | Lagos | Ikorodu Market Chemist | Ikorodu | `942312` |
 
 - **No key needed.** MedicineLink pays for the model through its own router. To try your own provider key instead, open the hidden page **`/judges.html`** on the patient app. Your key goes straight from your browser to the provider and never touches our servers. It is the only page with a key field.
-- **Things to try:** tap **No** on the Requests screen ("Not available — try Unity Pharmacy"), open **How we got this** for the agent trace, or ask "What can I take instead?" (you are referred to a pharmacist or doctor).
+- **Things to try:** tap **No** on a request ("Not available — try …"), open **How we got this** under the results for the step-by-step trace, ask "What can I take instead?" (you are referred to a pharmacist or doctor), or pick an area where nobody has it ("None of the 5 pharmacies near you has it today. Try another area.").
 - A step-by-step checklist is in [audit/TEST-TODAY.md](audit/TEST-TODAY.md).
 
 ---
 
 ## How it works
 
-Every pharmacy is a separate website on its own origin, with its own published agent files (`agent-manifest.json`, a network file, `stock.json`, `profile.json`). The patient app is the coordinator. All agent work runs in the patient's browser, using the agentic-web runtime.
+Every pharmacy is a separate agent site at its own base path (`ml-pharmacies-kano.netlify.app/fatimas-chemist/`), with its own published agent files (`agent-manifest.json`, a network file, `stock.json`, `profile.json`). Five pharmacies share each place's hosting site, as the spec allows for separate base paths. The patient app is the coordinator. All agent work runs in the patient's browser, using the agentic-web runtime.
 
 ```
                        Patient's browser  (medicinelink.netlify.app)
-                       ┌──────────────────────────────────────────┐
-  "Amlodipine 5 mg" ─▶ │ coordinator agent                         │
-                       │   asks consent before each site ──────────┼──▶ consent card
-                       └──┬──────────┬──────────┬──────────┬───────┘
-                          │          │          │          │   (max 4 calls, 1 per site)
-                ┌─────────▼──┐ ┌─────▼──────┐ ┌─▼──────────┐ ┌▼──────────────┐
-                │ Pharmacy 1 │ │ Pharmacy 2 │ │ Pharmacy 3 │ │ NAFDAC checker │
-                │ front desk │ │ front desk │ │ front desk │ │ checker_desk   │
-                │ ├stock_desk│ │ ├stock_desk│ │ ├stock_desk│ └────────────────┘
-                │ └hold_desk │ │ └hold_desk │ │ └hold_desk │
-                └─────┬──────┘ └────┬───────┘ └────────────┘
-                      │  request_hold (confirmed on the pharmacy's own origin)
-                      ▼
-          ┌───────────────────────────────┐        ┌───────────────────────────┐
-          │ Cloudflare Worker             │◀───────│ Pharmacist's Requests page │
-          │  /api/v1  model router        │  PIN   │ Yes, hold it  /  No        │
-          │  /api/holds  hold service (KV)│        └───────────────────────────┘
-          └───────────────────────────────┘
-                      ▲ patient polls status by unguessable id
+                       ┌──────────────────────────────────────────────┐
+  "Amlodipine 5 mg" ─▶ │ coordinator agent   place: Kano, area: optional │
+                       │   asks consent before each pharmacy ──────────┼──▶ consent card (name + address)
+                       └──┬────────┬────────┬────────┬────────┬───────┬┘
+                          │        │        │        │        │       │   up to 6 calls, 1 per pharmacy
+                     pharmacy_1 … pharmacy_5: the place's five pharmacies, nearest first  NAFDAC checker
+                     ┌────▼───────────────────────────────────────▼┐     ┌────────────────┐
+                     │ each: stock_desk (get_stock, stock_summary,  │     │ checker_desk   │
+                     │       get_store_info) → hold_desk            │     └────────────────┘
+                     │       (request_hold, confirmed on its site)  │
+                     └────┬─────────────────────────────────────────┘
+                          ▼
+          ┌──────────────────────────────────────┐        ┌──────────────────────────────────┐
+          │ Cloudflare Worker                     │◀───────│ Pharmacist dashboard (PIN)        │
+          │  /api/v1  model router                │        │ Requests · Update stock · Listing │
+          │  /api/holds  hold service (KV, 24 h)  │        └──────────────────────────────────┘
+          │  /api/pharmacies/:id/stock|listing    │
+          │           published stock (KV)        │
+          └──────────────────────────────────────┘
+                          ▲ patient polls hold status by unguessable id
 ```
 
-- **Two agents per pharmacy.** Each pharmacy's front desk (`pharmacy_desk`) routes to `stock_desk` (stock lookups) or `hold_desk` (hold requests). This is the spec's two-agent network (§6).
-- **Consent per site.** The runtime asks before the browser contacts each partner site. "Don't allow" skips that pharmacy; the others still answer.
-- **The hold flow.** The patient's first name travels as private context (`sly_data`), never in a model prompt. The pharmacy's own origin asks the patient to confirm the irreversible write, then files the request with the hold service. The pharmacist answers on the Requests screen. The patient's page polls every few seconds until it reads **Held for you until …** or **Not available — try …**. Requests delete themselves after 24 hours.
+- **Two agents per pharmacy.** `stock_desk` answers stock, summary and store questions and hands hold requests to `hold_desk`, which calls the write action. This is the spec's two-agent network (§6).
+- **The patient's place.** The patient picks Abuja (FCT), Kano, Kaduna or Lagos and optionally an area (kept in their browser). Before each search the page binds the network's five pharmacy slots to that place's pharmacies, nearest first.
+- **Consent per pharmacy.** The page asks before contacting each pharmacy, by name and address, since five share a hosting site. "Allow all pharmacies in Kano for this search" is offered; "Don't allow" skips that pharmacy and the others still answer.
+- **Published stock.** A pharmacist's upload is checked row by row in their browser, then stored by the worker (PIN-protected). The pharmacy's stock actions and the patient's checks read it first, and fall back to the site's own `stock.json`.
+- **The pharmacy chat.** Stock answers show as cards built from the tool's data. A reply guard replaces any model sentence with JSON, code, more than 60 words, or names and numbers that are not in the data, and notes "Reply corrected" in the trace.
+- **The hold flow.** The patient's first name travels as private context (`sly_data`), never in a model prompt. The pharmacy's own origin asks the patient to confirm the irreversible write, then files the request with the hold service. The pharmacist answers on the dashboard's Requests tab. The patient's page polls every few seconds until it reads **Held for you until …** or **Not available — try …**. Requests delete themselves after 24 hours.
 - **The file wins.** Each result is checked against the pharmacy's own published `stock.json` before it is shown. Availability, price and update time come from the file, never from a model's wording.
 - **Publisher-funded model router.** The browser calls our Worker, which adds the provider key on its side and fails over an OpenRouter free model → a paid OpenRouter model → three Groq free-tier models (no Gemini free tier: its terms let Google use prompts). OpenRouter calls only go to hosts that don't keep prompts. Visitors never need a key.
 - **Pharmacy privacy.** Each pharmacy chooses whether to show quantities and prices, so competitors don't see them.
@@ -117,7 +150,7 @@ npm run dev:all
 | Port | Site |
 |---|---|
 | 8000 | Patient app (coordinator) |
-| 8001–8003 | The three sample pharmacies |
+| 8011–8014 | The four pharmacy hosting sites (Abuja, Kano, Kaduna, Lagos), five pharmacies each at `/<slug>/` |
 | 8004 | NAFDAC register checker |
 | 8005 | AgentLens web inspector |
 | 8006 | Pharmacy Kit landing page |
@@ -130,40 +163,41 @@ node tests/mock-model.mjs 8799
 ROUTER_LOCAL=http://localhost:8799 npm run dev:all
 ```
 
-After editing a pharmacy's `stock.csv` or `profile.json`, rebuild its site with `npm run build:pharmacies`.
+The demo pharmacies are generated: `node scripts/generate-demo-pharmacies.mjs` writes `pharmacy-kit/places/<place>/<slug>/` (`--check` tells you if they are out of date), and `node pharmacy-kit/build.js` builds `pharmacy-kit/hosts/<place>/`.
 
 ## Tests
 
 ```
-npm test                                   # unit tests (hold API, router, injection, register import, …)
-npm run agentlens:ci                       # AgentLens checks on all five agent sites
+npm test                                   # unit tests (hold API, published stock, chat, router, injection, builds, …)
+npm run agentlens:ci                       # AgentLens checks on the patient app, checker and one pharmacy per place
 node tests/browser/hold-e2e.mjs            # whole story in Chrome: patient + pharmacist contexts
 node tests/browser/hold-e2e.mjs --evil     # same, with the malicious fixture pharmacy
-npm run conformance                        # the official Stage 1 checks
+npm run conformance                        # the official Stage 1 checks (build and partner checks on all 22 networks; page check on one pharmacy per place)
+node tests/browser/chat-check.mjs --models chain:groq   # the pharmacy chat questions on real free models
 ```
 
 The browser tests use `playwright-core` with an installed Chrome (`CHROME_PATH` to override).
 
 ## Deploy
 
-Six static sites on Netlify and one Cloudflare Worker with a KV namespace. Site names, KV setup, the secrets list (names only), CORS and frame rules and the keep-live window (through at least 25 January 2027) are in **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+Seven static sites on Netlify (patient app, four pharmacy hosting sites, checker, AgentLens) and one Cloudflare Worker with a KV namespace. Site names, KV setup, the secrets list (names only), CORS and frame rules and the keep-live window (through at least 25 January 2027) are in **[docs/DEPLOY.md](docs/DEPLOY.md)**.
 
 ## Honest limits
 
-- **The pharmacies are demos.** Al-Hasan Pharmacy, Fatima's Chemist and Unity Pharmacy, with their stock and prices, are sample data. No real pharmacy has joined yet.
-- **The register is a snapshot.** `checker/data/register.json` holds 10,831 products from the NAFDAC public register, collected via Drug Check on 16 July 2026 (imported with `scripts/import-register.mjs`). Badges read "On the NAFDAC register (snapshot 16 Jul 2026)", "Registration expired on the NAFDAC register" or "Not found on the register". Changes NAFDAC made after that date are not shown. The sample pharmacies' stock uses real registration numbers, plus one expired case (Metformin 850 mg at Fatima's Chemist) and one not-found demo case (`A4-0000-DEMO`, Artesunate 50 mg at Unity Pharmacy).
+- **The pharmacies are demos.** All 20 pharmacies, with their addresses, phone numbers, stock and prices, are sample data, generated by `scripts/generate-demo-pharmacies.mjs`. No real pharmacy has joined yet. Coordinates are approximate, per area.
+- **The register is a snapshot.** `checker/data/register.json` holds 10,831 products from the NAFDAC public register, collected via Drug Check on 16 July 2026. Every stocked product uses a real registration number from it. Changes NAFDAC made after that date are not shown.
 - **Registration is not a genuine pack.** Being on the register says a product is registered. It says nothing about where a particular pack came from. MedicineLink never says "verified" or "genuine".
-- **Stock is only as fresh as the pharmacist's last update.** Every row shows "Stock updated [time ago] by the pharmacy".
-- **No medical advice.** MedicineLink does not diagnose, suggest doses or suggest substitutes. Those questions are referred to a pharmacist or doctor.
-- **Call budget.** The runtime allows 4 partner calls per search. Three pharmacies plus the checker use them all; a fourth pharmacy would need a later version.
-- **The PIN is simple.** A per-pharmacy PIN protects the Requests screen in the demo. A real rollout would need proper pharmacist accounts.
+- **Stock is only as fresh as the pharmacist's last update.** Every row shows "Stock updated [time ago] by the pharmacy". A published upload says "Last updated: just now".
+- **No medical advice.** MedicineLink does not diagnose, suggest doses or suggest substitutes. A different strength is shown as "Not listed", never offered as a swap.
+- **Five pharmacies per search.** A search asks the five pharmacies in the chosen place, nearest first, plus the checker: six partner calls (the runtime default is four; MedicineLink raises it and paces model calls for free-tier limits).
+- **The PIN is simple.** A per-pharmacy PIN protects each dashboard in the demo, and the demo PINs are public. A real rollout would need proper pharmacist accounts.
 
 ## Folders
 
 | Folder | What it is |
 |---|---|
 | [`patient-app/`](patient-app/README.md) | The patient app: search, results, hold, coordinator agent |
-| [`pharmacy-kit/`](pharmacy-kit/README.md) | Turns a stock list into a pharmacy agent site; the three sample pharmacies |
+| [`pharmacy-kit/`](pharmacy-kit/README.md) | Turns a stock list into a pharmacy agent site; the 20 demo pharmacies (`places/`) and their four hosting sites (`hosts/`) |
 | [`checker/`](checker/README.md) | NAFDAC register checker site and agent |
 | [`agentlens/`](agentlens/README.md) | Inspector for agentic sites (CLI and web) |
 | [`router/`](router/README.md) | Cloudflare Worker: model router and hold service |

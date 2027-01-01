@@ -1,0 +1,29 @@
+{
+  "id": "surulere-palmview-pharmacy",
+  "name": "Surulere Palmview Pharmacy",
+  "place": "lagos",
+  "place_name": "Lagos",
+  "area": "Surulere",
+  "address": "7 Sample Street (demo), Surulere, Lagos",
+  "lat": 6.5003,
+  "lng": 3.3581,
+  "coordinates": "approx.",
+  "phone": "+234 000 000 0018",
+  "whatsapp": "+2340000000018",
+  "hours": {
+    "mon-sat": "07:30–20:00",
+    "sun": "closed"
+  },
+  "open_24h": false,
+  "accent": "#177A3E",
+  "assistant": true,
+  "demo": true,
+  "demo_label": "(demo)",
+  "demo_pin": "457399",
+  "privacy": {
+    "show_quantity": true,
+    "show_price": "exact",
+    "listing": "full"
+  },
+  "base_url": "https://ml-pharmacies-lagos.netlify.app/surulere-palmview-pharmacy/"
+}

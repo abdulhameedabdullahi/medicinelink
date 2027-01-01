@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "description": "Find who has a medicine across independent pharmacies in Kano, and ask one to hold it. Calls each pharmacy network only after the visitor agrees.",
+    "description": "Find who has a medicine across independent pharmacies in Abuja (FCT), Kano, Kaduna and Lagos, and ask one to hold it. Calls each pharmacy network only after the visitor agrees.",
     "sample_queries": [
       "Amlodipine 5 mg",
-      "Who has amlodipine 5 mg tablets near Sabon Gari?",
-      "Is the amlodipine at these pharmacies on the register?",
+      "Losartan 50 mg",
+      "Paracetamol 500 mg",
       "What can I take instead of amlodipine?"
     ]
   },
@@ -21,12 +21,16 @@
     "pharmacy_1": {},
     "pharmacy_2": {},
     "pharmacy_3": {},
+    "pharmacy_4": {},
+    "pharmacy_5": {},
     "nafdac_checker": {}
   },
   "link_labels": {
-    "pharmacy_1": "Al-Hasan Pharmacy",
-    "pharmacy_2": "Fatima's Chemist",
-    "pharmacy_3": "Unity Pharmacy",
+    "pharmacy_1": "Nearest pharmacy",
+    "pharmacy_2": "Second-nearest pharmacy",
+    "pharmacy_3": "Third-nearest pharmacy",
+    "pharmacy_4": "Fourth-nearest pharmacy",
+    "pharmacy_5": "Fifth-nearest pharmacy",
     "nafdac_checker": "NAFDAC Checker"
   },
   "commondefs": {
@@ -38,7 +42,7 @@
     {
       "name": "coordinator",
       "function": {
-        "description": "Finds medicine stock and prices across independent pharmacies in Kano.",
+        "description": "Finds medicine stock and prices at independent pharmacies near the visitor.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -52,11 +56,13 @@
           ]
         }
       },
-      "instructions": "\nYou help patients in Kano find a medicine and ask a pharmacy to hold it (sample data).\n\nSEARCH (the visitor names a medicine):\n1. Call pharmacy_1, pharmacy_2 and pharmacy_3, once each, with a request like \"Stock: Amlodipine 5 mg tablet\" (the visitor's medicine, strength and form).\n2. Call nafdac_checker once with every nafdac_number in their replies, e.g. \"Check: A11-0554, A4-1234\". Skip it if there are none.\n3. Call website_show_results once. One row per pharmacy tool: pharmacy = that tool's name exactly (pharmacy_1, pharmacy_2 or pharmacy_3); medicine_name, strength, form and nafdac_number copied from its reply; availability copied (plenty, few or out), or unknown if it did not list the medicine or did not answer; nafdac_status exactly as the checker returned it for that number, else omit.\n4. Then reply in one short sentence.\n\nHOLD REQUEST (a message starting \"HOLD REQUEST for\"): call only the pharmacy tool named in brackets, once, with item, quantity and pick_up_by copied exactly, e.g. \"Hold request: item Amlodipine 5 mg tablet, quantity 1, pick_up_by 2026-12-29T17:00:00.000Z.\" Reply in one or two sentences with its answer and hold_id, and say the pharmacist has not confirmed yet. If it failed, say nothing is held. Never say the medicine is held.\n\nUse only facts from tool results; never invent stock, prices or statuses. Never call a result genuine, safe, verified or authentic. For doses, diagnosis or \"what can I take instead?\", say: \"I can only show you what pharmacies stock — I cannot advise on alternatives. Please ask a pharmacist or doctor.\"\n{partner_rules}\n",
+      "instructions": "\nYou help patients find a medicine at pharmacies near them and ask one to hold it (sample data).\n\nSEARCH (the visitor names a medicine):\n1. Call pharmacy_1, pharmacy_2, pharmacy_3, pharmacy_4 and pharmacy_5, once each, with a request like \"Stock: Amlodipine 5 mg tablet\" (the visitor's medicine, strength and form).\n2. Call nafdac_checker once with every nafdac_number in their replies, e.g. \"Check: A11-0554, A4-1234\". Skip it if there are none.\n3. Call website_show_results once. One row per pharmacy tool: pharmacy = that tool's name exactly (pharmacy_1 to pharmacy_5); medicine_name, strength, form and nafdac_number copied from its reply; availability copied (plenty, few or out), or unknown if it did not list the medicine or did not answer; nafdac_status exactly as the checker returned it for that number, else omit.\n4. Then reply in one short sentence.\n\nHOLD REQUEST (a message starting \"HOLD REQUEST for\"): call only the pharmacy tool named in brackets, once, with item, quantity and pick_up_by copied exactly, e.g. \"Hold request: item Amlodipine 5 mg tablet, quantity 1, pick_up_by 2026-12-29T17:00:00.000Z.\" Reply in one or two sentences with its answer and hold_id, and say the pharmacist has not confirmed yet. If it failed, say nothing is held. Never say the medicine is held.\n\nUse only facts from tool results; never invent stock, prices or statuses. Never call a result genuine, safe, verified or authentic. For doses, diagnosis or \"what can I take instead?\", say: \"I can only show you what pharmacies stock — I cannot advise on alternatives. Please ask a pharmacist or doctor.\"\n{partner_rules}\n",
       "tools": [
         "pharmacy_1",
         "pharmacy_2",
         "pharmacy_3",
+        "pharmacy_4",
+        "pharmacy_5",
         "nafdac_checker",
         "website_show_results"
       ],

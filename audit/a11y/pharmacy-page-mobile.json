@@ -1,0 +1,19 @@
+{
+  "score": 96,
+  "failing": [
+    {
+      "id": "color-contrast",
+      "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+      "items": [
+        "<p class=\"section-note\">",
+        "<span class=\"ml-sample-tag\">",
+        "<p class=\"section-note\">",
+        "<span id=\"stock-count\">",
+        "<span id=\"stock-updated\">",
+        "<span class=\"ml-sample-tag\">",
+        "<span class=\"pill pill--neutral\">",
+        "<span class=\"pill pill--neutral\">"
+      ]
+    }
+  ]
+}

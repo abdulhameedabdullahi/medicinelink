@@ -134,6 +134,7 @@ export class Engine {
     this.actionPresentations = new Map();
     this.actionSubmissions = new Map();
     this.onActionConfirm = async () => false;
+    this.limits = null; // MedicineLink patch: { maxRemoteCalls, maxAgentCalls, deadlineMs }
   }
 
   // Keep the fields the front agent sent up this turn for the next turns. As neuro-san's
@@ -604,11 +605,13 @@ export class Engine {
     const composition = {
       remoteCalls: 0,
       peerCalls: new Map(),
-      maxRemoteCalls: 4,
+      // MedicineLink patch: a page may raise these (engine.limits), e.g. to ask five
+      // pharmacies and a checker in one message. Defaults are upstream's.
+      maxRemoteCalls: this.limits?.maxRemoteCalls ?? 4,
       maxCallsPerPeer: 1,
       agentCalls: 0,
-      maxAgentCalls: 24,
-      deadline: Date.now() + 90_000,
+      maxAgentCalls: this.limits?.maxAgentCalls ?? 24,
+      deadline: Date.now() + (this.limits?.deadlineMs ?? 90_000),
     };
     // The message's model calls, here and in partner networks, stop at its deadline.
     composition.clock = new DeadlineClock(composition);

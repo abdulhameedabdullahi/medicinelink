@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MedicineLink — Find medicine near you in Kano</title>
-<meta name="description" content="Search across independent pharmacies in Kano for medicine stock, prices and NAFDAC registration status.">
+<title>MedicineLink — Find who has your medicine, and get it held</title>
+<meta name="description" content="Search independent pharmacies near you in Abuja (FCT), Kano, Kaduna or Lagos for a medicine, and ask one to hold it. Sample data.">
 <meta name="theme-color" content="#EEF2EA">
 <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/logo/favicon-32.png" sizes="32x32">
@@ -20,6 +20,7 @@
 <script type="module" src="site.js"></script>
 </head>
 <body data-site="patient">
+<a class="skip-link" href="#search-input">Skip to search</a>
 
 <!-- Icon sprite -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V19a1 1 0 001 1H10v-5h4v5h3.5a1 1 0 001-1V9.5"/></symbol><symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></symbol><symbol id="i-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.2A7 7 0 0119 9.8C19 14.8 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5l-5.5 2v13l5.5-2 6 2 5.5-2v-13l-5.5 2-6-2z"/><path d="M9 4.5v13M15 6.5v13"/></symbol><symbol id="i-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.8-3.3 8.3-7.5 9.5-4.2-1.2-7.5-4.7-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol><symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5l1.6-5h12.8L20 9.5M4 9.5h16M5 9.5V20h14V9.5M9.5 20v-5.5h5V20"/></symbol><symbol id="i-network" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="4.5" cy="18" r="2"/><circle cx="19.5" cy="18" r="2"/><path d="M6.2 7.2l3.7 3M17.8 7.2l-3.7 3M6.2 16.8l3.7-3M17.8 16.8l-3.7-3"/></symbol><symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 012-2h2M16 4h2a2 2 0 012 2v2M20 16v2a2 2 0 01-2 2h-2M8 20H6a2 2 0 01-2-2v-2M4 12h16"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></svg>
@@ -27,26 +28,31 @@
 <!-- Top bar -->
 <header class="topbar">
   <div class="container topbar__in">
-    <a class="lockup" href="/" aria-label="MedicineLink home">
+    <a class="lockup" href="./" aria-label="MedicineLink home">
       <img src="brand/logo/mark-ink.svg" width="36" height="36" alt="">
       <span class="wordmark">Medicine<b>Link</b></span>
     </a>
     <nav class="topnav" aria-label="Main navigation">
-      <a href="/" aria-current="page">Home</a>
+      <a href="./" aria-current="page">Home</a>
       <a href="about.html">How it works</a>
     </nav>
     <div class="row row--nowrap topbar-tools">
-      <div class="viewas" role="group" aria-label="View as">
+      <div class="viewas" role="group" aria-labelledby="viewas-label">
         <span class="viewas-label" id="viewas-label">View as:</span>
         <button type="button" class="viewas-opt" id="viewas-patient" aria-pressed="true" aria-describedby="viewas-label">Patient</button>
         <button type="button" class="viewas-opt" id="viewas-pharmacist" aria-pressed="false" aria-describedby="viewas-label">Pharmacist</button>
       </div>
-      <button class="location-chip" id="btn-location" aria-label="Change area: Sabon Gari, Kano">
+      <button class="location-chip" id="btn-location" type="button" aria-label="Your place: Kano. Change">
         <svg width="14" height="14" aria-hidden="true"><use href="#i-map-pin"/></svg>
-        <span id="location-label">Sabon Gari, Kano</span>
+        <span id="location-label">Kano</span>
       </button>
     </div>
-  </div></header>
+  </div>
+  <div class="container viewas-hint" id="viewas-hint" hidden>
+    <p>Pharmacists: switch here to see hold requests and update stock.</p>
+    <button type="button" class="linkbtn" id="btn-hint-close">Got it</button>
+  </div>
+</header>
 
 <main>
   <!-- Agent runtime (hidden, nsdeploy mounts here) -->
@@ -56,12 +62,23 @@
   <div class="page bg-hero">
   <div class="container stack-lg home-section">
 
-    <!-- Hero: headline + search -->
+    <!-- Hero: headline + place + search -->
     <div class="hero">
       <div class="stack">
-        <p class="overline">Kano · 3 sample pharmacies</p>
-        <h1 class="display"><span class="soft">Your usual chemist is out?</span><br><em>Find who has it — and get it held.</em></h1>
-        <p class="lead">Type the medicine once. We ask each pharmacy's own site (only after you say yes), then the pharmacist confirms they've put it aside for you.</p>
+        <p class="overline" id="home-overline">Kano · 5 sample pharmacies</p>
+        <h1 class="display"><span class="soft">Your usual chemist is out?</span><br><em>Find who has it, and get it held.</em></h1>
+
+        <div class="place-picker" role="group" aria-labelledby="place-label">
+          <span class="place-label" id="place-label">Your place</span>
+          <div class="place-buttons">
+            <button type="button" class="place-btn" data-place="abuja" aria-pressed="false">Abuja (FCT)</button>
+            <button type="button" class="place-btn" data-place="kano" aria-pressed="true">Kano</button>
+            <button type="button" class="place-btn" data-place="kaduna" aria-pressed="false">Kaduna</button>
+            <button type="button" class="place-btn" data-place="lagos" aria-pressed="false">Lagos</button>
+          </div>
+          <label class="area-select-label" for="area-select">Area (optional)</label>
+          <select id="area-select" class="area-select"><option value="">Anywhere in Kano</option></select>
+        </div>
 
         <form id="search-form" class="search" role="search" novalidate>
           <svg width="20" height="20" aria-hidden="true"><use href="#i-search"/></svg>
@@ -70,12 +87,46 @@
           <button class="btn btn--primary btn--sm" type="submit" id="btn-search" data-agent-check="send">Search</button>
         </form>
 
-        <div class="examples" aria-label="Example search">
+        <div class="examples" role="group" aria-label="Example searches: one tap searches">
           <span class="examples-label">Try:</span>
           <button class="btn-example btn-example--lime" type="button">Amlodipine 5 mg</button>
+          <button class="btn-example" type="button">Losartan 50 mg</button>
+          <button class="btn-example" type="button">Paracetamol 500 mg</button>
         </div>
       </div>
     </div>
+
+    <!-- First visit: a short guide (never shown again; re-open from How it works) -->
+    <section id="intro" class="intro" aria-label="Welcome to MedicineLink" hidden>
+      <div class="intro-card">
+        <h2 class="h3" tabindex="-1">Find who has your medicine</h2>
+        <p>Your usual chemist is out? Type the medicine once. MedicineLink asks the pharmacies near you who has it today, and one can keep it aside for you.</p>
+      </div>
+      <div class="intro-card" hidden>
+        <h2 class="h3" tabindex="-1">Each pharmacy keeps its own data</h2>
+        <p>Stock and prices stay on each pharmacy's own website. We ask each one only after you say yes, and nobody takes a cut.</p>
+      </div>
+      <div class="intro-card" hidden>
+        <h2 class="h3" tabindex="-1">Try a search</h2>
+        <p>Pick your place, then try "Amlodipine 5 mg". Everything here is sample data: the pharmacies are a demo.</p>
+      </div>
+      <div class="intro-nav">
+        <span class="intro-step" id="intro-step" aria-live="polite">1 of 3</span>
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-intro-back" hidden>Back</button>
+        <button type="button" class="btn btn--primary btn--sm" id="btn-intro-next">Next</button>
+        <button type="button" class="linkbtn" id="btn-intro-skip">Skip</button>
+      </div>
+    </section>
+
+    <!-- How it works, in three steps -->
+    <ol class="steps" aria-label="How it works">
+      <li class="step"><svg width="24" height="24" aria-hidden="true"><use href="#i-search"/></svg><div><b>1. Search your medicine</b><span>Name and strength, once.</span></div></li>
+      <li class="step"><svg width="24" height="24" aria-hidden="true"><use href="#i-store"/></svg><div><b>2. We ask pharmacies near you</b><span>Each one, only after you say yes.</span></div></li>
+      <li class="step"><svg width="24" height="24" aria-hidden="true"><use href="#i-check"/></svg><div><b>3. Get it held, pay at the pharmacy</b><span>The pharmacist confirms it is put aside.</span></div></li>
+    </ol>
+
+    <a class="pharmacy-cta" href="about.html#pharmacies">Run a pharmacy? List your stock in 2 minutes <span aria-hidden="true">→</span></a>
+
     <!-- Recent searches -->
     <section id="recent-section" hidden>
       <div class="row between" style="margin-bottom:var(--s-3)">
@@ -84,7 +135,7 @@
       <div id="recent-list" class="recent-list" role="list"></div>
     </section>
 
-    <p class="caption muted">Sample data: the pharmacies, stock and prices are a demo. Stock comes from each pharmacy's own website. MedicineLink gives no medical advice — ask a pharmacist or doctor about doses or alternatives.</p>
+    <p class="caption muted">Sample data: the pharmacies, addresses, phone numbers, stock and prices are a demo. Stock comes from each pharmacy's own website. MedicineLink gives no medical advice: ask a pharmacist or doctor about doses or alternatives.</p>
 
   </div>
   </div>
@@ -116,16 +167,24 @@
   </div>
   </section>
 
+  <!-- ── Holds: requests made in this browser ────────────────────────────── -->
+  <section id="holds-section" class="page" aria-labelledby="holds-h" hidden>
+  <div class="container stack" style="padding-top:16px">
+    <h2 id="holds-h" class="h2" tabindex="-1">Your hold requests</h2>
+    <p class="caption muted">Kept only in this browser. Requests are deleted from the pharmacy's list after 24 hours.</p>
+    <div id="holds-list" class="holds-list" role="list"></div>
+    <p id="holds-empty" class="state-block state-block--empty">No requests yet. Search for a medicine, then press <b>Ask to hold</b>.</p>
+  </div>
+  </section>
+
 </main>
 
 <!-- Bottom nav (mobile) -->
-<nav class="bottomnav" aria-label="Main navigation">
-  <a href="/" aria-current="page" aria-label="Home">
-    <svg width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg>
-  </a>
-  <a href="about.html" aria-label="How it works">
-    <svg width="22" height="22" aria-hidden="true"><use href="#i-network"/></svg>
-  </a>
+<nav class="bottomnav" aria-label="Main navigation (mobile)">
+  <a href="./" aria-current="page"><svg width="22" height="22" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a>
+  <a href="#search"><svg width="22" height="22" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></a>
+  <a href="#holds"><svg width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg><span>Holds</span></a>
+  <a href="about.html"><svg width="22" height="22" aria-hidden="true"><use href="#i-network"/></svg><span>How it works</span></a>
 </nav>
 
 <!-- ── Trace drawer (agent mode) ─────────────────────────────────────────── -->
@@ -180,6 +239,7 @@
     <p id="consent-purpose" class="consent-purpose"></p>
     <div class="modal-actions modal-actions--col">
       <button class="btn btn--primary btn--block" id="btn-allow-session">Allow for this visit</button>
+      <button class="btn btn--ghost btn--block" id="btn-allow-all" hidden>Allow all pharmacies in Kano for this search</button>
       <button class="btn btn--ghost btn--block" id="btn-allow-once">Allow once</button>
       <button class="btn btn--ghost btn--block" id="btn-deny" style="color:var(--err-fg)">Don't allow</button>
     </div>
@@ -259,7 +319,7 @@
         <svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
     </div>
-    <p class="consent-purpose">Opens a sample pharmacy's <b>Requests</b> screen on its own site, in a new tab, with the demo PIN filled in. Answer the request there, then come back to this tab. <span class="pill pill--neutral">Sample data</span></p>
+    <p class="consent-purpose">Opens a sample pharmacy's dashboard in <span id="pharmacist-place">Kano</span> on its own site, in a new tab, with the demo PIN filled in: hold requests, update stock, and its listing. Answer a request there, then come back to this tab. <span class="pill pill--neutral">Sample data</span></p>
     <div id="pharmacist-list" class="area-list"></div>
   </div>
 </div>
@@ -267,17 +327,13 @@
 <div id="area-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="area-title">
   <div class="modal-sheet">
     <div class="modal-header">
-      <h2 id="area-title" class="ml-modal-title">Choose your area</h2>
+      <h2 id="area-title" class="ml-modal-title">Choose your place and area</h2>
       <button class="iconbtn" id="btn-close-area" aria-label="Close area picker">
         <svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
     </div>
-    <div class="area-list">
-      <button class="area-item" data-area="Sabon Gari, Kano" type="button">Sabon Gari</button>
-      <button class="area-item" data-area="Nasarawa GRA, Kano" type="button">Nasarawa GRA</button>
-      <button class="area-item" data-area="Kofar Nassarawa, Kano" type="button">Kofar Nassarawa</button>
-    </div>
-    <p class="caption muted">Distances are approximate, from the area's sample pharmacy. Sample data.</p>
+    <div class="area-list" id="area-list"></div>
+    <p class="caption muted">A search asks the 5 pharmacies in your place, nearest to your area first. Distances are approximate. Sample data.</p>
   </div>
 </div>
 
