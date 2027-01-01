@@ -21,7 +21,7 @@ Page check: turn B ended: the page went quiet.
 Page check: the real request, visit 1 of up to 3.
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
 Page check: the real request's turn ended: the page went quiet.
-Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-120b.
+Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-20b.
 Conformance check, published files: http://localhost:8012/al-hasan-pharmacy/
 Read: http://localhost:8012/al-hasan-pharmacy/agent-manifest.json (200)
 Read: http://localhost:8012/al-hasan-pharmacy/links.json (200)

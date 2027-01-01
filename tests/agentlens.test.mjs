@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   networkAgents, checkFrontAgentExists, checkNoDuplicates, checkInputSchemas,
-  checkDeprecatedAgentsKey, checkExternalPeers, checkInstructions, checkWriteActions,
+  checkDeprecatedAgentsKey, checkExternalPeers, declaredPartnerOrigins, checkInstructions, checkWriteActions,
   runAllChecks,
 } from '../agentlens/src/checks.js';
 
@@ -60,6 +60,35 @@ test('AL-4b reads hardcoded URLs from the agent tools list', () => {
   const r = checkExternalPeers('n', withTools([agent({ tools: ['https://x.example'] })]));
   assert.equal(r.status, 'warn');
   assert.equal(r.field, 'tools[].tools');
+});
+
+test('AL-4b: no warning for a declared partner (allowed_peers AND peer_policy.partners)', () => {
+  const url = 'https://montbaga.github.io/agent-customs/agent_customs';
+  const manifest = { allowed_peers: ['https://montbaga.github.io'], peer_policy: { mode: 'closed', partners: [{ origin: 'https://montbaga.github.io', name: 'Agent Customs' }] } };
+  assert.deepEqual([...declaredPartnerOrigins(manifest)], ['https://montbaga.github.io']);
+  const r = checkExternalPeers('n', withTools([agent({ tools: [url] })]), manifest);
+  assert.equal(r.status, 'pass');
+});
+
+test('AL-4b: still warns for an undeclared URL, or one declared in only one place', () => {
+  const url = 'https://montbaga.github.io/agent-customs/agent_customs';
+  const net = withTools([agent({ tools: [url] })]);
+  const cases = {
+    'no manifest': null,
+    'allowed_peers only': { allowed_peers: ['https://montbaga.github.io'], peer_policy: { partners: [] } },
+    'partners only': { allowed_peers: [], peer_policy: { partners: [{ origin: 'https://montbaga.github.io' }] } },
+    'another origin declared': { allowed_peers: ['https://other.example'], peer_policy: { partners: [{ origin: 'https://other.example' }] } },
+  };
+  for (const [name, manifest] of Object.entries(cases)) {
+    const r = checkExternalPeers('n', net, manifest);
+    assert.equal(r.status, 'warn', name);
+    assert.match(r.message, /montbaga\.github\.io\/agent-customs\/agent_customs/, name);
+  }
+  // A declared partner does not excuse an undeclared URL next to it.
+  const declared = { allowed_peers: ['https://montbaga.github.io'], peer_policy: { partners: [{ origin: 'https://montbaga.github.io' }] } };
+  const mixed = checkExternalPeers('n', withTools([agent({ tools: [url, 'https://x.example/net'] })]), declared);
+  assert.equal(mixed.status, 'warn');
+  assert.match(mixed.message, /^Hardcoded external URLs in tools list: https:\/\/x\.example\/net$/);
 });
 
 test('AL-5 detects injection and uses the actual key in the field path', () => {

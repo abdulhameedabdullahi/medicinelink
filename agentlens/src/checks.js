@@ -120,20 +120,31 @@ export function checkNoCredentials(fileName, text) {
 }
 
 // AL-4b: External peer URLs and MCP servers listed
-export function checkExternalPeers(networkName, networkDef) {
+// A full partner URL in tools is what the official guide asks for ("How to call another
+// site's agents"), so it passes when its origin is declared twice in agent-manifest.json:
+// in allowed_peers AND in peer_policy.partners. Every other hardcoded URL still warns.
+const originOf = (u) => { try { return new URL(u).origin; } catch { return null; } };
+export function declaredPartnerOrigins(manifest) {
+  const allowed = new Set((Array.isArray(manifest?.allowed_peers) ? manifest.allowed_peers : []).map(originOf).filter(Boolean));
+  const partners = Array.isArray(manifest?.peer_policy?.partners) ? manifest.peer_policy.partners : [];
+  return new Set(partners.map((p) => originOf(p?.origin)).filter((o) => o && allowed.has(o)));
+}
+
+export function checkExternalPeers(networkName, networkDef, manifest = null) {
   const id = 'AL-4b';
+  const declared = declaredPartnerOrigins(manifest);
   // Agents that call external tools but are not site_action are peers
   const unlistedPeers = [];
   const { list: agentList, key } = networkAgents(networkDef);
   for (const agent of agentList ?? []) {
     for (const tool of agent.tools ?? []) {
       if (tool.startsWith('http://') || tool.startsWith('https://')) {
-        unlistedPeers.push(tool);
+        if (!declared.has(originOf(tool))) unlistedPeers.push(tool);
       }
     }
   }
   if (unlistedPeers.length) {
-    return { id, status: 'warn', message: `Hardcoded external URLs in tools list: ${unlistedPeers.join(', ')}`, file: `${networkName}.network.json`, field: `${key}[].tools`, fix: 'Use links.json for peer references instead of hardcoding URLs' };
+    return { id, status: 'warn', message: `Hardcoded external URLs in tools list: ${unlistedPeers.join(', ')}`, file: `${networkName}.network.json`, field: `${key}[].tools`, fix: 'Declare the partner origin in allowed_peers and peer_policy.partners, or use links.json for peer references' };
   }
   return { id, status: 'pass', message: 'No hardcoded external peer URLs' };
 }
@@ -326,7 +337,7 @@ export async function runAllChecks(url, files, opts = {}) {
           results.push(checkNoDuplicates(net.name, networkDef));
           results.push(checkInputSchemas(net.name, networkDef));
           results.push(checkNoCredentials(net.hocon, networkText));
-          results.push(checkExternalPeers(net.name, networkDef));
+          results.push(checkExternalPeers(net.name, networkDef, manifest));
           results.push(checkInstructions(net.name, networkDef));
           results.push(checkWriteActions(net.name, networkDef));
           results.push(checkPrivateContext(net.name, networkDef));
