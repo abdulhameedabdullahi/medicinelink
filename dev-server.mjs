@@ -139,8 +139,24 @@ function proxyModel(req, res) {
   req.pipe(up);
 }
 
+/** A site's _redirects lines with a 301/302 status (Netlify format): Map path → { to, status }. */
+function readRedirects(root) {
+  const out = new Map();
+  const file = path.join(root, '_redirects');
+  if (!fs.existsSync(file)) return out;
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    if (line.trim().startsWith('#')) continue; // comments are whole lines
+    const [from, to, status] = line.trim().split(/\s+/);
+    if (from?.startsWith('/') && to && (status === '301' || status === '302')) out.set(from, { to, status: Number(status) });
+  }
+  return out;
+}
+
+const localiseUrl = (url) => LIVE_TO_LOCAL.reduce((u, [live, local]) => u.split(live).join(local), url);
+
 function createServer(siteDir, port, name, { shared = false, pharmacyOverrides = {} } = {}) {
   const root = path.resolve(__dirname, siteDir);
+  const redirects = readRedirects(root);
 
   const server = http.createServer((req, res) => {
     if (req.method === 'OPTIONS') {
@@ -151,6 +167,9 @@ function createServer(siteDir, port, name, { shared = false, pharmacyOverrides =
 
     let urlPath = new URL(req.url, `http://localhost:${port}`).pathname;
     if (SAME_ORIGIN_MODEL && urlPath.startsWith('/api/v1/')) { proxyModel(req, res); return; }
+    // 301/302 lines of the site's _redirects, as Netlify serves them (live origins → local ports).
+    const redirect = redirects.get(urlPath);
+    if (redirect) { res.writeHead(redirect.status, { ...baseHeaders(), Location: localiseUrl(redirect.to) }); res.end(); return; }
     // Directory → index.html
     if (urlPath.endsWith('/')) urlPath += 'index.html';
 
