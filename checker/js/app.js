@@ -5,7 +5,7 @@
  * when called from the patient app via the agentic runtime (Phase 1).
  */
 
-import { lookupProduct } from './lookup.js';
+import { lookupProduct, looksLikeNafdacNumber } from './lookup.js';
 import { registerStatusLabel, registerSourceLine } from '../brand/register-wording.js';
 
 let registerData = null;
@@ -67,12 +67,11 @@ async function handleCheck(event) {
   try {
     await loadRegister();
 
-    // Try to detect NAFDAC number pattern
-    const nafdacPattern = /^[A-Z]\d[-–]\d{4,}$/i;
-    const isNafdac = nafdacPattern.test(input.trim());
+    // A NAFDAC number (A11-0554, A4-0021, 04-5678), else a product name.
+    const isNafdac = looksLikeNafdacNumber(input);
 
     const args = isNafdac
-      ? { nafdac_number: input.trim() }
+      ? { nafdac_number: input.trim().replace(/[\u2013\u2014]/g, '-') }
       : { medicine: input.trim() };
 
     const result = lookupProduct(registerData, args);

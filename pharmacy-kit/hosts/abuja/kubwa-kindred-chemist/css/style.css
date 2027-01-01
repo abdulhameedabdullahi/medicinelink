@@ -25,6 +25,9 @@ button, input, select, textarea { font: inherit; }
   letter-spacing: -0.02em;
   margin-bottom: 8px;
 }
+/* On the accent band: the place line and the "(demo)" tag in white, like the address. */
+.hero-section .overline { color: rgba(255,255,255,0.88); }
+.hero-section .ml-demo-tag { color: rgba(255,255,255,0.8); }
 .hero-address {
   display: flex; align-items: flex-start; gap: 8px;
   font: 500 0.875rem/1.4 var(--font-care);

@@ -102,7 +102,12 @@ export function checkNumbers(register, numbers) {
 }
 
 export const MAX_PRODUCT_MATCHES = 5;
-const LOOKS_LIKE_NUMBER = /^[A-Za-z]{0,3}\d{1,3}-\d{2,6}[A-Za-z]?$/;
+const LOOKS_LIKE_NUMBER = /^[A-Za-z]{0,2}\d{1,2}-\d{4,6}[A-Za-z]?$/; // the shapes in the register: A4-0021, A11-100718, 04-5678, A4-1234B
+
+/** Whether text is shaped like a NAFDAC number: A11-0554, A4-0021, 04-5678, B4-2915. An en dash counts as a hyphen. */
+export function looksLikeNafdacNumber(text) {
+  return typeof text === 'string' && LOOKS_LIKE_NUMBER.test(text.trim().replace(/[\u2013\u2014]/g, '-'));
+}
 
 /**
  * For the find_product action: one product by NAFDAC number or by name.
@@ -114,8 +119,8 @@ export function findProducts(register, { query, strength } = {}) {
   if (!q) throw new Error('query is required');
   if (q.length > 100) throw new Error('query is too long');
   const s = typeof strength === 'string' && strength.trim() ? strength.trim().slice(0, 40) : undefined;
-  const byNumber = LOOKS_LIKE_NUMBER.test(q);
-  const r = lookupProduct(register, byNumber ? { nafdac_number: q } : { medicine: q, strength: s });
+  const byNumber = looksLikeNafdacNumber(q);
+  const r = lookupProduct(register, byNumber ? { nafdac_number: q.replace(/[\u2013\u2014]/g, '-') } : { medicine: q, strength: s });
   if (r.status === 'error') throw new Error(r.message);
   return {
     status: r.status,
