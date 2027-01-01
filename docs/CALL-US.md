@@ -150,10 +150,9 @@ For a pharmacy:
 ## Who we call
 
 MedicineLink calls one other team's site: **Agent Customs**
-(https://montbaga.github.io/agent-customs/). It uses Agent Customs' shared read
-`inspect_agent_network` to check a pharmacy site before asking it. We send only the
-pharmacy's public network URL, after the visitor agrees. See "Partners: who we call" in the
-README and section 4b of `docs/SECURITY.md`.
+(https://montbaga.github.io/agent-customs/), as a site safety check on pharmacy sites.
+It gets only a pharmacy's public network URL, after the visitor agrees. See "Partners: who
+we call" in the README and section 4b of `docs/SECURITY.md`.
 
 ## Call you back?
 

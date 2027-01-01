@@ -16,7 +16,13 @@ export function initTrace() {
   });
 }
 
+let agentMode = false;
+/** True once the visitor has opened the AGENT trace in this visit. */
+export const agentModeOn = () => agentMode;
+
 export function openTrace() {
+  agentMode = true;
+  document.dispatchEvent(new CustomEvent('ml-agent-mode'));
   drawerEl?.classList.remove('hidden');
   document.getElementById('btn-close-trace')?.focus();
 }

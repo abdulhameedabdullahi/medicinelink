@@ -206,6 +206,14 @@ export function buildCard(r, index = 0) {
           ${r.pharmacy_base ? `<a class="card-link" href="${escapeHtml(r.pharmacy_base)}" target="_blank" rel="noopener" aria-label="Details about ${escapeHtml(labelText(name))}">Details</a>` : ''}
         </div>
         ${r.pharmacy_phone ? '<p class="card-demo-note">Sample numbers: they do not ring anyone.</p>' : ''}
+        ${r.pharmacy_base ? `<div class="card-safety" data-safety-url="${escapeHtml(`${r.pharmacy_base}pharmacy`)}">
+          <p class="card-safety-line"><span class="card-safety-label">Site safety check</span> <span class="card-safety-result" aria-live="polite">Not checked yet</span></p>
+          <div class="card-safety-actions">
+            <button type="button" class="card-safety-btn">Check this pharmacy's site</button>
+            <button type="button" class="card-safety-agent" hidden>Ask Agent Customs' assistant</button>
+          </div>
+          <p class="card-safety-agent-reply" hidden></p>
+        </div>` : ''}
       </div>
     </div>`;
 }

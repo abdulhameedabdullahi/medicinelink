@@ -10,6 +10,12 @@
     "bridge": "https://montbaga.github.io/agent-customs/bridge/action-bridge.html",
     "action": "inspect_agent_network",
     "timeout_ms": 8000,
-    "note": "Before MedicineLink asks a pharmacy site it has not checked in 24 hours, Agent Customs inspects that site's public agent network. Only the public network URL is sent. Rule-based shared read: no model, no router budget. An extra signal, never a bypass (js/trust-check.js)."
+    "note": "Agent Customs (another team) checks a pharmacy site's public agent network: automatically for pharmacy sites not in own_origins (our 20 demo pharmacies' hosts), for all once the visitor opens the AGENT trace, else only when the visitor taps 'Check this pharmacy's site'. Only the public network URL is sent. Rule-based shared read: no model, no router budget. 24-hour cache per site. An extra signal, never a bypass (js/trust-check.js).",
+    "own_origins": [
+      "https://ml-pharmacies-abuja.netlify.app",
+      "https://ml-pharmacies-kano.netlify.app",
+      "https://ml-pharmacies-kaduna.netlify.app",
+      "https://ml-pharmacies-lagos.netlify.app"
+    ]
   }
 }

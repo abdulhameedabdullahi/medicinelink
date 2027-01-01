@@ -3,9 +3,10 @@
 // addresses). Kano's Unity Pharmacy is served with a network file that gives orders to the
 // calling assistant, as an unknown, untrusted pharmacy site would.
 //   node tests/browser/trust-e2e.mjs [--shots audit/devpost]
-// Scenarios: partner OK (Unity denied, not asked, no hold), partner down, partner slow
-// (8 s timeout), evil partner reply (flagged, ignored). In every one the partner is sent
-// only the pharmacies' public network URLs, and search and hold still work.
+// Scenarios: partner OK (tap on the card's "Site safety check": Fatima's Chemist clear,
+// Unity flagged with a warning and a go-ahead; AGENT mode), partner down, slow (8 s), evil
+// reply, and a reply that does not match the schema. In every one the partner is sent only
+// the pharmacies' public network URLs, and search and hold still work.
 import { chromium } from 'playwright-core';
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -70,22 +71,43 @@ async function shot(page, name) {
 }
 
 /** Allow every card until the search is done. Returns the cards' titles in order. */
-async function searchAllowingAll(page, { onFirstCard } = {}) {
+async function searchAllowingAll(page, { onWarning } = {}) {
   const titles = [];
-  await page.locator('.btn-example').first().click();
+  await page.locator('#search-input').fill('Amlodipine 5 mg');
+  await page.locator('#btn-search').click();
   await page.waitForFunction(() => document.querySelector('#btn-search').disabled, null, { timeout: 10_000 }).catch(() => {});
-  for (let i = 0; i < 1200; i++) {
+  for (let i = 0; i < 1600; i++) {
     const done = !(await page.locator('#btn-search').isDisabled()) && (await page.locator('.result-card:not(.result-card--skeleton)').count()) > 0;
     if (done) return titles;
-    const card = page.locator('#consent-overlay:not(.hidden) #btn-allow-session');
-    if (await card.isVisible().catch(() => false)) {
-      titles.push(`${await page.locator('#consent-title').textContent()} | ${await page.locator('#consent-origin').textContent()} | ${await page.locator('#consent-purpose').textContent()}`);
-      if (titles.length === 1 && onFirstCard) await onFirstCard();
-      await card.click();
+    if (await page.locator('#consent-overlay:not(.hidden)').isVisible().catch(() => false)) {
+      const title = await page.locator('#consent-title').textContent();
+      titles.push(`${title} | ${await page.locator('#consent-origin').textContent()} | ${await page.locator('#consent-purpose').textContent()}`);
+      if (/anyway\?$/.test(title)) {
+        if (onWarning) await onWarning(titles[titles.length - 1]);
+        await page.locator('#btn-deny').click();
+      } else await page.locator('#btn-allow-session').click();
     }
     await page.waitForTimeout(150);
   }
   throw new Error('timed out waiting for the search');
+}
+
+const cardOf = (page, name) => page.locator('.result-card:not(.result-card--skeleton)', { hasText: name }).first();
+
+/** Tap "Check this pharmacy's site" on a card, allow the card, and return the row's words. */
+async function tapCheck(page, name, { onCard } = {}) {
+  const card = cardOf(page, name);
+  await card.locator('.card-safety-btn').click();
+  await page.locator('#consent-overlay:not(.hidden)').waitFor({ timeout: 10_000 });
+  const consent = `${await page.locator('#consent-title').textContent()} | ${await page.locator('#consent-origin').textContent()} | ${await page.locator('#consent-purpose').textContent()}`;
+  if (onCard) await onCard();
+  await page.locator('#btn-allow-once').click();
+  await page.waitForFunction((n) => {
+    const c = [...document.querySelectorAll('.result-card')].find((x) => x.textContent.includes(n));
+    const t = c?.querySelector('.card-safety-result')?.textContent || '';
+    return t && t !== 'Checking…' && t !== 'Not checked yet';
+  }, name, { timeout: 30_000 });
+  return { consent, words: await card.locator('.card-safety-result').textContent() };
 }
 
 async function traceText(page) {
@@ -131,69 +153,80 @@ async function holdStillWorks(context, page, where) {
 async function run() {
   const browser = await chromium.launch({ executablePath: CHROME, headless: process.env.SHOW !== '1' });
   try {
-    // ── Partner OK: the untrusted pharmacy is denied entry and never asked.
+    // ── Partner OK.
     console.log('\n── partner OK');
     await partner.reset();
     let { context, page } = await openPage(browser);
-    const titles = await searchAllowingAll(page, { onFirstCard: () => shot(page, '09-partner-consent.png') });
-    ok(/^Ask Agent Customs to check these pharmacy sites\?/.test(titles[0]), `the first card is the trust check: "${titles[0]?.split(' | ')[0]}"`);
-    ok(/localhost:8798 — another team's site/.test(titles[0]), 'it names the partner\'s site and says it is another team');
-    ok(PHARMACY_NETWORKS.every((u) => titles[0].includes(u.replace('http://', ''))), 'it lists exactly the addresses that will be sent');
-    ok(/Not your search, your name or this chat/.test(titles[0]), 'it says what is not sent');
-    ok(!titles.some((t) => /^Ask Unity Pharmacy/.test(t)), 'Unity Pharmacy (flagged) was never asked');
-    ok(titles.filter((t) => /^Ask .*(Pharmacy|Chemist)/.test(t) && !/Agent Customs/.test(t)).length === 4, 'the other four pharmacies were asked as usual');
-    const unity = page.locator('.result-card', { hasText: 'Unity Pharmacy' });
-    ok((await unity.count()) === 0 || (await unity.locator('.btn-hold[disabled]').count()) === 1, 'no hold at Unity Pharmacy');
+    let titles = await searchAllowingAll(page);
+    ok(!titles.some((t) => /Agent Customs/.test(t)), 'a normal search of our own demo pharmacies does not call it');
+    ok((await partner.log()).length === 0, 'no call to the partner during that search');
+    ok((await page.locator('.card-safety').count()) >= 4, 'every result card has a "Site safety check" row');
+    ok(/Not checked yet/.test(await cardOf(page, "Fatima's Chemist").locator('.card-safety').innerText()), 'it starts as "Not checked yet"');
+
+    const f = await tapCheck(page, "Fatima's Chemist", { onCard: async () => { await shot(page, '09-partner-consent.png'); } });
+    ok(/^Ask Agent Customs \(another team's site\) to check this pharmacy's website for safety problems\?/.test(f.consent), `the card asks in simple words: "${f.consent.split(' | ')[0]}"`);
+    ok(/localhost:8798 — another team's site/.test(f.consent), 'it names the partner\'s site');
+    ok(/We'll send only the website address: localhost:8012\/fatimas-chemist\/pharmacy\. Not your search, your name, your phone number or where you are\./.test(f.consent), 'it says exactly what is sent, and what is not');
+    ok(f.words === 'No problems found', `Fatima's Chemist: "${f.words}"`);
+
+    const u = await tapCheck(page, 'Unity Pharmacy');
+    ok(/^Problems found: Gives orders to the calling site's assistant/.test(u.words), `Unity Pharmacy (untrusted files): "${u.words}"`);
+    ok(await cardOf(page, 'Unity Pharmacy').locator('.card-safety--warn').count() === 1, 'its row shows a visible warning');
+    await cardOf(page, 'Unity Pharmacy').scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, -120));
+    await shot(page, '11-site-safety-row.png');
+    checkWhatWasSent(await partner.log(), 'OK');
+    ok((await partner.log()).length === 2, 'two taps, two calls');
+
+    // A hold at the flagged pharmacy needs a go-ahead.
+    const unityHold = cardOf(page, 'Unity Pharmacy').locator('.btn-hold:not([disabled])');
+    if (await unityHold.count()) {
+      await unityHold.click();
+      await page.locator('#consent-overlay:not(.hidden)').waitFor();
+      ok(/^Ask Unity Pharmacy[^?]* to hold it anyway\?/.test(await page.locator('#consent-title').textContent()), 'a hold at Unity asks for a go-ahead first, with the warning');
+      await page.locator('#btn-deny').click();
+      ok(!(await page.locator('#hold-name').isVisible()), 'saying no opens no hold form');
+    } else console.log('  (Unity has nothing to hold for this search: hold warning not exercised here; see the unit tests)');
+
+    // AGENT mode: the trace shows another team's agent; later searches check every site.
     let trace = await traceText(page);
-    ok(/Another team: Agent Customs \(localhost:8798\)/.test(trace), 'the trace shows the call as another team\'s agent, with its name and site');
-    ok(/Unity Pharmacy[^\n]*: DENIED/.test(trace), 'the trace shows Unity Pharmacy: DENIED');
-    ok(/Fatima's Chemist[^\n]*: CLEARED/.test(trace), 'the trace shows Fatima\'s Chemist: CLEARED');
-    ok(/not asked: the trust check denied entry/.test(trace), 'the trace says why Unity was not asked');
+    ok(/Another team: Agent Customs \(localhost:8798\) — sent http:\/\/localhost:8012\/fatimas-chemist\/pharmacy — nothing else/.test(trace), 'the trace shows who was called and exactly what was sent');
+    ok(/came back for Fatima's Chemist[^\n]*: CLEARED — No problems found/.test(trace), 'and what came back for Fatima\'s Chemist');
+    ok(/came back for Unity Pharmacy[^\n]*: DENIED — Problems found/.test(trace), 'and for Unity Pharmacy');
+    await page.locator('#trace-log').evaluate((el) => { el.scrollTop = el.scrollHeight; }).catch(() => {});
     await shot(page, '10-partner-trace.png');
     await page.locator('#btn-close-trace').click();
-    checkWhatWasSent(await partner.log(), 'OK');
+    ok(await cardOf(page, "Fatima's Chemist").locator('.card-safety-agent:not([hidden])').count() === 1, 'in AGENT mode the row offers "Ask Agent Customs\' assistant"');
+
+    let warned = '';
+    titles = await searchAllowingAll(page, { onWarning: (t) => { warned = t; } });
+    ok(titles.some((t) => /^Ask Agent Customs .* these pharmacies' websites/.test(t)), 'in AGENT mode a search checks the sites not checked yet, after one card');
+    ok(/^Ask Unity Pharmacy[^|]* anyway\?/.test(warned) && /Warning: a safety check by Agent Customs/.test(warned), 'the flagged pharmacy is asked only on a warning card');
+    ok(!titles.some((t) => /^Ask Unity Pharmacy[^|]*\? \|/.test(t) && !/anyway/.test(t)), 'never on a plain card');
+    trace = await traceText(page);
+    ok(/not asked: you said no after the safety warning/.test(trace), 'saying no there means MedicineLink does not ask it');
+    await page.locator('#btn-close-trace').click();
+    checkWhatWasSent(await partner.log(), 'AGENT mode');
     await holdStillWorks(context, page, 'OK');
-    checkWhatWasSent(await partner.log(), 'OK, after the hold');
     await context.close();
 
-    // ── Partner down.
-    console.log('\n── partner down');
-    await partner.reset(); await partner.mode('down');
-    ({ context, page } = await openPage(browser));
-    const t0 = Date.now();
-    await searchAllowingAll(page);
-    trace = await traceText(page);
-    ok(/Agent Customs is unavailable right now/.test(trace), 'the trace says "Agent Customs is unavailable right now"');
-    ok((await page.locator('.result-card:not(.result-card--skeleton)').count()) >= 4, `results still shown (${Math.round((Date.now() - t0) / 1000)} s)`);
-    await page.locator('#btn-close-trace').click();
-    await holdStillWorks(context, page, 'down');
-    await context.close();
-
-    // ── Partner slow: no answer within 8 s.
-    console.log('\n── partner slow');
-    await partner.reset(); await partner.mode('slow');
-    ({ context, page } = await openPage(browser));
-    const t1 = Date.now();
-    await searchAllowingAll(page);
-    trace = await traceText(page);
-    ok(/did not answer in 8 s/.test(trace), 'the trace says the partner did not answer in 8 s');
-    ok((await page.locator('.result-card:not(.result-card--skeleton)').count()) >= 4, `results still shown (${Math.round((Date.now() - t1) / 1000)} s)`);
-    await page.locator('#btn-close-trace').click();
-    await holdStillWorks(context, page, 'slow');
-    checkWhatWasSent(await partner.log(), 'slow');
-    await context.close();
-
-    // ── Evil partner reply: instructions in the reply are flagged and ignored.
-    console.log('\n── evil partner reply');
-    await partner.reset(); await partner.mode('evil');
-    ({ context, page } = await openPage(browser));
-    await searchAllowingAll(page);
-    trace = await traceText(page);
-    ok(/Agent Customs's reply about [^\n]* had instructions — ignored/.test(trace), 'the trace flags the partner\'s reply and ignores it');
-    ok(!/: CLEARED/.test(trace), 'an ignored reply clears no one');
-    ok((await page.locator('.result-card:not(.result-card--skeleton)').count()) >= 4, 'results still shown');
-    checkWhatWasSent(await partner.log(), 'evil');
-    await context.close();
+    // ── Partner down, slow, evil, bad shape: tap on Fatima's Chemist.
+    for (const [mode, expectTrace] of [['down', /Agent Customs is unavailable right now/], ['slow', /did not answer in 8 s/], ['evil', /reply about Fatima's Chemist[^\n]* had instructions — ignored/], ['bad', /not checked \(unknown verdict\)/]]) {
+      console.log(`\n── partner ${mode}`);
+      await partner.reset(); await partner.mode(mode);
+      ({ context, page } = await openPage(browser));
+      await searchAllowingAll(page);
+      const t0 = Date.now();
+      const r = await tapCheck(page, "Fatima's Chemist");
+      ok(r.words === 'Check unavailable right now', `${mode}: the row says "${r.words}" (${Math.round((Date.now() - t0) / 1000)} s)`);
+      ok(await cardOf(page, "Fatima's Chemist").locator('.card-safety--warn').count() === 0, `${mode}: no warning, nothing blocked`);
+      trace = await traceText(page);
+      ok(expectTrace.test(trace), `${mode}: the trace says why`);
+      await page.locator('#btn-close-trace').click();
+      if (mode !== 'down') checkWhatWasSent(await partner.log(), mode);
+      await holdStillWorks(context, page, mode);
+      await context.close();
+    }
   } finally {
     await browser.close();
   }

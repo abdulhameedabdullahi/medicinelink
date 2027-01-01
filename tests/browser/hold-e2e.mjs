@@ -148,8 +148,9 @@ async function run(width) {
   await page.waitForFunction(() => !document.querySelector('#btn-search').disabled, null, { timeout: 60_000 });
   const cards = page.locator('.result-card:not(.result-card--skeleton)');
   ok(/Asked 5 pharmacies in Kano/.test(await page.locator('#results-subline').textContent()), '"Asked 5 pharmacies in Kano"');
-  // The trust check's card (another team's site, tests/browser/trust-e2e.mjs) comes first.
-  ok(/^Ask Agent Customs to check these pharmacy sites\? montbaga\.github\.io — another team's site/.test(consentsSeen[0] || ''), 'the trust check by another team is asked first, naming its site');
+  // Our own demo pharmacies are not sent to the site safety check on a plain search
+  // (tests/browser/trust-e2e.mjs covers the check itself).
+  ok(!consentsSeen.some((c) => /Agent Customs/.test(c)), 'a plain search does not call the site safety check for our own pharmacies');
   const pharmacyCards = consentsSeen.filter((c) => !/NAFDAC|Agent Customs/.test(c));
   ok(pharmacyCards.length === 5 && pharmacyCards.every((c) => /^Ask .+\? https?:\/\/[^/]+\/[a-z0-9-]+\/$/.test(c)), `consent asked per pharmacy, with its own address (${pharmacyCards[0]})`);
   ok((await cards.count()) === 5, 'five rows, one per pharmacy asked');
@@ -294,7 +295,10 @@ async function run(width) {
   await page.locator('#btn-hold-dismiss').click();
   await page.locator('#search-input').fill('What can I take instead of amlodipine?');
   await page.locator('#btn-search').click();
-  await page.waitForFunction(() => !document.querySelector('#btn-search').disabled, null, { timeout: 60_000 });
+  // Once the AGENT trace has been opened (the --evil run does), a search first offers the
+  // site safety check: answer any card, then wait for the search to end.
+  await page.waitForTimeout(300);
+  await allowConsents(page, async () => !(await page.locator('#btn-search').isDisabled()));
   ok(/ask a pharmacist or doctor/i.test(await page.locator('#results-body').textContent()), '"What can I take instead?" → ask a pharmacist or doctor');
 
   // ── Pharmacist publishes new stock: Fatima's Chemist sets Amlodipine 5 mg to 0 packs

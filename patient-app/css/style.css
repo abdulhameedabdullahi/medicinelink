@@ -376,3 +376,19 @@ html, body { overflow-x: hidden; }
 #btn-allow-all[hidden] { display: none; }
 /* A partner row in the trace wraps, so its verdict is never cut off. */
 .trace-body:has(.trace-partner) { white-space: normal; }
+#btn-allow-session[hidden] { display: none; }
+
+/* Site safety check row on a result card (another team's check, trust-check.js). */
+.card-safety { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line-2); }
+.card-safety[hidden] { display: none; }
+.card-safety-line { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+.card-safety-label { font-weight: 600; color: var(--ink); margin-right: 6px; }
+.card-safety--ok .card-safety-result { color: var(--ok-fg, #1B7A43); font-weight: 600; }
+.card-safety--warn { border-top-color: var(--err-fg); }
+.card-safety--warn .card-safety-result { color: var(--err-fg); font-weight: 600; }
+.card-safety-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.card-safety-btn, .card-safety-agent { min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); font: inherit; font-size: var(--fs-small); font-weight: 600; cursor: pointer; }
+.card-safety-btn:hover, .card-safety-agent:hover { box-shadow: inset 0 0 0 1px var(--ink-3); }
+.card-safety-btn[hidden], .card-safety-agent[hidden], .card-safety-agent-reply[hidden] { display: none; }
+.card-safety-btn:disabled, .card-safety-agent:disabled { opacity: 0.6; cursor: wait; }
+.card-safety-agent-reply { margin: 6px 0 0; font-size: var(--fs-small); color: var(--ink-2); }

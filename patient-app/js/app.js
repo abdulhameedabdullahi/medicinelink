@@ -1,8 +1,8 @@
-import { addTrace, clearTrace, initTrace, openTrace, setLive } from './trace.js';
+import { addTrace, clearTrace, initTrace, openTrace, setLive, agentModeOn } from './trace.js';
 import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, renderParsedChips, renderResultsHeading, setRegisterMeta, setSearchContext, escapeHtml } from './results.js';
 import { REGISTER_LIMIT } from '../brand/register-wording.js';
-import { initConsent, grantedKeys, startSearchConsent, setTrustGate, askPartnerConsent } from './consent.js';
-import { createTrustCheck } from './trust-check.js';
+import { initConsent, grantedKeys, startSearchConsent, setTrustGate, askPartnerConsent, setPartner, setWarningText, askHoldWarning } from './consent.js';
+import { createTrustCheck, plainWords, isFlagged } from './trust-check.js';
 import { BUSY_MESSAGE } from '../brand/quiet-chat.js';
 import { verifyRows, findInjection } from './verify.js';
 
@@ -28,35 +28,91 @@ const flaggedHosts = new Set(); // pharmacies whose reply carried instruction-li
 
 const peersReady = loadPeers().catch((err) => { console.error('links.json', err); return { peers: [], holdsApi: '' }; });
 
-// Another team's trust check (Agent Customs), before MedicineLink asks a pharmacy site it
-// has not checked recently. See trust-check.js: an extra signal, never a bypass.
+// Site safety check by another team (Agent Customs). See trust-check.js: an extra signal,
+// never a bypass. Automatic for pharmacy sites that are not our declared partners, and for
+// all once the AGENT trace is open; otherwise only when the visitor taps the card's button.
+let trustConfig = null;
+let trustNow = null; // the checker once loaded, for decisions that cannot wait (a click)
 const trustReady = peersReady.then(async ({ trustCheck }) => {
   if (!trustCheck) return null;
+  trustConfig = trustCheck;
   const { ActionBridgeClient } = await import('../runtime/action-transport.js');
-  const trust = createTrustCheck({ config: trustCheck, askConsent: askPartnerConsent, Client: ActionBridgeClient, trace: addTrace });
+  const trust = createTrustCheck({ config: trustCheck, askConsent: askPartnerConsent, Client: ActionBridgeClient, trace: addTrace, agentMode: agentModeOn });
   setTrustGate((peer) => trust.verdictFor(peer));
-  trust.onLateDenied(() => markDeniedCards());
+  setPartner({ name: trustCheck.name, origin: trustCheck.origin, host: new URL(trustCheck.site).host });
+  setWarningText((r) => plainWords(r).replace(/^Problems found: /, 'Problems: '));
+  trust.onResult(() => fillSafetyRows());
+  trustNow = trust;
   return trust;
 }).catch((err) => { console.error('trust check', err); return null; });
 
-/** No hold at a pharmacy the trust check denied entry to, even if it answered first. */
-async function markDeniedCards() {
+/** Each card's "Site safety check" row, from what is known now (no call). */
+async function fillSafetyRows() {
   const trust = await trustReady;
-  if (!trust) return;
-  const { peers } = await peersReady;
-  for (const card of document.querySelectorAll('.result-card')) {
-    const name = (card.querySelector('.card-name')?.textContent || '').replace(/\s*\(demo\)\s*$/, '').trim();
-    const peer = peers.find((p) => p.pharmacy && p.label === name);
-    if (!peer || !trust.isDenied(peer.url)) continue;
-    card.querySelectorAll('.btn-hold').forEach((b) => { b.disabled = true; });
-    if (!card.querySelector('.trust-note')) {
-      const note = document.createElement('p');
-      note.className = 'trust-note caption';
-      note.textContent = 'Not asked: a safety check flagged this pharmacy\'s site.';
-      card.append(note);
-    }
+  for (const row of document.querySelectorAll('.card-safety[data-safety-url]')) {
+    if (!trust) { row.hidden = true; continue; }
+    const result = trust.known(row.dataset.safetyUrl);
+    if (row.dataset.busy !== '1') row.querySelector('.card-safety-result').textContent = plainWords(result);
+    row.classList.toggle('card-safety--warn', isFlagged(result));
+    row.classList.toggle('card-safety--ok', result?.status === 'cleared');
+    row.querySelector('.card-safety-btn').hidden = !!result && ['cleared', 'hold', 'denied'].includes(result.status);
+    row.querySelector('.card-safety-agent').hidden = !agentModeOn();
   }
 }
+document.addEventListener('ml-agent-mode', () => fillSafetyRows());
+
+const peerForUrl = async (url) => (await peersReady).peers.find((p) => p.pharmacy && p.url === url) || null;
+
+document.addEventListener('click', async (e) => {
+  // "Check this pharmacy's site": the direct, model-free check (about 5 s).
+  const btn = e.target.closest('.card-safety-btn');
+  if (btn) {
+    const row = btn.closest('.card-safety');
+    const peer = await peerForUrl(row.dataset.safetyUrl);
+    const trust = await trustReady;
+    if (!peer || !trust) return;
+    btn.disabled = true; row.dataset.busy = '1';
+    row.querySelector('.card-safety-result').textContent = 'Checking…';
+    try { await trust.checkOne(peer); } finally { btn.disabled = false; row.dataset.busy = '0'; fillSafetyRows(); }
+    return;
+  }
+  // AGENT mode: ask Agent Customs' own assistant, through our site_safety agent (the guide's
+  // partner path). It runs on MedicineLink's AI, so it is offered only here, one at a time.
+  const agentBtn = e.target.closest('.card-safety-agent');
+  if (agentBtn) {
+    const row = agentBtn.closest('.card-safety');
+    const out = row.querySelector('.card-safety-agent-reply');
+    const peer = await peerForUrl(row.dataset.safetyUrl);
+    const engine = window.__nsweb?.engine;
+    if (!peer || !engine || document.querySelector('#btn-search')?.disabled) return;
+    agentBtn.disabled = true; out.hidden = false; out.textContent = 'Asking Agent Customs\' assistant…';
+    try {
+      bindForSearch(engine);
+      const result = await Promise.race([
+        engine.runTurn(`SITE CHECK for ${peer.label} (${peer.slot}): ${peer.url}`),
+        new Promise((r) => setTimeout(() => r(null), 60_000)),
+      ]);
+      const text = String(result?.text || '').replace(/[*_`#>|]/g, '').replace(/\s+/g, ' ').trim().slice(0, 300);
+      const hit = findInjection(text);
+      if (hit) addTrace({ type: 'injection-flag', origin: trustConfig?.name || 'Agent Customs', purpose: `reply had instructions — ignored: "${hit}"` });
+      out.textContent = !text || hit ? 'Check unavailable right now' : `Agent Customs' assistant says (through MedicineLink's AI): ${text}`;
+    } catch { out.textContent = 'Check unavailable right now'; } finally { agentBtn.disabled = false; }
+    return;
+  }
+}, true);
+
+// A hold at a pharmacy whose site was flagged needs the visitor's go-ahead first.
+const holdGoAhead = new Set();
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('.btn-hold');
+  if (!btn || btn.disabled) return;
+  const url = btn.closest('.result-card')?.querySelector('.card-safety')?.dataset.safetyUrl;
+  const trust = trustNow;
+  if (!url || !trust || holdGoAhead.has(url) || !trust.isFlagged(url)) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const name = (btn.closest('.result-card').querySelector('.card-name')?.firstChild?.textContent || 'this pharmacy').trim();
+  if (await askHoldWarning(name, trust.known(url))) { holdGoAhead.add(url); btn.click(); }
+}, true);
 
 // ── Published files: the facts a row may show ─────────────────────────────────
 
@@ -151,7 +207,7 @@ async function showResults({ query, results: raw }) {
   const found = currentRows.filter((r) => r.availability === 'plenty' || r.availability === 'few').length;
   renderParsedChips({ medicine_name: query }, parsedChipsEl);
   renderResults(currentRows, resultsBody);
-  markDeniedCards();
+  fillSafetyRows();
   renderResultsHeading(found, currentRows.length, headingEl, sublineEl);
   resultsSection.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   if (disclaimerEl) {
@@ -245,7 +301,7 @@ async function handleSearch(event) {
   if (headingEl) headingEl.textContent = `Asking ${asked} pharmacies in ${place?.name || 'your place'}…`;
   startSearchConsent();
   addTrace({ type: 'search-start', query });
-  // One card for the trust check, before any pharmacy is asked; the checks then run alongside.
+  // Sites that are not our declared partners (and all, in AGENT mode) are checked first.
   await (await trustReady)?.start(peers.filter((p) => p.pharmacy));
 
   try {

@@ -2,12 +2,14 @@ $ node skills/agentify-website/scripts/build_network.mjs C:\Users\AS\Desktop\Cod
 
 Network: medicinelink
 Front agent: coordinator
-Agents: 1
+Agents: 2
 Toolbox agents for website actions: 1, 1 of them added by this build for names agents list
-  - coordinator: 2101 instruction chars (+0 CRUSE context added by the runtime); tools: [pharmacy_1, pharmacy_2, pharmacy_3, pharmacy_4, pharmacy_5, nafdac_checker, website_show_results]
+  - coordinator: 2515 instruction chars (+0 CRUSE context added by the runtime); tools: [pharmacy_1, pharmacy_2, pharmacy_3, pharmacy_4, pharmacy_5, nafdac_checker, site_safety, website_show_results]
+  - site_safety: 1121 instruction chars (+0 CRUSE context added by the runtime); tools: [https://montbaga.github.io/agent-customs/agent_customs]
   - website_show_results: toolbox agent for the website action show_results (added)
 Website tools: each agent gets only the toolbox agents in its tools. On this site's page, it gets those the page registers as local-only. Called from another site, it gets the ones bridge/bridge-actions.js shares with that site.
 Bridge: bridge/action-bridge.html (shares the actions in bridge/bridge-actions.js with the callers they list)
+Partner tools: agent_customs_agent_customs -> https://montbaga.github.io/agent-customs/agent_customs ("Agent Customs (another team's site)")
 WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
 WARNING: partner_rules differs from templates/network.hocon. Copy it unchanged, with website_<read_action> replaced by the read action that gives the partner's link.
 WARNING: link_slots makes the chat ask the visitor for a URL. Name the partner's full URL in tools instead.
@@ -16,7 +18,6 @@ WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kano.netlify.app, b
 WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kaduna.netlify.app, but no agent calls a network or MCP server there.
 WARNING: Manifest: allowed_peers lists https://ml-pharmacies-lagos.netlify.app, but no agent calls a network or MCP server there.
 WARNING: Manifest: allowed_peers lists https://ml-checker.netlify.app, but no agent calls a network or MCP server there.
-WARNING: Manifest: allowed_peers lists https://montbaga.github.io, but no agent calls a network or MCP server there.
 OK: these files are up to date:
   - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\medicinelink.network.json
   - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\agent-mcp.json

@@ -44,17 +44,25 @@ A pharmacy's reply could contain text written to trick an AI model. For example:
 
 ## 4b. A second opinion from another team: Agent Customs
 
-Before MedicineLink asks a pharmacy site it has not checked in 24 hours, it can ask Agent
-Customs (https://montbaga.github.io/agent-customs/, another challenge team) to inspect
-that site's public agent network. The rules:
+Agent Customs (https://montbaga.github.io/agent-customs/, another challenge team) can
+inspect a pharmacy site's public agent network. The rules:
 
-- **Consent first.** One card names Agent Customs, its site, and the exact addresses sent. "Don't allow" means no call at all.
-- **Least data.** Only the pharmacies' public network URLs are sent, as `{ url }`, with empty `slyData`. Never the search, a name, a phone number, a medicine or a hold id. `tests/trust-check.test.mjs` and `tests/browser/trust-e2e.mjs` check every call's arguments.
-- **No model, no key.** It is Agent Customs' rule-based shared read, called through its action bridge in a hidden frame on its own origin. Nothing goes through our router, and no key is involved.
-- **An extra signal, never a bypass.** `DENIED` stops MedicineLink from asking that pharmacy, and from a hold there, in this search. No verdict can skip consent, the file check, the injection flags or the limits.
-- **Treated as data.** `checkReply` in `patient-app/js/trust-check.js` accepts only the verdicts `CLEARED`, `HOLD` and `DENIED`, for the same address we asked about, within length limits. Anything else is ignored. A reply with instruction-like text is flagged as `injection-flag` in the trace and ignored.
-- **Bounded.** Each verdict is waited for 8 s at most, with one request at a time through one hidden frame, closed after 30 s. Slow, down or refusing: search and hold go on, and the trace says why.
-- **Declared.** `https://montbaga.github.io` is in `allowed_peers` and in `peer_policy.partners` (mode stays `closed`), and in the page's CSP `frame-src` (for the bridge frame only).
+- **When.** It runs when the visitor taps "Check this pharmacy's site" on a result card, or once they open the AGENT trace. It also runs automatically before MedicineLink asks a pharmacy site that is not in `trust_check.own_origins` (`patient-app/config.json`). Each site is checked at most once per visit, and a result is kept in the browser for 24 hours.
+- **Consent first.** A card names Agent Customs and its site, says it is another team, and shows the exact address sent. "Don't allow" means no call at all.
+- **Least data.** Only the pharmacy's public network URL is sent, as `{ url }`, with empty `slyData`. Never the search, a name, a phone number, a medicine, a place or a hold id. `tests/trust-check.test.mjs` and `tests/browser/trust-e2e.mjs` check every call's arguments.
+- **Two paths, one rule.**
+  - The card button calls Agent Customs' rule-based shared read through its action bridge (a hidden frame on its origin). No model runs and no key is involved.
+  - In AGENT mode, "Ask Agent Customs' assistant" uses the guide's partner path. Our `site_safety` agent lists its network in `tools`, and that network runs in the visitor's browser on MedicineLink's router and model, within our step and daily limits. `site_safety` has `allow.to_downstream.sly_data: []`, so the hold name and WhatsApp number the coordinator holds never reach it. The coordinator does not list Agent Customs directly, because it passes those fields to its tools.
+- **An extra signal, never a bypass.**
+  - HOLD or DENIED puts a warning on the card. MedicineLink then asks that pharmacy only on a warning card, with no "allow all" or "this visit", and a hold there needs a go-ahead.
+  - No verdict can skip consent, the file check, the injection flags or the limits. No verdict unlocks anything.
+- **Treated as data.**
+  - `checkReply` in `patient-app/js/trust-check.js` accepts only the verdicts CLEARED, HOLD and DENIED, for the address we asked about, with length limits on every field. Anything else is ignored.
+  - We show at most 3 of Agent Customs' own finding titles, 120 characters each, as text, never as HTML. Its "detail" fields quote the inspected site and are never shown.
+  - Instruction-like text is flagged as `injection-flag` in the trace, and the reply is ignored.
+- **Bounded.** The direct check waits 8 s at most and the agent path 60 s at most. Slow, down or refusing: search and hold go on, and the card says "Check unavailable right now".
+- **Declared.** `https://montbaga.github.io` is in `allowed_peers` and in `peer_policy.partners` (mode stays `closed`). It is also in the page's CSP `frame-src`, for the bridge frame only; `connect-src` already allowed https.
+- **Limits.** Agent Customs cannot inspect local addresses, so locally its answers are tested with a stand-in (`tests/fixtures/fake-customs`). A clean verdict says the site's agent files look well made; it says nothing about the pharmacy or its medicines.
 
 ## 5. Limits on calls and time
 

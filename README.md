@@ -122,18 +122,19 @@ Other teams' agents can call our NAFDAC register checker (`https://ml-checker.ne
 
 ## Partners: who we call
 
-Before MedicineLink asks a pharmacy site it has not checked in the last 24 hours, it asks
 **[Agent Customs](https://montbaga.github.io/agent-customs/)**, another challenge team's site,
-to inspect that pharmacy's public agent network: spec conformance, hidden or harmful
-instructions, and which sites it can reach.
+is our site safety check. It inspects a pharmacy site's public agent files for spec
+conformance, hidden or harmful instructions, and the sites it can reach.
 
-- **Asked first.** One consent card names Agent Customs and its site, says it is another team, and lists the exact web addresses that will be sent.
-- **Sent:** only each pharmacy's public network URL (for example `https://ml-pharmacies-kano.netlify.app/fatimas-chemist/pharmacy`). Never the search, a name, a phone number or a hold id.
-- **How:** Agent Customs' shared read `inspect_agent_network`, called through its action bridge in a hidden frame (`patient-app/js/trust-check.js`). It is rule-based, so no model runs and it costs our router nothing.
-- **What it changes.** `DENIED`: that pharmacy is not asked in this search and gets no hold. `HOLD`: asked as usual, flagged in the trace. `CLEARED`: asked as usual. Our own checks (consent per pharmacy, the file check, injection flags, limits) apply whatever it says. It is an extra signal, never a bypass.
-- **If it is slow or down.** Each pharmacy waits at most 8 s for its verdict. After that, search and hold go on without it, and the trace says "Agent Customs is unavailable right now" or "did not answer in 8 s".
-- **Its reply is data.** Each reply is checked against the shape we accept: verdict, matching address, length limits. Text that looks like an instruction is flagged in the trace and the reply is ignored.
-- **In AGENT mode** the trace shows each call as "Another team: Agent Customs (montbaga.github.io)", with a verdict per pharmacy.
+- **Where you see it.** Each result card has a "Site safety check" row, with a "Check this pharmacy's site" button. The result is in plain words: "No problems found", "Problems found: ..." or "Check unavailable right now".
+- **When it runs.** Only when the visitor taps that button, or once they open the AGENT trace. It also runs automatically before MedicineLink asks a pharmacy site that is not one of our declared partners (a future real pharmacy). It never runs on every search of our 20 demo pharmacies. Each site is checked at most once per visit, and a result is kept for 24 hours in the browser.
+- **Asked first.** A card asks: "Ask Agent Customs (another team's site) to check this pharmacy's website for safety problems?", then says "We'll send only the website address" and shows it.
+- **What is sent:** only the pharmacy's public network URL, for example `https://ml-pharmacies-kano.netlify.app/fatimas-chemist/pharmacy`. Never the search, a name, a phone number, a medicine, a place or a hold id.
+- **How.** Agent Customs' shared read `inspect_agent_network` is called through its action bridge (`patient-app/js/trust-check.js`). It is rule-based: no model runs, and our router pays nothing. In AGENT mode a second button, "Ask Agent Customs' assistant", goes the way the guide describes. Our `site_safety` agent lists Agent Customs' network in its `tools`, so its assistant runs in the visitor's browser on MedicineLink's AI. That is about 6 model calls and 15 s. `site_safety` passes no private data on.
+- **What it changes.** A flagged site (HOLD or DENIED) gets a visible warning on its card. MedicineLink asks it only on a warning card, where "allow all" and "this visit" are not offered, and a hold there needs a go-ahead. CLEARED changes nothing. It unlocks nothing: our own checks (consent per pharmacy, the file check, injection flags, limits) always run.
+- **If it is slow or down.** It waits 8 s at most, then says "Check unavailable right now". Search and hold work as usual.
+- **Its reply is data.** Each reply is checked against the shape we accept: verdict, matching address, length limits. Only Agent Customs' own short finding titles are shown, never the text it quotes from the inspected site. Anything that looks like an instruction is flagged in the trace and ignored.
+- **In AGENT mode** the trace shows "Another team: Agent Customs (montbaga.github.io)", exactly what was sent, and what came back.
 
 We looked for a reminder partner (for "Remind me before the hold ends"). No challenge entry
 offers reminders to other sites today, so there is none.
@@ -248,5 +249,5 @@ The challenge window opened on 11 November 2026. **Drug Check**, an earlier proj
 - **27 Dec:** scope locked to the one refill story; key settings moved to the hidden `judges.html`; a multi-provider router.
 - **29 Dec:** the hold flow from start to finish (ask to hold, confirm on the pharmacy's own site, the pharmacist's Requests screen, "Held for you until"); PINs and 24-hour deletion; a malicious test pharmacy with injection tests; SECURITY.md and DEPLOY.md. The real NAFDAC register snapshot replaced the sample register, and all demo contact details became clearly fictional.
 - **30 Dec:** the router's provider chain from live tests (Groq, Cloudflare Workers AI, OpenRouter free, paid only with credit); half the model tokens per search; a live model check.
-- **1 Jan (partners branch):** the trust check by Agent Customs (another team) before MedicineLink asks a pharmacy site it has not checked recently.
+- **1 Jan:** the site safety check by Agent Customs (another team): a "Site safety check" row on each result card, automatic for unknown pharmacy sites, and Agent Customs' assistant reachable through our `site_safety` agent.
 - **1 Jan:** 20 demo pharmacies in 4 places, each with its own agent network, chat assistant and pharmacist dashboard (Requests, Update stock with publish, My listing); place picker; first-visit guide and How it works; chat answers built from the pharmacy's own data, with a reply guard; a time limit on every model call. Later the same day: daily limits that protect the free allowance, "(demo)" after every pharmacy name, and a live Stage 1 check script (`npm run check:live`).

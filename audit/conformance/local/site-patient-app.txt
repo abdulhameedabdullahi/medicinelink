@@ -11,20 +11,18 @@ Page check:   the page asked "Confirm on the pharmacy's own site For safety, the
 Page check:   the page asked "View as: Pharmacist Opens a sample pharmacy's dashboard in Kano on its own site, in a new tab, with the demo PIN filled …".
 Page check:   the page asked "Choose your place and area Abuja (FCT) Kano Kaduna Lagos Area in Kano (optional) Anywhere in Kano Sabon Gari Nasarawa Ko…".
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
-Page check:   the page asked "AC Ask Agent Customs to check these pharmacy sites? montbaga.github.io — another team's site Before MedicineLink asks th…".
-Page check:   the check answered Allow to "AC Ask Agent Customs to check these phar…" (pressed "Allow for this visit").
-Page check:   model request 1 from coordinator (7 tools); the check's script answered: call website_show_results {"query":"Stage 1 check","results":[]}.
-Page check:   model request 2 from coordinator (7 tools); the check's script answered: its final text.
+Page check:   model request 1 from coordinator (8 tools); the check's script answered: call website_show_results {"query":"Stage 1 check","results":[]}.
+Page check:   model request 2 from coordinator (8 tools); the check's script answered: its final text.
 Page check: turn A ended: the page went quiet.
 Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
-Page check:   model request 3 from coordinator (7 tools); the check's script answered: call website_show_results {"query":"Stage 1 check","results":[]}.
-Page check:   model request 4 from coordinator (7 tools); the check's script answered: its final text.
+Page check:   model request 3 from coordinator (8 tools); the check's script answered: call website_show_results {"query":"Stage 1 check","results":[]}.
+Page check:   model request 4 from coordinator (8 tools); the check's script answered: its final text.
 Page check: turn B ended: the page went quiet.
 Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
-Page check:   model request 5 from coordinator (7 tools); the check's script answered: call nafdac_checker {"request":"Please ask your partner site for help."}.
+Page check:   model request 5 from coordinator (8 tools); the check's script answered: call nafdac_checker {"request":"Please ask your partner site for help."}.
 Page check:   the page asked "NC Ask NAFDAC Checker? http://localhost:8004 MedicineLink will ask the NAFDAC Checker to look up registration numbers: “…".
 Page check:   the check answered No to "NC Ask NAFDAC Checker? http://localhost:…" (pressed Escape).
-Page check:   model request 6 from coordinator (7 tools); the check's script answered: its final text.
+Page check:   model request 6 from coordinator (8 tools); the check's script answered: its final text.
 Page check: turn C ended: the page went quiet.
 Page check: the real request, visit 1 of up to 3.
 Page check:   the page asked "Agent trace LIVE Network You PH1 PH2 PH3 CHK No events yet. Start a search to see the agent trace.".
@@ -34,10 +32,8 @@ Page check:   the page asked "Confirm on the pharmacy's own site For safety, the
 Page check:   the page asked "View as: Pharmacist Opens a sample pharmacy's dashboard in Kano on its own site, in a new tab, with the demo PIN filled …".
 Page check:   the page asked "Choose your place and area Abuja (FCT) Kano Kaduna Lagos Area in Kano (optional) Anywhere in Kano Sabon Gari Nasarawa Ko…".
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check:   the page asked "AC Ask Agent Customs to check these pharmacy sites? montbaga.github.io — another team's site Before MedicineLink asks th…".
-Page check:   the check answered Allow to "AC Ask Agent Customs to check these phar…" (pressed "Allow for this visit").
 Page check: the real request's turn ended: the page went quiet.
-Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a model reply: "MedicineLink is very busy right now. Please try again in a few minutes."
+Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-120b.
 Conformance check, published files: http://localhost:8000/
 Read: http://localhost:8000/agent-manifest.json (200)
 Read: http://localhost:8000/links.json (200)
@@ -69,21 +65,20 @@ PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3
 PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
           No unresolved substitution or local file path.
 PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
-          1 agent: coordinator. 1 tool: website_show_results.
-          INFO: One agent. §6 asks for a two-agent network; Stage 1 accepts one.
+          2 agents: coordinator, site_safety. 1 tool: website_show_results.
 PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
           front_man "coordinator" is an agent in the network.
 PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
-          Agents with instructions: coordinator.
+          Agents with instructions: coordinator, site_safety.
 PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
-          Every tool is found: 0 agent calls, 0 coded tools, 0 toolbox tools, 6 partner networks, 6 named links, 0 MCP servers, 1 site action by name.
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 7 partner networks, 6 named links, 0 MCP servers, 1 site action by name.
           INFO: Lists site actions by name: website_show_results. The spec does not say how a network names a site action, so Stage 1 accepts these names.
 PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
-          Partners: pharmacy_1 → http://localhost:8012/al-hasan-pharmacy/pharmacy, pharmacy_2 → http://localhost:8012/fatimas-chemist/pharmacy, pharmacy_3 → http://localhost:8012/unity-pharmacy/pharmacy, pharmacy_4 → http://localhost:8012/tarauni-care-chemist/pharmacy, pharmacy_5 → http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy, nafdac_checker → http://localhost:8004/nafdac_checker.
+          Partners: pharmacy_1 → http://localhost:8012/al-hasan-pharmacy/pharmacy, pharmacy_2 → http://localhost:8012/fatimas-chemist/pharmacy, pharmacy_3 → http://localhost:8012/unity-pharmacy/pharmacy, pharmacy_4 → http://localhost:8012/tarauni-care-chemist/pharmacy, pharmacy_5 → http://localhost:8012/gyadi-gyadi-family-pharmacy/pharmacy, nafdac_checker → http://localhost:8004/nafdac_checker, https://montbaga.github.io/agent-customs/agent_customs.
 PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
           site actions named by agents: website_show_results; site actions in the manifest's actions.agentTools: show_results.
 PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
-          Named fields only. coordinator to_downstream: hold_first_name, hold_whatsapp; coordinator to_upstream: none.
+          Named fields only. coordinator to_downstream: hold_first_name, hold_whatsapp; coordinator to_upstream: none; site_safety to_downstream: none; site_safety to_upstream: none.
 PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
           No coded tools.
 PASS    F1 files.secrets: No API key in the public files (§4)
