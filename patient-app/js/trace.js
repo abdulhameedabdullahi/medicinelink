@@ -108,7 +108,7 @@ function buildBody(entry) {
     case 'search-start':  return `query: "${esc(entry.query)}"`;
     case 'consent-prompt': return `${esc(entry.origin)} — ${esc(entry.purpose)}`;
     case 'consent-granted': return `${esc(entry.origin)} (${entry.scope})`;
-    case 'consent-denied': return `${esc(entry.origin)}`;
+    case 'consent-denied': return `${esc(entry.origin)}${entry.purpose ? ` — ${esc(entry.purpose)}` : ''}`;
     case 'load-network':  return `${esc(entry.origin)} / ${esc(entry.name)}`;
     case 'network-loaded': return `${esc(entry.origin)} / ${esc(entry.name)} — ${entry.agentCount ?? '?'} agents`;
     case 'network-error': return `${esc(entry.origin)} / ${esc(entry.name)}: ${esc(entry.error)}`;
@@ -119,6 +119,12 @@ function buildBody(entry) {
     case 'tool':          return `${esc(entry.origin)} · ${esc(entry.agent)} ran`;
     case 'tool-error':    return `${esc(entry.origin)} · ${esc(entry.agent)} failed`;
     case 'injection-flag': return `Flagged: ${esc(entry.origin)} — ${esc(entry.purpose)}`;
+    // Another team's agent site (the trust check): its name and site, then what happened.
+    case 'partner-call':
+    case 'partner-result':
+    case 'partner-flag':
+    case 'partner-skip':
+      return `<span class="trace-partner">Another team: ${esc(entry.origin)}</span> — ${esc(entry.purpose)}`;
     default:
       if (entry.purpose || entry.origin) return `${esc(entry.origin || '')}${entry.purpose ? ` — ${esc(entry.purpose)}` : ''}${entry.error ? `: ${esc(entry.error)}` : ''}`;
       return esc(JSON.stringify({ ...entry, ts: undefined, offset: undefined }));
@@ -127,6 +133,8 @@ function buildBody(entry) {
 
 function typeToClass(type) {
   if (type.includes('error') || type.includes('injection') || type.includes('mismatch')) return 'type-error';
+  if (type === 'partner-flag') return 'type-error';
+  if (type.startsWith('partner')) return 'type-partner';
   if (type.startsWith('hold')) return 'type-consent';
   if (type.includes('consent')) return 'type-consent';
   if (type.includes('load') || type.includes('network')) return 'type-load';

@@ -162,6 +162,11 @@
 .type-consent { color: var(--a-violet, #8B7CFF) !important; }
 .type-load { color: var(--a-mint, #3EE6A8) !important; }
 .type-call { color: var(--a-lime, #B8F84A) !important; }
+.type-partner { color: var(--a-amber, #FFC65C) !important; }
+/* Another team's agent site in the trace: named, so it stands out from our own calls. */
+.trace-partner { color: var(--a-amber, #FFC65C); font-weight: 600; }
+/* A result the trust check denied entry to: no hold. */
+.trust-note { margin: var(--s-2) 0 0; color: var(--err-fg); }
 
 .trace-empty-msg { text-align: center; padding: var(--s-8) var(--s-4); font-size: var(--fs-small); color: var(--a-text-2, #A3AED6); }
 
@@ -366,3 +371,8 @@ html, body { overflow-x: hidden; }
 @media (min-width: 720px) { .two-col { grid-template-columns: 1fr 1fr; } }
 .rules li, .two-col li { margin-bottom: 6px; }
 .viewas-opt--on { background: var(--ink); color: #fff; }
+
+/* The consent card's "allow all pharmacies" button is hidden on a non-pharmacy card. */
+#btn-allow-all[hidden] { display: none; }
+/* A partner row in the trace wraps, so its verdict is never cut off. */
+.trace-body:has(.trace-partner) { white-space: normal; }

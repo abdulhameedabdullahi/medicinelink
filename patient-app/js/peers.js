@@ -22,7 +22,7 @@ export async function loadPeers() {
     const saved = savedChoice();
     choice = saved && placeById(dir, saved.place) ? saved : { place: 'kano', area: '' };
     refill(dir);
-    return { peers, holdsApi: config.holds_api, places: dir };
+    return { peers, holdsApi: config.holds_api, trustCheck: config.trust_check || null, places: dir };
   })();
   return cache;
 }

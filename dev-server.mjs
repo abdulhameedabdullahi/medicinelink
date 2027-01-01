@@ -79,7 +79,11 @@ function corsHeaders() {
 const WORKER_PORT = Number(process.env.WORKER_PORT || 8787);
 const WORKER_LOCAL = `http://localhost:${WORKER_PORT}`;
 const MODEL_LOCAL = (process.env.ROUTER_LOCAL || WORKER_LOCAL).replace(/\/$/, '');
+// TRUST_PARTNER_LOCAL=http://localhost:8798: tests serve a stand-in for Agent Customs there
+// (tests/fixtures/fake-customs), because the real one refuses to inspect local addresses.
+const TRUST_LOCAL = process.env.TRUST_PARTNER_LOCAL || '';
 const LIVE_TO_LOCAL = [
+  ...(TRUST_LOCAL ? [['https://montbaga.github.io', TRUST_LOCAL]] : []),
   ['https://medicinelink.netlify.app', 'http://localhost:8000'],
   ...HOSTS.map((h) => [h.live, `http://localhost:${h.port}`]),
   ['https://ml-checker.netlify.app', 'http://localhost:8004'],
@@ -113,7 +117,8 @@ const CSP = [
   // `https:` lets judges.html reach the custom OpenAI-compatible base URL a judge types;
   // patient-app/netlify.toml allows the same. The key still goes only to that URL.
   `connect-src 'self' https: ${LOCAL_ORIGINS} ${new URL(MODEL_LOCAL).origin}`,
-  `frame-src 'self' ${LOCAL_ORIGINS}`,
+  // Agent Customs' action bridge (the trust check), or its local stand-in in tests.
+  `frame-src 'self' ${LOCAL_ORIGINS} ${TRUST_LOCAL || 'https://montbaga.github.io'}`,
 ].join('; ');
 
 function baseHeaders() {

@@ -55,6 +55,14 @@ const initials = (name) => String(name).replace(/\(demo\)/i, '').split(/\s+/).fi
 export async function requestConsent(info) {
   const { peers } = await loadPeers();
   const peer = peers.find((p) => p.slot === info.peerLabel) || null;
+  // Another team's trust check may have denied this pharmacy entry: then it is not asked.
+  if (peer?.pharmacy && trustGate) {
+    const t = await trustGate(peer);
+    if (t?.status === 'denied') {
+      addTrace({ type: 'consent-denied', origin: peer.label, purpose: 'not asked: the trust check denied entry to this site' });
+      return false;
+    }
+  }
   const key = peer ? (peer.pharmacy ? peer.base : peer.origin) : info.peerOrigin;
   const name = peer?.label || info.peerLabel || info.peerOrigin;
   const where = peer?.pharmacy ? peer.base : (peer?.origin || info.peerOrigin);
@@ -108,6 +116,33 @@ export async function requestConsent(info) {
   } else {
     addTrace({ type: 'consent-granted', origin: name, scope: 'once' });
   }
+  return true;
+}
+
+let trustGate = null;
+/** fn(peer) → the trust check's result for that pharmacy (trust-check.js), awaited before its card. */
+export function setTrustGate(fn) { trustGate = fn; }
+
+/**
+ * The same card for a partner that is not a pharmacy (the trust check): who, where, and
+ * exactly what is sent. Remembered for this visit when the visitor allows it for the visit.
+ */
+export async function askPartnerConsent({ key, title, where, purpose, avatar }) {
+  if (remembered.get(key) === 'session') { addTrace({ type: 'consent-granted', origin: where, scope: 'this visit (remembered)' }); return true; }
+  if (remembered.get(key) === 'denied') { addTrace({ type: 'consent-denied', origin: where }); return false; }
+  addTrace({ type: 'consent-prompt', origin: where, purpose: title });
+  titleEl.textContent = title;
+  originEl.textContent = where;
+  if (avatarEl) avatarEl.textContent = avatar || 'P';
+  purposeEl.textContent = purpose;
+  if (allBtn) allBtn.hidden = true;
+  lastFocus = document.activeElement;
+  overlayEl.classList.remove('hidden');
+  overlayEl.querySelector('.btn')?.focus();
+  const decision = await new Promise((res) => { resolveConsent = res; });
+  if (decision === 'denied') { remembered.set(key, 'denied'); addTrace({ type: 'consent-denied', origin: where }); return false; }
+  if (decision === 'session') remembered.set(key, 'session');
+  addTrace({ type: 'consent-granted', origin: where, scope: decision === 'session' ? 'this visit' : 'once' });
   return true;
 }
 

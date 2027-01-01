@@ -11,6 +11,8 @@ Page check:   the page asked "Confirm on the pharmacy's own site For safety, the
 Page check:   the page asked "View as: Pharmacist Opens a sample pharmacy's dashboard in Kano on its own site, in a new tab, with the demo PIN filled …".
 Page check:   the page asked "Choose your place and area Abuja (FCT) Kano Kaduna Lagos Area in Kano (optional) Anywhere in Kano Sabon Gari Nasarawa Ko…".
 Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   the page asked "AC Ask Agent Customs to check these pharmacy sites? montbaga.github.io — another team's site Before MedicineLink asks th…".
+Page check:   the check answered Allow to "AC Ask Agent Customs to check these phar…" (pressed "Allow for this visit").
 Page check:   model request 1 from coordinator (7 tools); the check's script answered: call website_show_results {"query":"Stage 1 check","results":[]}.
 Page check:   model request 2 from coordinator (7 tools); the check's script answered: its final text.
 Page check: turn A ended: the page went quiet.
@@ -32,8 +34,10 @@ Page check:   the page asked "Confirm on the pharmacy's own site For safety, the
 Page check:   the page asked "View as: Pharmacist Opens a sample pharmacy's dashboard in Kano on its own site, in a new tab, with the demo PIN filled …".
 Page check:   the page asked "Choose your place and area Abuja (FCT) Kano Kaduna Lagos Area in Kano (optional) Anywhere in Kano Sabon Gari Nasarawa Ko…".
 Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check:   the page asked "AC Ask Agent Customs to check these pharmacy sites? montbaga.github.io — another team's site Before MedicineLink asks th…".
+Page check:   the check answered Allow to "AC Ask Agent Customs to check these phar…" (pressed "Allow for this visit").
 Page check: the real request's turn ended: the page went quiet.
-Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-120b.
+Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a model reply: "MedicineLink is very busy right now. Please try again in a few minutes."
 Conformance check, published files: http://localhost:8000/
 Read: http://localhost:8000/agent-manifest.json (200)
 Read: http://localhost:8000/links.json (200)
@@ -53,7 +57,7 @@ WARN    M4 manifest.router: The manifest names a default or BYOK LLM router (§3
           PASS: BYOK router: https://openrouter.ai/api/v1.
           The default router, "http://localhost:8000/api/v1", is on the visitor's own computer. Most visitors don't run a model server, so they need their own key, at the byok_router or at the router of the key's provider (§1.2, §4).
 PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
-          allowed_peers lists 5 partner origins.
+          allowed_peers lists 6 partner origins.
 PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
           http://localhost:8000/links.json is public JSON.
 PASS    N1 network.read: The network file is public (§3.3)

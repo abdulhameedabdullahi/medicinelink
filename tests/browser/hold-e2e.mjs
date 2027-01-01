@@ -148,7 +148,9 @@ async function run(width) {
   await page.waitForFunction(() => !document.querySelector('#btn-search').disabled, null, { timeout: 60_000 });
   const cards = page.locator('.result-card:not(.result-card--skeleton)');
   ok(/Asked 5 pharmacies in Kano/.test(await page.locator('#results-subline').textContent()), '"Asked 5 pharmacies in Kano"');
-  const pharmacyCards = consentsSeen.filter((c) => !/NAFDAC/.test(c));
+  // The trust check's card (another team's site, tests/browser/trust-e2e.mjs) comes first.
+  ok(/^Ask Agent Customs to check these pharmacy sites\? montbaga\.github\.io — another team's site/.test(consentsSeen[0] || ''), 'the trust check by another team is asked first, naming its site');
+  const pharmacyCards = consentsSeen.filter((c) => !/NAFDAC|Agent Customs/.test(c));
   ok(pharmacyCards.length === 5 && pharmacyCards.every((c) => /^Ask .+\? https?:\/\/[^/]+\/[a-z0-9-]+\/$/.test(c)), `consent asked per pharmacy, with its own address (${pharmacyCards[0]})`);
   ok((await cards.count()) === 5, 'five rows, one per pharmacy asked');
   const badges = await cards.locator('.stock-badge').allTextContents();

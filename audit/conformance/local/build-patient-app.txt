@@ -16,6 +16,7 @@ WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kano.netlify.app, b
 WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kaduna.netlify.app, but no agent calls a network or MCP server there.
 WARNING: Manifest: allowed_peers lists https://ml-pharmacies-lagos.netlify.app, but no agent calls a network or MCP server there.
 WARNING: Manifest: allowed_peers lists https://ml-checker.netlify.app, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://montbaga.github.io, but no agent calls a network or MCP server there.
 OK: these files are up to date:
   - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\medicinelink.network.json
   - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\agent-mcp.json

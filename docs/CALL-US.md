@@ -147,6 +147,14 @@ For a pharmacy:
   about 8 seconds, with a fallback, so your own job works if we are slow or down.
 - **Uptime.** The sites stay live until at least 19 January 2027.
 
+## Who we call
+
+MedicineLink calls one other team's site: **Agent Customs**
+(https://montbaga.github.io/agent-customs/). It uses Agent Customs' shared read
+`inspect_agent_network` to check a pharmacy site before asking it. We send only the
+pharmacy's public network URL, after the visitor agrees. See "Partners: who we call" in the
+README and section 4b of `docs/SECURITY.md`.
+
 ## Call you back?
 
 If your network helps the same person (someone finding a medicine and getting it held),

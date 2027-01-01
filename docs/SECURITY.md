@@ -42,6 +42,20 @@ A pharmacy's reply could contain text written to trick an AI model. For example:
 - `tests/injection.test.mjs` proves that the fooled model's "plenty" becomes "Not today" (taken from the file), that the text is flagged, and that no key is produced.
 - `node tests/browser/hold-e2e.mjs --evil` proves the same in a real browser, end to end.
 
+## 4b. A second opinion from another team: Agent Customs
+
+Before MedicineLink asks a pharmacy site it has not checked in 24 hours, it can ask Agent
+Customs (https://montbaga.github.io/agent-customs/, another challenge team) to inspect
+that site's public agent network. The rules:
+
+- **Consent first.** One card names Agent Customs, its site, and the exact addresses sent. "Don't allow" means no call at all.
+- **Least data.** Only the pharmacies' public network URLs are sent, as `{ url }`, with empty `slyData`. Never the search, a name, a phone number, a medicine or a hold id. `tests/trust-check.test.mjs` and `tests/browser/trust-e2e.mjs` check every call's arguments.
+- **No model, no key.** It is Agent Customs' rule-based shared read, called through its action bridge in a hidden frame on its own origin. Nothing goes through our router, and no key is involved.
+- **An extra signal, never a bypass.** `DENIED` stops MedicineLink from asking that pharmacy, and from a hold there, in this search. No verdict can skip consent, the file check, the injection flags or the limits.
+- **Treated as data.** `checkReply` in `patient-app/js/trust-check.js` accepts only the verdicts `CLEARED`, `HOLD` and `DENIED`, for the same address we asked about, within length limits. Anything else is ignored. A reply with instruction-like text is flagged as `injection-flag` in the trace and ignored.
+- **Bounded.** Each verdict is waited for 8 s at most, with one request at a time through one hidden frame, closed after 30 s. Slow, down or refusing: search and hold go on, and the trace says why.
+- **Declared.** `https://montbaga.github.io` is in `allowed_peers` and in `peer_policy.partners` (mode stays `closed`), and in the page's CSP `frame-src` (for the bridge frame only).
+
 ## 5. Limits on calls and time
 
 The agent runtime enforces these limits on every search. MedicineLink does not change them.

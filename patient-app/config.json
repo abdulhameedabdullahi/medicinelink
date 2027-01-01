@@ -1,4 +1,15 @@
 {
   "holds_api": "https://ml-router.medicinelink.workers.dev/api",
-  "note": "The MedicineLink hold service (status reads only, by request id). The local dev server serves it at http://localhost:8787/api."
+  "note": "The MedicineLink hold service (status reads only, by request id). The local dev server serves it at http://localhost:8787/api.",
+  "trust_check": {
+    "name": "Agent Customs",
+    "team": "Agent Customs (another Open Agentic Web Challenge team)",
+    "site": "https://montbaga.github.io/agent-customs/",
+    "origin": "https://montbaga.github.io",
+    "network": "https://montbaga.github.io/agent-customs/agent_customs",
+    "bridge": "https://montbaga.github.io/agent-customs/bridge/action-bridge.html",
+    "action": "inspect_agent_network",
+    "timeout_ms": 8000,
+    "note": "Before MedicineLink asks a pharmacy site it has not checked in 24 hours, Agent Customs inspects that site's public agent network. Only the public network URL is sent. Rule-based shared read: no model, no router budget. An extra signal, never a bypass (js/trust-check.js)."
+  }
 }

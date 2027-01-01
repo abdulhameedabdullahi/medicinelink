@@ -6,6 +6,16 @@ deployed: the links point at the live addresses.
 Link used in every message:
 https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
 
+## Teams we now call
+
+### Agent Customs (https://montbaga.github.io/agent-customs/)
+
+Where: their Devpost entry page, or the challenge forum.
+
+> Hi, MedicineLink here (a medicine finder for Nigeria: find who has a medicine in stock, then ask the pharmacy to hold it). Thank you for sharing `inspect_agent_network` with every site. We now call it, after the visitor agrees, before our patient agent asks a pharmacy site it hasn't checked in 24 hours. We send only that pharmacy's public network URL, with nothing about the visitor. If the verdict is DENIED, we don't ask that pharmacy. We wait at most 8 s, and search still works if you're busy.
+>
+> Would you call us back? Our NAFDAC register checker is a read shared with every site: `https://ml-checker.netlify.app/nafdac_checker`. It says whether a medicine is on Nigeria's NAFDAC public register (snapshot 16 July 2026) and gives no medical advice. It may be a useful test network for your inspector, too. Details: https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
+
 ## Teams that would benefit
 
 ### RecallDesk (https://recalldesk-webin.pages.dev/)

@@ -1,7 +1,8 @@
 import { addTrace, clearTrace, initTrace, openTrace, setLive } from './trace.js';
 import { renderResults, renderLoading, renderEmpty, renderError, renderNotice, applySort, renderParsedChips, renderResultsHeading, setRegisterMeta, setSearchContext, escapeHtml } from './results.js';
 import { REGISTER_LIMIT } from '../brand/register-wording.js';
-import { initConsent, grantedKeys, startSearchConsent } from './consent.js';
+import { initConsent, grantedKeys, startSearchConsent, setTrustGate, askPartnerConsent } from './consent.js';
+import { createTrustCheck } from './trust-check.js';
 import { BUSY_MESSAGE } from '../brand/quiet-chat.js';
 import { verifyRows, findInjection } from './verify.js';
 
@@ -26,6 +27,36 @@ let busy = false;
 const flaggedHosts = new Set(); // pharmacies whose reply carried instruction-like text
 
 const peersReady = loadPeers().catch((err) => { console.error('links.json', err); return { peers: [], holdsApi: '' }; });
+
+// Another team's trust check (Agent Customs), before MedicineLink asks a pharmacy site it
+// has not checked recently. See trust-check.js: an extra signal, never a bypass.
+const trustReady = peersReady.then(async ({ trustCheck }) => {
+  if (!trustCheck) return null;
+  const { ActionBridgeClient } = await import('../runtime/action-transport.js');
+  const trust = createTrustCheck({ config: trustCheck, askConsent: askPartnerConsent, Client: ActionBridgeClient, trace: addTrace });
+  setTrustGate((peer) => trust.verdictFor(peer));
+  trust.onLateDenied(() => markDeniedCards());
+  return trust;
+}).catch((err) => { console.error('trust check', err); return null; });
+
+/** No hold at a pharmacy the trust check denied entry to, even if it answered first. */
+async function markDeniedCards() {
+  const trust = await trustReady;
+  if (!trust) return;
+  const { peers } = await peersReady;
+  for (const card of document.querySelectorAll('.result-card')) {
+    const name = (card.querySelector('.card-name')?.textContent || '').replace(/\s*\(demo\)\s*$/, '').trim();
+    const peer = peers.find((p) => p.pharmacy && p.label === name);
+    if (!peer || !trust.isDenied(peer.url)) continue;
+    card.querySelectorAll('.btn-hold').forEach((b) => { b.disabled = true; });
+    if (!card.querySelector('.trust-note')) {
+      const note = document.createElement('p');
+      note.className = 'trust-note caption';
+      note.textContent = 'Not asked: a safety check flagged this pharmacy\'s site.';
+      card.append(note);
+    }
+  }
+}
 
 // ── Published files: the facts a row may show ─────────────────────────────────
 
@@ -120,6 +151,7 @@ async function showResults({ query, results: raw }) {
   const found = currentRows.filter((r) => r.availability === 'plenty' || r.availability === 'few').length;
   renderParsedChips({ medicine_name: query }, parsedChipsEl);
   renderResults(currentRows, resultsBody);
+  markDeniedCards();
   renderResultsHeading(found, currentRows.length, headingEl, sublineEl);
   resultsSection.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   if (disclaimerEl) {
@@ -213,6 +245,8 @@ async function handleSearch(event) {
   if (headingEl) headingEl.textContent = `Asking ${asked} pharmacies in ${place?.name || 'your place'}…`;
   startSearchConsent();
   addTrace({ type: 'search-start', query });
+  // One card for the trust check, before any pharmacy is asked; the checks then run alongside.
+  await (await trustReady)?.start(peers.filter((p) => p.pharmacy));
 
   try {
     const engine = window.__nsweb?.engine;
@@ -230,10 +264,12 @@ async function handleSearch(event) {
     if (!currentRows.length && text.includes(BUSY_MESSAGE)) {
       renderNotice(resultsBody, BUSY_MESSAGE);
       if (headingEl) headingEl.textContent = '';
+      if (sublineEl) sublineEl.textContent = '';
     } else if (!currentRows.length && /pharmacist or doctor/i.test(text)) {
       // A question MedicineLink must not answer (doses, alternatives): say so plainly.
       renderNotice(resultsBody, 'MedicineLink can only show what pharmacies stock. It cannot advise on doses or alternatives — please ask a pharmacist or doctor.');
-      if (headingEl) headingEl.textContent = '';
+      if (headingEl) headingEl.textContent = 'Ask a pharmacist or doctor';
+      if (sublineEl) sublineEl.textContent = ''; // no pharmacy was asked about this
     } else if (!currentRows.length) {
       renderEmpty(resultsBody);
       if (headingEl) headingEl.textContent = 'No pharmacy has it today';

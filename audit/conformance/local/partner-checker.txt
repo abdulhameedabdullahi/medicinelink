@@ -12,10 +12,11 @@ Read: http://localhost:8004/bridge/bridge-actions.js (200)
 
 What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
 Its bridge loads http://localhost:8004/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
-Its front agent's instructions start: "You check NAFDAC numbers against this site's register snapshot."
+Its front agent's instructions start: "You check NAFDAC numbers against this site's register snapshot, and find products in it by name."
 It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
   - checker_desk (front agent): model openai/gpt-4o-mini, max_steps 4
       website action check_registrations, if the partner's bridge shares it with this site
+      website action find_product, if the partner's bridge shares it with this site
   links.json: none
 
 Add to this site:

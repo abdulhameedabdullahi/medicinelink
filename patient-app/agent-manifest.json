@@ -29,12 +29,13 @@
     "https://ml-pharmacies-kano.netlify.app",
     "https://ml-pharmacies-kaduna.netlify.app",
     "https://ml-pharmacies-lagos.netlify.app",
-    "https://ml-checker.netlify.app"
+    "https://ml-checker.netlify.app",
+    "https://montbaga.github.io"
   ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls the five MedicineLink demo pharmacies in the visitor's chosen place (each at its own base path on its place's hosting site) and the NAFDAC checker, each after the visitor agrees.",
+    "note": "Calls the five MedicineLink demo pharmacies in the visitor's chosen place (each at its own base path on its place's hosting site) and the NAFDAC checker, each after the visitor agrees. Before asking a pharmacy site it has not checked in 24 hours, it asks Agent Customs (another team) to inspect that site's public agent network, after the visitor agrees; only the site's public network URL is sent.",
     "partners": [
       {
         "origin": "https://ml-pharmacies-abuja.netlify.app",
@@ -60,6 +61,12 @@
         "origin": "https://ml-checker.netlify.app",
         "name": "NAFDAC Checker",
         "description": "Looks up NAFDAC registration numbers in a snapshot of the public register (16 Jul 2026)."
+      },
+      {
+        "origin": "https://montbaga.github.io",
+        "name": "Agent Customs",
+        "network": "https://montbaga.github.io/agent-customs/agent_customs",
+        "description": "Another team's site. Its shared read inspect_agent_network checks a pharmacy site's public agent network (conformance, hidden or harmful instructions, reachable sites) before MedicineLink asks it. Called through its action bridge with only the public network URL; rule-based, no model. DENIED: that pharmacy is not asked. Our own checks always apply."
       }
     ]
   },
