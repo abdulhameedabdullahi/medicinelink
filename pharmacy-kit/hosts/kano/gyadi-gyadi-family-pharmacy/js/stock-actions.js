@@ -268,6 +268,8 @@ export function readActions(base, policy = {}) {
       name: 'get_stock',
       description: 'Stock and price of one medicine at this pharmacy (spelling mistakes are matched). Sample data.',
       effect: 'read',
+      // Each read is a few small files, and at most two 2.5 s worker calls.
+      timeoutMs: 8000,
       ...policy,
       inputSchema: {
         type: 'object',
@@ -285,6 +287,8 @@ export function readActions(base, policy = {}) {
       name: 'stock_summary',
       description: 'How many medicines this pharmacy lists, how many are in stock, few left or out, by category, and when the list was updated.',
       effect: 'read',
+      // Each read is a few small files, and at most two 2.5 s worker calls.
+      timeoutMs: 8000,
       ...policy,
       inputSchema: { type: 'object', additionalProperties: false, properties: {} },
       execute: async () => stockSummary(await stock(), await profile()),
@@ -293,6 +297,8 @@ export function readActions(base, policy = {}) {
       name: 'get_store_info',
       description: "This pharmacy's address, opening hours, phone and WhatsApp.",
       effect: 'read',
+      // Each read is a few small files, and at most two 2.5 s worker calls.
+      timeoutMs: 8000,
       ...policy,
       inputSchema: { type: 'object', additionalProperties: false, properties: {} },
       execute: async () => {

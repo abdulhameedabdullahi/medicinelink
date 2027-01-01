@@ -12,7 +12,9 @@
 //   estimated daily spend cap is reached. Any network error, timeout or non-2xx answer
 //   moves on to the next provider.
 // - When none is available (or this visitor's hourly limit is reached), the visitor gets
-//   HTTP 200 with an ordinary assistant message: BUSY_MESSAGE.
+//   HTTP 200 with an ordinary assistant message: BUSY_MESSAGE. The daily limits
+//   (src/limits.js: per visitor, and a reserve kept for visitors new today) answer the
+//   same way, with their own plain message. IP addresses are only ever stored hashed.
 // - A visitor's own key never reaches this worker: requests carrying Authorization,
 //   x-api-key or api-key are refused unread, and CORS never allows those headers.
 
@@ -20,6 +22,8 @@ import { BUSY_MESSAGE, PROVIDERS } from './providers.js';
 import { callWorkersAi } from './workers-ai.js';
 import { handleHolds, isHoldPath } from './holds.js';
 import { PHARMACIES } from './pharmacies.gen.js';
+import { checkDailyLimits, freeAllowance, hashIp, LIMIT_MESSAGES, recordRequest } from './limits.js';
+import { makeCounters, safeCounters } from './counters.js';
 
 // MedicineLink's own sites: the patient app, the checker, AgentLens, and the four
 // pharmacy hosting sites (pharmacies.gen.js), live and local.
@@ -77,18 +81,6 @@ function corsHeaders(origin) {
   };
 }
 
-async function kvNumber(env, key) {
-  const raw = await env.RL_KV.get(key);
-  const n = raw ? Number(raw) : 0;
-  return Number.isFinite(n) ? n : 0;
-}
-
-async function kvAdd(env, key, amount, ttl) {
-  const next = (await kvNumber(env, key)) + amount;
-  await env.RL_KV.put(key, String(next), { expirationTtl: ttl });
-  return next;
-}
-
 /** The provider list with this deployment's variables applied. */
 function providerConfig(env) {
   return PROVIDERS.map((p) => ({
@@ -101,9 +93,9 @@ function providerConfig(env) {
 }
 
 /** Why a provider cannot take a request today, or null when it can. */
-async function unavailableReason(env, p, day) {
+async function unavailableReason(env, counters, p, day) {
   if (p.kind === 'workers-ai' ? !env?.[p.binding]?.run : !env?.[p.secret]) return 'no-secret';
-  const used = await kvNumber(env, `prov:${p.id}:req:${day}`);
+  const used = await counters.get(`prov:${p.id}:req:${day}`);
   if (used >= p.dailyRequests) return 'request-cap';
   if (p.usdPerRequest > 0 && (used + 1) * p.usdPerRequest > p.dailyUsd) return 'spend-cap';
   if (p.needsCredit && !(await hasCredit(env, p))) return 'no-credit';
@@ -125,17 +117,17 @@ async function hasCredit(env, p) {
   return yes;
 }
 
-/** An ordinary assistant reply with BUSY_MESSAGE, streamed or not, as the request asked. */
-function busyResponse(origin, stream, reason) {
+/** An ordinary assistant reply with BUSY_MESSAGE (or another plain message), streamed or not. */
+function busyResponse(origin, stream, reason, message = BUSY_MESSAGE) {
   const base = { id: 'ml-busy', created: Math.floor(Date.now() / 1000), model: 'medicinelink' };
   const headers = { ...corsHeaders(origin), 'X-Nsdeploy-LLM-Route': 'publisher-funded', 'X-ML-Busy': reason };
   if (stream) {
-    const chunk = { ...base, object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant', content: BUSY_MESSAGE }, finish_reason: 'stop' }] };
+    const chunk = { ...base, object: 'chat.completion.chunk', choices: [{ index: 0, delta: { role: 'assistant', content: message }, finish_reason: 'stop' }] };
     return new Response(`data: ${JSON.stringify(chunk)}\n\ndata: [DONE]\n\n`, {
       status: 200, headers: { ...headers, 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' },
     });
   }
-  const body = { ...base, object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: BUSY_MESSAGE }, finish_reason: 'stop' }] };
+  const body = { ...base, object: 'chat.completion', choices: [{ index: 0, message: { role: 'assistant', content: message }, finish_reason: 'stop' }] };
   return new Response(JSON.stringify(body), { status: 200, headers: { ...headers, 'Content-Type': 'application/json' } });
 }
 
@@ -215,13 +207,17 @@ export default {
 
     const now = Date.now();
     const day = daySlot(now);
-    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-    const ipKey = `rate:${ip}:${hourSlot(now)}`;
-    if ((await kvNumber(env, ipKey)) >= num(env, 'IP_REQUESTS_PER_HOUR', DEFAULTS.IP_REQUESTS_PER_HOUR)) {
+    const ipHash = await hashIp(request.headers.get('CF-Connecting-IP'), env, day);
+    const counters = safeCounters(makeCounters(env, now));
+    const ipKey = `rate:${ipHash}:${hourSlot(now)}`;
+    if ((await counters.get(ipKey)) >= num(env, 'IP_REQUESTS_PER_HOUR', DEFAULTS.IP_REQUESTS_PER_HOUR)) {
       return busyResponse(origin, stream, 'ip-limit');
     }
+    const providers = providerConfig(env);
+    const daily = await checkDailyLimits(env, counters, { ipHash, day, allowance: freeAllowance(env, providers) });
+    if (!daily.ok) return busyResponse(origin, stream, daily.reason, LIMIT_MESSAGES[daily.reason]);
+    await Promise.all([recordRequest(counters, { ipHash, day, reserve: daily.reserve }), counters.add(ipKey, 1, 3600)]);
     const waitUntil = (p) => (ctx?.waitUntil ? ctx.waitUntil(p) : p);
-    waitUntil(kvAdd(env, ipKey, 1, 3600));
 
     const timeoutMs = num(env, 'UPSTREAM_TIMEOUT_MS', DEFAULTS.UPSTREAM_TIMEOUT_MS);
     const maxWaitMs = num(env, 'RETRY_MAX_WAIT_MS', DEFAULTS.RETRY_MAX_WAIT_MS);
@@ -245,7 +241,7 @@ export default {
       return null;
     };
     const answer = (p, res) => {
-      waitUntil(kvAdd(env, `prov:${p.id}:req:${day}`, 1, 2 * 86400));
+      waitUntil(counters.add(`prov:${p.id}:req:${day}`, 1, 2 * 86400));
       const headers = new Headers(corsHeaders(origin));
       for (const h of RETURNED_HEADERS) if (res.headers.get(h)) headers.set(h, res.headers.get(h));
       headers.set('X-Nsdeploy-LLM-Route', 'publisher-funded');
@@ -253,8 +249,8 @@ export default {
     };
 
     // First pass: each provider in order, moving on at once from any failure.
-    for (const p of providerConfig(env)) {
-      if (await unavailableReason(env, p, day)) continue;
+    for (const p of providers) {
+      if (await unavailableReason(env, counters, p, day)) continue;
       const res = await attempt(p);
       if (res) return answer(p, res);
     }

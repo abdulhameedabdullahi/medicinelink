@@ -141,4 +141,6 @@ export function dressPopup(base) {
     head.querySelector('h1').textContent = `${p.name} — confirm your hold request`;
   }).catch(() => { head.querySelector('h1').textContent = 'Confirm your hold request'; });
   document.body.prepend(head);
+  // "(demo)" after the pharmacy's name here too, as on its own pages.
+  import(new URL('brand/demo-label.js', base).href).catch(() => {});
 }

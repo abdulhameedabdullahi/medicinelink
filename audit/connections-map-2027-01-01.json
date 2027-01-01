@@ -1,0 +1,895 @@
+{
+ "updated_at": "2026-12-30",
+ "references": {
+  "1306595": {
+   "callers": [
+    "1332817",
+    "1345695",
+    "1348212",
+    "1352705",
+    "1355246",
+    "1357818",
+    "1358638",
+    "1362366",
+    "1365617",
+    "1365807",
+    "1367595",
+    "1370047"
+   ],
+   "teams": 12
+  },
+  "1308627": {
+   "callers": [
+    "1319988",
+    "1333106",
+    "1333772",
+    "1341052",
+    "1352413",
+    "1357776",
+    "1367595",
+    "1369319",
+    "1371717"
+   ],
+   "teams": 9
+  },
+  "1313332": {
+   "callers": [
+    "1326114"
+   ],
+   "teams": 1
+  },
+  "1313504": {
+   "callers": [
+    "1326114"
+   ],
+   "teams": 1
+  },
+  "1313914": {
+   "callers": [
+    "1326114"
+   ],
+   "teams": 1
+  },
+  "1315012": {
+   "callers": [
+    "1317058",
+    "1326114"
+   ],
+   "teams": 2
+  },
+  "1319988": {
+   "callers": [
+    "1326114",
+    "1352413"
+   ],
+   "teams": 2
+  },
+  "1321015": {
+   "callers": [
+    "1322086",
+    "1328705",
+    "1367110",
+    "1371287"
+   ],
+   "teams": 4
+  },
+  "1323026": {
+   "callers": [
+    "1326114",
+    "1361172",
+    "1368786"
+   ],
+   "teams": 3
+  },
+  "1325284": {
+   "callers": [
+    "1344309",
+    "1347601",
+    "1354015",
+    "1356855",
+    "1364240"
+   ],
+   "teams": 5
+  },
+  "1327521": {
+   "callers": [
+    "1326114",
+    "1352705",
+    "1362367"
+   ],
+   "teams": 3
+  },
+  "1328133": {
+   "callers": [
+    "1364261"
+   ],
+   "teams": 1
+  },
+  "1330759": {
+   "callers": [
+    "1326114"
+   ],
+   "teams": 1
+  },
+  "1333200": {
+   "callers": [
+    "1344843",
+    "1347209"
+   ],
+   "teams": 2
+  },
+  "1335237": {
+   "callers": [
+    "1312221",
+    "1321015",
+    "1322086",
+    "1325284",
+    "1328705",
+    "1346738",
+    "1348212",
+    "1350321",
+    "1359840",
+    "1366865",
+    "1367110"
+   ],
+   "teams": 11
+  },
+  "1336893": {
+   "callers": [
+    "1326114"
+   ],
+   "teams": 1
+  },
+  "1337110": {
+   "callers": [
+    "1326114",
+    "1363876"
+   ],
+   "teams": 2
+  },
+  "1348581": {
+   "callers": [
+    "1368056"
+   ],
+   "teams": 1
+  },
+  "1349995": {
+   "callers": [
+    "1355581"
+   ],
+   "teams": 1
+  },
+  "1353289": {
+   "callers": [
+    "1368786"
+   ],
+   "teams": 1
+  },
+  "1354015": {
+   "callers": [
+    "1368056"
+   ],
+   "teams": 1
+  },
+  "1354967": {
+   "callers": [
+    "1326114"
+   ],
+   "teams": 1
+  }
+ },
+ "siteColours": {
+  "1306595": "rgb(242, 102, 90)",
+  "1312221": "rgb(231, 138, 83)",
+  "1313332": "rgb(179, 84, 30)",
+  "1313504": "rgb(36, 90, 156)",
+  "1317058": "rgb(67, 217, 154)",
+  "1321015": "rgb(15, 118, 110)",
+  "1322086": "rgb(15, 118, 110)",
+  "1325284": "rgb(29, 78, 216)",
+  "1327521": "rgb(44, 95, 147)",
+  "1328133": "rgb(19, 115, 51)",
+  "1328705": "rgb(138, 109, 31)",
+  "1330759": "rgb(146, 64, 14)",
+  "1332817": "rgb(36, 83, 214)",
+  "1333106": "rgb(122, 75, 0)",
+  "1333200": "rgb(166, 50, 32)",
+  "1333772": "rgb(185, 28, 28)",
+  "1335237": "rgb(179, 38, 30)",
+  "1336893": "rgb(255, 179, 71)",
+  "1337110": "rgb(15, 118, 110)",
+  "1345695": "rgb(146, 64, 14)",
+  "1346738": "rgb(52, 211, 153)",
+  "1347601": "rgb(45, 75, 255)",
+  "1348212": "rgb(178, 58, 18)",
+  "1350321": "rgb(31, 107, 69)",
+  "1352413": "rgb(15, 98, 254)",
+  "1352705": "rgb(29, 78, 216)",
+  "1353289": "rgb(178, 58, 43)",
+  "1354015": "rgb(188, 49, 44)",
+  "1354967": "rgb(168, 55, 42)",
+  "1355246": "rgb(67, 56, 202)",
+  "1355581": "rgb(52, 211, 153)",
+  "1356855": "rgb(154, 52, 18)",
+  "1357818": "rgb(29, 78, 216)",
+  "1362366": "rgb(16, 232, 159)",
+  "1362367": "rgb(15, 118, 110)",
+  "1363876": "rgb(46, 71, 196)",
+  "1364240": "rgb(136, 60, 35)",
+  "1364261": "rgb(29, 78, 216)",
+  "1365617": "rgb(15, 118, 110)",
+  "1365807": "rgb(15, 118, 110)",
+  "1366865": "rgb(99, 102, 241)",
+  "1367110": "rgb(29, 78, 216)",
+  "1367595": "rgb(16, 185, 129)",
+  "1368056": "rgb(192, 42, 34)",
+  "1368786": "rgb(255, 138, 107)",
+  "1369319": "oklch(0.546 0.245 262.881)",
+  "1371287": "rgb(20, 184, 166)",
+  "1371717": "rgb(89, 225, 206)"
+ },
+ "tags": {
+  "1306595": [
+   "security",
+   "developer_tools"
+  ],
+  "1308627": [
+   "developer_tools",
+   "security"
+  ],
+  "1312221": [
+   "education",
+   "finance",
+   "security"
+  ],
+  "1313332": [
+   "security",
+   "developer_tools"
+  ],
+  "1313504": [
+   "developer_tools",
+   "work",
+   "security"
+  ],
+  "1313914": [
+   "security",
+   "finance",
+   "legal"
+  ],
+  "1315012": [
+   "developer_tools",
+   "security"
+  ],
+  "1317058": [
+   "media",
+   "developer_tools"
+  ],
+  "1319988": [
+   "security",
+   "developer_tools",
+   "finance"
+  ],
+  "1321015": [
+   "work",
+   "finance",
+   "developer_tools"
+  ],
+  "1322086": [
+   "developer_tools",
+   "security"
+  ],
+  "1323026": [
+   "legal",
+   "travel"
+  ],
+  "1325284": [
+   "education",
+   "developer_tools"
+  ],
+  "1326114": [
+   "developer_tools",
+   "security"
+  ],
+  "1327521": [
+   "security",
+   "developer_tools"
+  ],
+  "1328133": [
+   "developer_tools"
+  ],
+  "1328705": [
+   "work",
+   "commerce"
+  ],
+  "1330759": [
+   "sustainability",
+   "finance",
+   "security"
+  ],
+  "1332817": [
+   "developer_tools",
+   "security"
+  ],
+  "1333106": [
+   "biotech",
+   "finance"
+  ],
+  "1333200": [
+   "commerce",
+   "developer_tools"
+  ],
+  "1333772": [
+   "security",
+   "government",
+   "commerce"
+  ],
+  "1335237": [
+   "work",
+   "media",
+   "education"
+  ],
+  "1336893": [
+   "government",
+   "security",
+   "work"
+  ],
+  "1337110": [
+   "education",
+   "security"
+  ],
+  "1341052": [
+   "security",
+   "developer_tools"
+  ],
+  "1344309": [
+   "commerce"
+  ],
+  "1344843": [
+   "work",
+   "commerce"
+  ],
+  "1345695": [
+   "legal",
+   "security"
+  ],
+  "1346738": [
+   "developer_tools",
+   "security"
+  ],
+  "1347209": [
+   "health"
+  ],
+  "1347601": [
+   "media",
+   "work"
+  ],
+  "1348212": [
+   "developer_tools"
+  ],
+  "1348581": [
+   "finance",
+   "security",
+   "legal"
+  ],
+  "1349995": [
+   "work",
+   "commerce"
+  ],
+  "1350321": [
+   "work"
+  ],
+  "1352413": [
+   "developer_tools",
+   "commerce"
+  ],
+  "1352705": [
+   "developer_tools",
+   "security"
+  ],
+  "1353289": [
+   "education",
+   "travel"
+  ],
+  "1354015": [
+   "finance",
+   "security"
+  ],
+  "1354967": [
+   "government",
+   "education",
+   "legal"
+  ],
+  "1355246": [
+   "developer_tools",
+   "security"
+  ],
+  "1355581": [
+   "security",
+   "developer_tools"
+  ],
+  "1356855": [
+   "commerce",
+   "legal",
+   "finance"
+  ],
+  "1357776": [
+   "security",
+   "developer_tools"
+  ],
+  "1357818": [
+   "security",
+   "developer_tools"
+  ],
+  "1358638": [
+   "health",
+   "security"
+  ],
+  "1359840": [
+   "education"
+  ],
+  "1361172": [
+   "legal",
+   "commerce",
+   "finance"
+  ],
+  "1362366": [
+   "health",
+   "finance",
+   "legal"
+  ],
+  "1362367": [
+   "security",
+   "developer_tools"
+  ],
+  "1363876": [
+   "legal"
+  ],
+  "1364240": [
+   "work",
+   "finance",
+   "security"
+  ],
+  "1364261": [
+   "finance",
+   "legal",
+   "work"
+  ],
+  "1365617": [
+   "health",
+   "commerce",
+   "security"
+  ],
+  "1365807": [
+   "security",
+   "finance"
+  ],
+  "1366865": [
+   "work"
+  ],
+  "1367110": [
+   "work",
+   "developer_tools",
+   "finance"
+  ],
+  "1367595": [
+   "physics",
+   "commerce"
+  ],
+  "1368056": [
+   "work",
+   "finance",
+   "legal"
+  ],
+  "1368786": [
+   "travel"
+  ],
+  "1369319": [
+   "developer_tools"
+  ],
+  "1370047": [
+   "security",
+   "finance"
+  ],
+  "1371287": [
+   "work",
+   "security",
+   "developer_tools"
+  ],
+  "1371717": [
+   "developer_tools",
+   "security"
+  ]
+ },
+ "entries": {
+  "1306595": {
+   "title": "Agent Customs",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1306595-agent-customs",
+   "site": "https://montbaga.github.io/agent-customs/",
+   "building": "tower"
+  },
+  "1308627": {
+   "title": "Agent Atlas",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1308627-agent-atlas",
+   "site": "https://agent-atlas-phi.vercel.app/",
+   "building": "workshop"
+  },
+  "1312221": {
+   "title": "GrantMesh",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1312221-grantmesh",
+   "site": "https://grantmesh-hub.pages.dev/",
+   "building": "school"
+  },
+  "1313332": {
+   "title": "Agent Crash Test",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1313332-agent-crash-test",
+   "site": "https://d3c7h3snp0n4hj.cloudfront.net/",
+   "building": "tower"
+  },
+  "1313504": {
+   "title": "Brief Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1313504-brief-desk",
+   "site": "https://agenticsystemcore.com/desk/",
+   "building": "workshop"
+  },
+  "1313914": {
+   "title": "Three Numbers",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1313914-three-numbers",
+   "site": "https://ledenti.github.io/trois-nombres/",
+   "building": "tower"
+  },
+  "1315012": {
+   "title": "Citation Mirror",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1315012-citation-mirror",
+   "site": "https://citation-mirror.vercel.app/",
+   "building": "workshop"
+  },
+  "1317058": {
+   "title": "Evidence Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1317058-evidence-desk",
+   "site": "https://andipangeranm142.github.io/evidence-desk/",
+   "building": "studio"
+  },
+  "1319988": {
+   "title": "FactGate",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1319988-factgate",
+   "site": "https://factgate.vercel.app/",
+   "building": "tower"
+  },
+  "1321015": {
+   "title": "Bounty Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1321015-bounty-desk",
+   "site": "https://jdz-green.github.io/bounty-desk/",
+   "building": "office"
+  },
+  "1322086": {
+   "title": "VoiceLoom",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1322086-voiceloom",
+   "site": "https://linhnguyen-gt.github.io/voiceloom/",
+   "building": "workshop"
+  },
+  "1323026": {
+   "title": "FlightRights Desk + Disruption Ledger",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1323026-flightrights-desk-disruption-ledger",
+   "site": "https://flightrights-desk.bedir-ai.workers.dev/",
+   "building": "court"
+  },
+  "1325284": {
+   "title": "Lingo Bridge",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1325284-lingo-bridge",
+   "site": "https://lingo-bridge-271272218381.us-central1.run.app/",
+   "building": "school"
+  },
+  "1326114": {
+   "title": "Gatehouse",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1326114-gatehouse",
+   "site": "https://zuhairhalawa.github.io/gatehouse/",
+   "building": "workshop"
+  },
+  "1327521": {
+   "title": "Pinned",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1327521-pinned",
+   "site": "https://kaushik-srinivasan.github.io/pinned/",
+   "building": "tower"
+  },
+  "1328133": {
+   "title": "Upstream",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1328133-upstream",
+   "site": "https://brandosabatini.github.io/upstream-agent/",
+   "building": "workshop"
+  },
+  "1328705": {
+   "title": "AgentWork Agents \u2014 the agent job board, agentified",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1328705-agentwork-agents-the-agent-job-board-agentified",
+   "site": "https://gepewe1.github.io/agentwork-agents/",
+   "building": "office"
+  },
+  "1330759": {
+   "title": "GridShift Desk + CarbonPulse Oracle",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1330759-gridshift-desk-carbonpulse-oracle",
+   "site": "https://gridshift-desk-262249810904.us-central1.run.app",
+   "building": "turbine"
+  },
+  "1332817": {
+   "title": "Agent Porter",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1332817-agent-porter",
+   "site": "https://agent-porter-site.vercel.app",
+   "building": "workshop"
+  },
+  "1333106": {
+   "title": "Readout",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1333106-readout",
+   "site": "https://trial-readout.pages.dev",
+   "building": "lab"
+  },
+  "1333200": {
+   "title": "Conveyor \u2014 Cross-Site Transactions for the Open Agentic Web",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1333200-conveyor-cross-site-transactions-for-the-open-agentic-web",
+   "site": "https://conveyor-pizza.pages.dev/",
+   "building": "shop"
+  },
+  "1333772": {
+   "title": "RecallDesk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1333772-recalldesk",
+   "site": "https://recalldesk-webin.pages.dev/",
+   "building": "tower"
+  },
+  "1335237": {
+   "title": "Deadline Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1335237-deadline-desk",
+   "site": "https://deadline-desk-agent.pages.dev/",
+   "building": "office"
+  },
+  "1336893": {
+   "title": "Counterparty Check",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1336893-counterparty-check",
+   "site": "https://foxapis.com/agentic/",
+   "building": "hall"
+  },
+  "1337110": {
+   "title": "CiteGuard Desk & VenueLedger",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1337110-citeguard-desk-venueledger",
+   "site": "https://citeguard-desk.netlify.app/",
+   "building": "school"
+  },
+  "1341052": {
+   "title": "VeriWeb \u2014 Agentic Proof & Verification Workbench",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1341052-veriweb-agentic-proof-verification-workbench",
+   "site": "https://m1vj.github.io/agentic-proof-web/",
+   "building": "tower"
+  },
+  "1344309": {
+   "title": "ServiceBridge",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1344309-servicebridge",
+   "site": "https://servicebridge-zeta.vercel.app",
+   "building": "shop"
+  },
+  "1344843": {
+   "title": "Host Desk by HACK:ON",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1344843-host-desk-by-hack-on",
+   "site": "https://hackon-host-desk.tree8727.workers.dev/",
+   "building": "office"
+  },
+  "1345695": {
+   "title": "LeaseLight \u2014 Zero-PII Legal Desk & Open Agentic Site",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1345695-leaselight-zero-pii-legal-desk-open-agentic-site",
+   "site": "https://aya71404.github.io/leaselight-agentic-web/",
+   "building": "court"
+  },
+  "1346738": {
+   "title": "Evidence Gate",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1346738-evidence-gate",
+   "site": "https://evidence-gate-oaw.netlify.app/",
+   "building": "workshop"
+  },
+  "1347209": {
+   "title": "Everyone Eats",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1347209-everyone-eats",
+   "site": "https://everyone-eats-table.netlify.app/",
+   "building": "hospital"
+  },
+  "1347601": {
+   "title": "Cutline",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1347601-cutline",
+   "site": "https://creator-studio-pi-three.vercel.app/",
+   "building": "studio"
+  },
+  "1348212": {
+   "title": "Earshot",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1348212-earshot",
+   "site": "https://earshot-86l.pages.dev/",
+   "building": "workshop"
+  },
+  "1348581": {
+   "title": "Pinjam Aman",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1348581-pinjam-aman",
+   "site": "https://pinjam-aman.vercel.app",
+   "building": "bank"
+  },
+  "1349995": {
+   "title": "Guild Street",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1349995-guild-street",
+   "site": "https://guildstreet.site/",
+   "building": "office"
+  },
+  "1350321": {
+   "title": "Deadline Keeper \u00b7 \ub9c8\uac10 \uc9c0\ud0b4\uc774",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1350321-deadline-keeper",
+   "site": "https://parkdo99.github.io/deadline-guardian/",
+   "building": "office"
+  },
+  "1352413": {
+   "title": "Paid-Tool Scout",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1352413-paid-tool-scout",
+   "site": "https://agents.sipiteno.com",
+   "building": "workshop"
+  },
+  "1352705": {
+   "title": "AgentLens",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1352705-agentlens",
+   "site": "https://agentlens-murex.vercel.app/",
+   "building": "workshop"
+  },
+  "1353289": {
+   "title": "Hitokoto",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1353289-hitokoto",
+   "site": "https://promptbiblejp.github.io/hitokoto/",
+   "building": "school"
+  },
+  "1354015": {
+   "title": "ClearRemit Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1354015-clearremit-desk",
+   "site": "https://mnbvcxzz1375.github.io/clearremit-desk/",
+   "building": "bank"
+  },
+  "1354967": {
+   "title": "\ud310\ub3c5 \ub370\uc2a4\ud06c \u2014 Reading Desk: an agentic desk for Korean documents",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1354967-reading-desk-an-agentic-desk-for-korean-documents",
+   "site": "https://changgi.github.io/reading-desk/",
+   "building": "hall"
+  },
+  "1355246": {
+   "title": "SpecDrift Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1355246-specdrift-desk",
+   "site": "https://letschatua-source.github.io/specdrift-desk/",
+   "building": "workshop"
+  },
+  "1355581": {
+   "title": "AgentTrust Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1355581-agenttrust-desk",
+   "site": "https://agenttrust-desk.vercel.app/",
+   "building": "tower"
+  },
+  "1356855": {
+   "title": "DutyClear\u2014Cross-Border Landed-Cost & Customs Clearance Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1356855-dutyclear-cross-border-landed-cost-customs-clearance-desk",
+   "site": "https://houzhongyu.github.io/dutyclear/",
+   "building": "shop"
+  },
+  "1357776": {
+   "title": "AgentRoot",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1357776-agentroot",
+   "site": "https://agentroot.yuulur.workers.dev",
+   "building": "tower"
+  },
+  "1357818": {
+   "title": "AgentMesh Trust",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1357818-agentmesh-trust",
+   "site": "https://momenshort.github.io/agentmesh-trust/",
+   "building": "tower"
+  },
+  "1358638": {
+   "title": "LabelLens Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1358638-labellens-desk",
+   "site": "https://nhatghost.github.io/labellens-desk/",
+   "building": "hospital"
+  },
+  "1359840": {
+   "title": "DegreePath Commons",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1359840-degreepath-commons",
+   "site": "https://degreepath-commons.pages.dev/",
+   "building": "school"
+  },
+  "1361172": {
+   "title": "ReturnRights Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1361172-returnrights-desk",
+   "site": "https://zheniaterehanew-ui.github.io/returnrights-desk/",
+   "building": "court"
+  },
+  "1362366": {
+   "title": "ClaimLens + StatutoryRights Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1362366-claimlens-statutoryrights-desk",
+   "site": "https://claimlens-web.github.io/",
+   "building": "hospital"
+  },
+  "1362367": {
+   "title": "PkgPulse Desk",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1362367-pkgpulse-desk",
+   "site": "https://yyewan.github.io/pkgpulse-desk/",
+   "building": "tower"
+  },
+  "1363876": {
+   "title": "Qalyp Citation Desk: is this law still in force?",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1363876-qalyp-citation-desk-is-this-law-still-in-force",
+   "site": "https://qalyp.up.railway.app/agent/",
+   "building": "court"
+  },
+  "1364240": {
+   "title": "MeetupWeave",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1364240-meetupweave",
+   "site": "https://pythonzjw.github.io/meetup-weave/",
+   "building": "office"
+  },
+  "1364261": {
+   "title": "VerdictSLA",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1364261-verdictsla",
+   "site": "https://mrabhigyan.github.io/verdict-sla/",
+   "building": "bank"
+  },
+  "1365617": {
+   "title": "AllergyLens Desk v2.0",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1365617-allergylens-desk-v2-0",
+   "site": "https://ashurahen123.github.io/allergylens-desk/",
+   "building": "hospital"
+  },
+  "1365807": {
+   "title": "SolScope Agentic",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1365807-solscope-agentic",
+   "site": "https://luemeng520-ops.github.io/solscope-agentic/",
+   "building": "tower"
+  },
+  "1366865": {
+   "title": "Whisper Office Suite",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1366865-whisper-office-suite",
+   "site": "https://patrickkellyyoung-ai.github.io/whisper-office-agentic/",
+   "building": "office"
+  },
+  "1367110": {
+   "title": "BountyMesh \u2014 Open Agentic Bounty & Grant Navigator",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1367110-bountymesh-open-agentic-bounty-grant-navigator",
+   "site": "https://saafacac222-dotcom.github.io/bountymesh-agentic-web/",
+   "building": "office"
+  },
+  "1367595": {
+   "title": "RigForge Open \u2014 Agentic PC Hardware & Local-AI Architect",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1367595-rigforge-open-agentic-pc-hardware-local-ai-architect",
+   "site": "https://zuhalsicimkaradavut.com/rigforge-open/",
+   "building": "observatory"
+  },
+  "1368056": {
+   "title": "First Day Yours",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1368056-first-day-yours",
+   "site": "https://agentic-web-entries.vercel.app/first-day-yours/",
+   "building": "office"
+  },
+  "1368786": {
+   "title": "Dreamtrip",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1368786-dreamtrip",
+   "site": "https://one-click-itinerary.publish-dreamtrip.workers.dev",
+   "building": "lighthouse"
+  },
+  "1369319": {
+   "title": "AgentHub AI \u2013 Discover. Validate. Orchestrate.",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1369319-agenthub-ai-discover-validate-orchestrate",
+   "site": "https://agenthub-ai-phi.vercel.app/",
+   "building": "workshop"
+  },
+  "1370047": {
+   "title": "ScamShield SEA",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1370047-scamshield-sea",
+   "site": "https://lezimx.github.io/scamshield-sea/",
+   "building": "tower"
+  },
+  "1371287": {
+   "title": "AgenticBounty Mesh",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1371287-agenticbounty-mesh",
+   "site": "https://chuongnt112.github.io/agentic-bounty-mesh/",
+   "building": "office"
+  },
+  "1371717": {
+   "title": "Agent Contract Lab",
+   "devpost_url": "https://cognizant-agenticweb.devpost.com/submissions/1371717-agent-contract-lab",
+   "site": "https://anilkumarworkhard.github.io/web_application_frontend/hackathons/agent-contract-lab/",
+   "building": "workshop"
+  }
+ }
+}

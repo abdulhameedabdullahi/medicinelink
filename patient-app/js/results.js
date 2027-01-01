@@ -1,4 +1,5 @@
 import { registerStatusLabel } from '../brand/register-wording.js';
+import { labelText } from '../brand/demo-label.js';
 // Pharmacy data comes from independent third-party sites. Every
 // pharmacy-supplied value must go through escapeHtml() before it is placed in
 // innerHTML or in an attribute. Labels and class names below come from fixed
@@ -202,7 +203,7 @@ export function buildCard(r, index = 0) {
         <div class="card-secondary">
           ${r.pharmacy_phone ? `<a class="card-link" href="${escapeHtml(telHref(r.pharmacy_phone))}" aria-label="Call ${escapeHtml(name)}">Call</a>` : ''}
           ${r.pharmacy_whatsapp ? `<a class="card-link" href="${escapeHtml(waHref(r.pharmacy_whatsapp))}" target="_blank" rel="noopener" aria-label="WhatsApp ${escapeHtml(name)}">WhatsApp</a>` : ''}
-          ${r.pharmacy_base ? `<a class="card-link" href="${escapeHtml(r.pharmacy_base)}" target="_blank" rel="noopener" aria-label="Details: ${escapeHtml(name)}'s own page">Details</a>` : ''}
+          ${r.pharmacy_base ? `<a class="card-link" href="${escapeHtml(r.pharmacy_base)}" target="_blank" rel="noopener" aria-label="Details about ${escapeHtml(labelText(name))}">Details</a>` : ''}
         </div>
         ${r.pharmacy_phone ? '<p class="card-demo-note">Sample numbers: they do not ring anyone.</p>' : ''}
       </div>

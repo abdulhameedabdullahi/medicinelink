@@ -30,6 +30,14 @@ const HEADLESS = process.env.SHOW !== '1';
 let failures = 0;
 const debugState = { page: null, console: [] };
 const ok = (cond, msg) => { console.log(`${cond ? '  ✔' : '  ✘'} ${msg}`); if (!cond) failures++; };
+const { unlabelledNames } = await import('../../shared/brand/demo-label.js');
+
+/** Fails if any demo pharmacy's name is shown without "(demo)" after it (visible text and title). */
+async function labelled(pg, where) {
+  const text = await pg.evaluate(() => `${document.title}\n${document.body.innerText}`);
+  const missing = [...new Set(unlabelledNames(text))];
+  ok(missing.length === 0, `every pharmacy name shows "(demo)": ${where}${missing.length ? ` (missing after: ${missing.join(', ')})` : ''}`);
+}
 
 const portBusy = (port) => new Promise((resolve) => {
   const s = net.connect(port, 'localhost', () => { s.end(); resolve(true); });
@@ -80,6 +88,7 @@ async function allowConsents(page, stopWhen) {
     const card = page.locator('#consent-overlay:not(.hidden) #btn-allow-session');
     if (await card.isVisible().catch(() => false)) {
       consentsSeen.push(`${await page.locator('#consent-title').textContent()} ${await page.locator('#consent-origin').textContent()}`);
+      if (consentsSeen.length === 1) await labelled(page, 'consent');
       await card.click();
     }
     await page.waitForTimeout(150);
@@ -162,6 +171,7 @@ async function run(width) {
   }
   ok(/Sample data/.test(regText), 'rows are labelled Sample data');
   await shot(page, 'results');
+  await labelled(page, 'results');
 
   if (EVIL) {
     await page.locator('#btn-open-trace').click();
@@ -180,7 +190,7 @@ async function run(width) {
 
   // ── Ask to hold at the first pharmacy that has it
   const first = cards.filter({ has: page.locator('.btn-hold:not([disabled])') }).first();
-  const pharmacyName = (await first.locator('.card-name').textContent()).trim();
+  const pharmacyName = (await first.locator('.card-name').textContent()).replace(/\s*\(demo\)\s*$/, '').trim();
   await first.locator('.btn-hold').click();
   ok(await page.locator('#hold-overlay:not(.hidden)').isVisible(), 'Ask to hold opens a short form');
   ok(!(await page.locator('#hold-overlay input[type="tel"]:visible').count()), 'no phone number field unless WhatsApp is ticked');
@@ -202,13 +212,15 @@ async function run(width) {
   ok(/request_hold/.test(dialogText) && /irreversible/.test(dialogText) && new URL(popup.url()).port !== '8000', `runtime confirmation on the pharmacy's origin (${new URL(popup.url()).origin})`);
   ok(!/Musa/.test(dialogText), 'the first name is not in the tool arguments (private context)');
   await shot(popup, 'hold-confirm-popup');
+  await labelled(popup, 'hold confirmation on the pharmacy\'s site');
   await dialog.getByRole('button', { name: 'Confirm actions' }).click();
 
   await page.locator('#hold-panel[data-phase="waiting"]').waitFor({ timeout: 60_000 });
-  ok(new RegExp(`Waiting for ${pharmacyName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} to confirm`).test(await page.locator('#hold-panel').textContent()), `"Waiting for ${pharmacyName} to confirm…"`);
+  ok(new RegExp(`Waiting for ${pharmacyName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\(demo\\) to confirm`).test(await page.locator('#hold-panel').textContent()), `"Waiting for ${pharmacyName} to confirm…"`);
   ok((await page.locator('#hold-panel .hold-step').allTextContents()).join('|') === '1. Requested|2. Waiting for pharmacist|3. Held'.replace(/\d\. /g, ''), 'progress: Requested → Waiting for pharmacist → Held');
   ok(await page.locator('#hold-panel .hold-step.is-now').textContent() === 'Waiting for pharmacist', 'progress is at "Waiting for pharmacist"');
   await shot(page, 'hold-waiting');
+  await labelled(page, 'hold sent, waiting');
   const modelBodies = outbound.filter((r) => /8799/.test(r.url)).map((r) => r.body).join('\n');
   ok(!/Musa/.test(modelBodies), 'the first name never appears in a model request');
 
@@ -227,6 +239,7 @@ async function run(width) {
   ok(/Amlodipine( \([^)]+\))? 5 mg tablet × 1/.test(cardText) && /Musa/.test(cardText), `pharmacist sees item, quantity and first name (${cardText.slice(0, 120)})`);
   ok(!(await ph.locator('#pending-list img').count()), 'no HTML from requests is rendered');
   await shot(ph, 'pharmacist-requests');
+  await labelled(ph, 'pharmacist dashboard: Requests');
   ok(/^Requests\s*1/.test((await ph.locator('#tab-requests').textContent()).trim()), 'the Requests tab shows a counter badge');
   await card.getByRole('button', { name: 'Yes, hold it' }).click();
   await ph.locator('#done-list .rq-status--held').first().waitFor();
@@ -236,10 +249,12 @@ async function run(width) {
   ok(/Held for you until \d{1,2}:\d{2}\s?(am|pm)/i.test(heldText), `patient sees: "${heldText.match(/Held for you until [^A-Z]+/)?.[0]?.trim()}"`);
   ok(/Bring your prescription\. You pay at the pharmacy\./.test(heldText), 'held: says what to do next (prescription, pay at the pharmacy)');
   await shot(page, 'hold-confirmed');
+  await labelled(page, 'held for you');
   await page.evaluate(() => { location.hash = '#holds'; });
   await page.locator('#holds-list .hold-row').first().waitFor({ timeout: 10_000 });
   ok(/Held for you until/.test(await page.locator('#holds-list').textContent()), 'Holds view lists the request as held');
   await shot(page, 'holds');
+  await labelled(page, 'Holds view');
   await page.evaluate(() => { history.replaceState(null, '', location.pathname); window.dispatchEvent(new HashChangeEvent('hashchange')); });
 
   // ── Decline path
@@ -259,6 +274,7 @@ async function run(width) {
   ok(/^Not available at .+ — try .+/.test(headline) || (/^Not available at [^—]+$/.test(headline) && /No other pharmacy in your results has it today/.test(declined)), `decline: "${headline}"`);
   ok(await page.locator('#hold-panel .hold-step.is-no').textContent() === 'Not available', 'progress ends at "Not available"');
   await shot(page, 'hold-declined');
+  await labelled(page, 'not available');
 
   // ── Cancel in the pharmacy's window: nothing is sent
   await page.locator('#btn-hold-dismiss').click();
@@ -289,6 +305,7 @@ async function run(width) {
   ok(/medicines ready to publish/.test(await dash.locator('#check-title').textContent()), `upload checked row by row: "${(await dash.locator('#check-title').textContent()).trim()}"`);
   ok((await dash.locator('#stock-preview .chat-card').count()) > 0, 'preview of what patients will see');
   await shot(dash, 'pharmacist-update-stock');
+  await labelled(dash, 'pharmacist dashboard: Update stock');
   await dash.locator('#btn-publish').click();
   await dash.waitForFunction(() => /Last updated: just now/.test(document.querySelector('#publish-status').textContent), null, { timeout: 10_000 });
   ok(true, 'Publish: "Last updated: just now"');
@@ -305,6 +322,18 @@ async function run(width) {
   await page.locator('#btn-open-trace').click();
   ok(await page.locator('#trace-drawer[data-theme="agent"]:not(.hidden)').isVisible(), 'trace drawer opens in AGENT mode');
   await shot(page, 'trace');
+  await labelled(page, 'trace (AGENT mode)');
+
+  // The pharmacy's own page (header, title, chat) and its place's list of pharmacies.
+  const site = await pharmacistCtx.newPage();
+  await site.goto('http://localhost:8012/fatimas-chemist/');
+  await site.locator('#chat-input').fill('Do you have amlodipine 5 mg?');
+  await site.locator('#chat-input').press('Enter');
+  await site.waitForFunction(() => document.querySelectorAll('#chat-log .chat-card').length > 0, null, { timeout: 60_000 });
+  await labelled(site, 'pharmacy page, header and chat');
+  ok(/\(demo\)/.test(await site.title()), `pharmacy page title: "${await site.title()}"`);
+  await site.goto('http://localhost:8012/');
+  await labelled(site, 'list of pharmacies in Kano');
 
   ok(errors.filter((e) => !/favicon|Failed to load resource/.test(e)).length === 0, `no page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   await browser.close();

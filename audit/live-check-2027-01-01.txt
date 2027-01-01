@@ -1,0 +1,145 @@
+Live Stage 1 check, 2027-01-01T05:07:09.192Z
+checker: C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\agentic-web
+options: --files-only
+
+==============================================================================
+FAIL  https://medicinelink.netlify.app/  (1 fail, 0 warn, 2 s)
+Result: FAIL (S1 site.url)
+==============================================================================
+Conformance check, published files: https://medicinelink.netlify.app/
+Read: https://medicinelink.netlify.app/agent-manifest.json (404)
+Read: https://medicinelink.netlify.app/ (404)
+Read: https://medicinelink.netlify.app/agents/agent-manifest.json (404)
+Read: https://medicinelink.netlify.app/agentic/agent-manifest.json (404)
+
+FAIL    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          No agent-manifest.json found. Tried: https://medicinelink.netlify.app/agent-manifest.json (404). Give the folder that holds agent-manifest.json, or a network URL such as https://site.example/network_name. The page itself answers 404, so nothing is published at this address.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+
+Page check: not run (--files-only).
+
+Not checked: M1 manifest.read, M2 manifest.cors, M3 manifest.networks, M4 manifest.router, M5 manifest.peer_policy, L1 links.read, N1 network.read, N2 network.cors, N3 network.parse, N4 network.data_only, N5 network.agents, N6 network.front_agent, N7 network.model, N8 network.references, N9 network.peers, N10 network.grounded, N11 network.private_context, N12 network.coded_tools, F1 files.secrets, R1 runtime.reference
+
+Result: FAIL (S1 site.url)
+
+
+==============================================================================
+FAIL  https://ml-checker.netlify.app/  (1 fail, 0 warn, 2 s)
+Result: FAIL (S1 site.url)
+==============================================================================
+Conformance check, published files: https://ml-checker.netlify.app/
+Read: https://ml-checker.netlify.app/agent-manifest.json (404)
+Read: https://ml-checker.netlify.app/ (404)
+Read: https://ml-checker.netlify.app/agents/agent-manifest.json (404)
+Read: https://ml-checker.netlify.app/agentic/agent-manifest.json (404)
+
+FAIL    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          No agent-manifest.json found. Tried: https://ml-checker.netlify.app/agent-manifest.json (404). Give the folder that holds agent-manifest.json, or a network URL such as https://site.example/network_name. The page itself answers 404, so nothing is published at this address.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+
+Page check: not run (--files-only).
+
+Not checked: M1 manifest.read, M2 manifest.cors, M3 manifest.networks, M4 manifest.router, M5 manifest.peer_policy, L1 links.read, N1 network.read, N2 network.cors, N3 network.parse, N4 network.data_only, N5 network.agents, N6 network.front_agent, N7 network.model, N8 network.references, N9 network.peers, N10 network.grounded, N11 network.private_context, N12 network.coded_tools, F1 files.secrets, R1 runtime.reference
+
+Result: FAIL (S1 site.url)
+
+
+==============================================================================
+FAIL  https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/  (1 fail, 0 warn, 3 s)
+Result: FAIL (S1 site.url)
+==============================================================================
+Conformance check, published files: https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/
+Read: https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/agent-manifest.json (404)
+Read: https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/ (404)
+Read: https://ml-pharmacies-abuja.netlify.app/agents/agent-manifest.json (404)
+Read: https://ml-pharmacies-abuja.netlify.app/agentic/agent-manifest.json (404)
+Read: https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/agents/agent-manifest.json (404)
+
+FAIL    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          No agent-manifest.json found. Tried: https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/agent-manifest.json (404). Give the folder that holds agent-manifest.json, or a network URL such as https://site.example/network_name. The page itself answers 404, so nothing is published at this address.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+
+Page check: not run (--files-only).
+
+Not checked: M1 manifest.read, M2 manifest.cors, M3 manifest.networks, M4 manifest.router, M5 manifest.peer_policy, L1 links.read, N1 network.read, N2 network.cors, N3 network.parse, N4 network.data_only, N5 network.agents, N6 network.front_agent, N7 network.model, N8 network.references, N9 network.peers, N10 network.grounded, N11 network.private_context, N12 network.coded_tools, F1 files.secrets, R1 runtime.reference
+
+Result: FAIL (S1 site.url)
+
+
+==============================================================================
+FAIL  https://ml-pharmacies-kano.netlify.app/fatimas-chemist/  (1 fail, 0 warn, 2 s)
+Result: FAIL (S1 site.url)
+==============================================================================
+Conformance check, published files: https://ml-pharmacies-kano.netlify.app/fatimas-chemist/
+Read: https://ml-pharmacies-kano.netlify.app/fatimas-chemist/agent-manifest.json (404)
+Read: https://ml-pharmacies-kano.netlify.app/fatimas-chemist/ (404)
+Read: https://ml-pharmacies-kano.netlify.app/agents/agent-manifest.json (404)
+Read: https://ml-pharmacies-kano.netlify.app/agentic/agent-manifest.json (404)
+Read: https://ml-pharmacies-kano.netlify.app/fatimas-chemist/agents/agent-manifest.json (404)
+
+FAIL    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          No agent-manifest.json found. Tried: https://ml-pharmacies-kano.netlify.app/fatimas-chemist/agent-manifest.json (404). Give the folder that holds agent-manifest.json, or a network URL such as https://site.example/network_name. The page itself answers 404, so nothing is published at this address.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+
+Page check: not run (--files-only).
+
+Not checked: M1 manifest.read, M2 manifest.cors, M3 manifest.networks, M4 manifest.router, M5 manifest.peer_policy, L1 links.read, N1 network.read, N2 network.cors, N3 network.parse, N4 network.data_only, N5 network.agents, N6 network.front_agent, N7 network.model, N8 network.references, N9 network.peers, N10 network.grounded, N11 network.private_context, N12 network.coded_tools, F1 files.secrets, R1 runtime.reference
+
+Result: FAIL (S1 site.url)
+
+
+==============================================================================
+FAIL  https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/  (1 fail, 0 warn, 2 s)
+Result: FAIL (S1 site.url)
+==============================================================================
+Conformance check, published files: https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/
+Read: https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/agent-manifest.json (404)
+Read: https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/ (404)
+Read: https://ml-pharmacies-kaduna.netlify.app/agents/agent-manifest.json (404)
+Read: https://ml-pharmacies-kaduna.netlify.app/agentic/agent-manifest.json (404)
+Read: https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/agents/agent-manifest.json (404)
+
+FAIL    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          No agent-manifest.json found. Tried: https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/agent-manifest.json (404). Give the folder that holds agent-manifest.json, or a network URL such as https://site.example/network_name. The page itself answers 404, so nothing is published at this address.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+
+Page check: not run (--files-only).
+
+Not checked: M1 manifest.read, M2 manifest.cors, M3 manifest.networks, M4 manifest.router, M5 manifest.peer_policy, L1 links.read, N1 network.read, N2 network.cors, N3 network.parse, N4 network.data_only, N5 network.agents, N6 network.front_agent, N7 network.model, N8 network.references, N9 network.peers, N10 network.grounded, N11 network.private_context, N12 network.coded_tools, F1 files.secrets, R1 runtime.reference
+
+Result: FAIL (S1 site.url)
+
+
+==============================================================================
+FAIL  https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/  (1 fail, 0 warn, 2 s)
+Result: FAIL (S1 site.url)
+==============================================================================
+Conformance check, published files: https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/
+Read: https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/agent-manifest.json (404)
+Read: https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/ (404)
+Read: https://ml-pharmacies-lagos.netlify.app/agents/agent-manifest.json (404)
+Read: https://ml-pharmacies-lagos.netlify.app/agentic/agent-manifest.json (404)
+Read: https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/agents/agent-manifest.json (404)
+
+FAIL    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          No agent-manifest.json found. Tried: https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/agent-manifest.json (404). Give the folder that holds agent-manifest.json, or a network URL such as https://site.example/network_name. The page itself answers 404, so nothing is published at this address.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-s1
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+
+Page check: not run (--files-only).
+
+Not checked: M1 manifest.read, M2 manifest.cors, M3 manifest.networks, M4 manifest.router, M5 manifest.peer_policy, L1 links.read, N1 network.read, N2 network.cors, N3 network.parse, N4 network.data_only, N5 network.agents, N6 network.front_agent, N7 network.model, N8 network.references, N9 network.peers, N10 network.grounded, N11 network.private_context, N12 network.coded_tools, F1 files.secrets, R1 runtime.reference
+
+Result: FAIL (S1 site.url)
+

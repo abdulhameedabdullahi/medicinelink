@@ -6,6 +6,16 @@ compatibility_date = "2024-01-01"
 binding = "RL_KV"
 id = "REPLACE_WITH_KV_NAMESPACE_ID"
 
+# Model-route counters (limits, provider caps): D1, because the free plan allows 100,000
+# rows written a day there and only 1,000 writes a day in KV. Create it with
+#   npx wrangler d1 create ml-counters
+# and put the printed id here. The table is created on first use. Without this binding
+# the counters fall back to KV.
+[[d1_databases]]
+binding = "COUNTERS"
+database_name = "ml-counters"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
 # Cloudflare Workers AI (a model provider; no key: the account's free neurons).
 [ai]
 binding = "AI"
@@ -27,3 +37,12 @@ binding = "AI"
 # OPENROUTER_PAID_DAILY_USD = "2"
 # GROQ_DAILY_REQUESTS = "900"
 # IP_REQUESTS_PER_HOUR = "150"
+
+# Daily limits that protect the free allowance (src/limits.js, docs/DEPLOY.md).
+# One search is about 12-20 model calls. IP addresses are stored only as salted daily
+# hashes; set the salt as a secret: npx wrangler secret put IP_HASH_SALT
+[vars]
+IP_DAILY_REQUESTS = "120"        # model requests per visitor (IP) per day
+GLOBAL_RESERVE_FRACTION = "0.15" # last share of the day's free allowance kept for new visitors
+RESERVE_VISITOR_REQUESTS = "20"  # what one new visitor may use from that reserve (one search)
+# GLOBAL_DAILY_REQUESTS = "900"  # set to override the allowance worked out from the providers

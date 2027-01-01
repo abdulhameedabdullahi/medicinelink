@@ -42,6 +42,10 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
 
 ### For judges
 
+- **Live sites.** Patient app https://medicinelink.netlify.app, the registration checker https://ml-checker.netlify.app, and the pharmacies at https://ml-pharmacies-abuja.netlify.app, https://ml-pharmacies-kano.netlify.app, https://ml-pharmacies-kaduna.netlify.app and https://ml-pharmacies-lagos.netlify.app (one folder per pharmacy, for example `/fatimas-chemist/`). They stay live until at least **19 January 2027**.
+- **What is sample data, and what is real.** Every pharmacy is a demo, shown as "Name (demo)": its name, street address, phone numbers, stock levels, prices and PIN are made up. The areas are real neighbourhoods, with approximate coordinates. The medicine names and NAFDAC registration numbers are real: a snapshot of the NAFDAC Greenbook public register taken on **16 July 2026**, **10,831 products** (`checker/data/register.json`).
+- **Demo PINs** are in the table below, and in [docs/DEPLOY.md](docs/DEPLOY.md). Each pharmacy's dashboard also fills its PIN in for you.
+- **Your own key, if you want.** The sites pay for their model, so no key is needed. The hidden page **`/judges.html`** on the patient app lets you use your own provider key instead; it goes from your browser straight to the provider, never through our router.
 - **Persona switch.** "View as: Patient | Pharmacist" is in the header of every page, labelled, with a one-line hint on the first visit.
 - **Demo PINs** (sample pharmacies only; already filled in on each dashboard and labelled "Sample data"):
 
@@ -68,7 +72,7 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
   | Lagos | Lekki Seabreeze Pharmacy | Lekki | `970397` |
   | Lagos | Ikorodu Market Chemist | Ikorodu | `942312` |
 
-- **No key needed.** MedicineLink pays for the model through its own router. To try your own provider key instead, open the hidden page **`/judges.html`** on the patient app. Your key goes straight from your browser to the provider and never touches our servers. It is the only page with a key field.
+- **Daily limits.** To keep the free model allowance for everyone, one visitor can make about 120 model requests a day (6 to 10 searches), and the last 15% of each day's allowance is kept for visitors who are new that day. See [docs/DEPLOY.md](docs/DEPLOY.md#daily-limits-protecting-the-free-allowance).
 - **Things to try:** tap **No** on a request ("Not available — try …"), open **How we got this** under the results for the step-by-step trace, ask "What can I take instead?" (you are referred to a pharmacist or doctor), or pick an area where nobody has it ("None of the 5 pharmacies near you has it today. Try another area.").
 - A step-by-step checklist is in [audit/TEST-TODAY.md](audit/TEST-TODAY.md).
 
@@ -111,6 +115,10 @@ Every pharmacy is a separate agent site at its own base path (`ml-pharmacies-kan
 - **The file wins.** Each result is checked against the pharmacy's own published `stock.json` before it is shown. Availability, price and update time come from the file, never from a model's wording.
 - **Publisher-funded model router.** The browser calls our Worker, which adds the provider key on its side and fails over an OpenRouter free model → a paid OpenRouter model → three Groq free-tier models (no Gemini free tier: its terms let Google use prompts). OpenRouter calls only go to hosts that don't keep prompts. Visitors never need a key.
 - **Pharmacy privacy.** Each pharmacy chooses whether to show quantities and prices, so competitors don't see them.
+
+## Call us from your site
+
+Other teams' agents can call our NAFDAC register checker (`https://ml-checker.netlify.app/nafdac_checker`) and each demo pharmacy, read-only, with the visitor's consent. Network URLs, a copy-paste example for `allowed_peers` and `tools`, the consent text, and the limits are in **[docs/CALL-US.md](docs/CALL-US.md)**.
 
 ## Spec conformance
 
@@ -174,13 +182,14 @@ node tests/browser/hold-e2e.mjs            # whole story in Chrome: patient + ph
 node tests/browser/hold-e2e.mjs --evil     # same, with the malicious fixture pharmacy
 npm run conformance                        # the official Stage 1 checks (build and partner checks on all 22 networks; page check on one pharmacy per place)
 node tests/browser/chat-check.mjs --models chain:groq   # the pharmacy chat questions on real free models
+npm run check:live                         # the official Stage 1 check on the LIVE sites, one PASS/FAIL line each (--files-only: no model use)
 ```
 
 The browser tests use `playwright-core` with an installed Chrome (`CHROME_PATH` to override).
 
 ## Deploy
 
-Seven static sites on Netlify (patient app, four pharmacy hosting sites, checker, AgentLens) and one Cloudflare Worker with a KV namespace. Site names, KV setup, the secrets list (names only), CORS and frame rules and the keep-live window (through at least 25 January 2027) are in **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+Seven static sites on Netlify (patient app, four pharmacy hosting sites, checker, AgentLens) and one Cloudflare Worker with a KV namespace (holds, published stock) and a D1 database (model-route counters). Site names, KV setup, the secrets list (names only), CORS and frame rules and the keep-live window (through at least 25 January 2027) are in **[docs/DEPLOY.md](docs/DEPLOY.md)**.
 
 ## Honest limits
 
@@ -206,19 +215,19 @@ Seven static sites on Netlify (patient app, four pharmacy hosting sites, checker
 ## Credits and licences
 
 - MedicineLink: Apache License 2.0, see [LICENSE](LICENSE).
-- [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) browser runtime and build scripts by Cognizant AI Labs: Apache-2.0. Copied unchanged into each site's `runtime/` folder (except the documented cookie patch in `byok.js`).
-- Fonts: Plus Jakarta Sans, Public Sans, IBM Plex Mono, JetBrains Mono and Space Grotesk, via Fontsource: SIL Open Font License 1.1.
-- [Leaflet](https://leafletjs.com): BSD-2-Clause (self-hosted; the map page is hidden in this version).
-- Register data: the NAFDAC public register (Greenbook), collected via Drug Check, snapshot 16 July 2026.
+- [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) browser runtime and build scripts by Cognizant AI Labs: Apache License 2.0 (`runtime/LICENSE.txt` in each site). Copied into each site's `runtime/` folder with a few small changes, each marked `MedicineLink patch` in the code: the cookie patch in `byok.js`, higher call limits for a five-pharmacy search (`engine.js`), and no emoji in the chat panel (`ui.js`).
+- Fonts: Plus Jakarta Sans, Public Sans, IBM Plex Mono, JetBrains Mono and Space Grotesk, self-hosted from [Fontsource](https://fontsource.org): SIL Open Font License 1.1. Each font's licence is in `brand/fonts/OFL-<font>.txt`.
+- [Leaflet](https://leafletjs.com) (BSD-2-Clause) was used by an earlier map page. The map was removed, and Leaflet is no longer shipped.
+- Register data: NAFDAC Greenbook public register, used for information only; check the terms at the source. Snapshot of 16 July 2026 (10,831 products), taken from the data of Drug Check, an earlier project.
 
-## What's new since 11 November 2026
+## What's new during the challenge
 
-The whole project was built during the challenge window. The first commit is dated 9 December 2026. In order:
+The challenge window opened on 11 November 2026. **Drug Check**, an earlier project, existed before that date; MedicineLink reuses only its data (the NAFDAC register snapshot), none of its code. Everything else was built from 9 December 2026 onwards. Dates are commit dates from the git history:
 
-- **9–12 Dec:** the agentic-web Profile 0.2 layer; three pharmacy sites built from a template; the NAFDAC checker as an agentic site; the publisher-funded model router; AgentLens.
-- **15–18 Dec:** brand kit v3 (CARE and AGENT modes); consent per site; the agent trace drawer; the official Stage 1 conformance runner and CI; key-leak tests (a visitor's key never reaches our server).
-- **27 Dec:** scope locked to the one refill story. Key UI moved to the hidden `judges.html`; a 3-provider router (OpenRouter → Otari → Groq); a sample register and a tested importer for the real one.
-- **29 Dec:** the hold flow from start to finish: two agents per pharmacy (`stock_desk` and `hold_desk`); confirmation before the write; the hold service with 24-hour deletion, rate limits and PINs; the pharmacist's Requests screen; the persona switch; a home page focused on refills; results with availability first; checks against each pharmacy's own file; a malicious fixture pharmacy with injection tests; and SECURITY.md, DEPLOY.md and this README.
-- **29 Dec (later):** the real NAFDAC register snapshot (10,831 products, 16 July 2026) replaces the sample register; sample pharmacy stock now uses real registration numbers; all demo addresses and phone numbers are clearly fictional.
-- **30 Dec:** router providers are now an OpenRouter free model (GLM 5.3), a paid OpenRouter model (Claude Haiku 5.5), then three Groq free-tier models (Otari dropped; no Gemini free tier). A short 429 moves on to the next provider and is retried only when all are busy. Live check: no model passed a full search on free tiers alone (audit/model-check/REPORT.md); the paid slot needs OpenRouter credit. OpenRouter calls deny hosts that keep prompts, and the router always picks the model. `tests/browser/model-check.mjs` checks each model on a real search.
-- **30 Dec (free tiers):** provider order is now Groq → Cloudflare Workers AI (GLM 4.7 Flash, gpt-oss-120b; `env.AI`, no key) → OpenRouter free → OpenRouter paid only while credit exists. A search costs about half the model input it did (12 calls / ~12.4k tokens instead of 18 / ~26.3k, `audit/tokens/`): each pharmacy is one agent whose `get_stock` returns a small structured answer, instructions are shorter, unused CRUSE widgets are gone, the router caps max_tokens at 1,024, and the page spaces model calls to stay under per-minute limits within the 90 s budget. Rows name pharmacies by tool id (`pharmacy_1`), and the page maps renamed names back to the right pharmacy.
+- **9–12 Dec:** first commit (9 Dec); the agentic-web Profile 0.2 layer; three pharmacy sites built from a template, with privacy controls; the publisher-funded model router, with no key in any page; the NAFDAC checker as an agentic site; result cards; AgentLens and its CI check; browser tests.
+- **15–18 Dec:** the brand (CARE and AGENT modes) across all sites; every patient screen; consent per site; the agent trace drawer; the official Stage 1 conformance runner and CI; key-leak tests (a visitor's key never reaches our server).
+- **26 Dec:** Apache-2.0 LICENSE; the glass design layer.
+- **27 Dec:** scope locked to the one refill story; key settings moved to the hidden `judges.html`; a multi-provider router.
+- **29 Dec:** the hold flow from start to finish (ask to hold, confirm on the pharmacy's own site, the pharmacist's Requests screen, "Held for you until"); PINs and 24-hour deletion; a malicious test pharmacy with injection tests; SECURITY.md and DEPLOY.md. The real NAFDAC register snapshot replaced the sample register, and all demo contact details became clearly fictional.
+- **30 Dec:** the router's provider chain from live tests (Groq, Cloudflare Workers AI, OpenRouter free, paid only with credit); half the model tokens per search; a live model check.
+- **1 Jan:** 20 demo pharmacies in 4 places, each with its own agent network, chat assistant and pharmacist dashboard (Requests, Update stock with publish, My listing); place picker; first-visit guide and How it works; chat answers built from the pharmacy's own data, with a reply guard; a time limit on every model call. Later the same day: daily limits that protect the free allowance, "(demo)" after every pharmacy name, and a live Stage 1 check script (`npm run check:live`).

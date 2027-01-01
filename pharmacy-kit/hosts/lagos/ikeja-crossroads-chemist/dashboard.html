@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Pharmacist dashboard — Ikeja Crossroads Chemist</title>
+  <title>Pharmacist dashboard — Ikeja Crossroads Chemist (demo)</title>
   <meta name="theme-color" content="#EEF2EA">
   <link rel="icon" href="brand/logo/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="brand/fonts/fonts.css">
@@ -22,9 +22,9 @@
   <a class="skip-link" href="#dash-main">Skip to the dashboard</a>
   <header class="topbar" role="banner">
     <div class="container topbar__in">
-      <a class="lockup" href="./" aria-label="Ikeja Crossroads Chemist public page">
+      <a class="lockup" href="./" aria-label="Ikeja Crossroads Chemist (demo) public page">
         <img src="brand/logo/mark-small.svg" width="28" height="28" alt="" aria-hidden="true">
-        <span class="wordmark">Ikeja Crossroads Chemist</span>
+        <span class="wordmark">Ikeja Crossroads Chemist <span class="ml-demo-tag">(demo)</span></span>
       </a>
       <div class="viewas" role="group" aria-labelledby="viewas-label">
         <span class="viewas-label" id="viewas-label">View as:</span>
@@ -37,7 +37,7 @@
   <main class="container dash" id="dash-main">
     <div class="dash-head">
       <h1>Pharmacist dashboard</h1>
-      <p class="text-muted">Ikeja Crossroads Chemist · Ikeja, Lagos <span class="ml-sample-tag">Sample data</span></p>
+      <p class="text-muted">Ikeja Crossroads Chemist <span class="ml-demo-tag">(demo)</span> · Ikeja, Lagos <span class="ml-sample-tag">Sample data</span></p>
     </div>
 
     <form id="pin-form" class="rq-pin" autocomplete="off">
@@ -125,7 +125,7 @@
           <p>These details show on your public page and in MedicineLink results. Change your hours, phone, WhatsApp or colour, check the preview, then press <b>Save listing</b>. Your name and area are set when you join; ask MedicineLink to change them.</p>
         </details>
         <form id="listing-form" class="dash-form" novalidate>
-          <div class="form-group"><span class="form-label">Name</span><p class="dash-fixed">Ikeja Crossroads Chemist</p></div>
+          <div class="form-group"><span class="form-label">Name</span><p class="dash-fixed">Ikeja Crossroads Chemist <span class="ml-demo-tag">(demo)</span></p></div>
           <div class="form-group"><span class="form-label">Area</span><p class="dash-fixed">Ikeja, Lagos</p></div>
           <label class="hold-check"><input type="checkbox" id="l-24h"> Open 24 hours</label>
           <div class="form-group"><label class="form-label" for="l-week">Monday to Saturday</label><input class="form-input" id="l-week" placeholder="08:00–20:00" maxlength="11"></div>
@@ -144,5 +144,6 @@
 
   <script type="module" src="js/persona.js"></script>
   <script type="module" src="js/dashboard.js"></script>
+  <script type="module" src="brand/demo-label.js"></script>
 </body>
 </html>

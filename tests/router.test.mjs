@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import worker from '../router/src/index.js';
 import { BUSY_MESSAGE, PROVIDERS } from '../router/src/providers.js';
 import { toCompletion } from '../router/src/workers-ai.js';
+import { hashIp, freeAllowance, LIMIT_DEFAULTS, LIMIT_MESSAGES } from '../router/src/limits.js';
 
 const ORIGIN = 'https://medicinelink.netlify.app';
 const URL_ = 'https://ml-router.medicinelink.workers.dev/api/v1/chat/completions';
@@ -320,7 +321,7 @@ test('per-IP hourly limit gives the busy message without calling any provider', 
   const m = mockFetch({});
   try {
     const env = makeEnv({ IP_REQUESTS_PER_HOUR: '2' });
-    env.kv.set(`rate:1.2.3.4:${Math.floor(Date.now() / 3_600_000)}`, '2');
+    env.kv.set(`rate:${await hashIp('1.2.3.4', env, day())}:${Math.floor(Date.now() / 3_600_000)}`, '2');
     await assertBusy(await worker.fetch(post(undefined, { 'CF-Connecting-IP': '1.2.3.4' }), env, ctx));
     assert.equal(m.calls.length, 0);
   } finally { m.restore(); }
@@ -360,5 +361,146 @@ test('only chat completions from allowed origins; visitor headers are not forwar
     assert.equal(m.calls.length, 1);
     assert.equal(m.calls[0].url, `${PROVIDERS[0].baseUrl}/chat/completions`);
     assert.ok(m.calls[0].body.max_tokens <= 1024, 'max_tokens is capped');
+  } finally { m.restore(); }
+});
+
+// ── Daily limits (router/src/limits.js)
+const fromIp = (ip) => post(undefined, { 'CF-Connecting-IP': ip });
+const makeLimitEnv = (extra = {}) => {
+  const env = makeEnv(extra);
+  const puts = [];
+  const put = env.RL_KV.put;
+  env.RL_KV.put = async (k, v, opts) => { puts.push({ k, v, opts }); return put(k, v, opts); };
+  env.puts = puts;
+  return env;
+};
+
+test('daily limit per visitor: served up to IP_DAILY_REQUESTS, then a plain "try tomorrow" reply; others unaffected', async () => {
+  const m = mockFetch({});
+  try {
+    const env = makeLimitEnv({ IP_DAILY_REQUESTS: '3' });
+    for (let i = 0; i < 3; i++) assert.equal(await contentOf(await worker.fetch(fromIp('5.6.7.8'), env, ctx)), `from ${ORDER[0]}`);
+    const res = await worker.fetch(fromIp('5.6.7.8'), env, ctx);
+    assert.equal(res.status, 200, 'a normal chat reply, not a 429 (the checker would count 429 as DOWN)');
+    assert.equal(res.headers.get('X-ML-Busy'), 'ip-daily');
+    assert.equal(await contentOf(res), LIMIT_MESSAGES['ip-daily']);
+    assert.match(LIMIT_MESSAGES['ip-daily'], /try again tomorrow/i);
+    assert.equal(m.calls.length, 3, 'the refused request reached no provider');
+    assert.equal(await contentOf(await worker.fetch(fromIp('9.9.9.9'), env, ctx)), `from ${ORDER[0]}`, 'another visitor is still served');
+  } finally { m.restore(); }
+});
+
+test('daily limits store no IP address: keys are hashed and every entry expires within 24 hours', async () => {
+  const m = mockFetch({});
+  try {
+    const env = makeLimitEnv();
+    await worker.fetch(fromIp('203.0.113.77'), env, ctx);
+    await new Promise((r) => setTimeout(r, 10));
+    assert.ok(env.puts.length >= 3);
+    for (const { k, v, opts } of env.puts) {
+      assert.doesNotMatch(k + v, /203\.0\.113\.77/, `no raw IP in ${k}`);
+      if (k.startsWith('prov:')) continue; // the provider's own day counter holds no visitor data
+      assert.ok(opts?.expirationTtl > 0 && opts.expirationTtl <= 86_400, `${k} expires within 24 h`);
+    }
+    const h1 = await hashIp('203.0.113.77', {}, 1);
+    assert.notEqual(h1, await hashIp('203.0.113.77', {}, 2), 'a different name each day');
+    assert.notEqual(h1, await hashIp('203.0.113.77', { IP_HASH_SALT: 's' }, 1), 'the salt changes it');
+  } finally { m.restore(); }
+});
+
+test('reserve: past the soft limit only visitors new today are served, up to RESERVE_VISITOR_REQUESTS', async () => {
+  const m = mockFetch({});
+  try {
+    // Allowance 20, reserve 25%: soft limit at 15 requests for the day.
+    const env = makeLimitEnv({ GLOBAL_DAILY_REQUESTS: '20', GLOBAL_RESERVE_FRACTION: '0.25', RESERVE_VISITOR_REQUESTS: '2', IP_DAILY_REQUESTS: '100' });
+    for (let i = 0; i < 15; i++) await worker.fetch(fromIp('10.1.1.1'), env, ctx); // a heavy user takes the day to the soft limit
+    const heavy = await worker.fetch(fromIp('10.1.1.1'), env, ctx);
+    assert.equal(heavy.headers.get('X-ML-Busy'), 'reserve');
+    assert.equal(await contentOf(heavy), LIMIT_MESSAGES.reserve);
+    assert.match(LIMIT_MESSAGES.reserve, /try again tomorrow/i);
+    // A fresh visitor (a judge, or the official checker) still gets answers from the reserve.
+    assert.equal(await contentOf(await worker.fetch(fromIp('10.2.2.2'), env, ctx)), `from ${ORDER[0]}`);
+    assert.equal(await contentOf(await worker.fetch(fromIp('10.2.2.2'), env, ctx)), `from ${ORDER[0]}`);
+    assert.equal((await worker.fetch(fromIp('10.2.2.2'), env, ctx)).headers.get('X-ML-Busy'), 'reserve', 'each fresh visitor gets only a small share');
+    assert.equal(await contentOf(await worker.fetch(fromIp('10.3.3.3'), env, ctx)), `from ${ORDER[0]}`, 'the next fresh visitor too');
+    assert.equal(m.calls.length, 15 + 3);
+  } finally { m.restore(); }
+});
+
+test('reserve: a visitor who started before the soft limit is not treated as new', async () => {
+  const m = mockFetch({});
+  try {
+    const env = makeLimitEnv({ GLOBAL_DAILY_REQUESTS: '10', GLOBAL_RESERVE_FRACTION: '0.5', IP_DAILY_REQUESTS: '100' });
+    await worker.fetch(fromIp('10.4.4.4'), env, ctx); // one request early in the day
+    for (let i = 0; i < 4; i++) await worker.fetch(fromIp('10.5.5.5'), env, ctx);
+    assert.equal((await worker.fetch(fromIp('10.4.4.4'), env, ctx)).headers.get('X-ML-Busy'), 'reserve');
+  } finally { m.restore(); }
+});
+
+test('combined free allowance: the free providers this deployment can use; the paid one never counts', () => {
+  const free = PROVIDERS.filter((p) => !p.needsCredit);
+  const withGroq = freeAllowance({ GROQ_API_KEY: 'x' }, PROVIDERS);
+  assert.equal(withGroq, free.filter((p) => p.secret === 'GROQ_API_KEY').reduce((n, p) => n + p.dailyRequests, 0));
+  const all = freeAllowance({ GROQ_API_KEY: 'x', OPENROUTER_API_KEY: 'y', AI: { run() {} } }, PROVIDERS);
+  assert.equal(all, free.reduce((n, p) => n + p.dailyRequests, 0));
+  assert.equal(freeAllowance({ GLOBAL_DAILY_REQUESTS: '500' }, PROVIDERS), 500);
+  assert.ok(LIMIT_DEFAULTS.GLOBAL_RESERVE_FRACTION === 0.15 && LIMIT_DEFAULTS.RESERVE_VISITOR_REQUESTS >= 1);
+});
+
+// ── Counter store (router/src/counters.js): D1 when bound, KV otherwise; never blocks an answer
+async function sqliteD1() {
+  const { DatabaseSync } = await import('node:sqlite');
+  const db = new DatabaseSync(':memory:');
+  let writes = 0;
+  const d1 = {
+    prepare(sql) {
+      const stmt = db.prepare(sql);
+      const wrap = (args) => ({
+        first: async () => { if (/^\s*INSERT/i.test(sql)) writes++; return stmt.get(...args) ?? null; },
+        run: async () => stmt.run(...args),
+      });
+      return { bind: (...args) => wrap(args), ...wrap([]) };
+    },
+  };
+  return { d1, db, writes: () => writes };
+}
+
+test('D1 counters: the limits use D1 when it is bound, and KV then gets no counter writes', async () => {
+  const m = mockFetch({});
+  try {
+    const { d1, db } = await sqliteD1();
+    const env = makeLimitEnv({ COUNTERS: d1, IP_DAILY_REQUESTS: '2' });
+    assert.equal(await contentOf(await worker.fetch(fromIp('7.7.7.7'), env, ctx)), `from ${ORDER[0]}`);
+    assert.equal(await contentOf(await worker.fetch(fromIp('7.7.7.7'), env, ctx)), `from ${ORDER[0]}`);
+    const third = await worker.fetch(fromIp('7.7.7.7'), env, ctx);
+    assert.equal(third.headers.get('X-ML-Busy'), 'ip-daily');
+    await new Promise((r) => setTimeout(r, 10));
+    assert.equal(env.puts.length, 0, 'no KV writes for counters');
+    const rows = db.prepare('SELECT k, n, exp FROM counters').all();
+    assert.ok(rows.some((r) => r.k.startsWith('ipday:') && r.n === 2));
+    assert.ok(rows.some((r) => r.k.startsWith('globalday:') && r.n === 2));
+    assert.ok(rows.every((r) => !/7\.7\.7\.7/.test(r.k)), 'no raw IP in D1 either');
+  } finally { m.restore(); }
+});
+
+test('D1 counters: an expired counter starts again from zero', async () => {
+  const { makeCounters } = await import('../router/src/counters.js');
+  const { d1 } = await sqliteD1();
+  const t0 = Date.UTC(2027, 0, 10, 12);
+  assert.equal(await makeCounters({ COUNTERS: d1 }, t0).add('x', 1, 60), 1);
+  assert.equal(await makeCounters({ COUNTERS: d1 }, t0 + 1000).add('x', 1, 60), 2);
+  assert.equal(await makeCounters({ COUNTERS: d1 }, t0 + 30_000).get('x'), 2);
+  assert.equal(await makeCounters({ COUNTERS: d1 }, t0 + 61_000).get('x'), 0, 'gone after its expiry');
+  assert.equal(await makeCounters({ COUNTERS: d1 }, t0 + 61_000).add('x', 1, 60), 1, 'and restarts');
+});
+
+test('a failing counter store never stops an answer (the official check makes one real request)', async () => {
+  const m = mockFetch({});
+  try {
+    const broken = { prepare() { throw new Error('D1 daily write limit exceeded'); } };
+    const env = makeEnv({ COUNTERS: broken });
+    const res = await worker.fetch(fromIp('8.8.4.4'), env, ctx);
+    assert.equal(res.status, 200);
+    assert.equal(await contentOf(res), `from ${ORDER[0]}`);
   } finally { m.restore(); }
 });

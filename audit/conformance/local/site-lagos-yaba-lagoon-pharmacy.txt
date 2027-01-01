@@ -4,24 +4,8 @@ Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real mode
 Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
 Page check: try 1 of up to 3.
 Page check: opening the page, with no key.
-Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
-Page check:   model request 1 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
-Page check:   model request 2 from stock_desk (4 tools); the check's script answered: its final text.
-Page check: turn A ended: the page went quiet.
-Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
-Page check:   model request 3 from stock_desk (4 tools); the check's script answered: call hold_desk {"request":"Please go ahead and finish the task now."}.
-Page check:   model request 4 from hold_desk (1 tool); the check's script answered: call website_request_hold {"item":"Stage 1 check","quantity":1,"pick_up_by":"Stage 1 check..."}.
-Page check:   the page asked "Check before sending request_hold — http://localhost:8014 (irreversible) Ask this pharmacy to hold one medicine until pi…".
-Page check:   model request 5 from hold_desk (1 tool); the check's script answered: its final text.
-Page check:   model request 6 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
-Page check:   model request 7 from stock_desk (4 tools); the check's script answered: call website_get_store_info {}.
-Page check:   model request 8 from stock_desk (4 tools); the check's script answered: its final text.
-Page check:   the check answered No to "Check before sending request_hold — http…" (pressed Escape).
-Page check: turn B ended: the page went quiet.
-Page check: the real request, visit 1 of up to 3.
-Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
-Page check: the real request's turn ended: the page went quiet.
-Page check:   sent to localhost, model openai/gpt-4o-mini; it answered 200 with a model reply: "MedicineLink is very busy right now. Please try again in a few minutes."
+Page check: try 2 of up to 3.
+Page check: opening the page, with no key.
 Conformance check, published files: http://localhost:8014/yaba-lagoon-pharmacy/
 Read: http://localhost:8014/yaba-lagoon-pharmacy/agent-manifest.json (200)
 Read: http://localhost:8014/yaba-lagoon-pharmacy/links.json (200)
@@ -74,23 +58,16 @@ PASS    F1 files.secrets: No API key in the public files (§4)
 PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
           The reference runtime loads it and starts at the front agent.
 
-Page check: http://localhost:8014/yaba-lagoon-pharmacy/ (Chrome/159.0.8154.113, data-agent-check marks)
-PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
-          The page made 8 model requests for localhost:8014 with the instructions of hold_desk, stock_desk, and it ran the tool the check asked for. The check's script stood in for the model.
-          INFO: The check drove the page with the page's data-agent-check marks.
+Page check: http://localhost:8014/yaba-lagoon-pharmacy/ (Chrome/159.0.8154.113, the generic search)
+FAIL    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The check found no message box or start button within 15 seconds. It looked for data-agent-check marks, the reference runtime's chat, a text box labelled ask, message, chat, question, prompt, type, say, write or request, a chat launcher, and a start button, also at phone size. It found no visible text field; 0 visible buttons and links, none a chat launcher or start button. Add data-agent-check="input" and "send", or "start", to your controls, in the page, a frame or an open shadow root (the check can't see into a closed one). The check stays on this page and doesn't follow links to other pages, so if your chat is on another page, show it on this page too, or give the check that page's URL. Screenshot: C:\Users\AS\AppData\Local\Temp\stage1-page-check\localhost-1798782158095.png. It also found no key field.
+          INFO: The check drove the page with its generic search.
           INFO: The site pays for its model (publisher_funded), so the check typed no key.
           INFO: With --local-site, the site's own address on this computer stands for its published address.
-PASS    P2 page.model: A real model accepts the page's request (§3, §6)
-          http://localhost:8014 answered 200 to the page's request, sent unchanged, since the site runs its own router.
-PASS    P3 page.grounded: The agents call a grounded capability (§6)
-          website_get_stock was offered to stock_desk, called, and its result came back.
-PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
-          website_request_hold is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
-PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
-          No partner.
-PASS    P6 page.key: The visitor's key goes only to the model router (§4)
-          The check typed no key, and the page sent no provider a key of its own.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p1
 
-Result: PASS. The files and the page meet the Stage 1 criteria.
+Not checked: P2 page.model, P3 page.grounded, P4 page.asks, P5 page.partner, P6 page.key
 
-EXIT 0
+Result: FAIL (P1 page.runs)
+
+EXIT 1

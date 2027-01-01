@@ -18,6 +18,7 @@
  *   site    conformance/check_site.mjs <site>/   (the Stage 1 test judges run)
  */
 import { spawn } from 'node:child_process';
+import net from 'node:net';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -87,6 +88,19 @@ fs.mkdirSync(outDir, { recursive: true });
 
 let server = null;
 if (!live && (only.has('partner') || only.has('site'))) {
+  // The check needs its own dev server (SAME_ORIGIN_MODEL=1). If another one already has
+  // the ports, ours cannot start and the check would silently test that one instead.
+  const portBusy = (port) => new Promise((resolve) => {
+    const sock = net.connect(port, 'localhost', () => { sock.end(); resolve(true); });
+    sock.on('error', () => resolve(false));
+  });
+  const ports = [...new Set([...SITES.map((x) => Number(new URL(x.local).port)), 8787])];
+  const busy = [];
+  for (const port of ports) if (await portBusy(port)) busy.push(port);
+  if (busy.length) {
+    console.error(`Ports already in use: ${busy.join(', ')}. Stop the running dev server (npm run dev:all) first: this check starts its own.`);
+    process.exit(2);
+  }
   server = spawn(process.execPath, [path.join(ROOT, 'dev-server.mjs')], { cwd: ROOT, stdio: 'ignore', env: { ...process.env, SAME_ORIGIN_MODEL: '1' } });
   for (const s of SITES) await waitFor(`${s.local}/agent-manifest.json`);
 }

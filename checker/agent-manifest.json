@@ -5,15 +5,15 @@
       "name": "nafdac_checker",
       "front_man": "checker_desk",
       "hocon": "./nafdac_checker.network.json",
-      "description": "Check NAFDAC registration status against a snapshot of the register.",
+      "description": "Checks whether a medicine or product is on Nigeria's NAFDAC public register (snapshot 16 July 2026). Returns registration number, product name and holder. Does not give medical advice.",
       "tags": [
         "agentified-website",
         "sample-data"
       ],
       "sample_queries": [
         "Is NAFDAC number A11-0554 registered?",
+        "Is Amlodipine 5 mg tablet on the NAFDAC register? Give the registration number and holder.",
         "Check these NAFDAC numbers: 04-5678, A4-0021",
-        "Is NAFDAC number A4-0001 still on the register?",
         "What dose of paracetamol should I take?"
       ]
     }
@@ -28,7 +28,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls no partner sites. MedicineLink calls this network through the bridge."
+    "note": "Calls no partner sites. Other sites may call nafdac_checker: its two reads (check_registrations, find_product) are shared with every origin through the bridge. See docs/CALL-US.md."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
@@ -68,7 +68,8 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "check_registrations"
+      "check_registrations",
+      "find_product"
     ]
   }
 }

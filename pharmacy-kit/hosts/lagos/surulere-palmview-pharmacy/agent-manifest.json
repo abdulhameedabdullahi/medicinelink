@@ -5,7 +5,7 @@
       "name": "pharmacy",
       "front_man": "stock_desk",
       "hocon": "./pharmacy.network.json",
-      "description": "Check medicine stock and prices at Surulere Palmview Pharmacy, Lagos, and ask the pharmacy to hold a medicine.",
+      "description": "Demo pharmacy in Lagos, Nigeria (sample data): stock and price of one medicine at Surulere Palmview Pharmacy, a stock summary, opening hours and contact details. Holds can be asked for only from the MedicineLink app. No medical advice.",
       "tags": [
         "agentified-website",
         "sample-data"
@@ -28,7 +28,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Calls no partner sites. MedicineLink calls this network through the bridge."
+    "note": "Calls no partner sites. Other sites may call this network: its reads (get_stock, stock_summary, get_store_info) are shared with every origin; the hold request only with the MedicineLink app. See https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md"
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

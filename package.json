@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Find medicines near you \u2014 a network of agentic websites for Kano, Nigeria",
+  "description": "Find medicines near you — a network of agentic websites for Kano, Nigeria",
   "workspaces": [
     "pharmacy-kit",
     "agentlens"
@@ -18,7 +18,8 @@
     "build:brand": "node scripts/copy-brand.mjs",
     "conformance": "node scripts/conformance.mjs",
     "conformance:live": "node scripts/conformance.mjs --live",
-    "conformance:files": "node scripts/conformance.mjs --only build,partner"
+    "conformance:files": "node scripts/conformance.mjs --only build,partner",
+    "check:live": "node scripts/check-live.mjs"
   },
   "engines": {
     "node": ">=22"

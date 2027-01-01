@@ -1,11 +1,11 @@
-# Allow framing of the bridge page (required for cross-origin action transport)
+# Bridge pages: no frame-ancestors, so any agent site can load them in a hidden frame (agentic-web guide, "Static hosting"). Only public reads are shared there.
 [[headers]]
   for = "/bridge/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Methods = "GET, OPTIONS"
     Access-Control-Allow-Headers = "Content-Type"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://*.netlify.app; frame-ancestors 'self' http://localhost:8000 http://127.0.0.1:8000 https://medicinelink.netlify.app"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://*.netlify.app"
 [[headers]]
   for = "/agent-manifest.json"
   [headers.values]

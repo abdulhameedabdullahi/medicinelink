@@ -114,7 +114,7 @@ async function showResults({ query, results: raw }) {
   }
   for (const r of rows) {
     if (r.origin && flaggedHosts.has(new URL(r.origin).host)) r.flagged = true;
-    addTrace({ type: 'peer-check', origin: r.origin || r.pharmacy_name, purpose: r.verified ? `checked against ${r.pharmacy_name}'s published stock file` : 'not checked (no permission or no file) — shown as reported' });
+    addTrace({ type: 'peer-check', origin: r.origin || r.pharmacy_name, purpose: r.verified ? `checked against the published stock file of ${r.pharmacy_name}` : 'not checked (no permission or no file) — shown as reported' });
   }
   currentRows = applySort(rows);
   const found = currentRows.filter((r) => r.availability === 'plenty' || r.availability === 'few').length;

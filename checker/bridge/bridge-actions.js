@@ -1,6 +1,6 @@
 // Registers the check_registrations action with the runtime.
 // Reads the NAFDAC register snapshot (sample data). Never invents a status.
-import { checkNumbers } from '../js/lookup.js';
+import { checkNumbers, findProducts } from '../js/lookup.js';
 
 let registerCache = null;
 
@@ -16,11 +16,12 @@ async function loadRegister() {
 export function registerActions(actions) {
   actions.register({
     name: 'check_registrations',
-    description: 'Look up up to 10 NAFDAC numbers in the register snapshot. Returns one status per valid number. Sample data.',
+    description: 'Look up to 10 NAFDAC numbers in a snapshot of the NAFDAC public register (16 July 2026). Returns one status per valid number: registered, expired, ambiguous or not_found.',
     effect: 'read',
     availability: 'bridge',
-    // Reads of public data only. The live patient app, and the local dev server.
-    callerOrigins: ['https://medicinelink.netlify.app', 'http://localhost:8000'],
+    // Public register facts only, as the page shows them: shared with every site
+    // (agentic-web linking guide: a read of public facts may use "*").
+    callerOrigins: ['*'],
     timeoutMs: 5000,
     inputSchema: {
       type: 'object',
@@ -31,5 +32,23 @@ export function registerActions(actions) {
       required: ['nafdac_numbers'],
     },
     execute: async ({ nafdac_numbers }) => checkNumbers(await loadRegister(), nafdac_numbers),
+  });
+  actions.register({
+    name: 'find_product',
+    description: 'Find one product in a snapshot of the NAFDAC public register (16 July 2026) by NAFDAC number or by name, e.g. "Amlodipine" with strength "5 mg". Returns up to 5 matches with registration number, product name, strength, form, holder and status, and how many matched. No medical advice.',
+    effect: 'read',
+    availability: 'bridge',
+    callerOrigins: ['*'],
+    timeoutMs: 5000,
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      properties: {
+        query: { type: 'string', maxLength: 100, description: 'A NAFDAC number such as "A11-0554", or a product or medicine name such as "Amlodipine".' },
+        strength: { type: 'string', maxLength: 40, description: 'Optional, for a name: e.g. "5 mg".' },
+      },
+      required: ['query'],
+    },
+    execute: async (args) => findProducts(await loadRegister(), args),
   });
 }

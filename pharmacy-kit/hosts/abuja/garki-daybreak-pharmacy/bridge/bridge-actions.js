@@ -5,13 +5,18 @@ import { HOLD_DESCRIPTION, HOLD_SCHEMA, HOLD_SLY_DATA, dressPopup, makeRequestHo
 import { readActions } from '../js/stock-actions.js';
 
 const BASE = new URL('../', import.meta.url);
-// The live patient app and the local dev server. Nothing else may call these.
+// The hold request (a write) is shared only with the live patient app and the local dev
+// server. Never "*" for a write (agentic-web linking guide).
 const CALLERS = ['https://medicinelink.netlify.app', 'http://localhost:8000'];
+// The reads return only what this pharmacy's public page already shows (stock as it chose
+// to publish it, hours, demo contact details), so any site may call them. No hold, no
+// visitor's details and no PIN is ever part of a read.
+const READ_CALLERS = ['*'];
 
 export function registerActions(actions) {
   dressPopup(BASE);
 
-  for (const action of readActions(BASE, { availability: 'bridge', callerOrigins: CALLERS })) actions.register(action);
+  for (const action of readActions(BASE, { availability: 'bridge', callerOrigins: READ_CALLERS })) actions.register(action);
 
   actions.register({
     name: 'request_hold',

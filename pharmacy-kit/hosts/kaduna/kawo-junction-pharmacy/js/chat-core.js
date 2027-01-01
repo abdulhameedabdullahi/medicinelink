@@ -148,7 +148,7 @@ export function storeSentence(i) {
 
 export const ADVICE_REPLY = 'I can only tell you what this pharmacy stocks. I cannot advise on doses, alternatives or treatment. Please ask a pharmacist or doctor.';
 export const GREETING_REPLY = (name) => `Hello. Ask me whether ${name} has a medicine, how many medicines we list, or when we open. I can also ask the pharmacist to hold one for you.`;
-export const OFFTOPIC_REPLY = (name) => `I can only help with ${name}'s medicines, stock, opening hours and holds. For anything else, please call the pharmacy.`;
+export const OFFTOPIC_REPLY = (name) => `I can only help with the medicines, stock, opening hours and holds of ${name}. For anything else, please call the pharmacy.`;
 
 // ── The reply guard ─────────────────────────────────────────────────────────
 

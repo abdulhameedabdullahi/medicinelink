@@ -311,7 +311,7 @@ export async function startWorker(port = WORKER_PORT, extraEnv = {}) {
   const devVars = readDevVars();
   const wai = await workersAiBinding();
   // Local testing makes many requests from one address; production keeps the strict limit.
-  const env = { HOLD_CREATES_PER_HOUR: '500', ...DEMO_PINS, ...devVars, ...extraEnv, RL_KV: memoryKv(), ...(wai ? { AI: wai.ai } : {}) };
+  const env = { HOLD_CREATES_PER_HOUR: '500', IP_DAILY_REQUESTS: '100000', GLOBAL_RESERVE_FRACTION: '0', /* local: every request shares one IP; .dev.vars may override */ ...DEMO_PINS, ...devVars, ...extraEnv, RL_KV: memoryKv(), ...(wai ? { AI: wai.ai } : {}) };
   const providers = [...['OPENROUTER_API_KEY', 'GROQ_API_KEY'].filter(k => env[k]), ...(wai ? ['Workers AI'] : [])];
   const server = http.createServer(async (req, res) => {
     try {

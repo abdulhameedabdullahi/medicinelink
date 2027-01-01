@@ -100,3 +100,36 @@ export function checkNumbers(register, numbers) {
 
   return { results, skipped };
 }
+
+export const MAX_PRODUCT_MATCHES = 5;
+const LOOKS_LIKE_NUMBER = /^[A-Za-z]{0,3}\d{1,3}-\d{2,6}[A-Za-z]?$/;
+
+/**
+ * For the find_product action: one product by NAFDAC number or by name.
+ * Returns at most MAX_PRODUCT_MATCHES public register rows, and how many matched in all.
+ * Register facts only: no advice, no "genuine" or "safe" verdict.
+ */
+export function findProducts(register, { query, strength } = {}) {
+  const q = typeof query === 'string' ? query.trim() : '';
+  if (!q) throw new Error('query is required');
+  if (q.length > 100) throw new Error('query is too long');
+  const s = typeof strength === 'string' && strength.trim() ? strength.trim().slice(0, 40) : undefined;
+  const byNumber = LOOKS_LIKE_NUMBER.test(q);
+  const r = lookupProduct(register, byNumber ? { nafdac_number: q } : { medicine: q, strength: s });
+  if (r.status === 'error') throw new Error(r.message);
+  return {
+    status: r.status,
+    searched_by: byNumber ? 'nafdac_number' : 'name',
+    total_matches: r.matches.length,
+    matches: r.matches.slice(0, MAX_PRODUCT_MATCHES).map((m) => ({
+      nafdac_number: m.nafdac_number,
+      product_name: m.product_name,
+      strength: m.strength,
+      form: m.form,
+      holder: m.holder,
+      status: m.status,
+    })),
+    snapshot_date: r.snapshot_date,
+    note: 'Register facts from a snapshot of the NAFDAC public register. Registration does not show where a particular pack came from. No medical advice.',
+  };
+}

@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Check medicine stock and prices at Lekki Seabreeze Pharmacy, Lagos, and ask the pharmacy to hold a medicine. Sample data only.",
+    "description": "Demo pharmacy in Lagos, Nigeria (sample data): stock and price of one medicine at Lekki Seabreeze Pharmacy, a stock summary, opening hours and contact details. Holds can be asked for only from the MedicineLink app. No medical advice.",
     "sample_queries": [
       "Do you have amlodipine 5 mg tablets?",
       "How many medicines do you have?",

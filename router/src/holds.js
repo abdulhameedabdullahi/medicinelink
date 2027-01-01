@@ -17,6 +17,8 @@
 
 import { PHARMACIES } from './pharmacies.gen.js';
 import { handlePublished } from './published.js';
+import { hashIp } from './limits.js';
+import { makeCounters, safeCounters } from './counters.js';
 
 export const HOLD_TTL_SECONDS = 24 * 3600;
 const MAX_BODY_BYTES = 2048;
@@ -25,6 +27,10 @@ const MAX_PENDING_PER_PHARMACY = 50;
 export const HOLD_DEFAULTS = {
   HOLD_CREATES_PER_HOUR: 10, // per visitor IP
   PIN_FAILURES_PER_HOUR: 10, // per visitor IP, any pharmacy
+  // Public stock and listing reads, per visitor IP. Reads come from each pharmacy's bridge,
+  // which other teams' agents may call too; each bridge re-reads at most once a minute.
+  // Over the limit the site falls back to its own stock.json, so a search still works.
+  PUBLIC_READS_PER_HOUR: 600,
 };
 
 // Each pharmacy's own origins (pharmacies.gen.js, from the demo directory). Five demo
@@ -194,7 +200,8 @@ export async function handleHolds(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, '');
   const now = Date.now();
-  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  // Only a salted, daily hash of the IP is stored (src/limits.js), never the address.
+  const ip = await hashIp(request.headers.get('CF-Connecting-IP'), env, Math.floor(now / 86_400_000));
 
   if (!knownOrigin(origin)) return new Response('Forbidden origin', { status: 403 });
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(origin) });
@@ -286,6 +293,14 @@ export async function handleHolds(request, env) {
   }
 
   // /api/pharmacies/:pid/stock and /listing — what the pharmacist publishes.
+  if (request.method === 'GET' && /^\/api\/pharmacies\/[^/]+\/(stock|listing)$/.test(path)) {
+    const counters = safeCounters(makeCounters(env, now));
+    const readKey = `readrate:${ip}:${hourSlot(now)}`;
+    if ((await counters.get(readKey)) >= num(env, 'PUBLIC_READS_PER_HOUR')) {
+      return fail(origin, 429, 'rate_limited', 'Too many reads from this connection. Try again later.');
+    }
+    await counters.add(readKey, 1, 3600);
+  }
   const published = await handlePublished(request, env, {
     origin, path, now, ip, json, fail, checkPin, pinFailure, isPharmacyOrigin,
     knownPharmacy: (pid) => PID_RE.test(pid) && !!PHARMACY_ORIGINS[pid],

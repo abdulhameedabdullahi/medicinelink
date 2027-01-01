@@ -112,7 +112,7 @@ export function actionWindowPrompt({ url, origin, brand, signal }) {
   return new Promise((resolve, reject) => {
     const overlay = $('confirm-site-overlay');
     const name = active?.pharmacy || brand || origin;
-    $('confirm-site-title').textContent = `Confirm on ${name}'s own site`;
+    $('confirm-site-title').textContent = `Confirm on the website of ${name}`;
     $('confirm-site-origin').textContent = origin;
     $('confirm-site-error').hidden = true;
     overlay.classList.remove('hidden');

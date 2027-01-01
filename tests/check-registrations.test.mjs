@@ -13,26 +13,43 @@ const register = {
   ],
 };
 
-function capture(registerActions) {
-  let def;
-  registerActions({ register: d => { def = d; } });
-  return def;
+function capture(registerActions, name = 'check_registrations') {
+  const defs = [];
+  registerActions({ register: d => { defs.push(d); } });
+  return defs.find(d => d.name === name);
 }
 
 const site = capture(registerSite);
 const bridge = capture(registerBridge);
+const findSite = capture(registerSite, 'find_product');
+const findBridge = capture(registerBridge, 'find_product');
 
 test('check_registrations is registered with the designed policy in both files', () => {
   for (const def of [site, bridge]) {
     assert.equal(def.name, 'check_registrations');
     assert.equal(def.effect, 'read');
     assert.equal(def.timeoutMs, 5000);
-    // The live patient app must be listed, or the deployed bridge shares nothing.
-    assert.deepEqual(def.callerOrigins, ['https://medicinelink.netlify.app', 'http://localhost:8000']);
+    // Public register facts: shared with every site, the live patient app included
+    // (docs/CALL-US.md). Without it the deployed bridge shares nothing.
+    assert.deepEqual(def.callerOrigins, ['*']);
     assert.equal(typeof def.execute, 'function');
   }
   assert.equal(bridge.availability, 'bridge');
   assert.deepEqual(site.inputSchema, bridge.inputSchema);
+});
+
+test('find_product is a read shared with every site, with the same schema in both files', () => {
+  for (const def of [findSite, findBridge]) {
+    assert.equal(def.effect, 'read');
+    assert.deepEqual(def.callerOrigins, ['*']);
+    assert.doesNotThrow(() => checkSchema(def.inputSchema));
+    assert.ok(!JSON.stringify(def.inputSchema).includes('"pattern"'));
+  }
+  assert.equal(findBridge.availability, 'bridge');
+  assert.deepEqual(findSite.inputSchema, findBridge.inputSchema);
+  assert.doesNotThrow(() => validateData(findBridge.inputSchema, { query: 'Amlodipine', strength: '5 mg' }));
+  assert.throws(() => validateData(findBridge.inputSchema, { query: 'x'.repeat(101) }));
+  assert.throws(() => validateData(findBridge.inputSchema, { query: 'a', name: 'Musa' }));
 });
 
 test('input schema is accepted by the runtime and has no pattern keyword', () => {

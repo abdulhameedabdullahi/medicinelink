@@ -7,7 +7,7 @@
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Methods = "GET, OPTIONS"
     Access-Control-Allow-Headers = "Content-Type"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev; frame-ancestors 'self' http://localhost:8000 http://127.0.0.1:8000 https://medicinelink.netlify.app"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev"
 
 [[headers]]
   for = "/al-hasan-pharmacy/agent-manifest.json"
@@ -57,7 +57,7 @@
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Methods = "GET, OPTIONS"
     Access-Control-Allow-Headers = "Content-Type"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev; frame-ancestors 'self' http://localhost:8000 http://127.0.0.1:8000 https://medicinelink.netlify.app"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev"
 
 [[headers]]
   for = "/fatimas-chemist/agent-manifest.json"
@@ -107,7 +107,7 @@
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Methods = "GET, OPTIONS"
     Access-Control-Allow-Headers = "Content-Type"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev; frame-ancestors 'self' http://localhost:8000 http://127.0.0.1:8000 https://medicinelink.netlify.app"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev"
 
 [[headers]]
   for = "/unity-pharmacy/agent-manifest.json"
@@ -157,7 +157,7 @@
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Methods = "GET, OPTIONS"
     Access-Control-Allow-Headers = "Content-Type"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev; frame-ancestors 'self' http://localhost:8000 http://127.0.0.1:8000 https://medicinelink.netlify.app"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev"
 
 [[headers]]
   for = "/tarauni-care-chemist/agent-manifest.json"
@@ -207,7 +207,7 @@
     Access-Control-Allow-Origin = "*"
     Access-Control-Allow-Methods = "GET, OPTIONS"
     Access-Control-Allow-Headers = "Content-Type"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev; frame-ancestors 'self' http://localhost:8000 http://127.0.0.1:8000 https://medicinelink.netlify.app"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://ml-router.medicinelink.workers.dev"
 
 [[headers]]
   for = "/gyadi-gyadi-family-pharmacy/agent-manifest.json"

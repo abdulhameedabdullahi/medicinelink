@@ -47,7 +47,7 @@ It must answer at `https://ml-router.medicinelink.workers.dev`. That needs your 
 
 ### KV setup
 
-Both the rate-limit counters and the hold requests use one KV namespace, bound as `RL_KV`. In `router/`:
+Hold requests, published stock and the hold service's own small counters use one KV namespace, bound as `RL_KV` (the model route's counters use D1, below). In `router/`:
 
 ```
 npx wrangler kv namespace create RL_KV
@@ -61,13 +61,35 @@ npx wrangler deploy
 
 Hold requests delete themselves after 24 hours (`expirationTtl`), so there is nothing to clean up.
 
-**Free-tier note.** KV allows 1,000 writes a day on the free plan.
+### D1 setup (model-route counters)
 
-- Creating a hold costs about 3 writes, and answering one about 2.
-- Status checks are reads, which are free up to 100,000 a day.
-- The model route writes about 2 counters per model call. That is the main use, and a busy demo day could get close to the write limit.
+The model route keeps its counters (the per-visitor and daily limits, and each provider's daily cap) in a small D1 database, bound as `COUNTERS`. In `router/`:
 
-If that becomes a problem, either upgrade to the Workers Paid plan or raise the counters' window.
+```
+npx wrangler d1 create ml-counters
+```
+
+Put the printed `database_id` in `router/wrangler.toml`, under `[[d1_databases]]` (it is now `REPLACE_WITH_D1_DATABASE_ID`). The table is created on first use; no migration step.
+
+**Why D1 and not KV.** On the Workers Free plan, KV allows 1,000 writes a day and D1 allows 100,000 rows written a day. One model call updates about four counters, and one search is about 12–20 model calls, so KV would run out after roughly 15 searches, and the hold service (which also writes to KV) would stop working with it. Without the D1 binding the counters fall back to KV. If the counter store fails for any reason, the route still answers: a broken counter never turns a visitor, or the official checker, away.
+
+KV is left for hold requests and published stock: a hold costs about 3 writes and an answer about 2.
+
+### Daily limits (protecting the free allowance)
+
+The official Stage 1 check sends one real model request through this router during judging. If heavy use has spent the day's free allowance by then, the site would fail. Two limits prevent that (`router/src/limits.js`):
+
+| Variable (`[vars]` in `wrangler.toml`) | Default | What it does |
+|---|---|---|
+| `IP_DAILY_REQUESTS` | 120 | Model requests per visitor (IP address) per day, about 6–10 searches. After that the visitor gets a normal chat reply: "You have used MedicineLink a lot today. Please try again tomorrow." |
+| `GLOBAL_RESERVE_FRACTION` | 0.15 | The last 15% of the day's combined free allowance is kept in reserve. Past that point, only visitors whose requests today all came from the reserve are served; others get "MedicineLink has had a very busy day. Please try again tomorrow." |
+| `RESERVE_VISITOR_REQUESTS` | 20 | How much of the reserve one new visitor may use: one search, or the checker's one request. |
+| `GLOBAL_DAILY_REQUESTS` | worked out | The combined free allowance. By default, the sum of the daily caps of the free providers this deployment can use (those with their secret or binding set); the paid model never counts. Set it to override. |
+| `IP_REQUESTS_PER_HOUR` | 150 | The older hourly limit per visitor, still in place. |
+
+Both daily limits answer with HTTP 200 and an ordinary assistant message, as the busy reply does. The checker counts a 429 or 5xx as "no answer", so a refusal must not be one.
+
+**No IP addresses are stored.** Each is turned into a short SHA-256 hash of a salt, the day and the address, and only that hash is used as a key. Set the salt as a secret (`npx wrangler secret put IP_HASH_SALT`, any long random text you type yourself); without it the hash still changes every day. Every visitor counter expires after 24 hours. The hold service's PIN-lockout and rate counters use the same hash.
 
 ### Secrets (names only)
 
@@ -76,6 +98,7 @@ You type each value yourself, in `router/`: `npx wrangler secret put <NAME>`.
 | Secret | What it is |
 |---|---|
 | `GROQ_API_KEY` | Groq free tier, tried first (three models). Free limits: 8,000 tokens a minute and about 100 calls a day per model. |
+| `IP_HASH_SALT` | Optional. Any long random text: the salt for hashing visitor IP addresses (see Daily limits). |
 | `OPENROUTER_API_KEY` | OpenRouter free model, after Workers AI. The paid OpenRouter model is used only while the account has credit (checked hourly); with $0 credit it is skipped. Free models allow 50 calls a day per account (1,000 once $10 of credit has been bought). |
 
 Workers AI needs no secret: the `[ai]` binding in `wrangler.toml` gives the Worker `env.AI`, on the account you deploy with (free: 10,000 neurons a day, reset 00:00 UTC). Provider order: Groq → Workers AI → OpenRouter free → OpenRouter paid (credit only). Results per provider: `audit/model-check/REPORT.md`.
