@@ -13,4 +13,3 @@ npm run build:brand        # scripts/copy-brand.mjs → each site's brand/ folde
 | `brand/quiet-chat.js` | Turns runtime plumbing errors into a plain "busy" message |
 | `brand/fonts`, `logo`, `images`, `icons.svg` | Self-hosted fonts (OFL) and brand assets |
 | `schemas/` | JSON schemas for the stock CSV, the stock reply and the checker reply |
-| `runtime.js` | An early adapter stub. It is no longer loaded by any page; the real runtime is in each site's `runtime/` folder |

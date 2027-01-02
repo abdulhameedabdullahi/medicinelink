@@ -10,3 +10,7 @@ Thumbs.db
 audit/judges/**/network.har
 .wrangler/
 tests/.tmp/
+.env.*
+*.log
+npm-debug.log*
+desktop.ini

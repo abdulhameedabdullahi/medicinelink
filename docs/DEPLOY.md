@@ -169,7 +169,7 @@ These are already set. Check them if you change any address.
    ```
 
    Do the same for each pharmacy and the checker. Every site must PASS. `npm run conformance:live` runs them all.
-3. Replace the placeholder links in the README's "Try it in 60 seconds" section.
+3. Check that the links in the README's "Try it in 60 seconds" section open.
 
 ## 5. Keep-live window
 

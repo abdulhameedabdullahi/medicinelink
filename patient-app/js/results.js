@@ -180,6 +180,9 @@ export function buildCard(r, index = 0) {
     r.other_strength ? pill(`Has ${r.other_strength} instead: ask a pharmacist before changing strength`, 'neutral') : '',
   ].filter(Boolean).join('');
 
+  // The Details link and the safety row use the pharmacy's address from our own peer list;
+  // anything but an http(s) address is dropped.
+  const base = /^https?:\/\//i.test(String(r.pharmacy_base || '')) ? r.pharmacy_base : '';
   return `
     <div class="result-card${canHold ? '' : ' result-card--out'}" role="listitem" data-availability="${stockKey}">
       <div class="card-head">
@@ -198,15 +201,15 @@ export function buildCard(r, index = 0) {
       <div class="card-body">
         <div class="card-actions">
           <button type="button" class="btn-hold" data-index="${index}" ${canHold ? '' : 'disabled'}
-            aria-label="Ask ${escapeHtml(name)} to hold ${escapeHtml(product)}">${canHold ? 'Ask to hold' : 'Not available today'}</button>
+            aria-label="${canHold ? 'Ask to hold' : 'Not available today'}: ${escapeHtml(product)} at ${escapeHtml(name)}">${canHold ? 'Ask to hold' : 'Not available today'}</button>
         </div>
         <div class="card-secondary">
           ${r.pharmacy_phone ? `<a class="card-link" href="${escapeHtml(telHref(r.pharmacy_phone))}" aria-label="Call ${escapeHtml(name)}">Call</a>` : ''}
           ${r.pharmacy_whatsapp ? `<a class="card-link" href="${escapeHtml(waHref(r.pharmacy_whatsapp))}" target="_blank" rel="noopener" aria-label="WhatsApp ${escapeHtml(name)}">WhatsApp</a>` : ''}
-          ${r.pharmacy_base ? `<a class="card-link" href="${escapeHtml(r.pharmacy_base)}" target="_blank" rel="noopener" aria-label="Details about ${escapeHtml(labelText(name))}">Details</a>` : ''}
+          ${base ? `<a class="card-link" href="${escapeHtml(base)}" target="_blank" rel="noopener" aria-label="Details about ${escapeHtml(labelText(name))}">Details</a>` : ''}
         </div>
         ${r.pharmacy_phone ? '<p class="card-demo-note">Sample numbers: they do not ring anyone.</p>' : ''}
-        ${r.pharmacy_base ? `<div class="card-safety" data-safety-url="${escapeHtml(`${r.pharmacy_base}pharmacy`)}">
+        ${base ? `<div class="card-safety" data-safety-url="${escapeHtml(`${base}pharmacy`)}">
           <p class="card-safety-line"><span class="card-safety-label">Site safety check</span> <span class="card-safety-result" aria-live="polite">Not checked yet</span></p>
           <div class="card-safety-actions">
             <button type="button" class="card-safety-btn">Check this pharmacy's site</button>

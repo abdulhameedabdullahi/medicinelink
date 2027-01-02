@@ -18,7 +18,7 @@ export function registerActions(actions) {
             type: 'object',
             additionalProperties: false,
             properties: {
-              pharmacy: { type: 'string', maxLength: 100, description: 'The pharmacy tool that answered, exactly: pharmacy_1, pharmacy_2 or pharmacy_3.' },
+              pharmacy: { type: 'string', maxLength: 100, description: 'The pharmacy tool that answered, exactly: pharmacy_1 to pharmacy_5.' },
               pharmacy_name: { type: 'string', maxLength: 100 },
               medicine_name: { type: 'string', maxLength: 100 },
               strength: { type: 'string', maxLength: 50 },

@@ -55,9 +55,6 @@ export function bindForSearch(engine) { return bindLinks(engine, peers); }
 
 export function onPlaceChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
-export const peerByLabel = (list, label) => list.find((p) => p.label === label) || null;
-export const peerBySlot = (list, slot) => list.find((p) => p.slot === slot) || null;
-
 const squash = (s) => String(s ?? '').toLowerCase().replace(/\((demo|sample data)\)/g, '').replace(/\b(kano|abuja|fct|kaduna|lagos)\b/g, '').replace(/[^a-z0-9]+/g, '');
 
 /**
