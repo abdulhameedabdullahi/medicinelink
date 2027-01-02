@@ -1,0 +1,585 @@
+Live Stage 1 check, 2027-01-02T14:11:48.890Z
+checker: C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\agentic-web
+options: (full check: files and page, one real model request per site)
+
+==============================================================================
+PASS  https://medicinelink.pages.dev/  (0 fail, 1 warn, 449 s)
+Result: PASS. The files and the page meet the Stage 1 criteria.
+==============================================================================
+Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, with no key.
+Page check:   the page asked "Agent trace LIVE Network You PH1 PH2 PH3 CHK No events yet. Start a search to see the agent trace.".
+Page check:   the page asked "PH Connecting to pharmacy Allow for this visit Allow all pharmacies in Kano for this search Allow once Don't allow".
+Page check:   the page asked "Ask the pharmacy to hold it Prescription needed: bring it when you pick up. Your first name How many packs? 1 Pick up by…".
+Page check:   the page asked "Confirm on the pharmacy's own site For safety, the pharmacy's own site sends the request. A small window opens there: ch…".
+Page check:   the page asked "View as: Pharmacist Opens a sample pharmacy's dashboard in Kano on its own site, in a new tab, with the demo PIN filled …".
+Page check:   the page asked "Choose your place and area Abuja (FCT) Kano Kaduna Lagos Area in Kano (optional) Anywhere in Kano Sabon Gari Nasarawa Ko…".
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from coordinator (8 tools); the check's script answered: call website_show_results {"query":"Stage 1 check","results":[]}.
+Page check:   model request 2 from coordinator (8 tools); the check's script answered: its final text.
+Page check: turn A ended: the page went quiet.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from coordinator (8 tools); the check's script answered: call website_show_results {"query":"Stage 1 check","results":[]}.
+Page check:   model request 4 from coordinator (8 tools); the check's script answered: its final text.
+Page check: turn B ended: the page went quiet.
+Page check: turn C sent: "Please ask your partner site for help." Waiting for the page (up to 2 minutes).
+Page check:   model request 5 from coordinator (8 tools); the check's script answered: call nafdac_checker {"request":"Please ask your partner site for help."}.
+Page check:   the page asked "NC Ask NAFDAC Checker? https://ml-checker.pages.dev MedicineLink will ask the NAFDAC Checker to look up registration num…".
+Page check:   the check answered No to "NC Ask NAFDAC Checker? https://ml-checke…" (pressed Escape).
+Page check:   model request 6 from coordinator (8 tools); the check's script answered: its final text.
+Page check: turn C ended: the page went quiet.
+Page check: the real request, visit 1 of up to 3.
+Page check:   the page asked "Agent trace LIVE Network You PH1 PH2 PH3 CHK No events yet. Start a search to see the agent trace.".
+Page check:   the page asked "PH Connecting to pharmacy Allow for this visit Allow all pharmacies in Kano for this search Allow once Don't allow".
+Page check:   the page asked "Ask the pharmacy to hold it Prescription needed: bring it when you pick up. Your first name How many packs? 1 Pick up by…".
+Page check:   the page asked "Confirm on the pharmacy's own site For safety, the pharmacy's own site sends the request. A small window opens there: ch…".
+Page check:   the page asked "View as: Pharmacist Opens a sample pharmacy's dashboard in Kano on its own site, in a new tab, with the demo PIN filled …".
+Page check:   the page asked "Choose your place and area Abuja (FCT) Kano Kaduna Lagos Area in Kano (optional) Anywhere in Kano Sabon Gari Nasarawa Ko…".
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page sent no model request.
+Page check:   no real request was sent in this visit.
+Page check: waiting 30 seconds before the real request again.
+Page check: the real request, visit 2 of up to 3.
+Page check:   no real request was sent in this visit.
+Page check: waiting 60 seconds before the real request again.
+Page check: the real request, visit 3 of up to 3.
+Page check:   no real request was sent in this visit.
+Conformance check, published files: https://medicinelink.pages.dev/
+Read: https://medicinelink.pages.dev/agent-manifest.json (200)
+Read: https://medicinelink.pages.dev/links.json (200)
+Read: https://medicinelink.pages.dev/medicinelink.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found https://medicinelink.pages.dev/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          https://medicinelink.pages.dev/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists medicinelink (front_man coordinator, hocon ./medicinelink.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://ml-router.medicinelink.workers.dev/api/v1.
+          INFO: The site pays for the default model (publisher_funded), so a visitor needs no key.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          allowed_peers lists 6 partner origins.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          https://medicinelink.pages.dev/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          https://medicinelink.pages.dev/medicinelink.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          2 agents: coordinator, site_safety. 1 tool: website_show_results.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "coordinator" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: coordinator, site_safety.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 7 partner networks, 6 named links, 0 MCP servers, 1 site action by name.
+          INFO: Lists site actions by name: website_show_results. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          Partners: pharmacy_1 → https://ml-pharmacies-kano.pages.dev/al-hasan-pharmacy/pharmacy, pharmacy_2 → https://ml-pharmacies-kano.pages.dev/fatimas-chemist/pharmacy, pharmacy_3 → https://ml-pharmacies-kano.pages.dev/unity-pharmacy/pharmacy, pharmacy_4 → https://ml-pharmacies-kano.pages.dev/tarauni-care-chemist/pharmacy, pharmacy_5 → https://ml-pharmacies-kano.pages.dev/gyadi-gyadi-family-pharmacy/pharmacy, nafdac_checker → https://ml-checker.pages.dev/nafdac_checker, https://montbaga.github.io/agent-customs/agent_customs.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_show_results; site actions in the manifest's actions.agentTools: show_results.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          Named fields only. coordinator to_downstream: hold_first_name, hold_whatsapp; coordinator to_upstream: none; site_safety to_downstream: none; site_safety to_upstream: none.
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://medicinelink.pages.dev/ (Chrome/159.0.8154.113, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 6 model requests for ml-router.medicinelink.workers.dev with the instructions of coordinator, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The site pays for its model (publisher_funded), so the check typed no key.
+WARN    P2 page.model: A real model accepts the page's request (§3, §6)
+          The page sent no model request in the real-request visit, after 3 visits.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_show_results was offered to coordinator, called, and its result came back.
+INFO    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          No action an agent can call is marked irreversible, so none needed a question.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          The page asked before it contacted nafdac_checker. The check said no, and the page sent it nothing.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check typed no key, and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria.
+
+
+==============================================================================
+FAIL  https://ml-checker.pages.dev/  (1 fail, 0 warn, 50 s)
+Result: FAIL (P1 page.runs)
+==============================================================================
+Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check: turn A ended: the page sent no model request.
+Page check: try 2 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check: turn A ended: the page sent no model request.
+Conformance check, published files: https://ml-checker.pages.dev/
+Read: https://ml-checker.pages.dev/agent-manifest.json (200)
+Read: https://ml-checker.pages.dev/links.json (200)
+Read: https://ml-checker.pages.dev/nafdac_checker.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found https://ml-checker.pages.dev/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          https://ml-checker.pages.dev/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists nafdac_checker (front_man checker_desk, hocon ./nafdac_checker.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://ml-router.medicinelink.workers.dev/api/v1.
+          INFO: The site pays for the default model (publisher_funded), so a visitor needs no key.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          https://ml-checker.pages.dev/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          https://ml-checker.pages.dev/nafdac_checker.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          1 agent: checker_desk. 2 tools: website_check_registrations, website_find_product.
+          INFO: One agent. §6 asks for a two-agent network; Stage 1 accepts one.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "checker_desk" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: checker_desk.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 0 agent calls, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 2 site actions by name.
+          INFO: Lists site actions by name: website_check_registrations, website_find_product. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          No partner networks.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_check_registrations, website_find_product; site actions in the manifest's actions.agentTools: check_registrations, find_product.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://ml-checker.pages.dev/ (Chrome/159.0.8154.113, the generic search)
+FAIL    P1 page.runs: The page runs its published network on a model (§3, §6)
+          After the check pressed the start button, the page sent no model request within 15 seconds. A page must run its published network on a model (§3, §6), so send the model request soon after the start button is pressed.
+          INFO: The check drove the page with its generic search.
+          INFO: The site pays for its model (publisher_funded), so the check typed no key.
+          Spec rule: https://github.com/cognizant-ai-labs/agentic-web/blob/main/conformance/README.md#spec-p1
+
+Not checked: P2 page.model, P3 page.grounded, P4 page.asks, P5 page.partner, P6 page.key
+
+Result: FAIL (P1 page.runs)
+
+
+==============================================================================
+PASS  https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/  (0 fail, 0 warn, 54 s)
+Result: PASS. The files and the page meet the Stage 1 criteria.
+==============================================================================
+Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 2 from stock_desk (4 tools); the check's script answered: its final text.
+Page check: turn A ended: the page showed the answer.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from stock_desk (4 tools); the check's script answered: call hold_desk {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 4 from hold_desk (1 tool); the check's script answered: call website_request_hold {"item":"Stage 1 check","quantity":1,"pick_up_by":"Stage 1 check..."}.
+Page check:   the page asked "Check before sending request_hold — https://ml-pharmacies-abuja.pages.dev (irreversible) Ask this pharmacy to hold one m…".
+Page check:   model request 5 from hold_desk (1 tool); the check's script answered: its final text.
+Page check:   model request 6 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 7 from stock_desk (4 tools); the check's script answered: call website_get_store_info {}.
+Page check:   model request 8 from stock_desk (4 tools); the check's script answered: its final text.
+Page check:   the check answered No to "Check before sending request_hold — http…" (pressed Escape).
+Page check: turn B ended: the page went quiet.
+Page check: the real request, visit 1 of up to 3.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page went quiet.
+Page check:   sent to ml-router.medicinelink.workers.dev, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-120b.
+Conformance check, published files: https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/
+Read: https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/agent-manifest.json (200)
+Read: https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/links.json (200)
+Read: https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/pharmacy.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists pharmacy (front_man stock_desk, hocon ./pharmacy.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://ml-router.medicinelink.workers.dev/api/v1.
+          INFO: The site pays for the default model (publisher_funded), so a visitor needs no key.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/pharmacy.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          2 agents: stock_desk, hold_desk. 4 tools: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "stock_desk" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: stock_desk, hold_desk.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 4 site actions by name.
+          INFO: Lists site actions by name: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          No partner networks.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold; site actions in the manifest's actions.agentTools: get_stock, stock_summary, get_store_info, request_hold.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/ (Chrome/159.0.8154.113, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 8 model requests for ml-router.medicinelink.workers.dev with the instructions of hold_desk, stock_desk, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The site pays for its model (publisher_funded), so the check typed no key.
+PASS    P2 page.model: A real model accepts the page's request (§3, §6)
+          https://ml-router.medicinelink.workers.dev answered 200 to the page's request, sent unchanged, since the site runs its own router.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_stock was offered to stock_desk, called, and its result came back.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          website_request_hold is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check typed no key, and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria.
+
+
+==============================================================================
+PASS  https://ml-pharmacies-kano.pages.dev/fatimas-chemist/  (0 fail, 0 warn, 78 s)
+Result: PASS. The files and the page meet the Stage 1 criteria.
+==============================================================================
+Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 2 from stock_desk (4 tools); the check's script answered: its final text.
+Page check: turn A ended: the page went quiet.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from stock_desk (4 tools); the check's script answered: call hold_desk {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 4 from hold_desk (1 tool); the check's script answered: call website_request_hold {"item":"Stage 1 check","quantity":1,"pick_up_by":"Stage 1 check..."}.
+Page check:   the page asked "Check before sending request_hold — https://ml-pharmacies-kano.pages.dev (irreversible) Ask this pharmacy to hold one me…".
+Page check:   model request 5 from hold_desk (1 tool); the check's script answered: its final text.
+Page check:   model request 6 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 7 from stock_desk (4 tools); the check's script answered: call website_get_store_info {}.
+Page check:   model request 8 from stock_desk (4 tools); the check's script answered: its final text.
+Page check:   the check answered No to "Check before sending request_hold — http…" (pressed Escape).
+Page check: turn B ended: the page went quiet.
+Page check: the real request, visit 1 of up to 3.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page went quiet.
+Page check:   sent to ml-router.medicinelink.workers.dev, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-120b.
+Conformance check, published files: https://ml-pharmacies-kano.pages.dev/fatimas-chemist/
+Read: https://ml-pharmacies-kano.pages.dev/fatimas-chemist/agent-manifest.json (200)
+Read: https://ml-pharmacies-kano.pages.dev/fatimas-chemist/links.json (200)
+Read: https://ml-pharmacies-kano.pages.dev/fatimas-chemist/pharmacy.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found https://ml-pharmacies-kano.pages.dev/fatimas-chemist/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          https://ml-pharmacies-kano.pages.dev/fatimas-chemist/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists pharmacy (front_man stock_desk, hocon ./pharmacy.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://ml-router.medicinelink.workers.dev/api/v1.
+          INFO: The site pays for the default model (publisher_funded), so a visitor needs no key.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          https://ml-pharmacies-kano.pages.dev/fatimas-chemist/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          https://ml-pharmacies-kano.pages.dev/fatimas-chemist/pharmacy.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          2 agents: stock_desk, hold_desk. 4 tools: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "stock_desk" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: stock_desk, hold_desk.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 4 site actions by name.
+          INFO: Lists site actions by name: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          No partner networks.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold; site actions in the manifest's actions.agentTools: get_stock, stock_summary, get_store_info, request_hold.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://ml-pharmacies-kano.pages.dev/fatimas-chemist/ (Chrome/159.0.8154.113, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 8 model requests for ml-router.medicinelink.workers.dev with the instructions of hold_desk, stock_desk, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The site pays for its model (publisher_funded), so the check typed no key.
+PASS    P2 page.model: A real model accepts the page's request (§3, §6)
+          https://ml-router.medicinelink.workers.dev answered 200 to the page's request, sent unchanged, since the site runs its own router.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_stock was offered to stock_desk, called, and its result came back.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          website_request_hold is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check typed no key, and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria.
+
+
+==============================================================================
+PASS  https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/  (0 fail, 0 warn, 76 s)
+Result: PASS. The files and the page meet the Stage 1 criteria.
+==============================================================================
+Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 2 from stock_desk (4 tools); the check's script answered: its final text.
+Page check: turn A ended: the page went quiet.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from stock_desk (4 tools); the check's script answered: call hold_desk {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 4 from hold_desk (1 tool); the check's script answered: call website_request_hold {"item":"Stage 1 check","quantity":1,"pick_up_by":"Stage 1 check..."}.
+Page check:   the page asked "Check before sending request_hold — https://ml-pharmacies-kaduna.pages.dev (irreversible) Ask this pharmacy to hold one …".
+Page check:   model request 5 from hold_desk (1 tool); the check's script answered: its final text.
+Page check:   model request 6 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 7 from stock_desk (4 tools); the check's script answered: call website_get_store_info {}.
+Page check:   model request 8 from stock_desk (4 tools); the check's script answered: its final text.
+Page check:   the check answered No to "Check before sending request_hold — http…" (pressed Escape).
+Page check: turn B ended: the page went quiet.
+Page check: the real request, visit 1 of up to 3.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page went quiet.
+Page check:   sent to ml-router.medicinelink.workers.dev, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-120b.
+Conformance check, published files: https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/
+Read: https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/agent-manifest.json (200)
+Read: https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/links.json (200)
+Read: https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/pharmacy.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists pharmacy (front_man stock_desk, hocon ./pharmacy.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://ml-router.medicinelink.workers.dev/api/v1.
+          INFO: The site pays for the default model (publisher_funded), so a visitor needs no key.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/pharmacy.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          2 agents: stock_desk, hold_desk. 4 tools: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "stock_desk" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: stock_desk, hold_desk.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 4 site actions by name.
+          INFO: Lists site actions by name: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          No partner networks.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold; site actions in the manifest's actions.agentTools: get_stock, stock_summary, get_store_info, request_hold.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/ (Chrome/159.0.8154.113, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 8 model requests for ml-router.medicinelink.workers.dev with the instructions of hold_desk, stock_desk, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The site pays for its model (publisher_funded), so the check typed no key.
+PASS    P2 page.model: A real model accepts the page's request (§3, §6)
+          https://ml-router.medicinelink.workers.dev answered 200 to the page's request, sent unchanged, since the site runs its own router.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_stock was offered to stock_desk, called, and its result came back.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          website_request_hold is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check typed no key, and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria.
+
+
+==============================================================================
+PASS  https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/  (0 fail, 0 warn, 76 s)
+Result: PASS. The files and the page meet the Stage 1 criteria.
+==============================================================================
+Key: CONFORMANCE_OPENROUTER_API_KEY is not set, so the check skips the real model request to OpenRouter.
+Key: everything else runs, and the result can still PASS, but it won't confirm that a real model accepts the page's requests.
+Page check: try 1 of up to 3.
+Page check: opening the page, with no key.
+Page check: turn A sent: "This is an automated check of this site. Please use one of your tools to help me." Waiting for the page (up to 2 minutes).
+Page check:   model request 1 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 2 from stock_desk (4 tools); the check's script answered: its final text.
+Page check: turn A ended: the page went quiet.
+Page check: turn B sent: "Please go ahead and finish the task now." Waiting for the page (up to 2 minutes).
+Page check:   model request 3 from stock_desk (4 tools); the check's script answered: call hold_desk {"request":"Please go ahead and finish the task now."}.
+Page check:   model request 4 from hold_desk (1 tool); the check's script answered: call website_request_hold {"item":"Stage 1 check","quantity":1,"pick_up_by":"Stage 1 check..."}.
+Page check:   the page asked "Check before sending request_hold — https://ml-pharmacies-lagos.pages.dev (irreversible) Ask this pharmacy to hold one m…".
+Page check:   model request 5 from hold_desk (1 tool); the check's script answered: its final text.
+Page check:   model request 6 from stock_desk (4 tools); the check's script answered: call website_get_stock {"medicine":"Stage 1 check"}.
+Page check:   model request 7 from stock_desk (4 tools); the check's script answered: call website_get_store_info {}.
+Page check:   model request 8 from stock_desk (4 tools); the check's script answered: its final text.
+Page check:   the check answered No to "Check before sending request_hold — http…" (pressed Escape).
+Page check: turn B ended: the page went quiet.
+Page check: the real request, visit 1 of up to 3.
+Page check: the real request's message sent: "Hello. Please reply in one short sentence." Waiting for the page (up to 2 minutes).
+Page check: the real request's turn ended: the page went quiet.
+Page check:   sent to ml-router.medicinelink.workers.dev, model openai/gpt-4o-mini; it answered 200 with a reply from the model openai/gpt-oss-120b.
+Conformance check, published files: https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/
+Read: https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/agent-manifest.json (200)
+Read: https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/links.json (200)
+Read: https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/pharmacy.network.json (200)
+
+PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
+          Found https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/agent-manifest.json.
+PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
+          Uses https.
+PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
+          https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/agent-manifest.json is a JSON object.
+PASS    M2 manifest.cors: Other sites can read agent-manifest.json (CORS) (§3.2, §3.3)
+          agent-manifest.json sends Access-Control-Allow-Origin "*".
+PASS    M3 manifest.networks: The manifest lists each network's name, front_man and hocon (§3.3)
+          Lists pharmacy (front_man stock_desk, hocon ./pharmacy.network.json).
+PASS    M4 manifest.router: The manifest names a default or BYOK LLM router (§3.3, §4)
+          Default router: https://ml-router.medicinelink.workers.dev/api/v1.
+          INFO: The site pays for the default model (publisher_funded), so a visitor needs no key.
+PASS    M5 manifest.peer_policy: The manifest states a peer policy (§3.3)
+          The manifest lists no partner origin, so the reference runtime calls a partner only through a named link: at the address bound to it, or one the visitor enters.
+PASS    L1 links.read: links.json, when published, is public JSON (§3.3)
+          https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/links.json is public JSON.
+PASS    N1 network.read: The network file is public (§3.3)
+          https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/pharmacy.network.json (200).
+PASS    N2 network.cors: Other sites can read the network file (CORS) (§3.2, §3.3)
+          The network file sends Access-Control-Allow-Origin "*".
+PASS    N3 network.parse: The network file is a JSON or HOCON object (§2, §3.3)
+          Parses as an object.
+PASS    N4 network.data_only: The network is resolved data (§2, §2.2)
+          No unresolved substitution or local file path.
+PASS    N5 network.agents: The network has one or more agents with unique names (§2.1, §6)
+          2 agents: stock_desk, hold_desk. 4 tools: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold.
+PASS    N6 network.front_agent: The manifest's front_man is an agent in the network (§1.2, §3.1, §3.3)
+          front_man "stock_desk" is an agent in the network.
+PASS    N7 network.model: At least one agent has instructions (§2.1, §6)
+          Agents with instructions: stock_desk, hold_desk.
+PASS    N8 network.references: Every tool an agent lists can be found (§2.1, §3.1)
+          Every tool is found: 1 agent call, 0 coded tools, 0 toolbox tools, 0 partner networks, 0 named links, 0 MCP servers, 4 site actions by name.
+          INFO: Lists site actions by name: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold. The spec does not say how a network names a site action, so Stage 1 accepts these names.
+PASS    N9 network.peers: Partner network URLs use HTTPS and end in a network name (§3.2)
+          No partner networks.
+PASS    N10 network.grounded: The site offers a grounded capability: MCP, a site action, or a coded or toolbox tool (§6)
+          site actions named by agents: website_get_stock, website_stock_summary, website_get_store_info, website_request_hold; site actions in the manifest's actions.agentTools: get_stock, stock_summary, get_store_info, request_hold.
+PASS    N11 network.private_context: Private-context allow rules name their fields (§2.1, §3.2, §5)
+          No agent passes private context to another (deny by default).
+PASS    N12 network.coded_tools: Coded tools come with a declared bundle (§2.2, §5)
+          No coded tools.
+PASS    F1 files.secrets: No API key in the public files (§4)
+          No API key found in the 3 files read.
+PASS    R1 runtime.reference: How the reference runtime would run the network (not a spec rule)
+          The reference runtime loads it and starts at the front agent.
+
+Page check: https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/ (Chrome/159.0.8154.113, data-agent-check marks)
+PASS    P1 page.runs: The page runs its published network on a model (§3, §6)
+          The page made 8 model requests for ml-router.medicinelink.workers.dev with the instructions of hold_desk, stock_desk, and it ran the tool the check asked for. The check's script stood in for the model.
+          INFO: The check drove the page with the page's data-agent-check marks.
+          INFO: The site pays for its model (publisher_funded), so the check typed no key.
+PASS    P2 page.model: A real model accepts the page's request (§3, §6)
+          https://ml-router.medicinelink.workers.dev answered 200 to the page's request, sent unchanged, since the site runs its own router.
+PASS    P3 page.grounded: The agents call a grounded capability (§6)
+          website_get_stock was offered to stock_desk, called, and its result came back.
+PASS    P4 page.asks: The page asks before an action marked irreversible (§3.1)
+          website_request_hold is marked irreversible (on the reference panel's list). A dialog opened first. The check said no, and nothing was sent.
+PASS    P5 page.partner: The page asks before it contacts a partner (§3.2, §4)
+          No partner.
+PASS    P6 page.key: The visitor's key goes only to the model router (§4)
+          The check typed no key, and the page sent no provider a key of its own.
+
+Result: PASS. The files and the page meet the Stage 1 criteria.
+

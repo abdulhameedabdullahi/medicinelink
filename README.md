@@ -159,7 +159,7 @@ npm run conformance           # build_network --check, check_partner, check_site
 npm run conformance:live      # the same against the deployed https sites
 ```
 
-**Latest local result (29 Dec 2026, agentic-web `c108374`, scripted model):** `build_network --check` 5/5 PASS, `check_partner` 4/4 PASS, and `check_site.mjs` **PASS** on all five agent sites (patient app 8000, pharmacies 8001–8003, checker 8004). The live run with a real model request is pending deployment.
+**Latest results (2 Jan 2027, agentic-web `e6dff3d`).** Local (`npm run conformance`, scripted model): 49/49 PASS, with build and partner checks on all 22 networks. Live (`npm run check:live`, one real model request per site): the morning run after the move to Cloudflare Pages passed all six sites with 0 warnings (`audit/live-check-2027-01-02.txt`). The final run after the clean-up (`audit/live-check-final.txt`) passed the patient app (1 warning: no real request in its real-request visit, after 3 visits) and the four pharmacies. The checker FAILed `page.runs`: on a slow connection its chat panel appeared after the check had already chosen how to drive the page. A scripted re-check of the checker straight after passed (`audit/live-check-final-checker-scripted.txt`).
 
 ## Security
 
