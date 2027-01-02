@@ -20,7 +20,7 @@
   --ink: #0E1A12;
   --ink-hover: #1C2B21;
   --ink-2: #55615A;
-  --ink-3: #7C8781;
+  --ink-3: #5F6A64; /* 5.0:1 on --bg, 5.6:1 on white (WCAG AA) */
   --bg: #EEF2EA;
   --surface: #FFFFFF;
   --surface-2: #F6F8F3;

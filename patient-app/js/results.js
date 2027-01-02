@@ -201,7 +201,7 @@ export function buildCard(r, index = 0) {
       <div class="card-body">
         <div class="card-actions">
           <button type="button" class="btn-hold" data-index="${index}" ${canHold ? '' : 'disabled'}
-            aria-label="Ask ${escapeHtml(name)} to hold ${escapeHtml(product)}">${canHold ? 'Ask to hold' : 'Not available today'}</button>
+            aria-label="${canHold ? 'Ask to hold' : 'Not available today'}: ${escapeHtml(product)} at ${escapeHtml(name)}">${canHold ? 'Ask to hold' : 'Not available today'}</button>
         </div>
         <div class="card-secondary">
           ${r.pharmacy_phone ? `<a class="card-link" href="${escapeHtml(telHref(r.pharmacy_phone))}" aria-label="Call ${escapeHtml(name)}">Call</a>` : ''}
