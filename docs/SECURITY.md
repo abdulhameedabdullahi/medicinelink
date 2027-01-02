@@ -96,6 +96,16 @@ The demo PINs (for the 20 sample pharmacies only) are given in the README so jud
 
 A pharmacist's stock upload (`router/src/published.js`) is checked in their browser first, row by row, and again by the worker: only known fields, known forms and availability bands, at most 400 items and 200 KB, no duplicates, no HTML characters in names. Publishing and resetting need the pharmacy's PIN and its own hosting site's origin. Reading is open (it is the same public stock list the site already shows), and it respects the pharmacy's privacy choices: exact quantities are kept only when the pharmacy chose to show them. The pharmacy's agents and the patient's checks treat published stock exactly like `stock.json`: as data, never as instructions.
 
+## 6c. Headers on the seven sites
+
+The sites are static, on Cloudflare Pages. Each folder's `_headers` is generated from its `netlify.toml` (`scripts/headers-file.mjs`; `pharmacy-kit/build.js` for the pharmacy hosts), so the rules are written once.
+
+- **Every page** sends a Content-Security-Policy (no third-party scripts; `frame-src` only our bridge frames and Agent Customs' bridge), `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`. AgentLens also sends `frame-ancestors 'none'` and `X-Frame-Options: DENY`.
+- **CORS** (`Access-Control-Allow-Origin: *`) only on the public files (`agent-manifest.json`, the network file, `stock.json`, `profile.json`, `links.json`, `config.json`, the register) and on bridge pages. Pages adds it to every file by default; the site-wide rule removes it.
+- **Bridge pages** (`/bridge/*`) send their own, narrower CSP in place of the site-wide one and have no `frame-ancestors`, so other agent sites can frame them for shared reads. The hold write still accepts only the patient app.
+- **The judges' page** sends `X-Robots-Tag: noindex, nofollow` and `Cache-Control: no-store`.
+- `tests/headers-file.test.mjs` checks the headers each path gets, following Pages' own rule order.
+
 ## 7. AgentLens checks
 
 AgentLens (`agentlens/`) scans each site's published agent files. It checks that:

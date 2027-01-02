@@ -12,7 +12,7 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
 
 ## Try it in 60 seconds
 
-| | Live address (placeholder until deploy) |
+| | Live address |
 |---|---|
 | Patient app | https://medicinelink.pages.dev |
 | Pharmacies in Abuja (FCT) | https://ml-pharmacies-abuja.pages.dev |
@@ -31,6 +31,8 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
 5. Results say **"Asked 5 pharmacies in Kano"**, in order: **Has it**, **Few left**, **Not today**. Tap **Ask to hold** on one that has it.
 6. Enter a first name, how many packs and a pick-up time. The pharmacy's own site opens and asks you to confirm.
 7. The progress shows **Requested → Waiting for pharmacist**. Now be the pharmacist (below), then come back: **"Held for you until …"**.
+8. Tap **How we got this** under the results. This is AGENT mode: the step-by-step trace of every site asked, every consent, every model call, and every reply checked against the pharmacy's own published stock file.
+9. Each result card has a **Site safety check** row. Tap **Check this pharmacy's site** to ask Agent Customs (another team's site) to inspect that pharmacy's agent files. You are asked first, and only the site's address is sent. It runs by itself for a pharmacy site that is not one of ours.
 
 **As a pharmacist**
 
@@ -42,7 +44,7 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
 
 ### For judges
 
-- **Live sites.** Patient app https://medicinelink.pages.dev, the registration checker https://ml-checker.pages.dev, and the pharmacies at https://ml-pharmacies-abuja.pages.dev, https://ml-pharmacies-kano.pages.dev, https://ml-pharmacies-kaduna.pages.dev and https://ml-pharmacies-lagos.pages.dev (one folder per pharmacy, for example `/fatimas-chemist/`). They stay live until at least **19 January 2027**.
+- **Live sites.** Patient app https://medicinelink.pages.dev, the registration checker https://ml-checker.pages.dev, and the pharmacies at https://ml-pharmacies-abuja.pages.dev, https://ml-pharmacies-kano.pages.dev, https://ml-pharmacies-kaduna.pages.dev and https://ml-pharmacies-lagos.pages.dev (one folder per pharmacy, for example `/fatimas-chemist/`). Free to use with no sign-up, and they stay live until at least **25 January 2027** (judging ends 18 January).
 - **What is sample data, and what is real.** Every pharmacy is a demo, shown as "Name (demo)": its name, street address, phone numbers, stock levels, prices and PIN are made up. The areas are real neighbourhoods, with approximate coordinates. The medicine names and NAFDAC registration numbers are real: a snapshot of the NAFDAC Greenbook public register taken on **16 July 2026**, **10,831 products** (`checker/data/register.json`).
 - **Demo PINs** are in the table below, and in [docs/DEPLOY.md](docs/DEPLOY.md). Each pharmacy's dashboard also fills its PIN in for you.
 - **Your own key, if you want.** The sites pay for their model, so no key is needed. The hidden page **`/judges.html`** on the patient app lets you use your own provider key instead; it goes from your browser straight to the provider, never through our router.
@@ -216,7 +218,7 @@ Seven static sites on Cloudflare Pages (patient app, four pharmacy hosting sites
 - **The register is a snapshot.** `checker/data/register.json` holds 10,831 products from the NAFDAC public register, collected via Drug Check on 16 July 2026. Every stocked product uses a real registration number from it. Changes NAFDAC made after that date are not shown.
 - **Registration is not a genuine pack.** Being on the register says a product is registered. It says nothing about where a particular pack came from. MedicineLink never says "verified" or "genuine".
 - **Stock is only as fresh as the pharmacist's last update.** Every row shows "Stock updated [time ago] by the pharmacy". A published upload says "Last updated: just now".
-- **No medical advice.** MedicineLink does not diagnose, suggest doses or suggest substitutes. A different strength is shown as "Not listed", never offered as a swap.
+- **No medical advice.** MedicineLink does not diagnose, suggest doses or suggest substitutes. A different strength is shown as "Not listed", with a note to ask a pharmacist; it is never offered as a swap and cannot be held.
 - **Five pharmacies per search.** A search asks the five pharmacies in the chosen place, nearest first, plus the checker: six partner calls (the runtime default is four; MedicineLink raises it and paces model calls for free-tier limits).
 - **The PIN is simple.** A per-pharmacy PIN protects each dashboard in the demo, and the demo PINs are public. A real rollout would need proper pharmacist accounts.
 
@@ -230,6 +232,10 @@ Seven static sites on Cloudflare Pages (patient app, four pharmacy hosting sites
 | [`agentlens/`](agentlens/README.md) | Inspector for agentic sites (CLI and web) |
 | [`router/`](router/README.md) | Cloudflare Worker: model router and hold service |
 | [`shared/`](shared/README.md) | Brand tokens, wording rules, schemas shared by every site |
+| `scripts/` | Build, copy, header, conformance and live-check scripts |
+| `tests/` | Unit tests (`npm test`), browser tests (`tests/browser/`) and the malicious fixture pharmacy (`tests/fixtures/evil-pharmacy`) |
+| [`docs/`](docs/DEPLOY.md) | Deploying, security, and how other sites can call us |
+| `audit/` | Evidence: conformance and live-check output, end-to-end results, screenshots, model checks, partner research, the clean-up list and the audits |
 
 ## Credits and licences
 
@@ -237,6 +243,7 @@ Seven static sites on Cloudflare Pages (patient app, four pharmacy hosting sites
 - [agentic-web](https://github.com/cognizant-ai-labs/agentic-web) browser runtime and build scripts by Cognizant AI Labs: Apache License 2.0 (`runtime/LICENSE.txt` in each site). Copied into each site's `runtime/` folder with a few small changes, each marked `MedicineLink patch` in the code: the cookie patch in `byok.js`, higher call limits for a five-pharmacy search (`engine.js`), and no emoji in the chat panel (`ui.js`).
 - Fonts: Plus Jakarta Sans, Public Sans, IBM Plex Mono, JetBrains Mono and Space Grotesk, self-hosted from [Fontsource](https://fontsource.org): SIL Open Font License 1.1. Each font's licence is in `brand/fonts/OFL-<font>.txt`.
 - [Leaflet](https://leafletjs.com) (BSD-2-Clause) was used by an earlier map page. The map was removed, and Leaflet is no longer shipped.
+- [Agent Customs](https://montbaga.github.io/agent-customs/), another challenge team's site, runs our site safety check (see Partners). We call its public shared read; none of its code is copied here.
 - Register data: NAFDAC Greenbook public register, used for information only; check the terms at the source. Snapshot of 16 July 2026 (10,831 products), taken from the data of Drug Check, an earlier project.
 
 ## What's new during the challenge
@@ -249,6 +256,6 @@ The challenge window opened on 11 November 2026. **Drug Check**, an earlier proj
 - **27 Dec:** scope locked to the one refill story; key settings moved to the hidden `judges.html`; a multi-provider router.
 - **29 Dec:** the hold flow from start to finish (ask to hold, confirm on the pharmacy's own site, the pharmacist's Requests screen, "Held for you until"); PINs and 24-hour deletion; a malicious test pharmacy with injection tests; SECURITY.md and DEPLOY.md. The real NAFDAC register snapshot replaced the sample register, and all demo contact details became clearly fictional.
 - **30 Dec:** the router's provider chain from live tests (Groq, Cloudflare Workers AI, OpenRouter free, paid only with credit); half the model tokens per search; a live model check.
-- **2 Jan:** live. The worker at `ml-router.medicinelink.workers.dev`; the seven sites on Cloudflare Pages (`*.pages.dev`) rather than Netlify, whose free credits would have run out during judging. Each site's `_headers` carries the same headers as its `netlify.toml`.
 - **1 Jan:** the site safety check by Agent Customs (another team): a "Site safety check" row on each result card, automatic for unknown pharmacy sites, and Agent Customs' assistant reachable through our `site_safety` agent.
 - **1 Jan:** 20 demo pharmacies in 4 places, each with its own agent network, chat assistant and pharmacist dashboard (Requests, Update stock with publish, My listing); place picker; first-visit guide and How it works; chat answers built from the pharmacy's own data, with a reply guard; a time limit on every model call. Later the same day: daily limits that protect the free allowance, "(demo)" after every pharmacy name, and a live Stage 1 check script (`npm run check:live`).
+- **2 Jan:** live. The worker at `ml-router.medicinelink.workers.dev`; the seven sites on Cloudflare Pages (`*.pages.dev`) rather than Netlify, whose free credits would have run out during judging. Each site's `_headers` carries the same headers as its `netlify.toml`.

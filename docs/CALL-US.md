@@ -145,7 +145,7 @@ For a pharmacy:
   once a minute.
 - **Timeouts.** A checker read times out after 5 seconds, a pharmacy read after 8. Please give your call a timeout of
   about 8 seconds, with a fallback, so your own job works if we are slow or down.
-- **Uptime.** The sites stay live until at least 19 January 2027.
+- **Uptime.** The sites stay live until at least 25 January 2027.
 
 ## Who we call
 
