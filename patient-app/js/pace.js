@@ -4,7 +4,7 @@
 // Every agent of a search runs in this page: the coordinator, and each pharmacy's and the
 // checker's network once the visitor allows it. Their model calls all pass through
 // fetch, so one pacer here covers them all. Each call waits for:
-//   - a gap since the previous call started (the three pharmacies answer in parallel,
+//   - a gap since the previous call started (the five pharmacies answer in parallel,
 //     so their first calls would otherwise all start at once), and
 //   - room in a one-minute token budget (estimated from the request's size).
 // No call waits longer than maxWaitMs, so a search still fits the runtime's 90 seconds.
