@@ -206,5 +206,3 @@ export async function askPartnerConsent({ key, title, where, purpose, avatar }) 
   addTrace({ type: 'consent-granted', origin: where, scope: decision === 'session' ? 'this visit' : 'once' });
   return true;
 }
-
-export function clearConsent() { remembered.clear(); searchAll = null; }

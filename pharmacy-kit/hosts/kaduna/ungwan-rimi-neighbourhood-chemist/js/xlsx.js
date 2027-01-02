@@ -137,9 +137,3 @@ async function browserInflateRaw(data) {
   const stream = new Blob([data]).stream().pipeThrough(ds);
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
-
-/** Rows → CSV text (for the shared CSV checks). */
-export function rowsToCsv(rows) {
-  const cell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-  return rows.filter((r) => r.some((v) => String(v ?? '').trim() !== '')).map((r) => r.map(cell).join(',')).join('\n');
-}

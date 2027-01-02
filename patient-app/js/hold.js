@@ -21,9 +21,6 @@ const $ = (id) => document.getElementById(id);
 export function kanoTime(iso) {
   return new Date(iso).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ });
 }
-function kanoHour(date) {
-  return Number(new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hourCycle: 'h23', timeZone: TZ }).format(date));
-}
 /** The three pick-up choices, as ISO times. "Today" (by 8 pm) only before 7 pm. */
 export function pickupPresets(now = new Date()) {
   const presets = [
