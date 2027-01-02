@@ -96,7 +96,7 @@ function renderEntry(entry) {
     <span class="trace-time">${esc(timeStr)}</span>
     <span class="trace-type ${typeClass}">${esc(entry.type)}</span>
     <span class="trace-body">${body}</span>
-    ${entry.duration != null ? `<span class="trace-duration">${entry.duration}ms</span>` : '<span></span>'}
+    ${entry.duration != null ? `<span class="trace-duration">${esc(entry.duration)}ms</span>` : '<span></span>'}
     ${expandData ? `<pre class="trace-entry-expanded">${esc(expandData)}</pre>` : ''}
   `;
 
@@ -113,13 +113,13 @@ function buildBody(entry) {
   switch (entry.type) {
     case 'search-start':  return `query: "${esc(entry.query)}"`;
     case 'consent-prompt': return `${esc(entry.origin)} — ${esc(entry.purpose)}`;
-    case 'consent-granted': return `${esc(entry.origin)} (${entry.scope})`;
+    case 'consent-granted': return `${esc(entry.origin)} (${esc(entry.scope)})`;
     case 'consent-denied': return `${esc(entry.origin)}${entry.purpose ? ` — ${esc(entry.purpose)}` : ''}`;
     case 'load-network':  return `${esc(entry.origin)} / ${esc(entry.name)}`;
-    case 'network-loaded': return `${esc(entry.origin)} / ${esc(entry.name)} — ${entry.agentCount ?? '?'} agents`;
+    case 'network-loaded': return `${esc(entry.origin)} / ${esc(entry.name)} — ${esc(entry.agentCount ?? '?')} agents`;
     case 'network-error': return `${esc(entry.origin)} / ${esc(entry.name)}: ${esc(entry.error)}`;
     case 'call-start':    return `${esc(entry.origin)} → ${esc(entry.agent)}`;
-    case 'call-end':      return `${esc(entry.origin)} ← ${esc(entry.agent)} ${entry.duration != null ? `(${entry.duration}ms)` : ''}`;
+    case 'call-end':      return `${esc(entry.origin)} ← ${esc(entry.agent)} ${entry.duration != null ? `(${esc(entry.duration)}ms)` : ''}`;
     case 'call-error':    return `${esc(entry.origin)} / ${esc(entry.agent)}: ${esc(entry.error)}`;
     case 'search-end':    return `done`;
     case 'tool':          return `${esc(entry.origin)} · ${esc(entry.agent)} ran`;
@@ -148,7 +148,8 @@ function typeToClass(type) {
   return '';
 }
 
-function esc(s) {
-  if (typeof s !== 'string') return String(s ?? '');
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+export function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
