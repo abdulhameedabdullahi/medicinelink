@@ -36,10 +36,10 @@ const PHARMACY_SITES = DIRECTORY.places.flatMap((place) => place.pharmacies.map(
 })));
 const SITES = [
   { id: 'patient-app', dir: 'patient-app', hocon: 'medicinelink.hocon', network: 'medicinelink',
-    local: 'http://localhost:8000', live: 'https://medicinelink.netlify.app' },
+    local: 'http://localhost:8000', live: 'https://medicinelink.pages.dev' },
   ...PHARMACY_SITES,
   { id: 'checker', dir: 'checker', hocon: 'nafdac_checker.hocon', network: 'nafdac_checker',
-    local: 'http://localhost:8004', live: 'https://ml-checker.netlify.app' },
+    local: 'http://localhost:8004', live: 'https://ml-checker.pages.dev' },
 ];
 
 const args = process.argv.slice(2);

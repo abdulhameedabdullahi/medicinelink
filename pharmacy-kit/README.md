@@ -9,7 +9,7 @@ node pharmacy-kit/build.js kano              # one place
 ```
 
 Input: `places/places.json` and `places/<place>/<slug>/{profile.json, stock.csv}` (checked by `validate.js`).
-Output: `hosts/<place>/`, one Netlify site per place (for example `ml-pharmacies-kano.netlify.app`). Each pharmacy sits at its own base path (`/<slug>/`) with its own `agent-manifest.json`, network, stock and profile. The five pharmacies of a place share `runtime/`, `brand/` and `data/`. `redirects/` holds the old `ml-pharmacy-1/2/3` sites (301 to the new Kano addresses). The build also writes `router/src/pharmacies.gen.js` and `patient-app/data/places.json`.
+Output: `hosts/<place>/`, one Cloudflare Pages site per place (for example `ml-pharmacies-kano.pages.dev`). Each pharmacy sits at its own base path (`/<slug>/`) with its own `agent-manifest.json`, network, stock and profile. The five pharmacies of a place share `runtime/`, `brand/` and `data/`. `redirects/` holds the old `ml-pharmacy-1/2/3` sites (301 to the new Kano addresses). The build also writes `router/src/pharmacies.gen.js` and `patient-app/data/places.json`.
 
 ## The template
 

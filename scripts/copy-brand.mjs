@@ -1,6 +1,6 @@
 /**
  * copy-brand.mjs — copies shared/brand/ into each site's root
- * so every site is self-contained for independent Netlify deploys.
+ * so every site is self-contained for independent deploys (Cloudflare Pages).
  * Usage: node scripts/copy-brand.mjs
  */
 import fs from 'node:fs';

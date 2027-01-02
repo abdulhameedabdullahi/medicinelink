@@ -115,7 +115,7 @@ async function ask(page, q) {
     cardNames: await last.locator('.chat-card-name').allTextContents(),
     summary: (await last.locator('.chat-summary').count()) > 0,
     holdForm: (await page.locator('.chat-holdform').count()) > 0,
-    medicineLinkLink: (await last.locator('a[href*="localhost:8000"], a[href*="medicinelink.netlify.app"]').count()) > 0,
+    medicineLinkLink: (await last.locator('a[href*="localhost:8000"], a[href*="medicinelink.pages.dev"]').count()) > 0,
     rawJson: /[{}]|"found"|"items"|```/.test(all),
     corrected: notes.filter((n) => n.kind === 'reply_corrected').length,
     fromList: notes.filter((n) => n.kind === 'answered_from_list').length,

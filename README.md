@@ -14,13 +14,13 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
 
 | | Live address (placeholder until deploy) |
 |---|---|
-| Patient app | https://medicinelink.netlify.app |
-| Pharmacies in Abuja (FCT) | https://ml-pharmacies-abuja.netlify.app |
-| Pharmacies in Kano | https://ml-pharmacies-kano.netlify.app |
-| Pharmacies in Kaduna | https://ml-pharmacies-kaduna.netlify.app |
-| Pharmacies in Lagos | https://ml-pharmacies-lagos.netlify.app |
-| NAFDAC register checker | https://ml-checker.netlify.app |
-| AgentLens (site inspector) | https://ml-agentlens.netlify.app |
+| Patient app | https://medicinelink.pages.dev |
+| Pharmacies in Abuja (FCT) | https://ml-pharmacies-abuja.pages.dev |
+| Pharmacies in Kano | https://ml-pharmacies-kano.pages.dev |
+| Pharmacies in Kaduna | https://ml-pharmacies-kaduna.pages.dev |
+| Pharmacies in Lagos | https://ml-pharmacies-lagos.pages.dev |
+| NAFDAC register checker | https://ml-checker.pages.dev |
+| AgentLens (site inspector) | https://ml-agentlens.pages.dev |
 
 **As a patient**
 
@@ -42,7 +42,7 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
 
 ### For judges
 
-- **Live sites.** Patient app https://medicinelink.netlify.app, the registration checker https://ml-checker.netlify.app, and the pharmacies at https://ml-pharmacies-abuja.netlify.app, https://ml-pharmacies-kano.netlify.app, https://ml-pharmacies-kaduna.netlify.app and https://ml-pharmacies-lagos.netlify.app (one folder per pharmacy, for example `/fatimas-chemist/`). They stay live until at least **19 January 2027**.
+- **Live sites.** Patient app https://medicinelink.pages.dev, the registration checker https://ml-checker.pages.dev, and the pharmacies at https://ml-pharmacies-abuja.pages.dev, https://ml-pharmacies-kano.pages.dev, https://ml-pharmacies-kaduna.pages.dev and https://ml-pharmacies-lagos.pages.dev (one folder per pharmacy, for example `/fatimas-chemist/`). They stay live until at least **19 January 2027**.
 - **What is sample data, and what is real.** Every pharmacy is a demo, shown as "Name (demo)": its name, street address, phone numbers, stock levels, prices and PIN are made up. The areas are real neighbourhoods, with approximate coordinates. The medicine names and NAFDAC registration numbers are real: a snapshot of the NAFDAC Greenbook public register taken on **16 July 2026**, **10,831 products** (`checker/data/register.json`).
 - **Demo PINs** are in the table below, and in [docs/DEPLOY.md](docs/DEPLOY.md). Each pharmacy's dashboard also fills its PIN in for you.
 - **Your own key, if you want.** The sites pay for their model, so no key is needed. The hidden page **`/judges.html`** on the patient app lets you use your own provider key instead; it goes from your browser straight to the provider, never through our router.
@@ -80,10 +80,10 @@ The demo has **20 pharmacies in 4 places**: Abuja (FCT), Kano, Kaduna and Lagos,
 
 ## How it works
 
-Every pharmacy is a separate agent site at its own base path (`ml-pharmacies-kano.netlify.app/fatimas-chemist/`), with its own published agent files (`agent-manifest.json`, a network file, `stock.json`, `profile.json`). Five pharmacies share each place's hosting site, as the spec allows for separate base paths. The patient app is the coordinator. All agent work runs in the patient's browser, using the agentic-web runtime.
+Every pharmacy is a separate agent site at its own base path (`ml-pharmacies-kano.pages.dev/fatimas-chemist/`), with its own published agent files (`agent-manifest.json`, a network file, `stock.json`, `profile.json`). Five pharmacies share each place's hosting site, as the spec allows for separate base paths. The patient app is the coordinator. All agent work runs in the patient's browser, using the agentic-web runtime.
 
 ```
-                       Patient's browser  (medicinelink.netlify.app)
+                       Patient's browser  (medicinelink.pages.dev)
                        ┌──────────────────────────────────────────────┐
   "Amlodipine 5 mg" ─▶ │ coordinator agent   place: Kano, area: optional │
                        │   asks consent before each pharmacy ──────────┼──▶ consent card (name + address)
@@ -118,7 +118,7 @@ Every pharmacy is a separate agent site at its own base path (`ml-pharmacies-kan
 
 ## Call us from your site
 
-Other teams' agents can call our NAFDAC register checker (`https://ml-checker.netlify.app/nafdac_checker`) and each demo pharmacy, read-only, with the visitor's consent. Network URLs, a copy-paste example for `allowed_peers` and `tools`, the consent text, and the limits are in **[docs/CALL-US.md](docs/CALL-US.md)**.
+Other teams' agents can call our NAFDAC register checker (`https://ml-checker.pages.dev/nafdac_checker`) and each demo pharmacy, read-only, with the visitor's consent. Network URLs, a copy-paste example for `allowed_peers` and `tools`, the consent text, and the limits are in **[docs/CALL-US.md](docs/CALL-US.md)**.
 
 ## Partners: who we call
 
@@ -129,7 +129,7 @@ conformance, hidden or harmful instructions, and the sites it can reach.
 - **Where you see it.** Each result card has a "Site safety check" row, with a "Check this pharmacy's site" button. The result is in plain words: "No problems found", "Problems found: ..." or "Check unavailable right now".
 - **When it runs.** Only when the visitor taps that button, or once they open the AGENT trace. It also runs automatically before MedicineLink asks a pharmacy site that is not one of our declared partners (a future real pharmacy). It never runs on every search of our 20 demo pharmacies. Each site is checked at most once per visit, and a result is kept for 24 hours in the browser.
 - **Asked first.** A card asks: "Ask Agent Customs (another team's site) to check this pharmacy's website for safety problems?", then says "We'll send only the website address" and shows it.
-- **What is sent:** only the pharmacy's public network URL, for example `https://ml-pharmacies-kano.netlify.app/fatimas-chemist/pharmacy`. Never the search, a name, a phone number, a medicine, a place or a hold id.
+- **What is sent:** only the pharmacy's public network URL, for example `https://ml-pharmacies-kano.pages.dev/fatimas-chemist/pharmacy`. Never the search, a name, a phone number, a medicine, a place or a hold id.
 - **How.** Agent Customs' shared read `inspect_agent_network` is called through its action bridge (`patient-app/js/trust-check.js`). It is rule-based: no model runs, and our router pays nothing. In AGENT mode a second button, "Ask Agent Customs' assistant", goes the way the guide describes. Our `site_safety` agent lists Agent Customs' network in its `tools`, so its assistant runs in the visitor's browser on MedicineLink's AI. That is about 6 model calls and 15 s. `site_safety` passes no private data on.
 - **What it changes.** A flagged site (HOLD or DENIED) gets a visible warning on its card. MedicineLink asks it only on a warning card, where "allow all" and "this visit" are not offered, and a hold there needs a go-ahead. CLEARED changes nothing. It unlocks nothing: our own checks (consent per pharmacy, the file check, injection flags, limits) always run.
 - **If it is slow or down.** It waits 8 s at most, then says "Check unavailable right now". Search and hold work as usual.
@@ -208,7 +208,7 @@ The browser tests use `playwright-core` with an installed Chrome (`CHROME_PATH` 
 
 ## Deploy
 
-Seven static sites on Netlify (patient app, four pharmacy hosting sites, checker, AgentLens) and one Cloudflare Worker with a KV namespace (holds, published stock) and a D1 database (model-route counters). Site names, KV setup, the secrets list (names only), CORS and frame rules and the keep-live window (through at least 25 January 2027) are in **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+Seven static sites on Cloudflare Pages (patient app, four pharmacy hosting sites, checker, AgentLens) and one Cloudflare Worker with a KV namespace (holds, published stock) and a D1 database (model-route counters). Site names, KV setup, the secrets list (names only), CORS and frame rules and the keep-live window (through at least 25 January 2027) are in **[docs/DEPLOY.md](docs/DEPLOY.md)**.
 
 ## Honest limits
 
@@ -249,5 +249,6 @@ The challenge window opened on 11 November 2026. **Drug Check**, an earlier proj
 - **27 Dec:** scope locked to the one refill story; key settings moved to the hidden `judges.html`; a multi-provider router.
 - **29 Dec:** the hold flow from start to finish (ask to hold, confirm on the pharmacy's own site, the pharmacist's Requests screen, "Held for you until"); PINs and 24-hour deletion; a malicious test pharmacy with injection tests; SECURITY.md and DEPLOY.md. The real NAFDAC register snapshot replaced the sample register, and all demo contact details became clearly fictional.
 - **30 Dec:** the router's provider chain from live tests (Groq, Cloudflare Workers AI, OpenRouter free, paid only with credit); half the model tokens per search; a live model check.
+- **2 Jan:** live. The worker at `ml-router.medicinelink.workers.dev`; the seven sites on Cloudflare Pages (`*.pages.dev`) rather than Netlify, whose free credits would have run out during judging. Each site's `_headers` carries the same headers as its `netlify.toml`.
 - **1 Jan:** the site safety check by Agent Customs (another team): a "Site safety check" row on each result card, automatic for unknown pharmacy sites, and Agent Customs' assistant reachable through our `site_safety` agent.
 - **1 Jan:** 20 demo pharmacies in 4 places, each with its own agent network, chat assistant and pharmacist dashboard (Requests, Update stock with publish, My listing); place picker; first-visit guide and How it works; chat answers built from the pharmacy's own data, with a reply guard; a time limit on every model call. Later the same day: daily limits that protect the free allowance, "(demo)" after every pharmacy name, and a live Stage 1 check script (`npm run check:live`).

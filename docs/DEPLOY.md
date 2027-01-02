@@ -1,20 +1,20 @@
 # Deploying MedicineLink
 
-This file has no keys or secrets in it. Seven static sites go on Netlify (the patient app, four pharmacy hosting sites, the checker and AgentLens), and one Cloudflare Worker serves the model router, the hold service and the pharmacists' published stock.
+This file has no keys or secrets in it. Seven static sites go on Cloudflare Pages (the patient app, four pharmacy hosting sites, the checker and AgentLens), and one Cloudflare Worker serves the model router, the hold service and the pharmacists' published stock. (Until 2 January 2027 the sites were planned for Netlify; its free credits would run out during judging. Each site keeps its `netlify.toml`, and `_headers` carries the same headers for Pages.)
 
 The production addresses are already set in every manifest, bridge, CSP and allow-list. Deploying means creating the hosts under exactly these names. The local dev server (`dev-server.mjs`) maps them to `localhost` when you work locally.
 
 ## 1. The sites
 
-| Netlify site name (proposed) | Address | Folder to publish |
+| Cloudflare Pages project | Address | Folder to publish |
 |---|---|---|
-| `medicinelink` | https://medicinelink.netlify.app | `patient-app` |
-| `ml-pharmacies-abuja` | https://ml-pharmacies-abuja.netlify.app | `pharmacy-kit/hosts/abuja` |
-| `ml-pharmacies-kano` | https://ml-pharmacies-kano.netlify.app | `pharmacy-kit/hosts/kano` |
-| `ml-pharmacies-kaduna` | https://ml-pharmacies-kaduna.netlify.app | `pharmacy-kit/hosts/kaduna` |
-| `ml-pharmacies-lagos` | https://ml-pharmacies-lagos.netlify.app | `pharmacy-kit/hosts/lagos` |
-| `ml-checker` | https://ml-checker.netlify.app | `checker` |
-| `ml-agentlens` | https://ml-agentlens.netlify.app | `agentlens/web` |
+| `medicinelink` | https://medicinelink.pages.dev | `patient-app` |
+| `ml-pharmacies-abuja` | https://ml-pharmacies-abuja.pages.dev | `pharmacy-kit/hosts/abuja` |
+| `ml-pharmacies-kano` | https://ml-pharmacies-kano.pages.dev | `pharmacy-kit/hosts/kano` |
+| `ml-pharmacies-kaduna` | https://ml-pharmacies-kaduna.pages.dev | `pharmacy-kit/hosts/kaduna` |
+| `ml-pharmacies-lagos` | https://ml-pharmacies-lagos.pages.dev | `pharmacy-kit/hosts/lagos` |
+| `ml-checker` | https://ml-checker.pages.dev | `checker` |
+| `ml-agentlens` | https://ml-agentlens.pages.dev | `agentlens/web` |
 
 Each pharmacy hosting site serves five pharmacies at their own base paths (`/fatimas-chemist/` …), each with its own `agent-manifest.json` and network. The five share one `runtime/`, `brand/` and `data/` folder at the site root; the site's `_redirects` serves `/<slug>/runtime/*` from there.
 
@@ -27,11 +27,20 @@ node scripts/generate-demo-pharmacies.mjs --check
 npm run build:pharmacies
 ```
 
-Then deploy each folder. No `netlify.toml` sets `publish`, so deploy the folder directly:
+Then deploy each folder to its Pages project. Run wrangler from `router/`, which has wrangler 3 installed (from the repo root, `npx` would fetch another version):
 
 ```
-netlify deploy --prod --dir pharmacy-kit/hosts/kano --site ml-pharmacies-kano
+cd router
+npx wrangler pages deploy ../patient-app --project-name medicinelink --branch main
+npx wrangler pages deploy ../pharmacy-kit/hosts/abuja --project-name ml-pharmacies-abuja --branch main
+npx wrangler pages deploy ../pharmacy-kit/hosts/kano --project-name ml-pharmacies-kano --branch main
+npx wrangler pages deploy ../pharmacy-kit/hosts/kaduna --project-name ml-pharmacies-kaduna --branch main
+npx wrangler pages deploy ../pharmacy-kit/hosts/lagos --project-name ml-pharmacies-lagos --branch main
+npx wrangler pages deploy ../checker --project-name ml-checker --branch main
+npx wrangler pages deploy ../agentlens/web --project-name ml-agentlens --branch main
 ```
+
+Each project's production branch is `main`, so these are production deploys. Headers come from each folder's `_headers` (generated from its `netlify.toml`: `node scripts/headers-file.mjs` for the patient app, checker and AgentLens; `pharmacy-kit/build.js` for the pharmacy hosts). Redirects come from `_redirects`, which Pages reads the same way as Netlify. Pages serves `/page.html` at `/page` (a 308 redirect), so a header rule for an exact `.html` path is written for both.
 
 Never deploy `tests/` (the malicious fixture pharmacy lives there) or `router/.dev.vars`.
 
@@ -139,20 +148,24 @@ These are already set. Check them if you change any address.
 
 - **The worker's CORS** (`router/src/holds.js`, `PHARMACY_ORIGINS` and `PATIENT_ORIGINS`; `router/src/index.js`, `ALLOWED_ORIGINS`):
   - a pharmacy's site may create and answer holds only for that pharmacy;
-  - the patient app may only read a hold's status.
-- **The pharmacy bridge** (`/bridge/*`): its `frame-ancestors` allows only the patient app, so only MedicineLink can frame it. Its `connect-src` allows only the worker, which is where the hold request is sent from.
-- **Allowed callers.** The pharmacy and checker actions accept calls only from the patient app: `callerOrigins` in each `bridge/bridge-actions.js`.
-- **Public files.** `agent-manifest.json`, the network file, `stock.json`, `profile.json` and `links.json` send `Access-Control-Allow-Origin: *`, because they are public by design.
-- **The patient app's CSP** allows the bridge frames, the worker and the model providers (`connect-src https:`, needed for a judge's own key).
+  - the patient app may only read a hold's status;
+  - the model route answers only MedicineLink's own seven sites (and localhost for development).
+- **Bridge pages** (`/bridge/*` on the pharmacy hosts and the checker) have no `frame-ancestors`, so any agent site can load them in a hidden frame, as the agentic-web guide asks for shared reads. Their own CSP replaces the site-wide one there (`! Content-Security-Policy` in `_headers`). On the pharmacy hosts its `connect-src` allows only the worker, where a hold request is sent.
+- **Who may call which action** (`callerOrigins` in each `bridge/bridge-actions.js`):
+  - public reads (the checker's `check_registrations` and `find_product`, each pharmacy's stock and listing reads) are shared with every site (`"*"`);
+  - the write, `request_hold`, accepts only the patient app (and localhost), and it opens in the pharmacy's own window, where the visitor confirms.
+- **Partners we call.** `https://montbaga.github.io` (Agent Customs, the site safety check) is in the patient app's `allowed_peers`, `peer_policy.partners` and CSP `frame-src` (for its bridge frame only).
+- **Public files.** `agent-manifest.json`, the network file, `stock.json`, `profile.json`, `links.json` and `config.json` send `Access-Control-Allow-Origin: *`, because they are public by design.
+- **The patient app's CSP** allows the pharmacy and checker bridge frames, Agent Customs' bridge frame, the worker and the model providers (`connect-src https:`, needed for a judge's own key).
 - **Localhost entries.** The allow-lists also include `localhost` origins for development. They are harmless on the live https sites.
 
 ## 4. After deploying
 
-1. Open https://medicinelink.netlify.app and run through `audit/TEST-TODAY.md` on the live sites.
+1. Open https://medicinelink.pages.dev and run through `audit/TEST-TODAY.md` on the live sites.
 2. Run the Stage 1 check against each live site, with a real model request:
 
    ```
-   node ../agentic-web/conformance/check_site.mjs https://medicinelink.netlify.app/
+   node ../agentic-web/conformance/check_site.mjs https://medicinelink.pages.dev/
    ```
 
    Do the same for each pharmacy and the checker. Every site must PASS. `npm run conformance:live` runs them all.
@@ -160,4 +173,4 @@ These are already set. Check them if you change any address.
 
 ## 5. Keep-live window
 
-The judging period is 11–18 January 2027. Keep every site and the worker live **until at least 25 January 2027**, and do not change provider keys or PINs during that time. Netlify and Cloudflare free plans have no expiry. Just do not delete the sites, and keep an eye on the provider's spend cap.
+The judging period is 11–18 January 2027. Keep every site and the worker live **until at least 25 January 2027**, and do not change provider keys or PINs during that time. The Cloudflare Pages and Workers free plans have no expiry. Just do not delete the sites, and keep an eye on the provider's spend cap.

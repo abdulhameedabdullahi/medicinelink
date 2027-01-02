@@ -8,7 +8,7 @@ import { BUSY_MESSAGE, PROVIDERS } from '../router/src/providers.js';
 import { toCompletion } from '../router/src/workers-ai.js';
 import { hashIp, freeAllowance, LIMIT_DEFAULTS, LIMIT_MESSAGES } from '../router/src/limits.js';
 
-const ORIGIN = 'https://medicinelink.netlify.app';
+const ORIGIN = 'https://medicinelink.pages.dev';
 const URL_ = 'https://ml-router.medicinelink.workers.dev/api/v1/chat/completions';
 const SECRETS = { OPENROUTER_API_KEY: 'srv-openrouter-secret', GROQ_API_KEY: 'srv-groq-secret' };
 const ORDER = PROVIDERS.map((p) => p.id);

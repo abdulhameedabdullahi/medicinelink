@@ -1,4 +1,4 @@
 # The setup wizard and the stock editor were replaced by each pharmacy's dashboard
 # (Update stock tab). Old links land there: a demo pharmacy, demo PIN filled in.
-/template/onboarding.html    https://ml-pharmacies-kano.netlify.app/fatimas-chemist/dashboard.html#stock  301
-/template/update-stock.html  https://ml-pharmacies-kano.netlify.app/fatimas-chemist/dashboard.html#stock  301
+/template/onboarding.html    https://ml-pharmacies-kano.pages.dev/fatimas-chemist/dashboard.html#stock  301
+/template/update-stock.html  https://ml-pharmacies-kano.pages.dev/fatimas-chemist/dashboard.html#stock  301

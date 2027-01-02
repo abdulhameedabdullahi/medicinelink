@@ -8,7 +8,7 @@ let cache = null;
 const peers = [];
 const listeners = new Set();
 let choice = null; // { place, area }
-let checkerUrl = 'https://ml-checker.netlify.app/nafdac_checker';
+let checkerUrl = 'https://ml-checker.pages.dev/nafdac_checker';
 
 export async function loadPeers() {
   if (cache) return cache;

@@ -7,7 +7,7 @@ import { readActions } from '../js/stock-actions.js';
 const BASE = new URL('../', import.meta.url);
 // The hold request (a write) is shared only with the live patient app and the local dev
 // server. Never "*" for a write (agentic-web linking guide).
-const CALLERS = ['https://medicinelink.netlify.app', 'http://localhost:8000'];
+const CALLERS = ['https://medicinelink.pages.dev', 'http://localhost:8000'];
 // The reads return only what this pharmacy's public page already shows (stock as it chose
 // to publish it, hours, demo contact details), so any site may call them. No hold, no
 // visitor's details and no PIN is ever part of a read.

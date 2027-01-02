@@ -21,8 +21,8 @@ const log = $('chat-log');
 const form = $('chat-form');
 const input = $('chat-input');
 const sendBtn = $('chat-send');
-const MEDICINELINK = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8000/' : 'https://medicinelink.netlify.app/';
-const CHECKER = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8004/' : 'https://ml-checker.netlify.app/';
+const MEDICINELINK = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8000/' : 'https://medicinelink.pages.dev/';
+const CHECKER = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:8004/' : 'https://ml-checker.pages.dev/';
 const BUSY_RE = /very busy|try again in a (?:minute|moment)/i;
 
 let profile = null;

@@ -10,7 +10,7 @@ import worker from '../router/src/index.js';
 import { findProducts, looksLikeNafdacNumber, MAX_PRODUCT_MATCHES } from '../checker/js/lookup.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PATIENT_ORIGINS = ['https://medicinelink.netlify.app', 'http://localhost:8000'];
+const PATIENT_ORIGINS = ['https://medicinelink.pages.dev', 'http://localhost:8000'];
 const PHARMACY_DIR = path.join(ROOT, 'pharmacy-kit/hosts/kano/fatimas-chemist');
 const REGISTER = JSON.parse(fs.readFileSync(path.join(ROOT, 'checker/data/register.json'), 'utf8'));
 // Keys that belong to a visitor or a pharmacist, never to a public read.
@@ -122,7 +122,7 @@ test('every pharmacy site is built with the same sharing rules', () => {
 });
 
 // The worker: published stock reads have a per-visitor hourly limit, whoever asked.
-const KANO = 'https://ml-pharmacies-kano.netlify.app';
+const KANO = 'https://ml-pharmacies-kano.pages.dev';
 function kvEnv(extra = {}) {
   const kv = new Map();
   return {

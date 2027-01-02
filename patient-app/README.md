@@ -1,6 +1,6 @@
 # patient-app
 
-The MedicineLink patient app (https://medicinelink.netlify.app, local port 8000). It is the coordinator: the patient searches once, and the agent in their browser asks each pharmacy site and the NAFDAC checker, after asking for consent.
+The MedicineLink patient app (https://medicinelink.pages.dev, local port 8000). It is the coordinator: the patient searches once, and the agent in their browser asks each pharmacy site and the NAFDAC checker, after asking for consent.
 
 | File | What it does |
 |---|---|

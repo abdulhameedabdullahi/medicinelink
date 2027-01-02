@@ -9,6 +9,6 @@ cd agentlens && npm test      # runs against fixtures/ (clean, unsafe-credential
 ```
 
 - `src/checks.js`: the checks (AL-1 … AL-6); `src/cli.js`: command line; `src/report.js`: output.
-- `web/`: the browser inspector (https://ml-agentlens.netlify.app, local port 8005). It is a tool, not an agentic site, so CI does not scan it.
+- `web/`: the browser inspector (https://ml-agentlens.pages.dev, local port 8005). It is a tool, not an agentic site, so CI does not scan it.
 
 AgentLens lives on its own site and in the docs. It is not part of the patient's demo flow.

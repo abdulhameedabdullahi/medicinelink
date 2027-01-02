@@ -127,17 +127,17 @@ const m4d = (byok, extra = {}) => JSON.stringify({
 });
 
 test('AL-4d passes when byok_router is a provider host', () => {
-  assert.equal(checkByokRouterNotOurs(m4d('https://openrouter.ai/api/v1'), 'https://medicinelink.netlify.app').status, 'pass');
-  assert.equal(checkByokRouterNotOurs(m4d('https://api.openai.com/v1'), 'https://medicinelink.netlify.app').status, 'pass');
+  assert.equal(checkByokRouterNotOurs(m4d('https://openrouter.ai/api/v1'), 'https://medicinelink.pages.dev').status, 'pass');
+  assert.equal(checkByokRouterNotOurs(m4d('https://api.openai.com/v1'), 'https://medicinelink.pages.dev').status, 'pass');
 });
 
 test('AL-4d fails when byok_router is our router, our account, our site or a peer', () => {
-  const site = 'https://medicinelink.netlify.app';
+  const site = 'https://medicinelink.pages.dev';
   for (const bad of [
     'https://ml-router.medicinelink.workers.dev/api/v1',      // the router itself
     'https://ml-router.medicinelink.workers.dev/byok',        // same host, other path
     'https://other.medicinelink.workers.dev/v1',              // same Workers account
-    'https://medicinelink.netlify.app/api',                   // the site itself
+    'https://medicinelink.pages.dev/api',                   // the site itself
     'https://ml-pharmacy-1.netlify.app/v1',                   // a declared peer
     'https://proxy.example.org/v1',                           // declared via ownOrigins
   ]) {

@@ -11,9 +11,9 @@ snapshot of 16 July 2026, 10,831 products). It returns the registration number, 
 name and holder. It only reads: it stores nothing, and it gives no medical advice. It
 runs on your visitor's model, after your visitor agrees on the consent card.
 
-- Manifest: https://ml-checker.netlify.app/agent-manifest.json
-- Network URL for your `tools`: `https://ml-checker.netlify.app/nafdac_checker`
-- Add `https://ml-checker.netlify.app` to your `allowed_peers`
+- Manifest: https://ml-checker.pages.dev/agent-manifest.json
+- Network URL for your `tools`: `https://ml-checker.pages.dev/nafdac_checker`
+- Add `https://ml-checker.pages.dev` to your `allowed_peers`
 
 Two sample queries:
 

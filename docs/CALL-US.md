@@ -22,9 +22,9 @@ ours to, and don't present our answers as medical advice.
 
 | | |
 |---|---|
-| Network URL | `https://ml-checker.netlify.app/nafdac_checker` |
-| Manifest | https://ml-checker.netlify.app/agent-manifest.json |
-| Origin for `allowed_peers` | `https://ml-checker.netlify.app` |
+| Network URL | `https://ml-checker.pages.dev/nafdac_checker` |
+| Manifest | https://ml-checker.pages.dev/agent-manifest.json |
+| Origin for `allowed_peers` | `https://ml-checker.pages.dev` |
 | What it does | Checks whether a medicine or product is on Nigeria's NAFDAC public register (snapshot 16 July 2026). Returns registration number, product name and holder. Does not give medical advice. |
 | Shared reads | `check_registrations`: up to 10 NAFDAC numbers, returns one status per number (`registered`, `expired`, `ambiguous`, `not_found`). `find_product`: one product by NAFDAC number or by name, returns up to 5 matches with registration number, product name, strength, form, holder and status. |
 
@@ -42,18 +42,18 @@ Each pharmacy has its own network, at `<pharmacy folder>/pharmacy`. One example 
 
 | Place | Network URL | Origin for `allowed_peers` |
 |---|---|---|
-| Abuja (FCT) | `https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/pharmacy` | `https://ml-pharmacies-abuja.netlify.app` |
-| Kano | `https://ml-pharmacies-kano.netlify.app/fatimas-chemist/pharmacy` | `https://ml-pharmacies-kano.netlify.app` |
-| Kaduna | `https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/pharmacy` | `https://ml-pharmacies-kaduna.netlify.app` |
-| Lagos | `https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/pharmacy` | `https://ml-pharmacies-lagos.netlify.app` |
+| Abuja (FCT) | `https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/pharmacy` | `https://ml-pharmacies-abuja.pages.dev` |
+| Kano | `https://ml-pharmacies-kano.pages.dev/fatimas-chemist/pharmacy` | `https://ml-pharmacies-kano.pages.dev` |
+| Kaduna | `https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/pharmacy` | `https://ml-pharmacies-kaduna.pages.dev` |
+| Lagos | `https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/pharmacy` | `https://ml-pharmacies-lagos.pages.dev` |
 
-The full list is on each place's home page, for example https://ml-pharmacies-kano.netlify.app
+The full list is on each place's home page, for example https://ml-pharmacies-kano.pages.dev
 
 | | |
 |---|---|
 | What it does | Stock and price of one medicine at that demo pharmacy, a stock summary, opening hours and demo contact details. |
 | Shared reads | `get_stock`, `stock_summary`, `get_store_info` |
-| Not shared | `request_hold`. A hold can be asked for only from the MedicineLink app, and the pharmacist confirms it on the pharmacy's own dashboard. Your agent can tell the visitor to use https://medicinelink.netlify.app for that. |
+| Not shared | `request_hold`. A hold can be asked for only from the MedicineLink app, and the pharmacist confirms it on the pharmacy's own dashboard. Your agent can tell the visitor to use https://medicinelink.pages.dev for that. |
 
 Sample requests:
 
@@ -70,7 +70,7 @@ The example adds the register checker.
 1. Check us from your site's origin first:
 
    ```shell
-   node skills/agentify-website/scripts/check_partner.mjs https://ml-checker.netlify.app/nafdac_checker --origin https://your-site.example
+   node skills/agentify-website/scripts/check_partner.mjs https://ml-checker.pages.dev/nafdac_checker --origin https://your-site.example
    ```
 
 2. In your `.hocon`, list our network URL in the calling agent's `tools`, add a label for
@@ -78,10 +78,10 @@ The example adds the register checker.
 
    ```hocon
    "link_labels": {
-       "https://ml-checker.netlify.app/nafdac_checker": "MedicineLink NAFDAC checker"
+       "https://ml-checker.pages.dev/nafdac_checker": "MedicineLink NAFDAC checker"
    },
    ...
-   "tools": ["https://ml-checker.netlify.app/nafdac_checker"],
+   "tools": ["https://ml-checker.pages.dev/nafdac_checker"],
    "instructions": """
    ...
    - To check a medicine's NAFDAC registration, call nafdac_checker once with the
@@ -94,14 +94,14 @@ The example adds the register checker.
 3. In your `agent-manifest.json`, add our origin and keep the policy closed:
 
    ```json
-   "allowed_peers": ["https://ml-checker.netlify.app"],
+   "allowed_peers": ["https://ml-checker.pages.dev"],
    "peer_policy": {
      "mode": "closed",
      "note": "Calls the partner sites in allowed_peers after the visitor agrees."
    }
    ```
 
-4. If your site sends a Content-Security-Policy, allow `https://ml-checker.netlify.app`
+4. If your site sends a Content-Security-Policy, allow `https://ml-checker.pages.dev`
    in `connect-src` and `frame-src`. Rebuild, and run the check again.
 
 For a pharmacy, use its network URL and its place's origin instead.
@@ -111,13 +111,13 @@ For a pharmacy, use its network URL and its place's origin instead.
 The runtime shows a card before anything is sent: your label, our host, and the request.
 Please use a label that says who we are, and, if your page explains partners, this text:
 
-> **MedicineLink NAFDAC checker** (ml-checker.netlify.app) will see only this question,
+> **MedicineLink NAFDAC checker** (ml-checker.pages.dev) will see only this question,
 > not your chat or your details. It answers from a snapshot of the NAFDAC public register
 > (16 July 2026). It does not give medical advice.
 
 For a pharmacy:
 
-> **<Pharmacy name> (demo), MedicineLink** (ml-pharmacies-kano.netlify.app) will see only
+> **<Pharmacy name> (demo), MedicineLink** (ml-pharmacies-kano.pages.dev) will see only
 > this question, not your chat or your details. It is a demo pharmacy with sample stock
 > and prices.
 

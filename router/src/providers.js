@@ -14,7 +14,7 @@ const WORKERS_AI = { kind: 'workers-ai', binding: 'AI', dailyUsd: 0, usdPerReque
 
 const OPENROUTER = {
   kind: 'openai', secret: 'OPENROUTER_API_KEY', baseUrl: 'https://openrouter.ai/api/v1',
-  extraHeaders: { 'HTTP-Referer': 'https://medicinelink.netlify.app', 'X-Title': 'MedicineLink' },
+  extraHeaders: { 'HTTP-Referer': 'https://medicinelink.pages.dev', 'X-Title': 'MedicineLink' },
   // Only OpenRouter endpoints whose provider does not store or train on prompts.
   // A free model with no such endpoint answers 404 and the next one is tried.
   extraBody: { provider: { data_collection: 'deny' } },

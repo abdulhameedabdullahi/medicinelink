@@ -4,7 +4,7 @@ About 15 minutes. Do it locally first, then on the live sites from a phone. Tick
 
 **Local:** `node tests/mock-model.mjs 8799` and `ROUTER_LOCAL=http://localhost:8799 npm run dev:all` (scripted model), or just `npm run dev:all` with a key in `router/.dev.vars` (real model). Patient app: http://localhost:8000. Kano pharmacies: http://localhost:8012.
 
-**Live:** https://medicinelink.netlify.app, and https://ml-pharmacies-kano.netlify.app for the pharmacies. Use a phone for the patient and a laptop (or a second browser) for the pharmacist.
+**Live:** https://medicinelink.pages.dev, and https://ml-pharmacies-kano.pages.dev for the pharmacies. Use a phone for the patient and a laptop (or a second browser) for the pharmacist.
 
 Everything you see is **sample data**: the pharmacies, addresses, phone numbers, stock and prices are made up.
 
@@ -67,7 +67,7 @@ Use a private window so it is really the first visit.
 
 ## 7. The pharmacy's own chat
 
-On http://localhost:8012/fatimas-chemist/ (live: https://ml-pharmacies-kano.netlify.app/fatimas-chemist/). The box is titled "Ask Fatima's Chemist" with "Answers come only from this pharmacy's own stock list."
+On http://localhost:8012/fatimas-chemist/ (live: https://ml-pharmacies-kano.pages.dev/fatimas-chemist/). The box is titled "Ask Fatima's Chemist" with "Answers come only from this pharmacy's own stock list."
 
 | Ask | Expect |
 |---|---|

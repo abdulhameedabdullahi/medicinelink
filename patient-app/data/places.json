@@ -5,7 +5,7 @@
       "id": "abuja",
       "name": "Abuja (FCT)",
       "short": "Abuja",
-      "host": "https://ml-pharmacies-abuja.netlify.app",
+      "host": "https://ml-pharmacies-abuja.pages.dev",
       "local": "http://localhost:8011",
       "areas": [
         {
@@ -41,7 +41,7 @@
           "area": "Wuse",
           "lat": 9.0765,
           "lng": 7.489,
-          "url": "https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/",
+          "url": "https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/",
           "accent": "#1F5FBF",
           "products": 55
         },
@@ -51,7 +51,7 @@
           "area": "Garki",
           "lat": 9.0333,
           "lng": 7.4833,
-          "url": "https://ml-pharmacies-abuja.netlify.app/garki-daybreak-pharmacy/",
+          "url": "https://ml-pharmacies-abuja.pages.dev/garki-daybreak-pharmacy/",
           "accent": "#9A3412",
           "products": 63
         },
@@ -61,7 +61,7 @@
           "area": "Maitama",
           "lat": 9.0882,
           "lng": 7.4934,
-          "url": "https://ml-pharmacies-abuja.netlify.app/maitama-lantern-chemist/",
+          "url": "https://ml-pharmacies-abuja.pages.dev/maitama-lantern-chemist/",
           "accent": "#6B4FA0",
           "products": 47
         },
@@ -71,7 +71,7 @@
           "area": "Gwarinpa",
           "lat": 9.1086,
           "lng": 7.4087,
-          "url": "https://ml-pharmacies-abuja.netlify.app/gwarinpa-hillside-pharmacy/",
+          "url": "https://ml-pharmacies-abuja.pages.dev/gwarinpa-hillside-pharmacy/",
           "accent": "#0F766E",
           "products": 52
         },
@@ -81,7 +81,7 @@
           "area": "Kubwa",
           "lat": 9.155,
           "lng": 7.322,
-          "url": "https://ml-pharmacies-abuja.netlify.app/kubwa-kindred-chemist/",
+          "url": "https://ml-pharmacies-abuja.pages.dev/kubwa-kindred-chemist/",
           "accent": "#9D174D",
           "products": 55
         }
@@ -91,7 +91,7 @@
       "id": "kano",
       "name": "Kano",
       "short": "Kano",
-      "host": "https://ml-pharmacies-kano.netlify.app",
+      "host": "https://ml-pharmacies-kano.pages.dev",
       "local": "http://localhost:8012",
       "areas": [
         {
@@ -127,7 +127,7 @@
           "area": "Sabon Gari",
           "lat": 12.0022,
           "lng": 8.5227,
-          "url": "https://ml-pharmacies-kano.netlify.app/al-hasan-pharmacy/",
+          "url": "https://ml-pharmacies-kano.pages.dev/al-hasan-pharmacy/",
           "accent": "#1F5FBF",
           "products": 46
         },
@@ -137,7 +137,7 @@
           "area": "Nasarawa",
           "lat": 11.9971,
           "lng": 8.5156,
-          "url": "https://ml-pharmacies-kano.netlify.app/fatimas-chemist/",
+          "url": "https://ml-pharmacies-kano.pages.dev/fatimas-chemist/",
           "accent": "#177A3E",
           "products": 55
         },
@@ -147,7 +147,7 @@
           "area": "Kofar Nassarawa",
           "lat": 12.0088,
           "lng": 8.5312,
-          "url": "https://ml-pharmacies-kano.netlify.app/unity-pharmacy/",
+          "url": "https://ml-pharmacies-kano.pages.dev/unity-pharmacy/",
           "accent": "#6B4FA0",
           "products": 42
         },
@@ -157,7 +157,7 @@
           "area": "Tarauni",
           "lat": 11.965,
           "lng": 8.555,
-          "url": "https://ml-pharmacies-kano.netlify.app/tarauni-care-chemist/",
+          "url": "https://ml-pharmacies-kano.pages.dev/tarauni-care-chemist/",
           "accent": "#9A3412",
           "products": 77
         },
@@ -167,7 +167,7 @@
           "area": "Gyadi-Gyadi",
           "lat": 11.975,
           "lng": 8.53,
-          "url": "https://ml-pharmacies-kano.netlify.app/gyadi-gyadi-family-pharmacy/",
+          "url": "https://ml-pharmacies-kano.pages.dev/gyadi-gyadi-family-pharmacy/",
           "accent": "#0F766E",
           "products": 54
         }
@@ -177,7 +177,7 @@
       "id": "kaduna",
       "name": "Kaduna",
       "short": "Kaduna",
-      "host": "https://ml-pharmacies-kaduna.netlify.app",
+      "host": "https://ml-pharmacies-kaduna.pages.dev",
       "local": "http://localhost:8013",
       "areas": [
         {
@@ -213,7 +213,7 @@
           "area": "Barnawa",
           "lat": 10.4806,
           "lng": 7.4422,
-          "url": "https://ml-pharmacies-kaduna.netlify.app/barnawa-mercy-chemist/",
+          "url": "https://ml-pharmacies-kaduna.pages.dev/barnawa-mercy-chemist/",
           "accent": "#177A3E",
           "products": 63
         },
@@ -223,7 +223,7 @@
           "area": "Malali",
           "lat": 10.5545,
           "lng": 7.452,
-          "url": "https://ml-pharmacies-kaduna.netlify.app/malali-riverside-pharmacy/",
+          "url": "https://ml-pharmacies-kaduna.pages.dev/malali-riverside-pharmacy/",
           "accent": "#1F5FBF",
           "products": 41
         },
@@ -233,7 +233,7 @@
           "area": "Kawo",
           "lat": 10.588,
           "lng": 7.4469,
-          "url": "https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/",
+          "url": "https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/",
           "accent": "#9A3412",
           "products": 65
         },
@@ -243,7 +243,7 @@
           "area": "Ungwan Rimi",
           "lat": 10.548,
           "lng": 7.46,
-          "url": "https://ml-pharmacies-kaduna.netlify.app/ungwan-rimi-neighbourhood-chemist/",
+          "url": "https://ml-pharmacies-kaduna.pages.dev/ungwan-rimi-neighbourhood-chemist/",
           "accent": "#6B4FA0",
           "products": 75
         },
@@ -253,7 +253,7 @@
           "area": "Sabon Tasha",
           "lat": 10.444,
           "lng": 7.471,
-          "url": "https://ml-pharmacies-kaduna.netlify.app/sabon-tasha-dawn-pharmacy/",
+          "url": "https://ml-pharmacies-kaduna.pages.dev/sabon-tasha-dawn-pharmacy/",
           "accent": "#9D174D",
           "products": 41
         }
@@ -263,7 +263,7 @@
       "id": "lagos",
       "name": "Lagos",
       "short": "Lagos",
-      "host": "https://ml-pharmacies-lagos.netlify.app",
+      "host": "https://ml-pharmacies-lagos.pages.dev",
       "local": "http://localhost:8014",
       "areas": [
         {
@@ -299,7 +299,7 @@
           "area": "Yaba",
           "lat": 6.5095,
           "lng": 3.3711,
-          "url": "https://ml-pharmacies-lagos.netlify.app/yaba-lagoon-pharmacy/",
+          "url": "https://ml-pharmacies-lagos.pages.dev/yaba-lagoon-pharmacy/",
           "accent": "#0F766E",
           "products": 55
         },
@@ -309,7 +309,7 @@
           "area": "Ikeja",
           "lat": 6.6018,
           "lng": 3.3515,
-          "url": "https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/",
+          "url": "https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/",
           "accent": "#9A3412",
           "products": 59
         },
@@ -319,7 +319,7 @@
           "area": "Surulere",
           "lat": 6.5003,
           "lng": 3.3581,
-          "url": "https://ml-pharmacies-lagos.netlify.app/surulere-palmview-pharmacy/",
+          "url": "https://ml-pharmacies-lagos.pages.dev/surulere-palmview-pharmacy/",
           "accent": "#177A3E",
           "products": 49
         },
@@ -329,7 +329,7 @@
           "area": "Lekki",
           "lat": 6.4474,
           "lng": 3.4723,
-          "url": "https://ml-pharmacies-lagos.netlify.app/lekki-seabreeze-pharmacy/",
+          "url": "https://ml-pharmacies-lagos.pages.dev/lekki-seabreeze-pharmacy/",
           "accent": "#1F5FBF",
           "products": 40
         },
@@ -339,7 +339,7 @@
           "area": "Ikorodu",
           "lat": 6.6194,
           "lng": 3.5105,
-          "url": "https://ml-pharmacies-lagos.netlify.app/ikorodu-market-chemist/",
+          "url": "https://ml-pharmacies-lagos.pages.dev/ikorodu-market-chemist/",
           "accent": "#6B4FA0",
           "products": 48
         }

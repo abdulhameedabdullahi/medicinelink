@@ -46,7 +46,7 @@ const hash = (s) => [...String(s)].reduce((h, c) => (Math.imul(h, 31) + c.charCo
 // well-known Nigerian chains (see CHAIN_NAMES, checked below).
 export const PLACES = [
   {
-    id: 'abuja', name: 'Abuja (FCT)', short: 'Abuja', host: 'https://ml-pharmacies-abuja.netlify.app', port: 8011,
+    id: 'abuja', name: 'Abuja (FCT)', short: 'Abuja', host: 'https://ml-pharmacies-abuja.pages.dev', port: 8011,
     pharmacies: [
       { slug: 'wuse-corner-pharmacy', name: 'Wuse Corner Pharmacy', area: 'Wuse', lat: 9.0765, lng: 7.4890, accent: '#1F5FBF' },
       { slug: 'garki-daybreak-pharmacy', name: 'Garki Daybreak Pharmacy', area: 'Garki', lat: 9.0333, lng: 7.4833, accent: '#9A3412', open24: true },
@@ -56,7 +56,7 @@ export const PLACES = [
     ],
   },
   {
-    id: 'kano', name: 'Kano', short: 'Kano', host: 'https://ml-pharmacies-kano.netlify.app', port: 8012,
+    id: 'kano', name: 'Kano', short: 'Kano', host: 'https://ml-pharmacies-kano.pages.dev', port: 8012,
     pharmacies: [
       // The original three demo pharmacies (were ml-pharmacy-1/2/3), same names, PINs and accents.
       { slug: 'al-hasan-pharmacy', name: 'Al-Hasan Pharmacy', area: 'Sabon Gari', lat: 12.0022, lng: 8.5227, accent: '#1F5FBF', pin: '482193', legacy: 'pharmacy-1' },
@@ -67,7 +67,7 @@ export const PLACES = [
     ],
   },
   {
-    id: 'kaduna', name: 'Kaduna', short: 'Kaduna', host: 'https://ml-pharmacies-kaduna.netlify.app', port: 8013,
+    id: 'kaduna', name: 'Kaduna', short: 'Kaduna', host: 'https://ml-pharmacies-kaduna.pages.dev', port: 8013,
     pharmacies: [
       { slug: 'barnawa-mercy-chemist', name: 'Barnawa Mercy Chemist', area: 'Barnawa', lat: 10.4806, lng: 7.4422, accent: '#177A3E' },
       { slug: 'malali-riverside-pharmacy', name: 'Malali Riverside Pharmacy', area: 'Malali', lat: 10.5545, lng: 7.4520, accent: '#1F5FBF' },
@@ -77,7 +77,7 @@ export const PLACES = [
     ],
   },
   {
-    id: 'lagos', name: 'Lagos', short: 'Lagos', host: 'https://ml-pharmacies-lagos.netlify.app', port: 8014,
+    id: 'lagos', name: 'Lagos', short: 'Lagos', host: 'https://ml-pharmacies-lagos.pages.dev', port: 8014,
     pharmacies: [
       { slug: 'yaba-lagoon-pharmacy', name: 'Yaba Lagoon Pharmacy', area: 'Yaba', lat: 6.5095, lng: 3.3711, accent: '#0F766E' },
       { slug: 'ikeja-crossroads-chemist', name: 'Ikeja Crossroads Chemist', area: 'Ikeja', lat: 6.6018, lng: 3.3515, accent: '#9A3412', open24: true },

@@ -13,11 +13,11 @@ Partner tools: agent_customs_agent_customs -> https://montbaga.github.io/agent-c
 WARNING: No "cruse" block. The render_cruse tool and generative UI context will be off.
 WARNING: partner_rules differs from templates/network.hocon. Copy it unchanged, with website_<read_action> replaced by the read action that gives the partner's link.
 WARNING: link_slots makes the chat ask the visitor for a URL. Name the partner's full URL in tools instead.
-WARNING: Manifest: allowed_peers lists https://ml-pharmacies-abuja.netlify.app, but no agent calls a network or MCP server there.
-WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kano.netlify.app, but no agent calls a network or MCP server there.
-WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kaduna.netlify.app, but no agent calls a network or MCP server there.
-WARNING: Manifest: allowed_peers lists https://ml-pharmacies-lagos.netlify.app, but no agent calls a network or MCP server there.
-WARNING: Manifest: allowed_peers lists https://ml-checker.netlify.app, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-pharmacies-abuja.pages.dev, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kano.pages.dev, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-pharmacies-kaduna.pages.dev, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-pharmacies-lagos.pages.dev, but no agent calls a network or MCP server there.
+WARNING: Manifest: allowed_peers lists https://ml-checker.pages.dev, but no agent calls a network or MCP server there.
 OK: these files are up to date:
   - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\medicinelink.network.json
   - C:\Users\AS\Desktop\Coding Stuff\Hackathons\Agenetic web\medicinelink\patient-app\agent-mcp.json

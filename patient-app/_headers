@@ -1,0 +1,35 @@
+# Generated from patient-app/netlify.toml by scripts/headers-file.mjs. Do not edit: change patient-app/netlify.toml and regenerate.
+
+/*
+  ! Access-Control-Allow-Origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' https://tile.openstreetmap.org; connect-src 'self' https: http://localhost:8004 http://localhost:8011 http://localhost:8012 http://localhost:8013 http://localhost:8014; frame-src 'self' https://montbaga.github.io http://localhost:8004 http://localhost:8011 http://localhost:8012 http://localhost:8013 http://localhost:8014 https://ml-pharmacies-abuja.pages.dev https://ml-pharmacies-kano.pages.dev https://ml-pharmacies-kaduna.pages.dev https://ml-pharmacies-lagos.pages.dev https://ml-checker.pages.dev
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/bridge/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: Content-Type
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: Content-Type
+
+/medicinelink.network.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: Content-Type
+
+/links.json
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, OPTIONS
+  Access-Control-Allow-Headers: Content-Type
+
+/judges.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
+/judges
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

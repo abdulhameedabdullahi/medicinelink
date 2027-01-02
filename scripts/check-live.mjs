@@ -22,12 +22,12 @@ const AW = path.resolve(process.env.AGENTIC_WEB || path.join(ROOT, '..', 'agenti
 const CHECK = path.join(AW, 'conformance', 'check_site.mjs');
 
 export const LIVE_SITES = [
-  'https://medicinelink.netlify.app/',
-  'https://ml-checker.netlify.app/',
-  'https://ml-pharmacies-abuja.netlify.app/wuse-corner-pharmacy/',
-  'https://ml-pharmacies-kano.netlify.app/fatimas-chemist/',
-  'https://ml-pharmacies-kaduna.netlify.app/kawo-junction-pharmacy/',
-  'https://ml-pharmacies-lagos.netlify.app/ikeja-crossroads-chemist/',
+  'https://medicinelink.pages.dev/',
+  'https://ml-checker.pages.dev/',
+  'https://ml-pharmacies-abuja.pages.dev/wuse-corner-pharmacy/',
+  'https://ml-pharmacies-kano.pages.dev/fatimas-chemist/',
+  'https://ml-pharmacies-kaduna.pages.dev/kawo-junction-pharmacy/',
+  'https://ml-pharmacies-lagos.pages.dev/ikeja-crossroads-chemist/',
 ];
 
 /** The verdict in check_site's output: its "Result:" line, else the exit code. */

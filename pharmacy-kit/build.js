@@ -9,17 +9,18 @@
  *
  * Input:  pharmacy-kit/places/places.json and places/<place>/<slug>/{profile.json, stock.csv}
  *         (written by scripts/generate-demo-pharmacies.mjs)
- * Output: hosts/<place>/                 one Netlify site, e.g. ml-pharmacies-kano.netlify.app
+ * Output: hosts/<place>/                 one Netlify site, e.g. ml-pharmacies-kano.pages.dev
  *           index.html                   the place's list of pharmacies (sample data)
  *           runtime/ brand/ data/        shared by its five pharmacies (rewritten, see _redirects)
  *           <slug>/                      one pharmacy at its own base path, with its own
  *                                        agent-manifest.json, network, stock and profile
- *           _redirects netlify.toml 404.html
+ *           _redirects _headers netlify.toml 404.html   (_headers: Cloudflare Pages)
  *         redirects/<legacy-id>/         the old ml-pharmacy-1/2/3 sites: 301 to the new address
  *         router/src/pharmacies.gen.js   which pharmacy lives on which origin (holds, stock, PINs)
  *         patient-app/data/places.json   places, areas and pharmacies for the place picker
  */
 
+import { headersFromNetlify } from '../scripts/headers-file.mjs';
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, statSync, existsSync, rmSync } from 'node:fs';
 import { join, resolve, dirname, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,7 +35,7 @@ const PLACES_DIR = join(__dir, 'places');
 let placesDir = PLACES_DIR; // --places <dir> (tests build from a copy)
 const HOSTS_DIR = join(__dir, 'hosts');
 const BRAND_SOURCE = join(ROOT, 'shared', 'brand');
-const PATIENT_ORIGINS = ['https://medicinelink.netlify.app', 'http://localhost:8000', 'http://127.0.0.1:8000'];
+const PATIENT_ORIGINS = ['https://medicinelink.pages.dev', 'http://localhost:8000', 'http://127.0.0.1:8000'];
 const WORKER = 'https://ml-router.medicinelink.workers.dev';
 
 // Files and folders of the template that are shared by a host's pharmacies instead.
@@ -330,7 +331,7 @@ function hostIndex(place, built) {
     <p>Each pharmacy runs its own site with its own assistant. MedicineLink asks them for you. <span class="host-tag">Sample data</span></p>
     <ul>${rows}
     </ul>
-    <p style="margin-top:24px"><a href="https://medicinelink.netlify.app/" data-site-link="patient">Search all of them on MedicineLink</a></p>
+    <p style="margin-top:24px"><a href="https://medicinelink.pages.dev/" data-site-link="patient">Search all of them on MedicineLink</a></p>
   </main>
   <script>if (['localhost','127.0.0.1'].includes(location.hostname)) document.querySelectorAll('[data-site-link="patient"]').forEach((a) => { a.href = 'http://localhost:8000/'; });</script>
 </body>
@@ -345,7 +346,7 @@ function host404(place) {
 <link rel="stylesheet" href="/brand/fonts/fonts.css"><link rel="stylesheet" href="/brand/tokens.css"><link rel="stylesheet" href="/brand/care.css"></head>
 <body style="margin:0"><main style="max-width:560px;margin:0 auto;padding:48px 20px">
 <h1>Page not found</h1><p>This page does not exist.</p>
-<p><a href="/">See the pharmacies in ${escapeHtml(place.name)}</a> · <a href="https://medicinelink.netlify.app/">Back to search</a></p>
+<p><a href="/">See the pharmacies in ${escapeHtml(place.name)}</a> · <a href="https://medicinelink.pages.dev/">Back to search</a></p>
 </main></body></html>
 `;
 }
@@ -402,7 +403,10 @@ function buildPlace(place, outRoot, now) {
   writeFileSync(join(outDir, 'index.html'), hostIndex(place, built));
   writeFileSync(join(outDir, '404.html'), host404(place));
   writeFileSync(join(outDir, '_redirects'), redirectsFile());
-  writeFileSync(join(outDir, 'netlify.toml'), netlifyToml(place, place.pharmacies.map((p) => p.id)));
+  const toml = netlifyToml(place, place.pharmacies.map((p) => p.id));
+  writeFileSync(join(outDir, 'netlify.toml'), toml);
+  // Cloudflare Pages reads _headers: the same headers, from the same rules.
+  writeFileSync(join(outDir, '_headers'), headersFromNetlify(toml, { source: 'netlify.toml (pharmacy-kit/build.js)' }));
   console.log(`✓ ${place.id} → ${relative(ROOT, outDir)} (${built.map((b) => `${b.profile.id} ${b.items}`).join(', ')})`);
   return built;
 }

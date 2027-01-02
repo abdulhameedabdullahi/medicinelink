@@ -25,6 +25,6 @@
     "show_price": "range",
     "listing": "full"
   },
-  "base_url": "https://ml-pharmacies-kano.netlify.app/fatimas-chemist/",
+  "base_url": "https://ml-pharmacies-kano.pages.dev/fatimas-chemist/",
   "legacy_id": "pharmacy-2"
 }

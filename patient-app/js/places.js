@@ -72,7 +72,7 @@ export function peersFor(place, areaName, checkerUrl) {
     };
   });
   if (checkerUrl) {
-    const u = new URL(local ? checkerUrl.replace('https://ml-checker.netlify.app', 'http://localhost:8004') : checkerUrl);
+    const u = new URL(local ? checkerUrl.replace('https://ml-checker.pages.dev', 'http://localhost:8004') : checkerUrl);
     peers.push({ slot: 'nafdac_checker', label: 'NAFDAC Checker', base: new URL('./', u).href, url: u.href, origin: u.origin, pharmacy: false });
   }
   return peers;

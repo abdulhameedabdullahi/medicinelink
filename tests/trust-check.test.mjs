@@ -12,7 +12,7 @@ const manifest = read('../patient-app/agent-manifest.json');
 const network = read('../patient-app/medicinelink.network.json');
 const CUSTOMS = 'https://montbaga.github.io/agent-customs/agent_customs';
 
-const own = (slug, label) => ({ slot: 'pharmacy_1', label, url: `https://ml-pharmacies-kano.netlify.app/${slug}/pharmacy`, origin: 'https://ml-pharmacies-kano.netlify.app', pharmacy: true, phone: '+2348000000001', place: 'kano', lat: 12.0, lng: 8.5 });
+const own = (slug, label) => ({ slot: 'pharmacy_1', label, url: `https://ml-pharmacies-kano.pages.dev/${slug}/pharmacy`, origin: 'https://ml-pharmacies-kano.pages.dev', pharmacy: true, phone: '+2348000000001', place: 'kano', lat: 12.0, lng: 8.5 });
 const fatima = own('fatimas-chemist', "Fatima's Chemist");
 const unity = own('unity-pharmacy', 'Unity Pharmacy');
 const stranger = { slot: 'pharmacy_3', label: 'New Pharmacy', url: 'https://new-pharmacy.example/pharmacy', origin: 'https://new-pharmacy.example', pharmacy: true, phone: '+2348000000003' };

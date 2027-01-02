@@ -14,17 +14,17 @@ Where: their Devpost entry page, or the challenge forum.
 
 > Hi from MedicineLink (find who has a medicine in stock in Nigeria, then ask the pharmacy to hold it). Thank you for Agent Customs, and for sharing `inspect_agent_network` with every site. We now call you as a site safety check on pharmacy sites. Each result card has a "Check this pharmacy's site" button. It also runs on its own before we ask a pharmacy site we don't already know. We send only that site's public network address, after the visitor agrees, and nothing about the visitor. We also list your network in our `site_safety` agent, so your own assistant can answer in AGENT mode. Your verdict is an extra signal: a flagged site gets a warning, and our own checks always run.
 >
-> If it's ever useful, our NAFDAC register checker is open to every site: `https://ml-checker.netlify.app/nafdac_checker`. It says whether a medicine is on Nigeria's NAFDAC public register (snapshot 16 July 2026) and gives no medical advice. Details: https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
+> If it's ever useful, our NAFDAC register checker is open to every site: `https://ml-checker.pages.dev/nafdac_checker`. It says whether a medicine is on Nigeria's NAFDAC public register (snapshot 16 July 2026) and gives no medical advice. Details: https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
 
 ## Teams that also call Agent Customs
 
 ### AllergyLens Desk (https://ashurahen123.github.io/allergylens-desk/)
 
-> Hi from MedicineLink. We liked how AllergyLens Desk calls Agent Customs; we now do the same for pharmacy sites. If you ever add medicines or Nigerian products, our NAFDAC register checker is open to every site, read-only: `https://ml-checker.netlify.app/nafdac_checker`. It says whether a product is on Nigeria's NAFDAC public register (snapshot 16 July 2026), with its registration number and holder, and gives no medical advice. Details: https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
+> Hi from MedicineLink. We liked how AllergyLens Desk calls Agent Customs; we now do the same for pharmacy sites. If you ever add medicines or Nigerian products, our NAFDAC register checker is open to every site, read-only: `https://ml-checker.pages.dev/nafdac_checker`. It says whether a product is on Nigeria's NAFDAC public register (snapshot 16 July 2026), with its registration number and holder, and gives no medical advice. Details: https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
 
 ### LabelLens Desk (https://nhatghost.github.io/labellens-desk/)
 
-> Hi from MedicineLink. We liked how LabelLens Desk calls Agent Customs; we now do the same for pharmacy sites. If you ever add medicines or Nigerian products, our NAFDAC register checker is open to every site, read-only: `https://ml-checker.netlify.app/nafdac_checker`. It says whether a product is on Nigeria's NAFDAC public register (snapshot 16 July 2026), with its registration number and holder, and gives no medical advice. Details: https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
+> Hi from MedicineLink. We liked how LabelLens Desk calls Agent Customs; we now do the same for pharmacy sites. If you ever add medicines or Nigerian products, our NAFDAC register checker is open to every site, read-only: `https://ml-checker.pages.dev/nafdac_checker`. It says whether a product is on Nigeria's NAFDAC public register (snapshot 16 July 2026), with its registration number and holder, and gives no medical advice. Details: https://github.com/abdulhameedabdullahi/medicinelink/blob/main/docs/CALL-US.md
 
 ## Teams that would benefit
 
@@ -40,7 +40,7 @@ apply to packs sold in Nigeria, and we don't want to mislead our visitors.
 > medicine name or a NAFDAC number, it returns the registration number, product name,
 > holder and status (snapshot of 16 July 2026, no medical advice). If a visitor asks you
 > about a medicine or device sold in Nigeria, your agent could make one call:
-> `https://ml-checker.netlify.app/nafdac_checker` with "Is Amlodipine 5 mg tablet on the
+> `https://ml-checker.pages.dev/nafdac_checker` with "Is Amlodipine 5 mg tablet on the
 > NAFDAC register?". The copy-paste setup is here: <CALL-US link>.
 
 ### Agent Atlas (https://agent-atlas-phi.vercel.app/)
@@ -51,7 +51,7 @@ not need a directory at run time.
 
 > Hi Agent Atlas team, thanks for running the directory so many of us rely on. We would
 > love MedicineLink to be findable there. Our NAFDAC register checker
-> (`https://ml-checker.netlify.app/nafdac_checker`) tells an agent whether a medicine is
+> (`https://ml-checker.pages.dev/nafdac_checker`) tells an agent whether a medicine is
 > on Nigeria's public register, with the registration number and holder. Our demo
 > pharmacy networks answer stock and opening-hours questions. If Atlas lists us, a
 > visitor asking "Is there a site that checks NAFDAC registration?" could be sent to us

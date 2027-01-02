@@ -1,6 +1,6 @@
 # checker
 
-The NAFDAC register checker (https://ml-checker.netlify.app, local port 8004). An agentic site with one agent, `checker_desk`, and one action, `check_registrations`, which looks NAFDAC numbers up in a register snapshot.
+The NAFDAC register checker (https://ml-checker.pages.dev, local port 8004). An agentic site with one agent, `checker_desk`, and one action, `check_registrations`, which looks NAFDAC numbers up in a register snapshot.
 
 | File | What it does |
 |---|---|

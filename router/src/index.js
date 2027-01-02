@@ -28,9 +28,9 @@ import { makeCounters, safeCounters } from './counters.js';
 // MedicineLink's own sites: the patient app, the checker, AgentLens, and the four
 // pharmacy hosting sites (pharmacies.gen.js), live and local.
 const ALLOWED_ORIGINS = new Set([
-  'https://medicinelink.netlify.app',
-  'https://ml-checker.netlify.app',
-  'https://ml-agentlens.netlify.app',
+  'https://medicinelink.pages.dev',
+  'https://ml-checker.pages.dev',
+  'https://ml-agentlens.pages.dev',
   'http://localhost:8000',
   'http://localhost:8004',
   'http://127.0.0.1:8000',

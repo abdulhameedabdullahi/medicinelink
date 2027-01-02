@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import worker from '../router/src/index.js';
 import { HOLD_TTL_SECONDS, newHoldId } from '../router/src/holds.js';
 
-const PH1 = 'https://ml-pharmacies-kano.netlify.app'; // Al-Hasan Pharmacy's host
-const PH2 = 'https://ml-pharmacies-lagos.netlify.app'; // another place's host
-const PATIENT = 'https://medicinelink.netlify.app';
+const PH1 = 'https://ml-pharmacies-kano.pages.dev'; // Al-Hasan Pharmacy's host
+const PH2 = 'https://ml-pharmacies-lagos.pages.dev'; // another place's host
+const PATIENT = 'https://medicinelink.pages.dev';
 const BASE = 'https://ml-router.medicinelink.workers.dev';
 const PIN1 = '482193';
 

@@ -25,6 +25,6 @@
     "show_price": "exact",
     "listing": "full"
   },
-  "base_url": "https://ml-pharmacies-kano.netlify.app/al-hasan-pharmacy/",
+  "base_url": "https://ml-pharmacies-kano.pages.dev/al-hasan-pharmacy/",
   "legacy_id": "pharmacy-1"
 }

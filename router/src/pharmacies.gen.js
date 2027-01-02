@@ -6,7 +6,7 @@ export const PHARMACIES = {
     "name": "Wuse Corner Pharmacy",
     "place": "abuja",
     "origins": [
-      "https://ml-pharmacies-abuja.netlify.app",
+      "https://ml-pharmacies-abuja.pages.dev",
       "http://localhost:8011",
       "http://127.0.0.1:8011"
     ],
@@ -16,7 +16,7 @@ export const PHARMACIES = {
     "name": "Garki Daybreak Pharmacy",
     "place": "abuja",
     "origins": [
-      "https://ml-pharmacies-abuja.netlify.app",
+      "https://ml-pharmacies-abuja.pages.dev",
       "http://localhost:8011",
       "http://127.0.0.1:8011"
     ],
@@ -26,7 +26,7 @@ export const PHARMACIES = {
     "name": "Maitama Lantern Chemist",
     "place": "abuja",
     "origins": [
-      "https://ml-pharmacies-abuja.netlify.app",
+      "https://ml-pharmacies-abuja.pages.dev",
       "http://localhost:8011",
       "http://127.0.0.1:8011"
     ],
@@ -36,7 +36,7 @@ export const PHARMACIES = {
     "name": "Gwarinpa Hillside Pharmacy",
     "place": "abuja",
     "origins": [
-      "https://ml-pharmacies-abuja.netlify.app",
+      "https://ml-pharmacies-abuja.pages.dev",
       "http://localhost:8011",
       "http://127.0.0.1:8011"
     ],
@@ -46,7 +46,7 @@ export const PHARMACIES = {
     "name": "Kubwa Kindred Chemist",
     "place": "abuja",
     "origins": [
-      "https://ml-pharmacies-abuja.netlify.app",
+      "https://ml-pharmacies-abuja.pages.dev",
       "http://localhost:8011",
       "http://127.0.0.1:8011"
     ],
@@ -56,7 +56,7 @@ export const PHARMACIES = {
     "name": "Al-Hasan Pharmacy",
     "place": "kano",
     "origins": [
-      "https://ml-pharmacies-kano.netlify.app",
+      "https://ml-pharmacies-kano.pages.dev",
       "http://localhost:8012",
       "http://127.0.0.1:8012"
     ],
@@ -66,7 +66,7 @@ export const PHARMACIES = {
     "name": "Fatima's Chemist",
     "place": "kano",
     "origins": [
-      "https://ml-pharmacies-kano.netlify.app",
+      "https://ml-pharmacies-kano.pages.dev",
       "http://localhost:8012",
       "http://127.0.0.1:8012"
     ],
@@ -76,7 +76,7 @@ export const PHARMACIES = {
     "name": "Unity Pharmacy",
     "place": "kano",
     "origins": [
-      "https://ml-pharmacies-kano.netlify.app",
+      "https://ml-pharmacies-kano.pages.dev",
       "http://localhost:8012",
       "http://127.0.0.1:8012"
     ],
@@ -86,7 +86,7 @@ export const PHARMACIES = {
     "name": "Tarauni Care Chemist",
     "place": "kano",
     "origins": [
-      "https://ml-pharmacies-kano.netlify.app",
+      "https://ml-pharmacies-kano.pages.dev",
       "http://localhost:8012",
       "http://127.0.0.1:8012"
     ],
@@ -96,7 +96,7 @@ export const PHARMACIES = {
     "name": "Gyadi-Gyadi Family Pharmacy",
     "place": "kano",
     "origins": [
-      "https://ml-pharmacies-kano.netlify.app",
+      "https://ml-pharmacies-kano.pages.dev",
       "http://localhost:8012",
       "http://127.0.0.1:8012"
     ],
@@ -106,7 +106,7 @@ export const PHARMACIES = {
     "name": "Barnawa Mercy Chemist",
     "place": "kaduna",
     "origins": [
-      "https://ml-pharmacies-kaduna.netlify.app",
+      "https://ml-pharmacies-kaduna.pages.dev",
       "http://localhost:8013",
       "http://127.0.0.1:8013"
     ],
@@ -116,7 +116,7 @@ export const PHARMACIES = {
     "name": "Malali Riverside Pharmacy",
     "place": "kaduna",
     "origins": [
-      "https://ml-pharmacies-kaduna.netlify.app",
+      "https://ml-pharmacies-kaduna.pages.dev",
       "http://localhost:8013",
       "http://127.0.0.1:8013"
     ],
@@ -126,7 +126,7 @@ export const PHARMACIES = {
     "name": "Kawo Junction Pharmacy",
     "place": "kaduna",
     "origins": [
-      "https://ml-pharmacies-kaduna.netlify.app",
+      "https://ml-pharmacies-kaduna.pages.dev",
       "http://localhost:8013",
       "http://127.0.0.1:8013"
     ],
@@ -136,7 +136,7 @@ export const PHARMACIES = {
     "name": "Ungwan Rimi Neighbourhood Chemist",
     "place": "kaduna",
     "origins": [
-      "https://ml-pharmacies-kaduna.netlify.app",
+      "https://ml-pharmacies-kaduna.pages.dev",
       "http://localhost:8013",
       "http://127.0.0.1:8013"
     ],
@@ -146,7 +146,7 @@ export const PHARMACIES = {
     "name": "Sabon Tasha Dawn Pharmacy",
     "place": "kaduna",
     "origins": [
-      "https://ml-pharmacies-kaduna.netlify.app",
+      "https://ml-pharmacies-kaduna.pages.dev",
       "http://localhost:8013",
       "http://127.0.0.1:8013"
     ],
@@ -156,7 +156,7 @@ export const PHARMACIES = {
     "name": "Yaba Lagoon Pharmacy",
     "place": "lagos",
     "origins": [
-      "https://ml-pharmacies-lagos.netlify.app",
+      "https://ml-pharmacies-lagos.pages.dev",
       "http://localhost:8014",
       "http://127.0.0.1:8014"
     ],
@@ -166,7 +166,7 @@ export const PHARMACIES = {
     "name": "Ikeja Crossroads Chemist",
     "place": "lagos",
     "origins": [
-      "https://ml-pharmacies-lagos.netlify.app",
+      "https://ml-pharmacies-lagos.pages.dev",
       "http://localhost:8014",
       "http://127.0.0.1:8014"
     ],
@@ -176,7 +176,7 @@ export const PHARMACIES = {
     "name": "Surulere Palmview Pharmacy",
     "place": "lagos",
     "origins": [
-      "https://ml-pharmacies-lagos.netlify.app",
+      "https://ml-pharmacies-lagos.pages.dev",
       "http://localhost:8014",
       "http://127.0.0.1:8014"
     ],
@@ -186,7 +186,7 @@ export const PHARMACIES = {
     "name": "Lekki Seabreeze Pharmacy",
     "place": "lagos",
     "origins": [
-      "https://ml-pharmacies-lagos.netlify.app",
+      "https://ml-pharmacies-lagos.pages.dev",
       "http://localhost:8014",
       "http://127.0.0.1:8014"
     ],
@@ -196,7 +196,7 @@ export const PHARMACIES = {
     "name": "Ikorodu Market Chemist",
     "place": "lagos",
     "origins": [
-      "https://ml-pharmacies-lagos.netlify.app",
+      "https://ml-pharmacies-lagos.pages.dev",
       "http://localhost:8014",
       "http://127.0.0.1:8014"
     ],

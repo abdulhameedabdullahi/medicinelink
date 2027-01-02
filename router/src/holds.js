@@ -38,7 +38,7 @@ export const HOLD_DEFAULTS = {
 // names a site, not one pharmacy: the PIN is what proves which pharmacy is asking.
 export const PHARMACY_ORIGINS = Object.fromEntries(Object.entries(PHARMACIES).map(([id, p]) => [id, p.origins]));
 // The patient app may only read a hold's status, by its unguessable id.
-export const PATIENT_ORIGINS = ['https://medicinelink.netlify.app', 'http://localhost:8000', 'http://127.0.0.1:8000'];
+export const PATIENT_ORIGINS = ['https://medicinelink.pages.dev', 'http://localhost:8000', 'http://127.0.0.1:8000'];
 
 const ID_RE = /^h_[A-Za-z0-9_-]{22}$/;
 const PID_RE = /^[a-z0-9]+(?:-[a-z0-9]+){0,6}$/;

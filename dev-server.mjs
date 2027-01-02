@@ -2,7 +2,7 @@
  * dev-server.mjs — multi-origin local dev server for MedicineLink
  *
  * Serves each site on its own port so they have distinct origins, matching
- * what Netlify will provide in production. CORS and CSP headers mirror
+ * what the static host (Cloudflare Pages) provides in production. CORS and CSP headers mirror
  * the per-site netlify.toml rules.
  *
  * Usage:  node dev-server.mjs
@@ -84,9 +84,9 @@ const MODEL_LOCAL = (process.env.ROUTER_LOCAL || WORKER_LOCAL).replace(/\/$/, ''
 const TRUST_LOCAL = process.env.TRUST_PARTNER_LOCAL || '';
 const LIVE_TO_LOCAL = [
   ...(TRUST_LOCAL ? [['https://montbaga.github.io', TRUST_LOCAL]] : []),
-  ['https://medicinelink.netlify.app', 'http://localhost:8000'],
+  ['https://medicinelink.pages.dev', 'http://localhost:8000'],
   ...HOSTS.map((h) => [h.live, `http://localhost:${h.port}`]),
-  ['https://ml-checker.netlify.app', 'http://localhost:8004'],
+  ['https://ml-checker.pages.dev', 'http://localhost:8004'],
   // Model calls go to the in-process worker, or to ROUTER_LOCAL when set.
   ['https://ml-router.medicinelink.workers.dev/api/v1', `${MODEL_LOCAL}/api/v1`],
   // Everything else on the worker (the hold API) is the in-process worker.

@@ -5,9 +5,9 @@ import assert from 'node:assert/strict';
 import worker from '../router/src/index.js';
 import { validateStock, validateListing } from '../router/src/published.js';
 
-const KANO = 'https://ml-pharmacies-kano.netlify.app';
-const LAGOS = 'https://ml-pharmacies-lagos.netlify.app';
-const PATIENT = 'https://medicinelink.netlify.app';
+const KANO = 'https://ml-pharmacies-kano.pages.dev';
+const LAGOS = 'https://ml-pharmacies-lagos.pages.dev';
+const PATIENT = 'https://medicinelink.pages.dev';
 const BASE = 'https://ml-router.medicinelink.workers.dev';
 
 function makeEnv(extra = {}) {

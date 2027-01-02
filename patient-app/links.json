@@ -2,12 +2,12 @@
   "version": 1,
   "networks": {
     "medicinelink": {
-      "pharmacy_1": "https://ml-pharmacies-kano.netlify.app/al-hasan-pharmacy/pharmacy",
-      "pharmacy_2": "https://ml-pharmacies-kano.netlify.app/fatimas-chemist/pharmacy",
-      "pharmacy_3": "https://ml-pharmacies-kano.netlify.app/unity-pharmacy/pharmacy",
-      "pharmacy_4": "https://ml-pharmacies-kano.netlify.app/tarauni-care-chemist/pharmacy",
-      "pharmacy_5": "https://ml-pharmacies-kano.netlify.app/gyadi-gyadi-family-pharmacy/pharmacy",
-      "nafdac_checker": "https://ml-checker.netlify.app/nafdac_checker"
+      "pharmacy_1": "https://ml-pharmacies-kano.pages.dev/al-hasan-pharmacy/pharmacy",
+      "pharmacy_2": "https://ml-pharmacies-kano.pages.dev/fatimas-chemist/pharmacy",
+      "pharmacy_3": "https://ml-pharmacies-kano.pages.dev/unity-pharmacy/pharmacy",
+      "pharmacy_4": "https://ml-pharmacies-kano.pages.dev/tarauni-care-chemist/pharmacy",
+      "pharmacy_5": "https://ml-pharmacies-kano.pages.dev/gyadi-gyadi-family-pharmacy/pharmacy",
+      "nafdac_checker": "https://ml-checker.pages.dev/nafdac_checker"
     }
   }
 }
