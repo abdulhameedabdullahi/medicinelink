@@ -4,7 +4,7 @@ compatibility_date = "2024-01-01"
 
 [[kv_namespaces]]
 binding = "RL_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "c04e1e4ff8ba40279d26e3a2a59d482d"
 
 # Model-route counters (limits, provider caps): D1, because the free plan allows 100,000
 # rows written a day there and only 1,000 writes a day in KV. Create it with
@@ -14,7 +14,7 @@ id = "REPLACE_WITH_KV_NAMESPACE_ID"
 [[d1_databases]]
 binding = "COUNTERS"
 database_name = "ml-counters"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "23759d07-d273-4a36-9a4f-3c4c1e8f2075"
 
 # Cloudflare Workers AI (a model provider; no key: the account's free neurons).
 [ai]
